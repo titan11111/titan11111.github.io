@@ -3794,7 +3794,7 @@ function checkFusions(){for(const k in FUS){if(!G.fus[k]&&fusReady(k)){G.fus[k]=
 const TABS=['WEAPONS','MAGIC','RELICS','FUSION','BESTIARY','MAP','OPTIONS'],TABJ=['武器','魔法','遺物','合成','図鑑','古城地図','設定'];
 let SW_pauseSel=0;
 let SW_tabs=false;
-const INV={tab:0,cur:0,prev:'play'};
+const INV={tab:0,cur:0,prev:'play',rt:0};
 function openInv(){SW_tabs=false;INV.prev=G.state;G.state='inv';INV.cur=0;sfx('metalTick');buildBeastThumbs();}
 function invItems(){const t=TABS[INV.tab];
   if(t==='WEAPONS')return WEAP.filter(id=>lvOf(id)).map(id=>({id,icon:ICONS[id],on:G.equip.includes(id)}));
@@ -3810,13 +3810,13 @@ function invUpdate(){
     if(hit('d')||hit('a')){SW_tabs=false;INV.cur=0;sfx('metalTick');}
     if(hit('b')||hit('se')||hit('st')){SW_tabs=false;closeInv();}return;
   }
-  if(hit('u')&&INV.cur<(TABS[INV.tab]==='OPTIONS'?1:6)){SW_tabs=true;sfx('metalTick');return;}
+  if(hit('u')&&INV.cur<(TABS[INV.tab]==='OPTIONS'?1:INV_cols())){SW_tabs=true;sfx('metalTick');return;}
   if(hit('L')){INV.tab=(INV.tab+TABS.length-1)%TABS.length;INV.cur=0;sfx('metalTick');}if(hit('R')){INV.tab=(INV.tab+1)%TABS.length;INV.cur=0;sfx('metalTick');}
-  const items=invItems(),opt=TABS[INV.tab]==='OPTIONS',cols=opt?1:6;
+  const items=invItems(),opt=TABS[INV.tab]==='OPTIONS',cols=opt?1:INV_cols();
   if(hit('l')){if(opt){INV.tab=(INV.tab+TABS.length-1)%TABS.length;INV.cur=0;}else INV.cur=Math.max(0,INV.cur-1);sfx('metalTick');}
   if(hit('r')){if(!opt)INV.cur=Math.min(17,INV.cur+1);sfx('metalTick');}
   if(hit('u')){INV.cur=Math.max(0,INV.cur-cols);sfx('metalTick');}if(hit('d')){INV.cur=Math.min(opt?items.length-1:17,INV.cur+cols);sfx('metalTick');}
-  if(screenTap){const p=screenTap;for(let i=0;i<TABS.length;i++){const tx=W/2-TABS.length*17+i*34;if(p.x>tx&&p.x<tx+32&&p.y>38&&p.y<56){INV.tab=i;INV.cur=0;sfx('metalTick');}}
+  if(screenTap&&MODE==='port')INV_tapP(screenTap,items,opt);else if(screenTap){const p=screenTap;for(let i=0;i<TABS.length;i++){const tx=W/2-TABS.length*17+i*34;if(p.x>tx&&p.x<tx+32&&p.y>38&&p.y<56){INV.tab=i;INV.cur=0;sfx('metalTick');}}
     if(!opt&&p.x>32&&p.x<32+6*22&&p.y>70&&p.y<70+3*22){const c=Math.floor((p.x-32)/22)+Math.floor((p.y-70)/22)*6;if(c===INV.cur)invAct(items[c]);else{INV.cur=c;sfx('metalTick');}}
     if(opt&&p.x>40&&p.x<200&&p.y>70){const c=Math.floor((p.y-70)/16);if(c>=0&&c<items.length){if(c===INV.cur)invAct(items[c]);else INV.cur=c;sfx('metalTick');}}
     if(p.y>H-16&&p.x>W-70)closeInv();}
@@ -3844,6 +3844,7 @@ function buildBeastThumbs(){for(const k of['rat','bat','bars','ghost','knight','
   if(!BTH.boss6){const c=mkC(110,96);const sv=cx,sx=camx,sy=camy,sb=boss;cx=c.getContext('2d');camx=0;camy=0;boss={kind:'reaper',x:33,y:96-64-8,w:44,h:64,dir:1,state:'FLOAT',st:0,anim:0,flash:0,hp:1,maxhp:1};try{drawBoss();}catch(err){}boss=sb;cx=sv;camx=sx;camy=sy;BTH.boss6=c;}
   if(!BTH.boss7){const c=mkC(110,96);const sv=cx,sx=camx,sy=camy,sb=boss;cx=c.getContext('2d');camx=0;camy=0;boss={kind:'cultist',x:27,y:96-64-8,w:56,h:64,dir:1,state:'FLOAT',st:0,anim:0,flash:0,hp:1,maxhp:1};try{drawBoss();}catch(err){}boss=sb;cx=sv;camx=sx;camy=sy;BTH.boss7=c;}}
 function drawInv(t){
+  if(MODE==='port'){drawInvP(t);return;}
   U.drawImage(WM,0,0,W*UIS,H*UIS);
   UT('Health',6,3,{size:6,col:'#e6cf8f'});uiBar(6,11,64,10,G.hp/G.hpMax,'#c0405a','#ff8aa0');UT('Mana',6,21,{size:6,col:'#e6cf8f'});uiBar(6,29,64,10,G.mp/G.mpMax,'#2f7fd0','#8fd8ff');
   goldFrame(W/2-86,4,18,16,false,'#0c0a14');UT('L',W/2-77,6,{size:7,align:'center',col:'#e6cf8f'});goldFrame(W/2+68,4,18,16,false,'#0c0a14');UT('R',W/2+77,6,{size:7,align:'center',col:'#e6cf8f'});
@@ -3883,7 +3884,7 @@ function drawInv(t){
   // bottom ornament + guide
   for(let x=0;x<W;x+=8){UR(x,H-12,8,1,'#79643c');UR(x+2,H-14,4,2,'#b59a55');UR(x+3,H-15,2,1,'#e6cf8f');}
   UT('十字：えらぶ　↑端：タブ　A：決定　B：とじる',8,H-10,{size:6,col:'#9a8f73'});UT('とじる ✕',W-8,H-10,{size:6,align:'right',col:'#e6cf8f'});}
-function drawMapTab(t){goldFrame(14,62,W-28,H-90,true,'#0c0a14ee');const sx=20,sy=74,s=1.48;
+function drawMapTab(t){goldFrame(14,62,W-28,H-90,true,'#0c0a14ee');const sx=MODE==='port'?Math.max(10,Math.round((W-NC*1.48)/2)):20,sy=74,s=1.48,sv=Math.max(1.5,Math.min(6,(H-(MODE==='port'?170:110))/NR));
   for(let tx=0;tx<NC;tx++){if(!G.explored[tx])continue;for(let ty=0;ty<NR;ty++){const k=tileAt(tx,ty);const c=k===1||k===6?'#454a60':k===5?'#1f4a6a':k===3||k===7?'#8a90ab':k===4?'#942e45':null;if(c)UR(sx+tx*s,sy+ty*sv,Math.max(1,s),Math.max(1,sv),c);}}
   for(const c of CPS)if(G.explored[Math.floor(c.x/T)])UR(sx+c.x/T*s-1,sy+(c.y/T-1)*sv,3,3,'#49bfff');
   const bx=STG[G.stage].arena.x0+12;if(G.explored[bx]){UT('BOSS',sx+bx*s,sy+(STG[G.stage].arena.r0)*sv-8,{size:5,align:'center',col:G.bossDone?'#6a6050':'#ff6a3a'});}
@@ -5191,7 +5192,7 @@ function renderCore(){
    タイトル・もちもの・各種メニューは今までどおり384×216で描き、画面に収まるよう拡大縮小して重ねる */
 let VW=384,VH=216,MODE='port',HUDR=0,FIT={ox:0,oy:0,s:1},MENUC=document.createElement('canvas'),MCX=MENUC.getContext('2d'),MW=384,MH=216;
 const DYN_ST={shop:1,reward:1,get:1,pause:1,over:1,clear:1};   // overlays laid out for the live portrait view instead of a letterboxed 384x216 card
-function menuFit(){const dyn=MODE==='port'&&(DYN_ST[G.state]||(G.state==='inv'&&SK_ui)),w=dyn?VW:384,h=dyn?VH:216;
+function menuFit(){const dyn=MODE==='port'&&(DYN_ST[G.state]||G.state==='inv'),w=dyn?VW:384,h=dyn?VH:216;
   if(w===MW&&h===MH&&MENUC.width===w*UIS&&MENUC.height===h*UIS)return;
   MW=w;MH=h;MENUC.width=w*UIS;MENUC.height=h*UIS;MCX.imageSmoothingEnabled=false;
   const fs=Math.min(dv.width/MENUC.width,dv.height/MENUC.height);FIT={s:fs,ox:Math.round((dv.width-MENUC.width*fs)/2),oy:Math.round((dv.height-MENUC.height*fs)/2)};}
@@ -5456,8 +5457,8 @@ const SK_baseArena=arenaCheck;arenaCheck=function(){SK_baseArena();if(ARENA&&ARE
 const SK_baseDeath=startDeath;startDeath=function(){SK_cancel();SK_baseDeath();};
 const SK_baseShop=SHOP_enter;SHOP_enter=function(){const SK_ok=SK_baseShop();if(SK_ok)SK_cancel();return SK_ok;};
 const SK_baseEnd=END_enter;END_enter=function(...SK_args){SK_cancel();SK_ui=null;return SK_baseEnd(...SK_args);};
-const SK_baseInvUpdate=invUpdate;invUpdate=function(){if(SK_ui){SK_menuUpdate();return;}if(hit('Z')||(screenTap&&screenTap.y>=14&&screenTap.y<32)){SK_open('inv');return;}SK_baseInvUpdate();};
-const SK_baseInvDraw=drawInv;drawInv=function(SK_t){if(SK_ui){SK_menuDraw();return;}SK_baseInvDraw(SK_t);SK_text('ZL：技系統・合成魔物',MODE==='port'?12:14,MODE==='port'?186:17,{col:'#a6ecdf'});};
+const SK_baseInvUpdate=invUpdate;invUpdate=function(){if(SK_ui){SK_menuUpdate();return;}if(hit('Z')||(MODE!=='port'&&screenTap&&screenTap.y>=14&&screenTap.y<32)){SK_open('inv');return;}SK_baseInvUpdate();};
+const SK_baseInvDraw=drawInv;drawInv=function(SK_t){if(SK_ui){SK_menuDraw();return;}SK_baseInvDraw(SK_t);if(MODE!=='port')SK_text('ZL：技系統・合成魔物',14,17,{col:'#a6ecdf'});};
 const SK_basePause=drawPause;drawPause=function(SK_t){SK_basePause(SK_t);if(MODE!=='port')SK_text('R：技系統・合成魔物',W/2,48,{align:'center',col:'#a6ecdf'});};
 const SK_baseMenu=SW_menuInput;SW_menuInput=function(){if(!document.body.classList.contains('menu-open')&&G.state==='pause'&&(hit('R')||(screenTap&&screenTap.y>=43&&screenTap.y<60))){SK_open('pause');return true;}return SK_baseMenu();};
 const SK_baseDrawPlayer=drawPlayer;drawPlayer=function(){if(SK_form&&pl.mode==='norm')SK_drawActor(SK_form,pl.x-1,pl.y-2);else SK_baseDrawPlayer();if(SK_ally)SK_drawActor(SK_ally,SK_ally.x,SK_ally.y);};
@@ -5728,6 +5729,59 @@ function CH_fx(t){if(G.stage!==2||THEME!=='chapel'||!pl)return;
   cx.globalCompositeOperation='source-over';cx.fillStyle='rgba(14,46,128,.26)';cx.fillRect(0,0,W,H);
   cx.globalCompositeOperation='lighter';const vg=cx.createRadialGradient(W/2,H*.45,H*.2,W/2,H*.5,H*.9);vg.addColorStop(0,'rgba(40,110,220,.10)');vg.addColorStop(1,'rgba(0,10,40,0)');cx.fillStyle=vg;cx.fillRect(0,0,W,H);
   cx.restore();}
+
+/* ---- インベントリ：スマホ縦画面レイアウト ---- */
+const TABS_S=['武器','魔法','遺物','合成','図鑑','地図','設定'];
+function INV_lay(){const m=6,tw=Math.floor((W-2*m)/7),tabY=46,cell=40,cols=Math.max(4,Math.min(6,Math.floor((W-2*m)/cell))),top=tabY+28,botH=30,bot=H-botH-6,avail=bot-top,rows=Math.max(2,Math.min(3,Math.floor((avail-86)/cell))),gx=Math.round((W-cols*cell)/2),
+  det={x:m,y:top+rows*cell+4,w:W-2*m,h:bot-(top+rows*cell+4)};
+  return{m,tw,tabY,cell,cols,rows,gx,gy:top,det,top,bot,botY:H-botH,optRH:30,optRows:Math.max(3,Math.floor(avail/30)),btn:{x:det.x+det.w-64,y:det.y+det.h-24,w:58,h:20}};}
+function INV_cols(){return MODE==='port'?INV_lay().cols:6;}
+function INV_info(it,tab){let name='',sub='',body='',lore='',col='#e9e3cf',ic=null;
+  if(it.rel&&!it.drop){const r=RELICS[it.id];ic=(x,y)=>UI_(ICONS[r.icon],x,y,2);name=r.name;sub='RELIC ・ 古代遺物';body=r.d;lore=r.lore;col=RCOL.RELIC;}
+  else if(it.drop){ic=(x,y)=>UI_(ICONS.DRP,x,y,2);name='魔力の雫';sub=(G.dropsFound||0)+' / 3';body='ひとつにつき最大MP+5';lore='古城のあちこちに落ちている、青い光のしずく。';}
+  else if(it.fus){const f=FUS[it.id],A=f.a==='SPLIT'?ICONS.SH1:ICONS[f.a];ic=(x,y)=>{UI_(A,x,y,1.4);UI_(ICONS[f.b],x+10,y+10,1.4);};name=it.st==='lock'?'？？？':f.name;sub=it.st==='on'?'発動中':it.st==='ready'?'合成可能':'未解放';
+    body=it.st==='lock'?('必要：'+(f.a==='SPLIT'?'ぶんれつ':AB[f.a].name)+' Lv3 ＋ '+AB[f.b].name+' Lv3'):f.d;lore=it.st==='lock'?'組み合わせる能力が双方Lv.3以上で解放される。':'一度解放した合成能力は、この図鑑に記録される。';col='#c9a3ff';}
+  else if(it.beast){const b=BEAST[it.id],c=BTH[it.id];if(c)ic=(x,y)=>{const k=Math.min(34/c.width,34/c.height);U.drawImage(c,0,0,c.width,c.height,Math.round((x+16-c.width*k/2)*UIS),Math.round((y+16-c.height*k/2)*UIS),Math.round(c.width*k*UIS),Math.round(c.height*k*UIS));};name=b.name;sub=b.type;lore=b.lore;}
+  else{const d=AB[it.id],lv=lvOf(it.id)||1;ic=(x,y)=>UI_(ICONS[d.icon],x,y,2);name=d.name;col=RCOL[d.rar];sub=d.rar+'・'+RJP[d.rar]+'　Lv '+lv+(d.kind==='S'?'':' / 5');
+    const stat=[];if(d.dmg)stat.push((d.kind==='M'?'威力 ':'攻撃力 ')+d.dmg);if(d.mp)stat.push('消費MP '+d.mp);if(d.cd)stat.push('CD '+(d.cd/60).toFixed(1)+'秒');
+    body=stat.join('　')+'\n効果：'+d.lv[Math.min(d.lv.length-1,lv-1)];const cp=compat(it.id);if(cp.length)body+='\n合成候補：'+cp.join('・');lore=d.lore;}
+  return{name,sub,body,lore,col,ic};}
+function INV_actLabel(it,tab){if(!it)return'';if(tab==='WEAPONS')return it.on?'はずす':'そうび';if(tab==='MAGIC')return it.on?'セット中':'セット';if(tab==='FUSION')return it.st==='ready'?'発動':it.st==='on'?'解除':'';return'';}
+function INV_btn(r,t,col,bg){UR(r.x,r.y,r.w,r.h,bg||'#232550');UR(r.x,r.y,r.w,1,'#79643c');UT(t,r.x+r.w/2,r.y+Math.round((r.h-UTeff(8))/2),{size:8,align:'center',col:col||'#e9e3cf'});}
+function drawInvP(t){const L=INV_lay(),items=invItems(),tab=TABS[INV.tab],opt=tab==='OPTIONS',isMap=tab==='MAP';
+  U.drawImage(WM,0,0,W*UIS,H*UIS);
+  UT('INVENTORY',L.m+2,4,{size:12,grad:1});
+  UT('HP',L.m+2,21,{size:6,col:'#e6cf8f'});uiBar(22,21,92,7,G.hp/G.hpMax,'#c0405a','#ff8aa0');UT('MP',L.m+2,31,{size:6,col:'#e6cf8f'});uiBar(22,31,92,7,G.mp/G.mpMax,'#2f7fd0','#8fd8ff');
+  UT(G.silver+' 銀貨',W-46,21,{size:7,align:'right',col:'#e2ebf2'});UT((G.dropsFound||0)+' 魔力の雫',W-46,31,{size:7,align:'right',col:'#a6ecff'});
+  TABS_S.forEach((nm,i)=>{const x=L.m+i*L.tw,sel=INV.tab===i;UR(x,L.tabY,L.tw-2,24,sel?'#3a3560':'#171a30');UR(x,L.tabY,L.tw-2,1,sel?'#e6cf8f':'#3a3550');if(sel)UR(x,L.tabY+23,L.tw-2,1,'#e6cf8f');
+    if(sel&&SW_tabs&&((t>>3)&1))UR(x,L.tabY,L.tw-2,24,'#ffe07044');UT(nm,x+(L.tw-2)/2,L.tabY+Math.round((24-UTeff(7))/2),{size:7,align:'center',col:sel?'#fff0b8':'#8f8aa8'});});
+  if(isMap){U.save();U.translate(0,Math.round((L.tabY+34-62)*UIS));drawMapTab(t);U.restore();}
+  else if(opt){const rowC=INV.cur;if(rowC<INV.rt)INV.rt=rowC;if(rowC>=INV.rt+L.optRows)INV.rt=rowC-L.optRows+1;INV.rt=Math.max(0,INV.rt||0);
+    items.slice(INV.rt,INV.rt+L.optRows).forEach((it,i)=>{const y=L.top+i*L.optRH,idx=i+INV.rt,sel=INV.cur===idx;UR(L.m,y,W-2*L.m,L.optRH-3,sel?'#3a3560':'#171a30');UR(L.m,y,W-2*L.m,1,sel?'#e6cf8f':'#2a2440');UTwrap(optLabel(it.id),L.m+8,y+Math.round((L.optRH-3-UTeff(8))/2)-(optLabel(it.id).length>16?5:0),W-2*L.m-14,{size:8,col:sel?'#fff6d0':'#c8c0a8',lh:10});});
+    UT('タップでON／OFF切りかえ',W/2,L.bot-10,{size:7,align:'center',col:'#9a8f73'});}
+  else{const rowC=Math.floor(INV.cur/L.cols);INV.rt=INV.rt||0;if(rowC<INV.rt)INV.rt=rowC;if(rowC>=INV.rt+L.rows)INV.rt=rowC-L.rows+1;
+    for(let r=0;r<L.rows;r++)for(let c=0;c<L.cols;c++){const i=(INV.rt+r)*L.cols+c;if(i>=18)continue;const x=L.gx+c*L.cell,y=L.gy+r*L.cell,it=items[i];UR(x+1,y+1,L.cell-2,L.cell-2,'#1b1830');UR(x+1,y+1,L.cell-2,1,'#2a2440');UR(x+1,y+1,1,L.cell-2,'#2a2440');
+      if(it){if(it.icon)UI_(it.icon,x+4,y+4,2);else if(it.fus){const f=FUS[it.id],A=f.a==='SPLIT'?ICONS.SH1:ICONS[f.a];U.globalAlpha=it.st==='lock'?.25:1;UI_(A,x+3,y+3,1.4);UI_(ICONS[f.b],x+15,y+15,1.4);U.globalAlpha=1;if(it.st==='on')UR(x+3,y+L.cell-6,L.cell-6,2,'#ffe070');else if(it.st==='ready'&&(t>>4)&1)UR(x+3,y+L.cell-6,L.cell-6,2,'#c9a3ff');}
+        else if(it.beast){const cv=BTH[it.id];if(cv){const k=Math.min(34/cv.width,34/cv.height);U.drawImage(cv,0,0,cv.width,cv.height,Math.round((x+L.cell/2-cv.width*k/2)*UIS),Math.round((y+L.cell/2-cv.height*k/2)*UIS),Math.round(cv.width*k*UIS),Math.round(cv.height*k*UIS));}}
+        if(it.on)UR(x+L.cell-10,y+4,6,6,'#ffe070');}
+      if(INV.cur===i){const k=.6+.4*Math.sin(t*.12);U.globalAlpha=k;UR(x,y,L.cell,2,'#ffe070');UR(x,y+L.cell-2,L.cell,2,'#ffe070');UR(x,y,2,L.cell,'#ffe070');UR(x+L.cell-2,y,2,L.cell,'#ffe070');U.globalAlpha=1;}}
+    if(INV.rt>0)UT('▲',W-L.m-6,L.gy,{size:6,col:'#e6cf8f'});if((INV.rt+L.rows)*L.cols<18)UT('▼',W-L.m-6,L.gy+L.rows*L.cell-10,{size:6,col:'#e6cf8f'});
+    const D=L.det,it=items[INV.cur];goldFrame(D.x,D.y,D.w,D.h,true,'#0c0a14ee');
+    if(it){const f=INV_info(it,tab);ovalFrame(D.x+6,D.y+6,38,38);if(f.ic)f.ic(D.x+10,D.y+10);
+      UT(f.name,D.x+52,D.y+7,{size:f.name.length>9?9:11,grad:1});UT(f.sub,D.x+52,D.y+25,{size:6,col:f.col});
+      const lab=INV_actLabel(it,tab);let yy=UTwrap(f.body,D.x+8,D.y+50,D.w-16,{size:7,col:'#e9e3cf',lh:9});
+      if(yy+10<D.y+D.h-(lab?26:6))UTwrap(f.lore,D.x+8,yy+3,D.w-16,{size:6,col:'#a89f84',lh:8});
+      if(lab)INV_btn(L.btn,lab,it.on?'#ffe070':'#e9e3cf','#2f3a66');}
+    else UT(tab==='BESTIARY'?'まだ出会った魔物はいない':'からっぽ',D.x+D.w/2,D.y+14,{size:8,align:'center',col:'#6a6050'});}
+  // bottom bar
+  const bw=Math.floor((W-2*L.m)*.62)-3;INV_btn({x:L.m,y:L.botY,w:bw,h:24},'技系統・合成魔物','#a6ecdf','#1f3a3a');INV_btn({x:L.m+bw+6,y:L.botY,w:W-2*L.m-bw-6,h:24},'とじる ✕','#e6cf8f','#33253f');}
+function INV_tapP(p,items,opt){const L=INV_lay(),tab=TABS[INV.tab];
+  if(p.y>=L.tabY&&p.y<L.tabY+24){const i=Math.floor((p.x-L.m)/L.tw);if(i>=0&&i<7){INV.tab=i;INV.cur=0;INV.rt=0;SW_tabs=false;sfx('metalTick');}return;}
+  if(p.y>=L.botY){const bw=Math.floor((W-2*L.m)*.62)-3;if(p.x<L.m+bw)SK_open('inv');else closeInv();return;}
+  if(tab==='MAP')return;
+  if(opt){if(p.y>=L.top){const i=INV.rt+Math.floor((p.y-L.top)/L.optRH);if(i>=0&&i<items.length){if(i===INV.cur||items[i].id!=='title'){INV.cur=i;invAct(items[i]);}else{INV.cur=i;sfx('metalTick');}}}return;}
+  const it=items[INV.cur],lab=INV_actLabel(it,tab);if(lab&&p.x>=L.btn.x&&p.x<L.btn.x+L.btn.w&&p.y>=L.btn.y&&p.y<L.btn.y+L.btn.h){invAct(it);return;}
+  if(p.x>=L.gx&&p.x<L.gx+L.cols*L.cell&&p.y>=L.gy&&p.y<L.gy+L.rows*L.cell){const c=(INV.rt+Math.floor((p.y-L.gy)/L.cell))*L.cols+Math.floor((p.x-L.gx)/L.cell);if(c>=0&&c<18){if(c===INV.cur)invAct(items[c]);else{INV.cur=c;sfx('metalTick');}}}}
 </script>
 </body>
 </html>
