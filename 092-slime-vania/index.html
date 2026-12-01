@@ -5663,7 +5663,7 @@ function VG_draw(b){
   g.globalAlpha=.85;g.beginPath();g.arc(X0,44,34,0,7);g.strokeStyle='#d9b25a';g.lineWidth=2;g.stroke();
   g.globalAlpha=.6;g.setLineDash([4,6]);g.lineDashOffset=-tm*.3;g.beginPath();g.arc(X0,44,41,0,7);g.strokeStyle=hot?'#ff6a8a':'#7fb8ff';g.lineWidth=1.5;g.stroke();g.setLineDash([]);g.globalAlpha=1;
   // wings
-  for(const s of[-1,1]){const P=(dx,dy)=>[X0+s*dx,dy];
+  for(const s of[-1,1]){const P=(dx,dy)=>[X0+s*dx*(s<0?.72:1.04),s<0?dy+4:dy];
     const wg=g.createLinearGradient(X0,60,X0+s*80,40);wg.addColorStop(0,'#24102c');wg.addColorStop(.55,'#4a1840');wg.addColorStop(1,'#7a2a58');
     poly([P(9,52),P(82,16-lift*.9),P(70,42-lift*.4),P(78,60),P(60,60),P(66,82),P(44,80),P(48,102),P(28,92),P(30,114),P(12,88)],wg);
     poly([P(9,52),P(70,42-lift*.4),P(60,60),P(44,80),P(28,92),P(12,88)],'rgba(10,4,20,.38)');
@@ -5673,36 +5673,36 @@ function VG_draw(b){
   // cape
   const cg=g.createLinearGradient(0,50,0,136);cg.addColorStop(0,'#2a2058');cg.addColorStop(1,'#0c0820');
   const hem=[];for(let k=0;k<=8;k++)hem.push([X0-40+k*10,128+((k%2)?-12:3)+Math.sin(tm*.06+k)*3]);
-  poly([[X0-18,48],[X0+18,48],[X0+40,118],...hem.slice().reverse(),[X0-40,118]],cg);
+  g.save();g.transform(1,0,-.22,1,.22*48,0);poly([[X0-18,48],[X0+18,48],[X0+40,118],...hem.slice().reverse(),[X0-40,118]],cg);
   poly([[X0-7,50],[X0+7,50],[X0+24,122],[X0-24,122]],'#6a1530');poly([[X0-3,52],[X0+3,52],[X0+8,120],[X0-8,120]],'rgba(20,4,16,.55)');
   ln([[X0-18,48],[X0-40,118]],'#6f8fe8',1.2);ln([[X0+18,48],[X0+40,118]],'#4a64b8',1.2);
-  ln(hem.map(q=>[q[0],q[1]]),'#d9b25a',1.2);
+  ln(hem.map(q=>[q[0],q[1]]),'#d9b25a',1.2);g.restore();
   // hair
-  poly([[X0-9,30],[X0-15,62],[X0-9,82+Math.sin(tm*.07)*3],[X0,58],[X0+9,82+Math.sin(tm*.07+1)*3],[X0+15,62],[X0+9,30]],'#9fb2f2');poly([[X0-5,34],[X0-8,66],[X0,56],[X0+8,66],[X0+5,34]],'#c8d6ff');
+  g.save();g.transform(1,0,-.55,1,.55*30,0);poly([[X0-6,30],[X0-14,62],[X0-8,86+Math.sin(tm*.07)*3],[X0+1,58],[X0+8,82+Math.sin(tm*.07+1)*3],[X0+12,62],[X0+8,30]],'#9fb2f2');poly([[X0-3,34],[X0-6,66],[X0+1,56],[X0+7,66],[X0+4,34]],'#c8d6ff');g.restore();
   // collar
   for(const s of[-1,1]){poly([[X0+s*4,46],[X0+s*26,20],[X0+s*17,54]],'#2a2058');poly([[X0+s*6,46],[X0+s*22,26],[X0+s*16,52]],'#8a1a3a');ln([[X0+s*4,46],[X0+s*26,20],[X0+s*17,54]],'#d9b25a',1.2);}
   // torso armour
   poly([[X0-12,50],[X0+12,50],[X0+8,86],[X0-8,86]],'#2c3060');poly([[X0-12,50],[X0,48],[X0,86],[X0-8,86]],'rgba(120,150,255,.22)');ln([[X0-12,50],[X0-8,86],[X0+8,86],[X0+12,50]],'#d9b25a',1.2);
   ln([[X0-9,70],[X0+9,70]],'#d9b25a',1.2);
   // head
-  g.fillStyle='#d8dbf0';g.beginPath();g.ellipse(X0,37,7.5,9.5,0,0,7);g.fill();g.fillStyle='rgba(60,70,130,.4)';g.beginPath();g.ellipse(X0+3,38,4,9,0,-1.5,1.5);g.fill();
-  poly([[X0-7,32],[X0-14,26],[X0-8,38]],'#d8dbf0');poly([[X0+7,32],[X0+14,26],[X0+8,38]],'#d8dbf0');
-  g.fillStyle=col.e;g.fillRect(X0-5,36,3,2);g.fillRect(X0+2,36,3,2);g.fillStyle='#fff';g.fillRect(X0-1,44,1,2);g.fillRect(X0+1,44,1,2);
+  g.fillStyle='#d8dbf0';g.beginPath();g.ellipse(X0+2,37,7.5,9.5,0,0,7);g.fill();g.fillStyle='rgba(60,70,130,.4)';g.beginPath();g.ellipse(X0-2,38,4,9,0,-1.5,1.5);g.fill();
+  poly([[X0+9,36],[X0+15,41],[X0+9,42]],'#d8dbf0');poly([[X0-3,32],[X0-13,25],[X0-5,39]],'#d8dbf0');
+  g.fillStyle=col.e;g.fillRect(X0+2,36,3,2);g.fillRect(X0+7,36,3,2);g.fillStyle='#fff';g.fillRect(X0+7,44,1,2);g.fillRect(X0+9,44,1,2);
   // flame crown
-  const hs=[9,15,22,15,9];for(let i=0;i<5;i++){const x=X0-8+i*4,h=hs[i]+Math.sin(tm*.3+i*1.7)*3,fg=g.createLinearGradient(0,27-h,0,28);fg.addColorStop(0,col.o2);fg.addColorStop(1,col.o1);poly([[x-2.5,28],[x,27-h],[x+2.5,28]],fg);}
-  g.fillStyle='#d9b25a';g.fillRect(X0-9,27,18,2);g.fillStyle='#fff0b8';g.fillRect(X0-1,26,2,3);
+  const hs=[9,15,22,15,9];for(let i=0;i<5;i++){const x=X0-6+i*4,h=hs[i]+Math.sin(tm*.3+i*1.7)*3,fg=g.createLinearGradient(0,27-h,0,28);fg.addColorStop(0,col.o2);fg.addColorStop(1,col.o1);poly([[x-2.5,28],[x,27-h],[x+2.5,28]],fg);}
+  g.fillStyle='#d9b25a';g.fillRect(X0-7,27,18,2);g.fillStyle='#fff0b8';g.fillRect(X0+1,26,2,3);
   // gem
-  g.fillStyle=col.o2;g.beginPath();g.arc(X0,62,3.2,0,7);g.fill();g.fillStyle=col.o1;g.fillRect(X0-1,60,1,1);
+  g.fillStyle=col.o2;g.beginPath();g.arc(X0+3,62,3.2,0,7);g.fill();g.fillStyle=col.o1;g.fillRect(X0+2,60,1,1);
   // arms + orbs
-  for(const s of[-1,1]){const hx=X0+s*(44+sum*6),hy=70-sum*22-fl*3*s;ln([[X0+s*13,54],[X0+s*30,66-sum*8],[hx,hy]],'#1c1640',7);ln([[X0+s*13,54],[X0+s*30,66-sum*8],[hx,hy]],'#3a3a82',1.4);
+  for(const s of[-1,1]){const hx=s>0?X0+56+sum*6:X0-28,hy=s>0?64-sum*20-fl*3:80-sum*16;ln([[X0+s*13,54],[X0+s*30,66-sum*8],[hx,hy]],'#1c1640',7);ln([[X0+s*13,54],[X0+s*30,66-sum*8],[hx,hy]],'#3a3a82',1.4);
     g.fillStyle='#d8dbf0';g.beginPath();g.arc(hx,hy,3.6,0,7);g.fill();ln([[hx,hy],[hx+s*6,hy-5]],'#d8dbf0',1.4);ln([[hx,hy],[hx+s*7,hy]],'#d8dbf0',1.4);
-    const r=8+sum*4+Math.sin(tm*.25+s)*1.2,og=g.createRadialGradient(hx,hy-12,1,hx,hy-12,r);og.addColorStop(0,'#ffffff');og.addColorStop(.35,col.o1);og.addColorStop(.75,col.o2);og.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=og;g.beginPath();g.arc(hx,hy-12,r,0,7);g.fill();}
+    const r=(s>0?9:6)+sum*4+Math.sin(tm*.25+s)*1.2,og=g.createRadialGradient(hx,hy-12,1,hx,hy-12,r);og.addColorStop(0,'#ffffff');og.addColorStop(.35,col.o1);og.addColorStop(.75,col.o2);og.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=og;g.beginPath();g.arc(hx,hy-12,r,0,7);g.fill();}
   if(b.flash>0&&(b.flash&2)){g.globalCompositeOperation='source-atop';g.fillStyle='rgba(235,235,255,.6)';g.fillRect(0,0,CW,CH);g.globalCompositeOperation='source-over';}
   // crisp pixels
   const im=g.getImageData(0,0,CW,CH),d=im.data;for(let i=3;i<d.length;i+=4)d[i]=d[i]>100?255:0;g.putImageData(im,0,0);
   const bob=(st==='HOVER'||st==='INTRO'||st==='SUMMON')?Math.sin(tm*.07)*3:0,dx=Math.round(b.x+b.w/2-camx)-X0,dy=Math.round(b.y+b.h/2-camy)-70+Math.round(bob)+(st==='REST'?8:0);
   if(!shadow)glow(b.x+b.w/2,b.y+b.h/2,90,hot?'#c8305d':'#4a6aff',A*.2);
-  cx.save();cx.globalAlpha=A;cx.drawImage(VG_c,dx,dy);cx.restore();return true;}
+  cx.save();cx.globalAlpha=A;if(b.dir<0){cx.translate(dx+CW,dy);cx.scale(-1,1);cx.drawImage(VG_c,0,0);}else cx.drawImage(VG_c,dx,dy);cx.restore();return true;}
 
 /* ---- 蒼月の礼拝堂：冷たい青・水漏れ・謎の吊り飾り ---- */
 const CH_colCache={};
