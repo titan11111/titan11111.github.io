@@ -381,7 +381,7 @@ body.story #story{display:flex;flex-direction:column;align-items:center;justify-
   padding:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(28px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px))}
 #stxt{font-size:clamp(17px,4.7vw,26px);line-height:2.05;color:#f6efdc;text-shadow:0 2px 0 #000,0 0 14px #000;max-width:28em;white-space:pre-line;letter-spacing:.04em}
 body{line-break:strict;word-break:auto-phrase}
-#stxt{text-wrap:balance;overflow-wrap:anywhere}
+#stxt{text-wrap:balance;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 #spage{font-size:14px;color:#9a8f73;letter-spacing:.2em}
 #snext{font-size:17px;color:#e6cf8f;animation:blink 1.2s steps(2) infinite}
 @keyframes blink{50%{opacity:.35}}
