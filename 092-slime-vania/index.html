@@ -440,6 +440,7 @@ body{line-break:strict;word-break:auto-phrase}
     <tr><td>ZL 特殊</td><td>特殊能力（↑＋ZLで切り替え）</td></tr>
     <tr><td>R 魔法</td><td>魔法（↑＋Rで切り替え）</td></tr>
     <tr><td>キーボード</td><td>←→ 移動／Z ジャンプ／X ぱくっ／C ふわり／V ぶんれつ／1 武器／2 魔法／3 特殊／Tab もちもの／P ポーズ／M 音</td></tr>
+    <tr><td>スイッチ（Pro Controller / Joy-Con）</td><td>A ジャンプ／B ぱくっ／X ふわり／Y ぶんれつ／L 武器／ZL 特殊／R 魔法／＋ ポーズ／− もちもの／十字・スティック 移動</td></tr>
   </table></div>
 </div></div>
 <div id="story" aria-live="polite">
@@ -515,14 +516,53 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInput
 ['gesturestart','gesturechange','dblclick'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{e.preventDefault();},{passive:false});
 
-/* gamepad (standard mapping; face buttons by position like the Switch: right=A, bottom=B, top=X, left=Y) */
+/* Switch: standard always wins (Chrome / modern Firefox / Safari GameController).
+   Raw HID Pro/Grip: 14/16 buttons, hat at axis 9 (Windows) or 4 (macOS).
+   Unknown layouts fall back to standard; do not guess from userAgent.
+   Sources and profile limits: verification/switchpad-mapping.md. */
 let gpName='';
+const SW_maps={
+  standard:{a:1,b:0,x:3,y:2,L:4,R:5,Z:[6,7],se:8,st:9,u:12,d:13,l:14,r:15},
+  hid:{a:1,b:0,x:3,y:2,L:4,R:5,Z:[6,7],se:8,st:9},
+  left:{a:0,b:1,x:2,y:3,L:4,R:5,Z:[6,7],se:13,st:8},
+  right:{a:2,b:3,x:0,y:1,L:4,R:5,Z:[6,7],se:12,st:9}
+};
+const SW_deadzone=.35;
+function SW_side(SW_gp){return /joy.con.*(?:\(l\)|left)/i.test(SW_gp.id)?'left':/joy.con.*(?:\(r\)|right)/i.test(SW_gp.id)?'right':'';}
+function SW_button(SW_gp,SW_i){const SW_v=SW_gp.buttons[SW_i];return +(typeof SW_v==='number'?SW_v>.5:!!(SW_v&&(SW_v.pressed||SW_v.value>.5)));}
+function SW_profile(SW_gp){
+  if(SW_gp.mapping==='standard')return 'standard';
+  if(/pro controller|057e.*(?:2009|200e)|joy.con.*grip/i.test(SW_gp.id)&&[14,16].includes(SW_gp.buttons.length)&&(SW_gp.axes.length===5||SW_gp.axes.length>=10))return 'hid';
+  return 'standard';
+}
+function SW_decode(SW_gp,SW_horizontal=true){
+  const SW_z=Object.fromEntries(KEYS.map(SW_k=>[SW_k,0]));if(!SW_gp)return SW_z;
+  const SW_sideName=SW_side(SW_gp),SW_half=SW_gp.mapping!=='standard'&&SW_sideName;
+  const SW_map=SW_maps[SW_half?(SW_horizontal?SW_sideName:'hid'):SW_profile(SW_gp)];
+  for(const SW_k of KEYS){const SW_i=SW_map[SW_k];if(SW_i!==undefined)SW_z[SW_k]=Array.isArray(SW_i)?+SW_i.some(SW_n=>SW_button(SW_gp,SW_n)):SW_button(SW_gp,SW_i);}
+  let SW_ax=SW_gp.axes[0]||0,SW_ay=SW_gp.axes[1]||0;
+  if(SW_half&&SW_horizontal){const SW_old=SW_ax;SW_ax=SW_sideName==='left'?-SW_ay:SW_ay;SW_ay=SW_sideName==='left'?SW_old:-SW_old;}
+  SW_z.l|=+(SW_ax<-SW_deadzone);SW_z.r|=+(SW_ax>SW_deadzone);SW_z.u|=+(SW_ay<-SW_deadzone);SW_z.d|=+(SW_ay>SW_deadzone);
+  if(SW_map===SW_maps.hid&&!SW_half){const SW_hat=SW_gp.axes[SW_gp.axes.length>9?9:4];
+    if(Number.isFinite(SW_hat)&&SW_hat!==0&&SW_hat>=-1&&SW_hat<=1){SW_z.u|=+(SW_hat<-.7||SW_hat>=.95);SW_z.r|=+(SW_hat>=-.75&&SW_hat<-.1);SW_z.d|=+(SW_hat>=-.2&&SW_hat<.45);SW_z.l|=+(SW_hat>=.4);}}
+  return SW_z;
+}
 function readPad(){
-  const ps=P2_enabled?P2_pads():(navigator.getGamepads?navigator.getGamepads():[]);let gp=null;if(P2_enabled)gp=P2_assign(ps);else for(const p of ps)if(p&&p.connected){gp=p;break;}
-  const z={};KEYS.forEach(k=>z[k]=0);if(!gp)return z;gpName=gp.id;
-  const b=i=>gp.buttons[i]&&(gp.buttons[i].pressed||gp.buttons[i].value>.5)?1:0,ax=gp.axes[0]||0,ay=gp.axes[1]||0;
-  z.a=b(1);z.b=b(0);z.x=b(3);z.y=b(2);z.L=b(4);z.R=b(5);z.Z=b(6)|b(7);z.se=b(8);z.st=b(9);
-  z.u=b(12)|(ay<-.5?1:0);z.d=b(13)|(ay>.5?1:0);z.l=b(14)|(ax<-.5?1:0);z.r=b(15)|(ax>.5?1:0);return z;}
+  const SW_ps=P2_pads(),SW_gp=P2_enabled?P2_assign(SW_ps):SW_ps[0];gpName=SW_gp?SW_gp.id:'';
+  if(!SW_gp)return SW_decode(null);
+  const SW_sideName=SW_side(SW_gp),SW_other=!P2_enabled&&SW_sideName&&SW_ps.find(SW_p=>SW_side(SW_p)&&SW_side(SW_p)!==SW_sideName);
+  if(!SW_other)return SW_decode(SW_gp);
+  const SW_left=SW_sideName==='left'?SW_gp:SW_other,SW_right=SW_sideName==='right'?SW_gp:SW_other;
+  gpName='Joy-Con (L + R)';const SW_z=SW_decode(null),SW_l=SW_decode(SW_left,false),SW_r=SW_decode(SW_right,false);
+  for(const SW_k of['l','r','u','d'])SW_z[SW_k]=SW_l[SW_k];
+  // Raw halves use the same four physical buttons as P2, before horizontal rotation.
+  if(SW_left.mapping!=='standard'){SW_z.d|=SW_button(SW_left,0);SW_z.l|=SW_button(SW_left,1);SW_z.u|=SW_button(SW_left,2);SW_z.r|=SW_button(SW_left,3);}
+  for(const SW_k of['a','b','x','y'])SW_z[SW_k]=SW_r[SW_k];
+  SW_z.L=SW_l.L;SW_z.R=SW_r.R;SW_z.Z=SW_button(SW_left,6)|SW_button(SW_right,7);SW_z.se=SW_l.se;SW_z.st=SW_r.st;return SW_z;
+}
+function SW_shortName(SW_gp){const SW_sideName=SW_side(SW_gp);return SW_sideName?'Joy-Con ('+(SW_sideName==='left'?'L':'R')+')':/pro controller|2009/i.test(SW_gp.id)?'Pro Controller':/grip|200e/i.test(SW_gp.id)?'Joy-Con グリップ':String(SW_gp.id||'Gamepad').replace(/\s*\(.*/, '').slice(0,24);}
+addEventListener('gamepadconnected',SW_e=>toast('コントローラーを つないだよ：'+SW_shortName(SW_e.gamepad)));
+addEventListener('gamepaddisconnected',()=>{toast('コントローラーが はずれた');pollPad();});
 function pollPad(){const z=readPad();
   for(const k of KEYS){
     if(z[k]&&!GPwas[k]){K[k]=1;PR[k]=1;lastInput='pad';AUD.unlock();}
@@ -532,7 +572,13 @@ function pollPad(){const z=readPad();
 
 /* touch: d-pad with hysteresis, face buttons pick the nearest one (a rolling thumb slides A→B), every finger tracked */
 let hapOn=lsGet('haptic','1')==='1';
-function haptic(ms){if(!hapOn)return;try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}}
+function haptic(ms){if(!hapOn)return;try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}
+  const SW_duration=Math.max(0,Math.min(1000,Number(ms)||0)),SW_strength=Math.min(1,.15+SW_duration/160);
+  for(const SW_gp of P2_pads())try{const SW_act=SW_gp.vibrationActuator||(SW_gp.hapticActuators||[])[0];if(!SW_act)continue;
+    const SW_result=SW_act.playEffect?SW_act.playEffect('dual-rumble',{duration:SW_duration,startDelay:0,strongMagnitude:SW_strength,weakMagnitude:SW_strength*.65}):SW_act.pulse?SW_act.pulse(SW_strength,SW_duration):null;
+    if(SW_result&&typeof SW_result.catch==='function')SW_result.catch(()=>{});
+  }catch(SW_error){}
+}
 const SHB={L:el('bL'),R:el('bR'),Z:el('bZ'),st:el('bSt'),se:el('bSel')},shHeld={};
 function touchHolds(k){
   if(k==='a'||k==='b'||k==='x'||k==='y'){for(const id in fbp)if(fbp[id]===k)return true;return false;}
@@ -844,6 +890,18 @@ const AUD=(()=>{
     S7F_sea(){if(!ac||muted)return;noise({cut:260,sweep:100,len:2.5,a:.7,vol:.032,sus:.7,rel:1.2});noise({cut:1500,ft:'bandpass',q:.5,len:1.8,a:.6,vol:.012,rel:1});},
     setDepth(d){depth=clamp(d,0,1);},setSfx(g){if(sfxG)sfxG.gain.value=g;},
     harp(tx){if(!ac||muted)return;const sc=[0,3,5,7,10,12,15,17,19,22],m=52+sc[tx%sc.length];tone({f:midi(m),type:'triangle',len:.5,vol:.09,a:.002,d:.1,sus:.3,rel:.6,rev:1});tone({f:midi(m+12),type:'sine',len:.3,vol:.04,rel:.5,rev:1});},
+    SHOP_voice(SHOP_text){if(!ac||muted)return;
+      // Reuse the AUD sawtooth/formant routing and SFX bus; no recorded voice.
+      const SHOP_vowels=[[730,1090,2440],[300,2300,3000],[320,870,2240],[500,1900,2600],[570,840,2410]];
+      Array.from(SHOP_text).slice(0,24).forEach((SHOP_ch,SHOP_i)=>{if(/[ …。、]/.test(SHOP_ch))return;
+        const SHOP_v=/[いきしちにひみりぎじびぴ]/.test(SHOP_ch)?1:/[うくすつぬふむゆるぐずぶぷ]/.test(SHOP_ch)?2:/[えけせてねへめれげぜべぺ]/.test(SHOP_ch)?3:/[おこそとのほもよろごぞどぼぽ]/.test(SHOP_ch)?4:0;
+        const SHOP_t=now()+SHOP_i*.1,SHOP_os=ac.createOscillator(),SHOP_g=ac.createGain();
+        SHOP_os.type='sawtooth';SHOP_os.frequency.setValueAtTime(78+(SHOP_i%4)*4,SHOP_t);SHOP_os.frequency.linearRampToValueAtTime(72+(SHOP_i%3)*3,SHOP_t+.09);
+        SHOP_vowels[SHOP_v].forEach((SHOP_f,SHOP_j)=>{const SHOP_b=ac.createBiquadFilter(),SHOP_bg=ac.createGain();SHOP_b.type='bandpass';SHOP_b.frequency.value=SHOP_f;SHOP_b.Q.value=SHOP_j?7:4;SHOP_bg.gain.value=[1,.45,.15][SHOP_j];SHOP_os.connect(SHOP_b);SHOP_b.connect(SHOP_bg);SHOP_bg.connect(SHOP_g);});
+        SHOP_g.connect(sfxG);env(SHOP_g,SHOP_t,.012,.025,.085,.35,.045,.07);SHOP_os.start(SHOP_t);SHOP_os.stop(SHOP_t+.15);
+        SHOP_os.onended=()=>{SHOP_os.disconnect();SHOP_g.disconnect();};
+      });
+    },
     unlock,voice,
     sfx(n){if(!ac||muted)return;const f=S[n];if(f)try{f();}catch(e){}},
     music(n){if(!n){track=null;trackName='';return;}if(trackName===n)return;trackName=n;track=TR[n]||null;step=0;if(ac)nextT=ac.currentTime+.08;fade=1;},
@@ -3560,7 +3618,7 @@ function rewardPool(){const pool=[];const st=G.stage;
     if(lv===0&&(d.rar==='RELIC'||d.rar==='EPIC')&&st<3)continue;   // the top tier unlocks mid-game
     let w=lv>0?3:2;if(d.rar==='RARE')w*=.8;pool.push({id,w});}
   return pool;}
-function openReward(){const pool=rewardPool(),cards=[];
+function openReward(){if(G.stage===7){SHOP_beginEnding();return;}const pool=rewardPool(),cards=[];
   while(cards.length<3&&pool.length){let s=pool.reduce((a,b)=>a+b.w,0),r=Math.random()*s;for(let i=0;i<pool.length;i++){r-=pool[i].w;if(r<=0){cards.push(pool[i].id);pool.splice(i,1);break;}}}
   RW.cards=cards;RW.sel=1;RW.t=0;RW.picked=-1;G.state='reward';AUD.music('title');sfx('gain');}
 function compat(id){const out=[];for(const k in FUS){const f=FUS[k];if(f.a===id||f.b===id){const o=f.a===id?f.b:f.a;const have=o==='SPLIT'||lvOf(o)>0;if(have)out.push(f.name);}}return out;}
@@ -3596,8 +3654,10 @@ function drawReward(){const t=RW.t;UR(0,0,W,H,'#05040ae0');
 function checkFusions(){for(const k in FUS){if(!G.fus[k]&&fusReady(k)){G.fus[k]='ready';toast('合成候補：'+FUS[k].name+'（インベントリ FUSION）');}}}
 /* ---------- the grimoire inventory ---------- */
 const TABS=['WEAPONS','MAGIC','RELICS','FUSION','BESTIARY','MAP','OPTIONS'],TABJ=['武器','魔法','遺物','合成','図鑑','古城地図','設定'];
+let SW_pauseSel=0;
+let SW_tabs=false;
 const INV={tab:0,cur:0,prev:'play'};
-function openInv(){INV.prev=G.state;G.state='inv';INV.cur=0;sfx('metalTick');buildBeastThumbs();}
+function openInv(){SW_tabs=false;INV.prev=G.state;G.state='inv';INV.cur=0;sfx('metalTick');buildBeastThumbs();}
 function invItems(){const t=TABS[INV.tab];
   if(t==='WEAPONS')return WEAP.filter(id=>lvOf(id)).map(id=>({id,icon:ICONS[id],on:G.equip.includes(id)}));
   if(t==='MAGIC')return MAGI.filter(id=>lvOf(id)).map(id=>({id,icon:ICONS[id],on:G.magSel===id})).concat(SPEC.map(id=>({id,icon:ICONS[id],on:G.specSel===id})));
@@ -3607,6 +3667,12 @@ function invItems(){const t=TABS[INV.tab];
   if(t==='OPTIONS')return['shake','auto','sound','haptic','P2_coop','tryall','title'].map(id=>({id,opt:1}));
   return[];}
 function invUpdate(){
+  if(SW_tabs){
+    if(hit('l')||hit('r')){INV.tab=(INV.tab+(hit('l')?-1:1)+TABS.length)%TABS.length;INV.cur=0;sfx('metalTick');}
+    if(hit('d')||hit('a')){SW_tabs=false;INV.cur=0;sfx('metalTick');}
+    if(hit('b')||hit('se')||hit('st')){SW_tabs=false;closeInv();}return;
+  }
+  if(hit('u')&&INV.cur<(TABS[INV.tab]==='OPTIONS'?1:6)){SW_tabs=true;sfx('metalTick');return;}
   if(hit('L')){INV.tab=(INV.tab+TABS.length-1)%TABS.length;INV.cur=0;sfx('metalTick');}if(hit('R')){INV.tab=(INV.tab+1)%TABS.length;INV.cur=0;sfx('metalTick');}
   const items=invItems(),opt=TABS[INV.tab]==='OPTIONS',cols=opt?1:6;
   if(hit('l')){if(opt){INV.tab=(INV.tab+TABS.length-1)%TABS.length;INV.cur=0;}else INV.cur=Math.max(0,INV.cur-1);sfx('metalTick');}
@@ -3675,9 +3741,10 @@ function drawInv(t){
       goldFrame(178,112,W-184,H-136,true,'#0c0a14cc');let yy=UTwrap(body,186,118,W-200,{size:6,col:'#e9e3cf',lh:8});UTwrap(lore,186,yy+2,W-200,{size:6,col:'#a89f84',lh:8});}
     else UT(tab==='BESTIARY'?'まだ出会った魔物はいない':'からっぽ',232,74,{size:7,col:'#6a6050'});
     const help=tab==='WEAPONS'?'A：装備／はずす（装備枠 '+G.equip.length+'/'+G.slots+'）':tab==='MAGIC'?'A：R／ZL にセット':tab==='FUSION'?'A：合成を発動／解除':'';UT(help,32,145,{size:6,col:'#c9a35a'});}
+  if(SW_tabs)UT('▼ タブをえらぶ：← → ／ A・↓ でもどる',W/2,57,{size:6,align:'center',col:'#fff6d0'});
   // bottom ornament + guide
   for(let x=0;x<W;x+=8){UR(x,H-12,8,1,'#79643c');UR(x+2,H-14,4,2,'#b59a55');UR(x+3,H-15,2,1,'#e6cf8f');}
-  UT('十字：えらぶ　A：決定　L/R：タブ　B/SELECT：とじる',8,H-10,{size:6,col:'#9a8f73'});UT('とじる ✕',W-8,H-10,{size:6,align:'right',col:'#e6cf8f'});}
+  UT('十字：えらぶ　↑端：タブ　A：決定　B：とじる',8,H-10,{size:6,col:'#9a8f73'});UT('とじる ✕',W-8,H-10,{size:6,align:'right',col:'#e6cf8f'});}
 function drawMapTab(t){goldFrame(14,62,W-28,H-90,true,'#0c0a14ee');const sx=20,sy=74,s=1.48;
   for(let tx=0;tx<NC;tx++){if(!G.explored[tx])continue;for(let ty=0;ty<NR;ty++){const k=tileAt(tx,ty);const c=k===1||k===6?'#454a60':k===5?'#1f4a6a':k===3||k===7?'#8a90ab':k===4?'#942e45':null;if(c)UR(sx+tx*s,sy+ty*sv,Math.max(1,s),Math.max(1,sv),c);}}
   for(const c of CPS)if(G.explored[Math.floor(c.x/T)])UR(sx+c.x/T*s-1,sy+(c.y/T-1)*sv,3,3,'#49bfff');
@@ -3686,7 +3753,9 @@ function drawMapTab(t){goldFrame(14,62,W-28,H-90,true,'#0c0a14ee');const sx=20,s
   UT('STAGE 0'+G.stage+' '+STG[G.stage].name,W/2,64,{size:7,align:'center',grad:1});UT('探索率 '+Math.round(G.explored.filter(Boolean).length/NC*100)+'%　　宝箱 '+stageChests()+'/'+STG[G.stage].chests+'　　魔力の雫 '+stageDrops()+'/'+STG[G.stage].drops,W/2,sy+NR*sv+4,{size:6,align:'center',col:'#c8c0a8'});}
 /* ---------- pause / game over / clear ---------- */
 function drawPause(t){UR(0,0,W,H,'#05040abb');goldFrame(W/2-150,60,300,145,true,'#141633f0');UT('PAUSE',W/2,70,{size:14,align:'center',grad:1});
-  UT('START：つづける',W/2,98,{size:7,align:'center'});UT('SELECT：インベントリ',W/2,112,{size:7,align:'center'});UT('プレイ時間 '+fmtTime(G.playT),W/2,130,{size:6,align:'center',col:'#9a8f73'});
+  if(P2_pads().length)UT('▶',W/2-114,[98,112,153][SW_pauseSel],{size:7,col:'#ffe070'});
+  UT('START / A：つづける',W/2,98,{size:7,align:'center'});UT('SELECT：インベントリ',W/2,112,{size:7,align:'center'});UT('プレイ時間 '+fmtTime(G.playT),W/2,130,{size:6,align:'center',col:'#9a8f73'});
+  if(P2_pads().length)UT('スイッチ：↑↓ えらぶ／A 決定／B つづける',W/2,141,{size:6,align:'center',col:'#a6ecff'});
   UT('X：'+P2_label(),W/2,153,{size:7,align:'center',col:'#c5ba90'});
   if(P2_enabled){UT(P2_status(),W/2,169,{size:6,align:'center',col:'#c5ba90'});UT('2P：A とぶ／下 ためる／B 爆弾・拳／X 技・蹴り／Y 変形',W/2,183,{size:5,align:'center'});UT('Xの技：爆弾 → 氷結 → 鉄化　単体Joy-Conは横持ち',W/2,193,{size:5,align:'center'});}}
 function fmtTime(f){const s=Math.floor(f/60);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
@@ -4483,6 +4552,79 @@ function P2_draw(){if(!P2_active())return;const P2_b=P2_body;
 }
 /* ---- p2.js end ---- */
 
+/* ---- SHOP_: skeleton peddler, derived from the current stage's saved boss flag ---- */
+const SHOP_costs=[0,40,80,140,220];
+const SHOP_state={sel:0,top:0,text:'',reveal:0,flash:0,spent:0,leave:0,end:0};
+function SHOP_voice(SHOP_text){AUD.SHOP_voice(SHOP_text);}
+function SHOP_say(SHOP_text){SHOP_state.text=SHOP_text;SHOP_state.reveal=0;SHOP_voice(SHOP_text);}
+function SHOP_items(){return Object.keys(G.ab).filter(SHOP_id=>AB[SHOP_id]&&lvOf(SHOP_id)>0);}
+function SHOP_location(){if(G.stage<1||G.stage>6||!G.bossDone||!ARENA||!ARENA.done)return null;
+  const SHOP_exit=EXITS[0];return SHOP_exit?{x:SHOP_exit.x-48,y:SHOP_exit.y}:null;}
+function SHOP_near(){const SHOP_pos=SHOP_location();return !!(SHOP_pos&&pl&&pl.mode==='norm'&&Math.abs(pl.x+6-SHOP_pos.x)<22&&Math.abs(pl.y+pl.h-SHOP_pos.y)<22);}
+function SHOP_enter(){if(!SHOP_near())return false;Object.assign(SHOP_state,{sel:0,top:0,flash:0,spent:0,leave:0});G.state='shop';clearInputs();screenTap=null;SHOP_say('……なに に するんだい');return true;}
+function SHOP_buy(){if(SHOP_state.leave)return false;const SHOP_id=SHOP_items()[SHOP_state.sel],SHOP_lv=lvOf(SHOP_id);
+  if(G.tryAll){SHOP_say('おためし では うれねぇな');return false;}
+  if(!SHOP_id||SHOP_lv>=5){SHOP_say('もう さいだい だ');return false;}
+  const SHOP_price=SHOP_costs[SHOP_lv];if(G.silver<SHOP_price){SHOP_say('たりねぇな');return false;}
+  G.silver-=SHOP_price;G.ab[SHOP_id]=SHOP_lv+1;SHOP_state.flash=45;SHOP_state.spent=SHOP_price;checkFusions();saveGame();sfx('gain');SHOP_say('まいど');return true;}
+function SHOP_leave(){if(SHOP_state.leave)return;SHOP_say('また きな');SHOP_state.leave=45;}
+function SHOP_update(){SHOP_state.reveal+=FX_reduced()?24:1/6;if(SHOP_state.flash>0)SHOP_state.flash--;
+  if(SHOP_state.leave){if(--SHOP_state.leave===0){G.state='play';clearInputs();screenTap=null;}return;}
+  const SHOP_list=SHOP_items();if(hit('u')||hit('d')){SHOP_state.sel=(SHOP_state.sel+(hit('u')?-1:1)+SHOP_list.length)%Math.max(1,SHOP_list.length);sfx('metalTick');}
+  if(screenTap){const SHOP_x=screenTap.x,SHOP_y=screenTap.y;
+    if(SHOP_y>=194){if(SHOP_x<245)SHOP_buy();else SHOP_leave();}
+    else if(SHOP_x>=146&&SHOP_y>=38&&SHOP_y<138){const SHOP_i=SHOP_state.top+Math.floor((SHOP_y-38)/25);if(SHOP_i<SHOP_list.length){if(SHOP_state.sel===SHOP_i)SHOP_buy();else SHOP_state.sel=SHOP_i;}}
+    else if(SHOP_x>=146&&SHOP_y>=20&&SHOP_y<38)SHOP_state.sel=Math.max(0,SHOP_state.sel-1);
+    else if(SHOP_x>=146&&SHOP_y>=138&&SHOP_y<151)SHOP_state.sel=Math.min(SHOP_list.length-1,SHOP_state.sel+1);
+  }
+  if(hit('a'))SHOP_buy();if(hit('b')||hit('st'))SHOP_leave();
+  SHOP_state.top=clamp(SHOP_state.top,Math.max(0,SHOP_state.sel-3),SHOP_state.sel);
+}
+function SHOP_skeleton(SHOP_P,SHOP_x,SHOP_y,SHOP_scale,SHOP_t,SHOP_talking){
+  const SHOP_bob=FX_reduced()?0:Math.round(Math.sin(SHOP_t*.025));
+  const SHOP_p=(SHOP_dx,SHOP_dy,SHOP_w,SHOP_h,SHOP_c)=>SHOP_P(SHOP_x+SHOP_dx*SHOP_scale,SHOP_y+(SHOP_dy+SHOP_bob)*SHOP_scale,SHOP_w*SHOP_scale,SHOP_h*SHOP_scale,SHOP_c);
+  for(let SHOP_i=0;SHOP_i<26;SHOP_i++){const SHOP_w=8+Math.floor(SHOP_i*.4);SHOP_p(-SHOP_w,-26+SHOP_i,SHOP_w*2,1,SHOP_i%4?'#293545':'#3e4b5c');}
+  SHOP_p(-11,-43,22,20,'#17202e');SHOP_p(-8,-44,16,3,'#586476');SHOP_p(-8,-38,16,14,'#c9c4ae');SHOP_p(-6,-34,5,5,'#121a25');SHOP_p(2,-34,5,5,'#121a25');SHOP_p(-4,-32,2,1,'#789ea8');SHOP_p(3,-32,2,1,'#789ea8');SHOP_p(-1,-29,2,3,'#42434a');
+  const SHOP_jaw=SHOP_talking&&!FX_reduced()?Math.floor(SHOP_t/6)%2:0;SHOP_p(-6,-23+SHOP_jaw,12,3,'#ded6bf');for(let SHOP_i=-4;SHOP_i<=4;SHOP_i+=3)SHOP_p(SHOP_i,-24+SHOP_jaw,1,2,'#72716b');
+  SHOP_p(-2,-19,4,16,'#8e7952');SHOP_p(-17,-5,9,3,'#c9c4ae');SHOP_p(8,-5,9,3,'#c9c4ae');SHOP_p(10,-17,3,8,'#583039');
+}
+function SHOP_drawWorld(){const SHOP_pos=SHOP_location();if(!SHOP_pos)return;
+  SHOP_skeleton((SHOP_x,SHOP_y,SHOP_w,SHOP_h,SHOP_c)=>{cx.fillStyle=SHOP_c;cx.fillRect(Math.round(SHOP_x),Math.round(SHOP_y),SHOP_w,SHOP_h);},SHOP_pos.x-camx,SHOP_pos.y-camy,1,G.t,false);
+  if(SHOP_near())UIQ.push({s:'A / B はなす',x:SHOP_pos.x-camx,y:SHOP_pos.y-camy-60,col:'#e6cf8f',a:1});
+}
+function SHOP_draw(){
+  UR(0,0,384,216,'#0b101b');goldFrame(3,3,378,210,true,'#101824');
+  // Stone recess behind the hood, worn counter in the foreground.
+  for(let SHOP_i=0;SHOP_i<6;SHOP_i++)UR(10+SHOP_i*22,20,1,111,'#26313f');
+  SHOP_skeleton(UR,75,131,2,G.t,SHOP_state.reveal<SHOP_state.text.length);
+  UR(9,125,130,62,'#342b29');UR(7,122,134,7,'#867050');UR(9,129,130,3,'#1c1c25');
+  for(let SHOP_i=0;SHOP_i<6;SHOP_i++){UR(10,138+SHOP_i*8,128,1,'#514137');UR(18+SHOP_i*19,130,1,54,'#24232a');UR(13+SHOP_i*21,123,12,1,'#aa9270');}
+  // Lantern, balance pans, glass vials and antique coins.
+  UR(18,104,13,18,'#394350');UR(21,107,7,12,'#b39b68');UR(23,109,3,8,'#f0d39a');UR(23,99,3,5,'#8e7952');UR(17,103,15,2,'#8e7952');
+  UR(55,103,2,20,'#b39b68');UR(39,106,34,2,'#b39b68');UR(40,108,1,9,'#8e7952');UR(71,108,1,9,'#8e7952');UR(36,118,10,2,'#b39b68');UR(67,118,10,2,'#b39b68');
+  UR(88,112,8,11,'#577e88');UR(90,108,4,5,'#b9baa5');UR(101,115,7,8,'#713e49');UR(103,111,3,4,'#b39b68');
+  for(let SHOP_i=0;SHOP_i<13;SHOP_i++)UR(111+(SHOP_i*7)%23,119-Math.floor(SHOP_i/4)*2,5,2,SHOP_i%2?'#a88e55':'#d2be83');
+  goldFrame(10,150,129,41,false,'#111723');UTwrap(SHOP_state.text.slice(0,Math.floor(SHOP_state.reveal)),17,158,115,{size:8,lh:12,col:'#e2dccb'});
+  UT('骸骨の行商',16,12,{size:10,col:'#d2be83'});UT('銀貨 '+(G.silver+Math.ceil(SHOP_state.spent*SHOP_state.flash/45)),369,10,{size:10,align:'right',col:'#e2dccb'});
+  UT('↑ えらぶ ↓',150,23,{size:8,col:'#91a3b4'});
+  const SHOP_list=SHOP_items();for(let SHOP_row=0;SHOP_row<4;SHOP_row++){const SHOP_i=SHOP_state.top+SHOP_row,SHOP_id=SHOP_list[SHOP_i];if(!SHOP_id)break;
+    const SHOP_lv=lvOf(SHOP_id),SHOP_y=38+SHOP_row*25,SHOP_sel=SHOP_i===SHOP_state.sel;
+    UR(146,SHOP_y,228,24,SHOP_sel?'#344151':'#192431');
+    if(SHOP_sel&&SHOP_state.flash>0&&!FX_reduced()){U.save();U.globalAlpha=SHOP_state.flash/100;UR(146,SHOP_y,228,24,'#fff0bd');U.restore();UR(146,SHOP_y,3,24,'#fff0bd');}
+    UT(AB[SHOP_id].name,152,SHOP_y+2,{size:8,col:SHOP_sel?'#fff0d1':'#c4c8c6'});
+    UT(SHOP_lv>=5?'Lv5 さいだい':'Lv'+SHOP_lv+' → '+(SHOP_lv+1)+'    銀貨 '+SHOP_costs[SHOP_lv],152,SHOP_y+13,{size:8,col:'#bca978'});
+  }
+  UT('↓ つぎの品',150,138,{size:8,col:'#91a3b4'});
+  const SHOP_id=SHOP_list[SHOP_state.sel];if(SHOP_id)UTwrap(lvOf(SHOP_id)>=5?'さいだい まで きたえた':AB[SHOP_id].lv[lvOf(SHOP_id)],150,155,218,{size:8,lh:11,col:'#c6d8dc'});
+  if(SHOP_state.flash>0){UT('−'+SHOP_state.spent,17,135,{size:8,col:'#efd18e'});UT('Lv UP',79,135,{size:8,col:'#efd18e'});}
+  if(G.tryAll)UT('おためし中',17,135,{size:8,col:'#d3a1a3'});
+  UR(10,195,232,16,'#344151');UR(248,195,126,16,'#372c35');UT('A きたえる',50,197,{size:9,col:'#e7d7a9'});UT('B たちさる',262,197,{size:9,col:'#d3c5c5'});
+}
+function SHOP_beginEnding(){SHOP_state.end=0;G.state='shopFade';G.letter=1;clearInputs();screenTap=null;}
+function SHOP_endingUpdate(){updFX();if(++SHOP_state.end>=168){restoreTry();END_enter();}}
+function SHOP_drawFade(){const SHOP_alpha=clamp((SHOP_state.end-120)/48,0,1);UR(0,0,W,H,'rgba(0,0,0,'+SHOP_alpha+')');}
+/* ---- SHOP_ end ---- */
+
 /* ---- main.js ---- */
 /* ===== main: game state, save/load (tg.092.*), fixed-step loop, camera, lighting, render order ===== */
 const G={state:'title',t:0,page:0};
@@ -4525,7 +4667,7 @@ function toggleTryAll(){
   else restoreTry();}
 function restoreTry(){if(!G.tryAll)return;try{const b=JSON.parse(G.backup);Object.assign(G,b);}catch(e){}G.tryAll=false;for(const k in WS)delete WS[k];toast('おためし終了');}
 function stageClear(){restoreTry();if(G.stage===7){END_enter();return;}G.state='clear';lsSet('cleared','1');saveGame();AUD.music('title');sfx('gain');}
-function pauseNow(){if(G.state==='play'){G.state='pause';AUD.sfx('menu');}}
+function pauseNow(){if(G.state==='play'){SW_pauseSel=0;G.state='pause';AUD.sfx('menu');}}
 /* ---- ending.js: 聖像がしずくを見送る、80秒の静かな幕 ---- */
 const END_SCENES=[
   {frames:600,cues:[[0,'…とき が きしむ おと が する。']]},
@@ -4613,22 +4755,26 @@ function END_drawUI(){const e=G.ending;if(!e)return;const n=e.scene,t=e.t,fade=c
 /* ---------------- update ---------------- */
 function update(){
   pollPad();G.t++;AUD.update();
+  if(typeof SW_menuInput==='function'&&SW_menuInput()){endInputFrame();return;}
   const s=G.state;
   if(s==='title'&&G.bossSel){if(hit('u')){G.bossSel=G.bossSel>1?G.bossSel-1:7;sfx('metalTick');}if(hit('d')){G.bossSel=G.bossSel<7?G.bossSel+1:1;sfx('metalTick');}
     if(screenTap){const i=Math.floor((screenTap.y-57)/16);if(i>=0&&i<7){if(G.bossSel-1===i)startBossTest(i+1);else G.bossSel=i+1;}}
     if(hit('a')||hit('st'))startBossTest(G.bossSel);else if(hit('b')){G.bossSel=0;sfx('cancel');}}
-  else if(s==='title'){const op=titleOptions();if(hit('u')||hit('d')){MENU.sel=(MENU.sel+1)%op.length;sfx('metalTick');}
+  else if(s==='title'){const op=titleOptions();if(hit('u')||hit('d')){MENU.sel=(MENU.sel+(hit('u')?-1:1)+op.length)%op.length;sfx('metalTick');}
     if(screenTap){const i=Math.floor((screenTap.y-115)/16);if(i>=0&&i<op.length)MENU.sel=i;choose();}
     if(hit('a')||hit('st'))choose();
     function choose(){AUD.unlock();sfx('ok');const o=titleOptions()[MENU.sel];if(o===P2_label()){P2_toggle();return;}if(o==='ボス戦テスト'){G.bossSel=1;return;}if(o==='つづきから')startGame(true);else{lsDel('save');G.page=0;G.state='prologue';}}
     if(AUD.name!=='title')AUD.music('title');}
   else if(s==='prologue'){if(hit('a')||screenTap){G.page++;sfx('menu');if(G.page>=PROLOGUE.length)startGame(false);}if(hit('st'))startGame(false);}
   else if(s==='ending')END_update();
+  else if(s==='shop')SHOP_update();
+  else if(s==='shopFade')SHOP_endingUpdate();
   else if(s==='play')playStep();
   else if(s==='get'){updFX();if(G.pending)G.pending.t++;if((hit('a')||screenTap)&&G.pending.t>30){G.pending=null;G.state='play';sfx('ok');clearInputs();}}
   else if(s==='reward'){rewardUpdate();updFX();}
   else if(s==='inv')invUpdate();
-  else if(s==='pause'){if(hit('x')||(screenTap&&screenTap.y>=148&&screenTap.y<168)){P2_toggle();}else if(hit('st')||screenTap){G.state='play';clearInputs();}else if(hit('se'))openInv();}
+  else if(s==='pause'){if(hit('u')||hit('d'))SW_pauseSel=(SW_pauseSel+(hit('u')?2:1))%3;
+    if(hit('a')&&SW_pauseSel===1){openInv();}else if((hit('a')&&SW_pauseSel===2)||hit('x')||(screenTap&&screenTap.y>=148&&screenTap.y<168)){P2_toggle();}else if(hit('st')||hit('a')||hit('b')||screenTap){G.state='play';clearInputs();}else if(hit('se'))openInv();}
   else if(s==='dying'){G.dyT++;updFX();if(G.dyT>100){G.state='over';MENU.sel=0;}}
   else if(s==='over'){if(hit('u')||hit('d')){MENU.sel^=1;sfx('metalTick');}if(screenTap){const i=Math.floor((screenTap.y-107)/18);if(i===0||i===1)MENU.sel=i;}
     if(hit('a')||screenTap){sfx('ok');if(MENU.sel===0)continueFromCP();else{G.state='title';MENU.sel=0;}}}
@@ -4637,6 +4783,7 @@ function update(){
   endInputFrame();
 }
 function playStep(){
+  if(SHOP_near()&&(hit('a')||hit('b'))){SHOP_enter();return;}
   if(hit('st')){pauseNow();return;}if(hit('se')){openInv();return;}
   hitstop=Math.min(12,hitstop);if(hitstop>0){hitstop--;return;}
   if(G.slowmo>0){G.slowmo--;if(G.slowmo%2)return;}
@@ -4655,7 +4802,7 @@ function playStep(){
     if(bi!==G.sphere){if(G.sphere!==undefined&&G.sphere!==null){if(bi>=0)banner(SPHERES[bi]+(bi<G.sphere?'　― 音がひとつ消えた':''));else banner('至高天　― 白い薔薇の間');}G.sphere=bi;}
     if(bi<0&&AUD.name)AUD.stopMusic();}
   playerUpdate();chibiUpdate();enemiesUpdate();
-  S7F_tick();if(boss)bossUpdate();arenaCheck();s6Tick();reaperTick();cultistTick();
+  S7F_tick();if(boss)bossUpdate();if(G.state==='shopFade'){updFX();return;}arenaCheck();s6Tick();reaperTick();cultistTick();
   weaponsUpdate();updShots();laserUpdate();tornadoUpdate();barrierUpdate();P2_tick();itemsUpdate();updFX();animBody(pl);if(ch)animBody(ch);
   const tX=STG[G.stage].trialX,wasTrial=G.trial;G.trial=!!(tX&&G.bossDone&&pl.x>tX*T);if(wasTrial&&!G.trial&&G.tryAll)restoreTry();
   if(G.pending&&G.state==='play'){G.state='get';G.pending.t=0;sfx('gain');checkFusions();}
@@ -4689,7 +4836,7 @@ function drawWorld(t){
   drawParallax(t);drawRose(t);drawScope(t);drawBossShadow();drawFogV(t,'back');drawHouses(t);drawDeco(t);drawObjects(t);
   cx.drawImage(TERR,camx,camy,W,H,0,0,W,H);drawUpdrafts(t);drawGates(t);drawMachines(t);drawLamps(t,false);drawTrails();
   for(const e of E)if(!e.possessed||true)drawEnemy(e);drawBoss();drawChibi();if(pl&&G.state!=='dying')glow(pl.x+6,pl.y+6,15,'#5ec8ff',.32);drawPlayer();P2_draw();drawTornado();drawShots();drawBolts();drawPT(false);
-  drawWater(t);drawFogV(t,'front');drawLasers();drawLighting(t);FX_drawFlash();wsprEyes();wsprPost();vPost();ePost();sPost();gPost();s6Post();rPost();s7Post();cPost();fxPost();drawLamps(t,true);drawPT(true);drawForeground(t);drawFXText();
+  drawWater(t);drawFogV(t,'front');drawLasers();drawLighting(t);FX_drawFlash();wsprEyes();wsprPost();vPost();ePost();sPost();gPost();s6Post();rPost();s7Post();cPost();fxPost();drawLamps(t,true);drawPT(true);drawForeground(t);SHOP_drawWorld();drawFXText();
   if(G.state==='dying'){cx.fillStyle=`rgba(5,4,10,${Math.min(.7,G.dyT/100)})`;cx.fillRect(0,0,W,H);}}
 function renderCore(){
   const t=G.t,s=G.state;
@@ -4705,13 +4852,13 @@ function renderCore(){
     if(G.letterK>.01){const lh=Math.round(22*G.letterK);UR(0,0,W,lh,'#000');UR(0,H-lh,W,lh,'#000');UR(0,lh,W,1,'#79643c');UR(0,H-lh-1,W,1,'#79643c');}}
   if(s==='title')drawTitleUI(t);else if(s==='prologue')drawPrologue(t);
   else if(s==='inv')drawInv(t);
-  else{drawHUD();if(OVL_ST[s])OVL(()=>{if(s==='get')drawGet();else if(s==='reward')drawReward();else if(s==='pause')drawPause(t);else if(s==='over')drawOver(t);else if(s==='clear')drawClear(t);else if(s==='wmap')drawWMap(t);});}
+  else{drawHUD();if(OVL_ST[s])OVL(()=>{if(s==='get')drawGet();else if(s==='reward')drawReward();else if(s==='pause')drawPause(t);else if(s==='over')drawOver(t);else if(s==='clear')drawClear(t);else if(s==='wmap')drawWMap(t);else if(s==='shop')SHOP_draw();});if(s==='shopFade')SHOP_drawFade();}
 }
 /* ===== スマホUI改修（Day121）: 画面の向きと形に合わせて「ゲームが映す範囲」を変える =====
    縦：横256前後×縦〜360（絵が約1.5倍、縦方向を広く映す）／横：縦216×横〜520（全面）／PC：384×216
    タイトル・もちもの・各種メニューは今までどおり384×216で描き、画面に収まるよう拡大縮小して重ねる */
 let VW=384,VH=216,MODE='port',HUDR=0,FIT={ox:0,oy:0,s:1},MENUC=document.createElement('canvas'),MCX=MENUC.getContext('2d');
-const MENU_ST={title:1,prologue:1,inv:1,ending:1},OVL_ST={get:1,reward:1,pause:1,over:1,clear:1,wmap:1};
+const MENU_ST={title:1,prologue:1,inv:1,ending:1},OVL_ST={get:1,reward:1,pause:1,over:1,clear:1,wmap:1,shop:1};
 function layoutUI(){
   const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
   MODE=fine&&innerWidth>=820?'pc':innerWidth>innerHeight?'land':'port';
@@ -4749,8 +4896,16 @@ function END_release(e){if(e.pointerId!==END_POINTER)return;const held=G.ending&
 addEventListener('blur',()=>{END_POINTER=null;if(G.ending)G.ending.hold=0;});
 /* menu: everything that is not needed every second lives here */
 function pulse(k){K[k]=1;PR[k]=1;setTimeout(()=>{if(!KEYH[k]&&!GPwas[k])K[k]=0;},90);}
+let SW_menuSel=0;
+const SW_menuIds=['mResume','mSel','mSt','mPause','mHelp','mSnd','mHap'];
+function SW_menuInput(){if(!document.body.classList.contains('menu-open'))return false;
+  if(hit('b')||hit('st')){closeMenu(true);return true;}
+  if(hit('u')||hit('d')||hit('l')||hit('r')){SW_menuSel=(SW_menuSel+(hit('u')||hit('l')?-1:1)+SW_menuIds.length)%SW_menuIds.length;}
+  SW_menuIds.forEach((SW_id,SW_i)=>{el(SW_id).style.outline=SW_i===SW_menuSel?'2px solid #e6cf8f':'';});
+  if(hit('a'))el(SW_menuIds[SW_menuSel]).click();return true;
+}
 let menuPaused=false;
-function openMenu(){AUD.unlock();clearInputs();if(G.state==='play'){pauseNow();menuPaused=true;}else menuPaused=false;el('help').classList.remove('on');document.body.classList.add('menu-open');syncMenu();}
+function openMenu(){SW_menuSel=0;AUD.unlock();clearInputs();if(G.state==='play'){pauseNow();menuPaused=true;}else menuPaused=false;el('help').classList.remove('on');document.body.classList.add('menu-open');syncMenu();}
 function closeMenu(resume){document.body.classList.remove('menu-open');if(resume&&menuPaused&&G.state==='pause')G.state='play';menuPaused=false;clearInputs();}
 function syncMenu(){el('mSnd').textContent=AUD.muted?'おと OFF':'おと ON';el('mHap').textContent=hapOn?'ふるえ ON':'ふるえ OFF';}
 const tapBtn=(id,fn)=>el(id).addEventListener('click',e=>{e.preventDefault();e.stopPropagation();fn();});
