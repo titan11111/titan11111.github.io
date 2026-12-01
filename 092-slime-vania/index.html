@@ -1278,6 +1278,12 @@ function blockedBox(x,y,w,h,b){const x0=Math.floor(x/T),x1=Math.floor((x+w-.01)/
 function inWater(x,y){return tileAt(Math.floor(x/T),Math.floor(y/T))===5;}
 
 function loadStage1(){loadStage(1);}
+/* ボス部屋の足場（一方通行の足場）を2マスぶん低くして、ジャンプで届きやすくする（1〜5面。6・7面は足場なし） */
+function B_dropLedges(){const st=G.stage;if(st<1||st>5)return;const a=STG[st]&&STG[st].arena;if(!a)return;
+  const x0=a.L==null?0:a.L,x1=a.L==null?26:a.R,y0=a.r0-3,y1=a.r1,DROP=2,mv=[];
+  for(let y=Math.max(0,y0);y<=Math.min(NR-1,y1);y++)for(let x=Math.max(0,x0);x<=Math.min(NC-1,x1);x++)if(M[y*NC+x]===2)mv.push([x,y]);
+  for(const [x,y] of mv)M[y*NC+x]=0;
+  for(const [x,y] of mv){const ny=Math.min(NR-2,y+DROP);if(M[ny*NC+x]===0)M[ny*NC+x]=2;else M[y*NC+x]=2;}}
 function loadStage(n){S7F_reset();const st=STG[n];THEME=st.theme;Object.assign(SC,SCT[THEME]);if(n===7)Object.assign(SC,S7F_stone);
   const rows=st.rows();NR=rows.length;
   NC=rows[0].length;LW=NC*T;LH=NR*T;M=new Uint8Array(NC*NR);OBJ=[];GATES=[];LAMPS=[];
@@ -1288,7 +1294,7 @@ function loadStage(n){S7F_reset();const st=STG[n];THEME=st.theme;Object.assign(S
   for(let x=0;x<NC;x++){let y=0;while(y<NR){if(M[y*NC+x]===7){const y0=y;while(y<NR&&M[y*NC+x]===7)y++;GATES.push({tx:x,y0,y1:y-1,open:0,opening:false});}else y++;}}
   SIGNS=st.signs().map(s=>({tx:s[0],text:s[1]}));
   for(const l of LAMPS){let cy=Math.floor(l.y/T);while(cy>0&&!solidAt(Math.floor(l.x/T),cy-1))cy--;l.top=cy*T;l.len=clamp(l.y-l.top+6,10,60);}
-  buildDeco();buildTerrain();buildBG();
+  B_dropLedges();buildDeco();buildTerrain();buildBG();
 }
 function openGate(g){if(g.opening)return;g.opening=true;sfx('gate');shake=Math.max(shake,3);for(let y=g.y0;y<=g.y1;y++)setT(g.tx,y,0);}
 
