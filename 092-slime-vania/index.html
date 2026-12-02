@@ -2085,7 +2085,7 @@ function chibiUpdate(){if(!ch)return;
 function hurtPlayer(n,fromX){
   if(G.state!=='play')return;
   if(pl.mode==='host'){const e=pl.host;e.hostT-=90;shake=3;sfx('clang');return;}
-  if(pl.inv>0||pl.mode==='machine')return;
+  if(pl.inv>0||pl.mode==='machine')return;camKick(fromX!==undefined?(pl.x<fromX?-7:7):0,-3);G.punch=Math.max(G.punch||0,.35);
   n=Math.round(n*(G.trial?0:1));G.hp=Math.max(0,G.hp-n);pl.inv=48;pl.emo='hurt';pl.emoT=30;sfx('hurt');AUD.voice('sv_hurt',{force:1,gap:.9});haptic(30);
   if(shakeOn)shake=Math.max(shake,4);hitstop=Math.max(hitstop,3);fxText(pl.x+6,pl.y-4,'-'+n,'#ff6a7a');
   if(pl.mode==='norm'){pl.vx=(pl.x+6<fromX?-1:1)*2.2;pl.vy=-2.6;}
@@ -5143,13 +5143,25 @@ function playStep(){
 }
 function cycleMagic(){const own=MAGI.filter(id=>lvOf(id));if(!own.length){toast('まだ魔法を持っていない');return;}const i=own.indexOf(G.magSel);G.magSel=own[(i+1)%own.length];toast('R：'+AB[G.magSel].name);sfx('metalTick');}
 function cycleSpecial(){const i=SPEC.indexOf(G.specSel);G.specSel=SPEC[(i+1)%SPEC.length];toast('ZL：'+AB[G.specSel].name);sfx('metalTick');}
-function camera(){const look=(pl.mode==='host'&&pl.host?pl.host.dir:pl.dir)*26;
-  const sg=STG[G.stage]||{};let tx=pl.x+pl.w/2-W/2+look,ty=pl.y+(pl.P6_giant>0?pl.h/2:0)-H*(sg.up?.6:sg.vertical?(pl.vy>2?.3:.42):.56);if(G.camLock!==null&&G.camLock!==undefined){if(W>=384)tx=G.camLock-(W-384)/2;else{const fx=boss&&boss.active?(pl.x+6+boss.x+boss.w/2)/2:pl.x+6;tx=clamp(fx-W/2,G.camLock,G.camLock+384-W);}}
-  if(G.camLockY!==null&&G.camLockY!==undefined)ty=H>=216?G.camLockY-(H-216)/2:clamp(ty,G.camLockY,G.camLockY+216-H);const mxw=LW-W,myh=LH-H;camX+=((mxw<0?mxw/2:clamp(tx,0,mxw))-camX)*.12;camY+=((myh<0?myh/2:clamp(ty,0,myh))-camY)*.1;
+let CAM={look:0,lookY:0,kx:0,ky:0,zoom:0,sway:0};
+function camKick(dx,dy){if(FX_reduced())return;CAM.kx+=dx;CAM.ky+=dy;}
+function camera(){const dirp=(pl.mode==='host'&&pl.host?pl.host.dir:pl.dir),spdx=pl.mode==='host'&&pl.host?0:(pl.vx||0);
+  // look-ahead: leans toward where you are heading (speed + facing), eases in slowly and out slowly -> no snapping when you turn
+  const lt=dirp*20+clamp(spdx*6,-24,24);CAM.look+=(lt-CAM.look)*.05;
+  // vertical: look down while falling so you see where you land, a little up while rising
+  const vy=pl.vy||0,lyt=vy>3?clamp((vy-3)*7,0,34):vy<-4?-8:0;CAM.lookY+=(lyt-CAM.lookY)*.08;
+  CAM.kx*=.82;CAM.ky*=.82;CAM.sway=FX_reduced()?0:CAM.sway+.012;
+  const look=CAM.look;
+  const sg=STG[G.stage]||{};let tx=pl.x+pl.w/2-W/2+look,ty=pl.y+(pl.P6_giant>0?pl.h/2:0)-H*(sg.up?.6:sg.vertical?(pl.vy>2?.3:.42):.56)+CAM.lookY;if(G.camLock!==null&&G.camLock!==undefined){if(W>=384)tx=G.camLock-(W-384)/2;else{const fx=boss&&boss.active?(pl.x+6+boss.x+boss.w/2)/2:pl.x+6;tx=clamp(fx-W/2,G.camLock,G.camLock+384-W);}}
+  if(G.camLockY!==null&&G.camLockY!==undefined)ty=H>=216?G.camLockY-(H-216)/2:clamp(ty,G.camLockY,G.camLockY+216-H);
+  // boss fights: frame the boss and the player together, and let big bosses pull the view a little
+  if(boss&&boss.active&&!boss.dead&&boss.state!=='INTRO'&&(G.camLock===null||G.camLock===undefined)){const bx=boss.x+boss.w/2-W/2,by=boss.y+boss.h/2-H*.5;tx=tx*.72+bx*.28;ty=ty*.82+by*.18;}
+  tx+=CAM.kx+Math.sin(CAM.sway)*(boss&&boss.active?1.4:.5);ty+=CAM.ky+Math.cos(CAM.sway*.8)*(boss&&boss.active?1:.35);
+  const mxw=LW-W,myh=LH-H;camX+=((mxw<0?mxw/2:clamp(tx,0,mxw))-camX)*.12;camY+=((myh<0?myh/2:clamp(ty,0,myh))-camY)*.1;
   const a=Math.floor(camX/T),b=Math.floor((camX+W)/T);for(let x=a;x<=b;x++)G.explored[x]=true;}
 /* ---------------- render ---------------- */
 const LIGHT=mkC(520,440),LG=LIGHT.getContext('2d');
-function lightHole(x,y,r,a){const g=LG.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(1,'rgba(0,0,0,0)');LG.fillStyle=g;LG.fillRect(x-r,y-r,r*2,r*2);}
+
 function heavenDepth(){return clamp((pl.y-18*T)/(108*T),0,1);}
 /* ---- AT_: cached atmosphere; no gameplay state or particle allocation ---- */
 function AT_audioState(){return {play:G.state==='play'&&!boss&&!(ARENA&&ARENA.on&&!ARENA.done)&&!document.body.classList.contains('menu-open'),walk:!!(pl&&pl.onG&&Math.abs(pl.vx)>.5)};}
@@ -5266,21 +5278,46 @@ function AT_fore(AT_t){if(!AT_scene)return;cx.save();cx.globalAlpha=.3;
   const AT_x=-((camx*1.18)%500+500)%500;
   for(let AT_i=AT_x;AT_i<W;AT_i+=500){if(AT_i>18&&AT_i<W-32)continue;cx.drawImage(AT_scene.front,Math.round(AT_i),0);}cx.restore();}
 
-function drawLighting(t){const hv=THEME==='heaven'?heavenDepth():1;LG.globalCompositeOperation='source-over';LG.clearRect(0,0,W,H);LG.fillStyle=`rgba(13,9,34,${(.38*hv).toFixed(3)})`;LG.fillRect(0,0,W,H);
+/* ---- Lighting v2: tinted ambient (never pure black), coloured light pools, soft falloff, light shafts, contrast grade ----
+   Floor of the darkness is capped so the action stays readable; the grade pass makes saturated colours richer and shadows deeper. */
+const LT_AMB={dungeon:[14,10,38,.40],ruin:[18,14,34,.36],forest:[8,26,30,.40],heaven:[40,36,70,.20],twilight:[20,16,46,.34],water:[6,24,48,.40]};
+const LT_TINT={dungeon:'255,196,120',ruin:'255,206,140',forest:'170,255,210',heaven:'255,250,230',twilight:'255,170,130'};
+const GRADE=mkC(520,440);let GRADEg=GRADE.getContext('2d');
+function lightHole(x,y,r,a){const g=LG.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(.45,`rgba(0,0,0,${(a*.62).toFixed(3)})`);g.addColorStop(1,'rgba(0,0,0,0)');LG.fillStyle=g;LG.fillRect(x-r,y-r,r*2,r*2);}
+function lightGlow(x,y,r,col,a){const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(.5,`rgba(${col},${(a*.35).toFixed(3)})`);g.addColorStop(1,`rgba(${col},0)`);cx.fillStyle=g;cx.fillRect(x-r,y-r,r*2,r*2);}
+function drawLighting(t){const hv=THEME==='heaven'?heavenDepth():1;const amb=LT_AMB[THEME]||LT_AMB.dungeon,flick=FX_reduced()?0:Math.sin(t*.09)*.012+Math.sin(t*.23)*.008;
+  const inWat=typeof inWater==='function'&&pl&&inWater(pl.x+6,pl.y+6);const A=inWat?LT_AMB.water:amb;
+  LG.globalCompositeOperation='source-over';LG.clearRect(0,0,W,H);LG.fillStyle=`rgba(${A[0]},${A[1]},${A[2]},${Math.min(.44,(A[3]+flick)*hv).toFixed(3)})`;LG.fillRect(0,0,W,H);
   LG.globalCompositeOperation='destination-out';
-  lightHole(pl.x+6-camx,pl.y+4-camy,96,.92);
+  lightHole(pl.x+6-camx,pl.y+4-camy,104,.95);
   if(P2_active())lightHole(P2_body.x+6-camx,P2_body.y+4-camy,80,.85);
   if(G.stage===7)lightHole(W*.68,65,150,.28);
-  for(const l of LAMPS){const X=l.x-camx,Y=l.top+l.len-camy;if(X>-90&&X<W+90)lightHole(X+(boss&&!FX_reduced()?Math.sin(t*.035+l.ph)*4:0),Y+6,84,.9);}
-  for(const c of CPS)if(c.lit)lightHole(c.x+8-camx,c.y-16-camy,50,.7);
-  for(const f of FOUNTS)lightHole(f.x+8-camx,f.y-12-camy,46,.6);
-  for(const s of SHOTS)if(s.friend&&(s.kind==='fire'||s.kind==='orb'))lightHole(s.x-camx,s.y-camy,40,.6);
+  for(const l of LAMPS){const X=l.x-camx,Y=l.top+l.len-camy;if(X>-90&&X<W+90)lightHole(X+(boss&&!FX_reduced()?Math.sin(t*.035+l.ph)*4:0),Y+6,90,.92);}
+  for(const c of CPS)if(c.lit)lightHole(c.x+8-camx,c.y-16-camy,54,.72);
+  for(const f of FOUNTS)lightHole(f.x+8-camx,f.y-12-camy,50,.62);
+  for(const s of SHOTS)if(s.friend&&(s.kind==='fire'||s.kind==='orb'))lightHole(s.x-camx,s.y-camy,44,.62);
   for(const L of LASERS)if(L.t>50)lightHole(L.x-camx,H/2,170,.9);
   if(G.castT>0)lightHole(pl.x+6-camx,pl.y+4-camy,130,.5*G.castT/24);
-  if(boss)lightHole(boss.x+boss.w/2-camx,boss.y+20-camy,boss.kind==='reaper'||boss.kind==='zodiac'?120:60,boss.kind==='reaper'||boss.kind==='zodiac'?.7:.4);
-  cx.drawImage(LIGHT,0,0);if(THEME==='forest'){cx.fillStyle='rgba(16,40,28,.1)';cx.fillRect(0,0,W,H);}if(THEME==='ruin'){cx.fillStyle=G.stage===7?'rgba(32,44,67,.08)':'rgba(70,56,30,.12)';cx.fillRect(0,0,W,H);}if(THEME==='twilight'){const D=[['32,44,67',.16],['150,70,60',.16],['30,110,100',.14]][G.dusk||0];cx.fillStyle=`rgba(${D[0]},${D[1]})`;cx.fillRect(0,0,W,H);}if(THEME==='heaven'){cx.fillStyle=`rgba(255,253,245,${((1-hv)*.22).toFixed(3)})`;cx.fillRect(0,0,W,H);}
-  // vignette
-  const vg=cx.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,H*1.05);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.36)');cx.fillStyle=vg;cx.fillRect(0,0,W,H);}
+  if(boss)lightHole(boss.x+boss.w/2-camx,boss.y+20-camy,boss.kind==='reaper'||boss.kind==='zodiac'?120:70,boss.kind==='reaper'||boss.kind==='zodiac'?.7:.45);
+  cx.save();cx.globalCompositeOperation='source-over';cx.drawImage(LIGHT,0,0);
+  // theme washes (kept from before)
+  if(THEME==='forest'){cx.fillStyle='rgba(16,40,28,.1)';cx.fillRect(0,0,W,H);}if(THEME==='ruin'){cx.fillStyle=G.stage===7?'rgba(32,44,67,.08)':'rgba(70,56,30,.12)';cx.fillRect(0,0,W,H);}if(THEME==='twilight'){const D=[['32,44,67',.16],['150,70,60',.16],['30,110,100',.14]][G.dusk||0];cx.fillStyle=`rgba(${D[0]},${D[1]})`;cx.fillRect(0,0,W,H);}if(THEME==='heaven'){cx.fillStyle=`rgba(255,253,245,${((1-hv)*.22).toFixed(3)})`;cx.fillRect(0,0,W,H);}
+  // coloured light pools (additive): warm lamps, cold slime glow, boss aura
+  cx.globalCompositeOperation='lighter';const wt=LT_TINT[THEME]||LT_TINT.dungeon;
+  for(const l of LAMPS){const X=l.x-camx,Y=l.top+l.len-camy;if(X>-90&&X<W+90)lightGlow(X,Y+6,70,wt,.22+(FX_reduced()?0:.04*Math.sin(t*.11+l.ph)));}
+  for(const c of CPS)if(c.lit)lightGlow(c.x+8-camx,c.y-16-camy,44,'150,230,255',.2);
+  for(const f of FOUNTS)lightGlow(f.x+8-camx,f.y-12-camy,40,'140,220,255',.18);
+  for(const s of SHOTS)if(s.friend&&(s.kind==='fire'||s.kind==='orb'))lightGlow(s.x-camx,s.y-camy,36,s.kind==='fire'?'255,150,70':'150,200,255',.3);
+  if(pl&&G.state!=='dying')lightGlow(pl.x+6-camx,pl.y+4-camy,46,'110,200,255',.16);
+  if(boss&&boss.active&&!boss.dead){const bc={vampire:'200,60,90',egg:'200,230,255',seraph:'255,230,170',guardian:'255,190,90',reaper:'160,90,255',cultist:'255,60,90',warden:'255,170,90'}[boss.kind]||'255,120,120';lightGlow(boss.x+boss.w/2-camx,boss.y+boss.h/2-camy,92,bc,.14+(FX_reduced()?0:.04*Math.sin(t*.07)));}
+  // light shafts from above (ruins/dungeon/heaven): faint slanted columns that drift
+  if(!FX_reduced()&&(THEME==='ruin'||THEME==='heaven'||THEME==='dungeon')){cx.globalAlpha=THEME==='heaven'?.07:.045;for(let k=0;k<4;k++){const x0=((k*97+camx*.35+Math.sin(t*.004+k)*14)%(W+120))-60,gx=cx.createLinearGradient(x0,0,x0+40,H*.8);gx.addColorStop(0,`rgba(${wt},.9)`);gx.addColorStop(1,`rgba(${wt},0)`);cx.fillStyle=gx;cx.beginPath();cx.moveTo(x0,0);cx.lineTo(x0+16,0);cx.lineTo(x0+70,H*.85);cx.lineTo(x0+22,H*.85);cx.fill();}cx.globalAlpha=1;}
+  cx.restore();
+  // colour grade: overlay a copy of the frame onto itself -> saturated colours get deeper, darks get a little deeper too (soft S-curve)
+  GRADEg.globalCompositeOperation='copy';GRADEg.drawImage(cx.canvas,0,0);cx.save();cx.globalCompositeOperation='overlay';cx.globalAlpha=.34;cx.drawImage(GRADE,0,0);cx.restore();
+  // floor lift: never let the picture fall below a readable level (cool lift), then vignette
+  cx.save();cx.globalCompositeOperation='lighter';cx.fillStyle='rgba(16,14,30,.07)';cx.fillRect(0,0,W,H);cx.restore();
+  const vg=cx.createRadialGradient(W/2,H*.5,H*.42,W/2,H*.5,H*1.02);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(4,2,12,.42)');cx.fillStyle=vg;cx.fillRect(0,0,W,H);}
 function drawWorld(t){
   const sh=shake>.3?FX_shake(shake):0;camx=Math.round(camX+(sh?rnd(-sh,sh):0));camy=Math.round(camY+(sh?rnd(-sh,sh)*.6:0));shake*=.86;
   drawParallax(FX_reduced()?0:t);AT_back(t);drawRose(t);drawScope(t);drawBossShadow();drawFogV(t,'back');drawHouses(t);drawDeco(t);drawObjects(t);
@@ -5296,7 +5333,8 @@ function renderCore(){
   else drawWorld(t);
   U.imageSmoothingEnabled=false;
   G.letterK+=((G.letter?1:0)-G.letterK)*.08;
-  if(s!=='inv'){const z=1+.055*Math.min(1,G.punch||0);if(z>1.001){const cw=W/z,ch2=H/z,fx=pl?clamp(pl.x+6-camx,cw/2,W-cw/2):W/2,fy=pl?clamp(pl.y-camy,ch2/2,H-ch2/2):H/2;
+  let zt=0;if(boss&&boss.active&&!boss.dead){zt=boss.state==='INTRO'?.06:boss.immune&&boss.state==='TRANSFORM'?.07:0;}if(boss&&boss.dead)zt=.09;if(s==='play'&&G.slowmo>0)zt=Math.max(zt,.05);CAM.zoom+=(zt-CAM.zoom)*.06;
+  if(s!=='inv'){const z=1+.055*Math.min(1,G.punch||0)+(FX_reduced()?0:CAM.zoom);if(z>1.001){const cw=W/z,ch2=H/z,fx=pl?clamp(pl.x+6-camx,cw/2,W-cw/2):W/2,fy=pl?clamp(pl.y-camy,ch2/2,H-ch2/2):H/2;
       U.drawImage(wb,fx-cw/2,fy-ch2/2,cw,ch2,0,0,W*UIS,H*UIS);}else U.drawImage(wb,0,0,W*UIS,H*UIS);
     if(G.punch>0)G.punch=Math.max(0,G.punch-.045);
     if(G.letterK>.01){const lh=Math.round(22*G.letterK);UR(0,0,W,lh,'#000');UR(0,H-lh,W,lh,'#000');UR(0,lh,W,1,'#79643c');UR(0,H-lh-1,W,1,'#79643c');}}
