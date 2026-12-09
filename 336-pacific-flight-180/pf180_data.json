@@ -1,0 +1,668 @@
+{
+  "version": "1.0.0",
+  "config": {
+    "VERSION": "1.0.0",
+    "DURATION": 150,
+    "VIEW_DIST": 120,
+    "SPEED": 40,
+    "LAT_MAX": 3.2,
+    "ALT_MAX": 2.2,
+    "LAT_SPEED": 2.8,
+    "ALT_SPEED": 2.1,
+    "RESP_IN": 9,
+    "RESP_OUT": 3.2,
+    "BANK_MAX": 0.28,
+    "SIDE_PZ_MIN": -6,
+    "SIDE_PZ_MAX": 26,
+    "SIDE_PZ_SPEED": 16,
+    "SIDE_LANE": 1.1,
+    "PLANE_HALF_H": 0.28,
+    "NEAR_MISS": 2,
+    "SCORE": {
+      "ring": 100,
+      "comboStep": 20,
+      "comboMax": 10,
+      "near": 50,
+      "hit": -150,
+      "storm": -200,
+      "perSec": 4
+    },
+    "RANK": [
+      [
+        "S",
+        3600
+      ],
+      [
+        "A",
+        2600
+      ],
+      [
+        "B",
+        1600
+      ],
+      [
+        "C",
+        0
+      ]
+    ],
+    "TYPES": {
+      "bird": {
+        "rx": 0.75,
+        "ry": 0.5,
+        "name": "鳥の群れ"
+      },
+      "cessna": {
+        "rx": 1,
+        "ry": 0.45,
+        "name": "セスナ機"
+      },
+      "heli": {
+        "rx": 0.9,
+        "ry": 0.6,
+        "name": "ヘリコプター"
+      },
+      "storm": {
+        "rx": 1.7,
+        "ry": 1.3,
+        "name": "積乱雲（危険）"
+      },
+      "ring": {
+        "rx": 1,
+        "ry": 1,
+        "name": "光の輪"
+      }
+    },
+    "SEED": 1180
+  },
+  "timeline": [
+    {
+      "t": 4,
+      "type": "heli",
+      "aimed": true,
+      "dx": 0.3,
+      "dy": -0.52
+    },
+    {
+      "t": 6,
+      "type": "ring",
+      "aimed": true,
+      "dx": 0.21,
+      "y": 0.89
+    },
+    {
+      "t": 6.97,
+      "type": "bird",
+      "aimed": true,
+      "dx": 0.44,
+      "dy": -0.3
+    },
+    {
+      "t": 9.9,
+      "type": "cessna",
+      "aimed": false,
+      "dx": 2.34,
+      "dy": -0.32
+    },
+    {
+      "t": 12.82,
+      "type": "bird",
+      "aimed": true,
+      "dx": 0.1,
+      "dy": -0.3
+    },
+    {
+      "t": 13,
+      "type": "ring",
+      "aimed": true,
+      "dx": 0.57,
+      "y": 1.19
+    },
+    {
+      "t": 15.44,
+      "type": "heli",
+      "aimed": true,
+      "dx": 0.28,
+      "dy": -0.27
+    },
+    {
+      "t": 18.38,
+      "type": "bird",
+      "aimed": true,
+      "dx": 0.21,
+      "dy": 0.55
+    },
+    {
+      "t": 20,
+      "type": "ring",
+      "aimed": true,
+      "dx": 0.52,
+      "y": 0.6
+    },
+    {
+      "t": 21.23,
+      "type": "heli",
+      "aimed": false,
+      "dx": 0.68,
+      "dy": 0.01
+    },
+    {
+      "t": 24.08,
+      "type": "cessna",
+      "aimed": true,
+      "dx": 0,
+      "dy": -0.17
+    },
+    {
+      "t": 26.78,
+      "type": "bird",
+      "aimed": false,
+      "dx": 0.9,
+      "dy": 0.55
+    },
+    {
+      "t": 27,
+      "type": "ring",
+      "aimed": true,
+      "dx": 0.72,
+      "y": -0.5
+    },
+    {
+      "t": 29.69,
+      "type": "cessna",
+      "aimed": true,
+      "dx": 0.25,
+      "dy": 0.04
+    },
+    {
+      "t": 32.5,
+      "type": "cessna",
+      "aimed": true,
+      "dx": -0.39,
+      "dy": 0.21
+    },
+    {
+      "t": 34,
+      "type": "ring",
+      "aimed": true,
+      "dx": -0.62,
+      "y": -1.38
+    },
+    {
+      "t": 35.16,
+      "type": "heli",
+      "aimed": false,
+      "dx": 1.24,
+      "dy": 0.43
+    },
+    {
+      "t": 37.57,
+      "type": "storm",
+      "aimed": true,
+      "dx": -0.4,
+      "dy": -0.2
+    },
+    {
+      "t": 39.87,
+      "type": "heli",
+      "aimed": true,
+      "dx": 0.25,
+      "dy": -0.26
+    },
+    {
+      "t": 41,
+      "type": "ring",
+      "aimed": true,
+      "dx": -0.27,
+      "y": -1.01
+    },
+    {
+      "t": 42.31,
+      "type": "storm",
+      "aimed": true,
+      "dx": -0.14,
+      "dy": 0.28
+    },
+    {
+      "t": 44.81,
+      "type": "bird",
+      "aimed": false,
+      "dx": 1.67,
+      "dy": -0.51
+    },
+    {
+      "t": 45,
+      "type": "turb",
+      "dur": 3
+    },
+    {
+      "t": 47.28,
+      "type": "heli",
+      "aimed": true,
+      "dx": -0.46,
+      "dy": 0.11
+    },
+    {
+      "t": 48,
+      "type": "ring",
+      "aimed": true,
+      "dx": 0.43,
+      "y": -0.31
+    },
+    {
+      "t": 49.81,
+      "type": "heli",
+      "aimed": false,
+      "dx": -2.69,
+      "dy": 0.05
+    },
+    {
+      "t": 52.01,
+      "type": "cessna",
+      "aimed": true,
+      "dx": -0.16,
+      "dy": -0.36
+    },
+    {
+      "t": 54.62,
+      "type": "bird",
+      "aimed": true,
+      "dx": -0.02,
+      "dy": -0.12
+    },
+    {
+      "t": 55,
+      "type": "ring",
+      "aimed": true,
+      "dx": 0.55,
+      "y": 1.36
+    },
+    {
+      "t": 57.13,
+      "type": "heli",
+      "aimed": false,
+      "dx": -0.34,
+      "dy": -0.22
+    },
+    {
+      "t": 59.47,
+      "type": "storm",
+      "aimed": false,
+      "dx": 0.72,
+      "dy": -0.04
+    },
+    {
+      "t": 61.74,
+      "type": "bird",
+      "aimed": false,
+      "dx": 2.98,
+      "dy": 0.21
+    },
+    {
+      "t": 62,
+      "type": "ring",
+      "aimed": true,
+      "dx": -0.17,
+      "y": 1.65
+    },
+    {
+      "t": 64.09,
+      "type": "cessna",
+      "aimed": true,
+      "dx": 0.21,
+      "dy": 0.1
+    },
+    {
+      "t": 66.67,
+      "type": "cessna",
+      "aimed": true,
+      "dx": 0.32,
+      "dy": -0.59
+    },
+    {
+      "t": 69,
+      "type": "ring",
+      "aimed": true,
+      "dx": 0.41,
+      "y": 0.58
+    },
+    {
+      "t": 69.19,
+      "type": "storm",
+      "aimed": true,
+      "dx": -0.34,
+      "dy": -0.31
+    },
+    {
+      "t": 71.47,
+      "type": "cessna",
+      "aimed": true,
+      "dx": 0.46,
+      "dy": -0.25
+    },
+    {
+      "t": 73.99,
+      "type": "cessna",
+      "aimed": true,
+      "dx": 0.01,
+      "dy": 0.02
+    },
+    {
+      "t": 75.99,
+      "type": "storm",
+      "aimed": true,
+      "dx": -0.36,
+      "dy": -0.51
+    },
+    {
+      "t": 76,
+      "type": "ring",
+      "aimed": true,
+      "dx": -0.36,
+      "y": -0.75
+    },
+    {
+      "t": 78,
+      "type": "bird",
+      "aimed": true,
+      "dx": 0.3,
+      "dy": 0.16
+    },
+    {
+      "t": 80.42,
+      "type": "bird",
+      "aimed": true,
+      "dx": -0.2,
+      "dy": -0.17
+    },
+    {
+      "t": 82,
+      "type": "turb",
+      "dur": 3
+    },
+    {
+      "t": 82.94,
+      "type": "storm",
+      "aimed": false,
+      "dx": -2.86,
+      "dy": -0.24
+    },
+    {
+      "t": 83,
+      "type": "ring",
+      "aimed": true,
+      "dx": 0.18,
+      "y": -1.33
+    },
+    {
+      "t": 85.39,
+      "type": "heli",
+      "aimed": false,
+      "dx": 2.52,
+      "dy": -0.14
+    },
+    {
+      "t": 87.73,
+      "type": "cessna",
+      "aimed": false,
+      "dx": -2.28,
+      "dy": -0.01
+    },
+    {
+      "t": 89.61,
+      "type": "heli",
+      "aimed": false,
+      "dx": 1.36,
+      "dy": -0.55
+    },
+    {
+      "t": 90,
+      "type": "ring",
+      "aimed": true,
+      "dx": 0.74,
+      "y": -0.97
+    },
+    {
+      "t": 91.72,
+      "type": "cessna",
+      "aimed": false,
+      "dx": 1.9,
+      "dy": -0.4
+    },
+    {
+      "t": 93.9,
+      "type": "heli",
+      "aimed": true,
+      "dx": -0.02,
+      "dy": -0.35
+    },
+    {
+      "t": 96.23,
+      "type": "bird",
+      "aimed": false,
+      "dx": -0.09,
+      "dy": 0.56
+    },
+    {
+      "t": 97,
+      "type": "ring",
+      "aimed": true,
+      "dx": 0.37,
+      "y": -0.1
+    },
+    {
+      "t": 98.15,
+      "type": "storm",
+      "aimed": true,
+      "dx": 0.08,
+      "dy": 0.53
+    },
+    {
+      "t": 100.08,
+      "type": "bird",
+      "aimed": true,
+      "dx": -0.33,
+      "dy": -0.34
+    },
+    {
+      "t": 102.23,
+      "type": "bird",
+      "aimed": true,
+      "dx": -0.28,
+      "dy": 0.09
+    },
+    {
+      "t": 104,
+      "type": "ring",
+      "aimed": true,
+      "dx": -0.02,
+      "y": 1.17
+    },
+    {
+      "t": 104.09,
+      "type": "cessna",
+      "aimed": true,
+      "dx": 0,
+      "dy": 0.45
+    },
+    {
+      "t": 106.29,
+      "type": "storm",
+      "aimed": true,
+      "dx": -0.2,
+      "dy": 0.15
+    },
+    {
+      "t": 108,
+      "type": "turb",
+      "dur": 3
+    },
+    {
+      "t": 108.4,
+      "type": "heli",
+      "aimed": false,
+      "dx": 1.27,
+      "dy": -0.15
+    },
+    {
+      "t": 110.41,
+      "type": "cessna",
+      "aimed": true,
+      "dx": -0.37,
+      "dy": -0.52
+    },
+    {
+      "t": 111,
+      "type": "ring",
+      "aimed": true,
+      "dx": 0.45,
+      "y": 1.35
+    },
+    {
+      "t": 112.42,
+      "type": "storm",
+      "aimed": true,
+      "dx": -0.49,
+      "dy": -0.34
+    },
+    {
+      "t": 114.42,
+      "type": "cessna",
+      "aimed": false,
+      "dx": 1.91,
+      "dy": 0.5
+    },
+    {
+      "t": 116.37,
+      "type": "cessna",
+      "aimed": false,
+      "dx": 0.82,
+      "dy": 0
+    },
+    {
+      "t": 118,
+      "type": "ring",
+      "aimed": true,
+      "dx": -0.5,
+      "y": 0.65
+    },
+    {
+      "t": 118.53,
+      "type": "cessna",
+      "aimed": true,
+      "dx": 0.02,
+      "dy": 0.59
+    },
+    {
+      "t": 120.16,
+      "type": "heli",
+      "aimed": true,
+      "dx": 0.25,
+      "dy": -0.09
+    },
+    {
+      "t": 121.97,
+      "type": "bird",
+      "aimed": true,
+      "dx": -0.09,
+      "dy": 0.24
+    },
+    {
+      "t": 124.14,
+      "type": "heli",
+      "aimed": true,
+      "dx": 0.15,
+      "dy": -0.24
+    },
+    {
+      "t": 125,
+      "type": "ring",
+      "aimed": true,
+      "dx": 0.58,
+      "y": -0.98
+    },
+    {
+      "t": 126.11,
+      "type": "cessna",
+      "aimed": false,
+      "dx": 1.44,
+      "dy": 0.38
+    },
+    {
+      "t": 128.15,
+      "type": "cessna",
+      "aimed": false,
+      "dx": 2.62,
+      "dy": 0.43
+    },
+    {
+      "t": 129.85,
+      "type": "storm",
+      "aimed": true,
+      "dx": 0.06,
+      "dy": 0.08
+    },
+    {
+      "t": 131.9,
+      "type": "heli",
+      "aimed": true,
+      "dx": 0.18,
+      "dy": 0.33
+    },
+    {
+      "t": 132,
+      "type": "ring",
+      "aimed": true,
+      "dx": 0.07,
+      "y": -1.13
+    },
+    {
+      "t": 133.64,
+      "type": "storm",
+      "aimed": true,
+      "dx": 0.44,
+      "dy": 0.02
+    },
+    {
+      "t": 135.5,
+      "type": "bird",
+      "aimed": false,
+      "dx": 0.96,
+      "dy": -0.04
+    },
+    {
+      "t": 137.28,
+      "type": "cessna",
+      "aimed": true,
+      "dx": 0.17,
+      "dy": -0.32
+    },
+    {
+      "t": 139,
+      "type": "ring",
+      "aimed": true,
+      "dx": 0.01,
+      "y": -1.01
+    },
+    {
+      "t": 139.15,
+      "type": "heli",
+      "aimed": false,
+      "dx": 2.63,
+      "dy": -0.31
+    },
+    {
+      "t": 140.86,
+      "type": "bird",
+      "aimed": true,
+      "dx": -0.28,
+      "dy": 0.05
+    },
+    {
+      "t": 142.84,
+      "type": "cessna",
+      "aimed": false,
+      "dx": 1.37,
+      "dy": 0.02
+    }
+  ]
+}
