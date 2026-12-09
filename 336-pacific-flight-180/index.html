@@ -1895,7 +1895,7 @@ function makeAirliner(C) {
   LP.push(0, -3.2, -18); lcol.push(5, 5, 4.6); lsz.push(3); lk.push(0); lph.push(0);
   const land = makePoints(LP, lcol, lsz, lk, lph); G.add(land); G.userData.landing = land;
   // 着陸灯の光の帯（薄い円錐）
-  const beamM = new THREE.MeshBasicMaterial({ color: 0xfff1d6, transparent: true, opacity: .06, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  const beamM = new THREE.MeshBasicMaterial({ color: 0xfff1d6, transparent: true, opacity: .025, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
   const beam = new THREE.Mesh(new THREE.ConeGeometry(14, 140, 20, 1, true), beamM); beam.rotation.x = -Math.PI / 2 + .12; beam.position.set(0, -6, -80); G.add(beam); G.userData.beam = beam;
   // 影（滑走路上のぼかし）
   const sc = document.createElement('canvas'); sc.width = sc.height = 128; const sx = sc.getContext('2d');
@@ -2071,7 +2071,7 @@ function takeoffUpdate(dt) {
   if (T.pitch > .1) T.air = true;
   if (T.air) { T.y += T.v * Math.sin(T.pitch) * dt * .9 + IN.up * dt * 4 - IN.down * dt * 3; T.prompt = false; }
   if (T.air && T.y > 25 && !T.gearUp) { T.gearUp = true; SFX.gear(); if (T.bonus) { S.score += 100; toast('きれいな離陸 +100', '#ffe08a'); } else toast('離陸しました', '#cfe6ff'); }
-  S.kt = T.v * 1.94; S.altTxt = Math.round(T.y * 3.28) + 'ft'; S.altV = clamp(T.y / 600, 0, 1);
+  S.gt = T.t; S.kt = T.v * 1.94; S.altTxt = Math.round(T.y * 3.28) + 'ft'; S.altV = clamp(T.y / 600, 0, 1);
   S.bank = 0; S.vy = T.air ? 1.2 : 0; AU.wind = T.v / 90;
   if (T.t >= TK_DUR) { T.done = true; beginCruise(); }
 }
@@ -2107,7 +2107,7 @@ function landingUpdate(dt) {
     if (D.stopT > 3.5) AU.n1 += (.22 - AU.n1) * Math.min(1, dt);
     if (D.stopT > 1.2 && !D.msgDone) { D.msgDone = true; toast('ようこそ羽田へ', '#cfe6ff'); }
   }
-  S.kt = D.v * 1.94; S.altTxt = Math.round(D.alt * 3.28) + 'ft'; S.altV = clamp(D.alt / 600, 0, 1);
+  S.gt = Math.min(JOURNEY(), TK_DUR + CFG.DURATION + D.t); S.kt = D.v * 1.94; S.altTxt = Math.round(D.alt * 3.28) + 'ft'; S.altV = clamp(D.alt / 600, 0, 1);
   S.vy = D.touched ? 0 : -.5 + D.devV * .15; S.bank = Math.sin(D.t * .8) * .02 * (D.touched ? 0 : 1); AU.wind = D.v / 90;
   if (D.t >= LD_DUR || (D.touched && D.stopT > 6)) finish();
 }
@@ -2119,8 +2119,9 @@ function tdRender(dt) {
   if (!TD.ok) return;
   TD.clock += dt; const t = TD.clock, P = TD.plane, cam = TD.cam, ph = S.phase;
   TD.skyU.time.value = t; TD.seaU.time.value = t; TD.ptsMat.uniforms.time.value = t; TD.postU.time.value = t % 100;
-  const cockpit = S.mode === 'cockpit' && (ph === 'takeoff' || ph === 'landing');
+  const cockpit = S.mode === 'cockpit' && (ph === 'takeoff' || ph === 'landing' || (ph === 'pause' && S.prev !== 'title'));
   P.userData.gear.visible = true;
+  P.userData.beam.visible = TD.world === 'hnd' && !cockpit;
   let fade = 0;
   if (ph === 'title' || (ph === 'result' && TD.world === 'hnl')) {
     P.position.set(0, 4.85, 1380); P.rotation.set(0, 0, 0);
@@ -2216,7 +2217,7 @@ function drawPhaseUI(ph) {
     ctx.fillStyle = 'rgba(8,12,20,.65)'; rrect(W / 2 - w / 2, midY - 18, w, 36, 18); ctx.fill(); ctx.fillStyle = '#cfe6ff'; ctx.fillText(t, W / 2, midY + 1);
   }
   if (ph === 'landing' && !LD.touched) {
-    const st = papiState(), bw = 250, bh = 88, x = W / 2 - bw / 2, y = S.mode === 'cockpit' ? L.winTop + (L.panelTop - L.winTop) * .58 : L.toastY + 60;
+    const st = papiState(), bw = 250, bh = 88, x = W / 2 - bw / 2, y = S.mode === 'cockpit' ? L.panelTop - bh - 36 : L.toastY + 60;
     ctx.fillStyle = 'rgba(8,12,20,.72)'; rrect(x, y, bw, bh, 16); ctx.fill(); ctx.strokeStyle = 'rgba(160,180,210,.4)'; ctx.lineWidth = 1; ctx.stroke();
     ctx.font = '700 14px sans-serif'; ctx.fillStyle = '#9fb0c6'; ctx.fillText('進入角（白2・赤2がぴったり）', W / 2, y + 16);
     for (let i = 0; i < 4; i++) { const white = i >= 4 - st, cx = W / 2 - 54 + i * 36; navGlow(cx, y + 42, white ? 'rgba(255,255,255,.9)' : 'rgba(255,50,40,.9)', 20, 1); ctx.fillStyle = white ? '#fff' : '#ff4a3a'; ctx.beginPath(); ctx.arc(cx, y + 42, 9, 0, 7); ctx.fill(); }
@@ -2235,7 +2236,7 @@ function drawOverlay() {
   }
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   S.toasts.forEach((t, i) => {
-    const base = S.mode === 'cockpit' && L.panelTop && S.phase !== 'title' ? L.panelTop - 112 : L.toastY + 18;
+    const base = S.mode === 'cockpit' && L.panelTop && S.phase !== 'title' ? (S.phase === 'landing' && L.win ? L.win.top + 30 + Math.min(L.W * .38, 220) * .5 + 26 : L.panelTop - 112) : L.toastY + 18;
     const a = clamp(t.life / .3, 0, 1), y = base + i * 40 + (1 - clamp((1.5 - t.life) / .12, 0, 1)) * -8;
     ctx.font = '800 19px sans-serif'; const w = ctx.measureText(t.txt).width + 28;
     ctx.globalAlpha = a; ctx.fillStyle = 'rgba(8,12,20,.72)'; rrect(W / 2 - w / 2, y - 16, w, 32, 16); ctx.fill();
