@@ -104,9 +104,9 @@ body.side .cluster{background:linear-gradient(160deg,#1c2635c4,#0c121bc4)}
 .hide{display:none!important}
 /* タイトル：3Dの朝焼けの滑走路を背景に、ロゴと「離陸する」 */
 .ov.title{flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#02060fcc 0%,#02060f22 34%,#02060f00 55%,#02060fb0 100%)}
-.tlogo{margin-top:clamp(16px,7vh,90px);text-align:center;filter:drop-shadow(0 6px 18px #0009)}
+.tlogo{margin-top:clamp(4px,6vh,90px);text-align:center;filter:drop-shadow(0 6px 18px #0009)}
 .tlogo .tk{font-size:clamp(12px,3.2vw,15px);letter-spacing:.42em;color:#ffe7b8;font-weight:700;margin-bottom:8px}
-.tlogo h1{margin:0;font-size:clamp(44px,13vw,92px);line-height:.92;font-weight:900;letter-spacing:.02em;font-style:italic;
+.tlogo h1{margin:0;font-size:clamp(34px,min(13vw,15vh),92px);line-height:.92;font-weight:900;letter-spacing:.02em;font-style:italic;
   background:linear-gradient(180deg,#fff8e6 0%,#ffd47a 45%,#c9861f 52%,#ffe39a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   -webkit-text-stroke:1px #6b4a1255}
 .tlogo .route{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 6px;max-width:420px;color:#e8eef7;font-weight:700;font-size:15px}
@@ -2142,8 +2142,8 @@ function tdRender(dt) {
     const pitch = D.touched ? Math.max(0, .06 - D.stopT * .05) : .05 + (D.alt < 12 ? .05 * (1 - D.alt / 12) : 0);
     P.position.set(0, 4.85 + D.alt, D.z); P.rotation.set(pitch, 0, S.bank);
     if (cockpit && ph !== 'result') pilotCam(P, pitch, S.bank);
-    else if (!D.touched && D.z > 250) { cam.position.lerp(_v().set(P.position.x + 6, P.position.y + 11, P.position.z + 64), Math.min(1, dt * 4)); cam.lookAt(P.position.x, P.position.y - 4, P.position.z - 140); }
-    else if (D.stopT < 3.2 && ph !== 'result') { cam.position.set(-58, 3.2, -330); cam.lookAt(P.position.x, P.position.y + 2, P.position.z); }
+    else if (!D.touched && D.z > 110) { cam.position.lerp(_v().set(P.position.x + 6, P.position.y + 11, P.position.z + 64), Math.min(1, dt * 4)); cam.lookAt(P.position.x, P.position.y - 4, P.position.z - 140); }
+    else if (D.stopT < 3.2 && ph !== 'result') { cam.position.set(-75, 3.5, -360); cam.lookAt(P.position.x, P.position.y + 2, P.position.z); }
     else { const a = t * .05; cam.position.lerp(_v().set(P.position.x - 90 * Math.cos(a), 14, P.position.z + 60 + 30 * Math.sin(a)), Math.min(1, dt)); cam.lookAt(P.position.x, P.position.y + 3, P.position.z - 10); }
     if (D.t < .8 && ph === 'landing') fade = 1 - D.t / .8;
     TD.postU.fadeCol.value.set(.02, .03, .08);
