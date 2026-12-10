@@ -1471,7 +1471,7 @@ function drawECAM(G, nk) {
   }
   const rows = [['EGT °C', '746', '744'], ['N2 %', '90.6', '90.5'], ['FF kg/h', String(2700 + Math.round(Math.sin(S.gt) * 20)), '2710'], ['OIL psi', '58', '58']];
   ctx.font = F(6);
-  rows.forEach((r, i) => { const yy = y + h * (.4 + i * .04 * 1.0) + i * 3.2 - 1; ctx.textAlign = 'left'; ctx.fillStyle = '#e9eef5'; ctx.fillText(r[0], x + 4, yy); ctx.textAlign = 'right'; ctx.fillStyle = GRN; ctx.fillText(r[1], x + w * .64, yy); ctx.fillText(r[2], x + w - 4, yy); });
+  rows.forEach((r, i) => { const yy = y + h * .45 + i * 7.4; ctx.textAlign = 'left'; ctx.fillStyle = '#e9eef5'; ctx.fillText(r[0], x + 4, yy); ctx.textAlign = 'right'; ctx.fillStyle = GRN; ctx.fillText(r[1], x + w * .64, yy); ctx.fillText(r[2], x + w - 4, yy); });
   // 下の画面：油圧の系統図（HYD）
   ctx.strokeStyle = '#39424f'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + 2, split); ctx.lineTo(x + w - 2, split); ctx.stroke();
   ctx.fillStyle = '#6fd0ff'; ctx.textAlign = 'left'; ctx.fillText('HYD', x + 4, split + 8);
@@ -1499,7 +1499,7 @@ function drawMCP(y0, nk) {
     const cx = x + 8 + i * cw, wx = cx, ww = cw - 28;
     ctx.fillStyle = '#9aa6b8'; ctx.font = '700 7.5px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(k, cx + 2, y + 7);
     ctx.fillStyle = '#05070a'; rrect(wx, y + 11, ww, 16, 2); ctx.fill(); ctx.strokeStyle = 'rgba(120,130,145,.5)'; ctx.lineWidth = .8; ctx.stroke();
-    ctx.font = '800 12.5px ui-monospace,Menlo,monospace'; ctx.textAlign = 'right';
+    ctx.font = `800 ${Math.min(12.5, (ww - 5) / (v.length * .62)).toFixed(1)}px ui-monospace,Menlo,monospace`; ctx.textAlign = 'right';
     ctx.fillStyle = 'rgba(255,150,40,.1)'; ctx.fillText('8'.repeat(v.length), wx + ww - 3, y + 19.5);            // 消えているセグメント
     ctx.fillStyle = amber; ctx.shadowColor = amber; ctx.shadowBlur = 5; ctx.fillText(v, wx + ww - 3, y + 19.5); ctx.shadowBlur = 0;
     const kx = cx + cw - 15, ky = y + 18;
