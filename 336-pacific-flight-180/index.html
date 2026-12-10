@@ -2614,9 +2614,9 @@ const PUFF_VS = `uniform float uR,uYc,uQw,uQh; varying vec3 vW; varying vec3 vC;
 void main(){ vec4 c=modelMatrix*vec4(0.,0.,0.,1.); float s=length(modelMatrix[0].xyz); vS=s;
   vec3 cw=c.xyz+vec3(0.,uYc*s,0.); vC=cw; float R=uR*s;
   vec3 rt=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]), up=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);
-  float dd=distance(cameraPosition,cw); float kk=dd>R*1.05?min(dd/sqrt(dd*dd-R*R),8.):8.;
-  vec3 wp=cw+rt*position.x*2.*R*kk+up*position.y*2.*R*kk; vW=wp;
-  gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.); }`;
+  float dd=distance(cameraPosition,cw);
+  if(dd>R*1.05){ float kk=dd/sqrt(dd*dd-R*R); vec3 wp=cw+rt*position.x*2.*R*kk+up*position.y*2.*R*kk; vW=wp; gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.); }
+  else { vec3 bk=vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]); vec3 dir=rt*(position.x*2./projectionMatrix[0][0])+up*(position.y*2./projectionMatrix[1][1])-bk; vW=cameraPosition+dir*10.; gl_Position=vec4(position.xy*2.,.9999,1.); } }`;
 const PUFF_FS = `varying vec3 vW; varying vec3 vC; varying float vS;
 uniform vec3 sunW,fogC,litC,shdC; uniform float alphaK,dark,flash,nightK,uR,uYc,uKind,uSeed;
 float h31(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -2643,6 +2643,7 @@ float dens(vec3 p){
   float e=shape(p); if(e<-.3) return 0.;
   vec3 q=p*vec3(8.,9.,8.)+uSeed*7.;
   float n=0.,a=.5; for(int i=0;i<3;i++){ n+=a*(1.-abs(2.*n3(q)-1.)); q*=2.1; a*=.5; }
+  e*=smoothstep(1.,.72,length((p-vec3(0.,uYc,0.))/uR));
   float d=e*1.6+(n-.52)*(uKind>2.5?1.05:.95)-.03;
   return clamp(d*5.,0.,1.);
 }
@@ -2712,8 +2713,8 @@ function cruiseInit() {
     const kind = layer === 'far' ? (R() < .45 ? 'tower' : 'cu') : layer === 'low' ? 'flat' : 'cu';
     let z, s, y, ak = 1;
     if (layer === 'far') { z = -600 - R() * 900; s = 300 + R() * 420; y = -92; }
-    else if (layer === 'low') { z = -60 - R() * 380; s = 120 + R() * 220; y = -91 + R() * 6; }
-    else if (layer === 'mid') { z = -140 - R() * 260; s = 110 + R() * 160; y = -92 + R() * 22; }
+    else if (layer === 'low') { z = -360 - R() * 300; s = 110 + R() * 150; y = -91 + R() * 6; }
+    else if (layer === 'mid') { z = -320 - R() * 280; s = 100 + R() * 120; y = -92 + R() * 22; }
     else { z = 45 + R() * 30; s = 25 + R() * 30; y = -30 + R() * 70; ak = .3; }
     const mesh = makePuffCloud(kind, 1000 + i * 37 + layer.length * 101 + ((R() * 1e4) | 0), ak);
     mesh.scale.setScalar(s); mesh.position.set((R() - .5) * 2400, y, z);
