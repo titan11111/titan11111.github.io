@@ -2227,7 +2227,8 @@ function makePoints(P, col, size, kind, phase) {
   g.setAttribute('phase', new THREE.Float32BufferAttribute(phase, 1));
   const p = new THREE.Points(g, TD.ptsMat); p.frustumCulled = false; return p;
 }
-function runwayTexture(night) {
+const RWY_OPP = { '26R': '08L', '34R': '16L' };
+function runwayTexture(night, num) {
   const c = document.createElement('canvas'); c.width = 256; c.height = 4096; const g = c.getContext('2d');
   g.fillStyle = night ? '#1c1d20' : '#3b3d41'; g.fillRect(0, 0, 256, 4096);
   for (let i = 0; i < 9000; i++) { const v = Math.random(); g.fillStyle = `rgba(${v > .5 ? 255 : 0},${v > .5 ? 255 : 0},${v > .5 ? 255 : 0},${Math.random() * .05})`; g.fillRect(Math.random() * 256, Math.random() * 4096, 2, 2); }
@@ -2237,8 +2238,46 @@ function runwayTexture(night) {
   for (let y = 120; y < 3980; y += 42) g.fillRect(125, y, 6, 26);
   for (const y0 of [12, 4084 - 70]) for (let x = 20; x < 236; x += 20) if (Math.abs(x - 128) > 14) g.fillRect(x, y0, 10, 60);
   for (const y0 of [260, 3820]) for (const x of [52, 196]) g.fillRect(x - 10, y0, 20, 70);
-  g.save(); g.translate(128, 140); g.font = 'bold 54px sans-serif'; g.textAlign = 'center'; g.fillText('34R', 0, 30); g.restore();
+  g.save(); g.translate(128, 140); g.font = 'bold 54px sans-serif'; g.textAlign = 'center'; g.fillText(num || '34R', 0, 30); g.restore();
+  g.save(); g.translate(128, 3956); g.rotate(Math.PI); g.font = 'bold 54px sans-serif'; g.textAlign = 'center'; g.fillText(RWY_OPP[num] || '16L', 0, 30); g.restore();
+  for (const [y0, dir] of [[340, 1], [3760, -1]]) for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(8,8,10,${.16 + Math.random() * .16})`; g.fillRect(70 + Math.random() * 116, y0 + dir * Math.random() * 380, 6 + Math.random() * 18, 30 + Math.random() * 120); }
   const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t;
+}
+
+/* 誘導路（黄色の中心線・縁線）と停止線、滑走路わきの駐機エプロン */
+function addTaxiways(G, C, night, zs, reach) {
+  const tex = canvasTex(256, 128, (g, w, h) => {
+    g.fillStyle = night ? '#1a1c20' : '#4a4c50'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(${Math.random() > .5 ? 255 : 0},${Math.random() > .5 ? 255 : 0},${Math.random() > .5 ? 255 : 0},${Math.random() * .05})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+    g.fillStyle = night ? '#a88a1c' : '#f1c41e'; g.fillRect(0, h / 2 - 2, w, 4);            // 中心線
+    g.fillRect(0, 6, w, 2); g.fillRect(0, h - 8, w, 2);                                   // 縁線
+    for (let x = 14; x < 36; x += 8) g.fillRect(x, 6, 3, h - 12);                          // 停止線（滑走路側）
+  });
+  tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+  const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: .9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  for (const z of zs) for (const sd of [-1, 1]) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(reach, 26), mat); m.rotation.x = -Math.PI / 2; m.rotation.z = sd > 0 ? 0 : Math.PI; m.position.set(sd * (30 + reach / 2), .06, z); G.add(m);
+  }
+}
+
+/* ホノルル：流れる雲の影（昼の強い日差しの表現）。ゆっくり動かす */
+function addCloudShadows(G) {
+  const t = canvasTex(256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); for (let i = 0; i < 26; i++) { const x = Math.random() * w, y = Math.random() * h, r = 18 + Math.random() * 46; const rg = g.createRadialGradient(x, y, 2, x, y, r); rg.addColorStop(0, 'rgba(20,40,40,.5)'); rg.addColorStop(1, 'rgba(20,40,40,0)'); g.fillStyle = rg; g.beginPath(); g.ellipse(x, y, r * 1.5, r, 0, 0, 7); g.fill(); } }, [6, 12]);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(2600, 5200), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, opacity: .7, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
+  m.rotation.x = -Math.PI / 2; m.position.set(0, .09, -200); G.add(m); TD.csh = t;
+}
+/* 羽田：海上のD滑走路（桟橋部の杭）・誘導路の青い灯り・遠景のかすみ */
+function addDRunway(G, C) {
+  const x0 = 640, zc = -1500, len = 2600;
+  const deck = new THREE.Mesh(new THREE.PlaneGeometry(52, len), new THREE.MeshStandardMaterial({ map: runwayTexture(true, '23'), roughness: .9 })); deck.rotation.x = -Math.PI / 2; deck.position.set(x0, .02, zc); G.add(deck);
+  const pier = new THREE.Mesh(new THREE.BoxGeometry(70, 6, 1100), new THREE.MeshStandardMaterial({ color: C('#0e1116'), roughness: 1 })); pier.position.set(x0, -3, zc - 600); G.add(pier);
+  const pile = new THREE.BoxGeometry(2.2, 14, 2.2); const inst = new THREE.InstancedMesh(pile, new THREE.MeshStandardMaterial({ color: C('#161a22'), roughness: 1 }), 150); const mm = new THREE.Matrix4();
+  for (let i = 0; i < 150; i++) { mm.makeTranslation(x0 + (i % 6 - 2.5) * 12, -9, zc - 60 - Math.floor(i / 6) * 42); inst.setMatrixAt(i, mm); } G.add(inst);
+  const P = [], col = [], size = [], kind = [], phase = []; const add = (x, y, z, c, s) => { P.push(x, y, z); col.push(...c); size.push(s); kind.push(0); phase.push(0); };
+  for (let z = zc + len / 2; z > zc - len / 2; z -= 60) { add(x0 - 27, .5, z, [2.4, 2.2, 1.9], 1.7); add(x0 + 27, .5, z, [2.4, 2.2, 1.9], 1.7); }
+  for (let z = zc + len / 2; z > zc - len / 2; z -= 30) add(x0, .3, z, [2.4, 2.2, 1.9], 1);
+  for (let z = zc - 500; z > zc - 1500; z -= 48) for (const sd of [-1, 1]) add(x0 + sd * 38, .5, z, [.2, .5, 2.4], 1.4);
+  G.add(makePoints(P, col, size, kind, phase));
 }
 function noiseH(x, z, s) { return Math.sin(x * .0011 * s + Math.sin(z * .0007) * 2) * .5 + Math.sin(z * .0013 * s + x * .0004) * .35 + Math.sin((x + z) * .003 * s) * .15; }
 
@@ -2358,7 +2397,7 @@ function makeHonolulu(C) {
   strip.rotation.x = -Math.PI / 2; strip.position.set(0, -.2, -100); G.add(strip);
   const reef = new THREE.Mesh(new THREE.PlaneGeometry(420, 3900), new THREE.MeshStandardMaterial({ color: C('#4fb3b0'), roughness: .6, transparent: true, opacity: .55, depthWrite: false }));
   reef.rotation.x = -Math.PI / 2; reef.position.set(0, -.45, -100); G.add(reef);
-  const rw = new THREE.Mesh(new THREE.PlaneGeometry(60, 3000), new THREE.MeshStandardMaterial({ map: runwayTexture(false), roughness: .85 }));
+  const rw = new THREE.Mesh(new THREE.PlaneGeometry(60, 3000), new THREE.MeshStandardMaterial({ map: runwayTexture(false, '26R'), roughness: .85 }));
   rw.rotation.x = -Math.PI / 2; rw.position.set(0, 0, -100); G.add(rw);
   // 山並み（遠景・かすみ）
   const mg = new THREE.PlaneGeometry(26000, 5000, 120, 30); mg.rotateX(-Math.PI / 2);
@@ -2384,6 +2423,8 @@ function makeHonolulu(C) {
     for (let k = 0; k < 7; k++) { const l = new THREE.Mesh(new THREE.ConeGeometry(.9, 6, 4, 1, true), leaf); l.position.set(0, 12, 0); l.rotation.set(1.9, k * .9, 0); l.translateY(3); p.add(l); }
     p.position.set((R() < .5 ? -1 : 1) * (75 + R() * 30), 0, 1200 - i * 110); G.add(p);
   }
+  addTaxiways(G, C, false, [900, 450, -50, -450, -900, -1300], 70);
+  addCloudShadows(G);
   addHonoluluDetail(G, C, { dh, land, inst, mg, mt, strip });
   return G;
 }
@@ -2393,7 +2434,7 @@ function makeHaneda(C) {
   const G = new THREE.Group();
   const island = new THREE.Mesh(new THREE.PlaneGeometry(900, 4200), new THREE.MeshStandardMaterial({ color: C('#16181c'), roughness: 1 }));
   island.rotation.x = -Math.PI / 2; island.position.set(-150, -.2, -1500); G.add(island);
-  const rw = new THREE.Mesh(new THREE.PlaneGeometry(60, 3000), new THREE.MeshStandardMaterial({ map: runwayTexture(true), roughness: .9 }));
+  const rw = new THREE.Mesh(new THREE.PlaneGeometry(60, 3000), new THREE.MeshStandardMaterial({ map: runwayTexture(true, '34R'), roughness: .9 }));
   rw.rotation.x = -Math.PI / 2; rw.position.set(0, 0, -1500); G.add(rw);
   const P = [], col = [], size = [], kind = [], phase = [];
   const add = (x, y, z, c, s, k = 0, ph = 0) => { P.push(x, y, z); col.push(...c); size.push(s); kind.push(k); phase.push(ph); };
@@ -2460,6 +2501,8 @@ function makeHaneda(C) {
   const tw = new THREE.Mesh(new THREE.CylinderGeometry(3, 22, 330, 4), new THREE.MeshStandardMaterial({ color: C('#2a1512'), roughness: .8 })); tw.position.set(-4200, 165, -7800); G.add(tw);
   for (let y = 60; y <= 330; y += 90) { tops.push(-4200, y, -7800); tc.push(3, .2, .1); ts.push(9); tk.push(2); tp.push(y / 330); }
   G.add(makePoints(tops, tc, ts, tk, tp));
+  addTaxiways(G, C, true, [-300, -700, -1100, -1500, -1900, -2300, -2700], 95);
+  addDRunway(G, C);
   addHanedaDetail(G, C, { tw });
   return G;
 }
@@ -2543,7 +2586,7 @@ const _v = () => new THREE.Vector3();
 function tdRender(dt) {
   if (!TD.ok) return;
   TD.clock += dt; const t = TD.clock, P = TD.plane, cam = TD.cam, ph = S.phase;
-  TD.skyU.time.value = t; TD.seaU.time.value = t; TD.ptsMat.uniforms.time.value = t; TD.postU.time.value = t % 100;
+  TD.skyU.time.value = t; TD.seaU.time.value = t; TD.ptsMat.uniforms.time.value = t; TD.postU.time.value = t % 100; if (TD.csh) { TD.csh.offset.x = t * .006; TD.csh.offset.y = t * .003; }
   const cockpit = S.mode === 'cockpit' && (ph === 'takeoff' || ph === 'landing' || (ph === 'pause' && S.prev !== 'title'));
   const cruising = ph === 'play' || (ph === 'pause' && S.prev === 'play');
   if (cruising && CR.ok) {
