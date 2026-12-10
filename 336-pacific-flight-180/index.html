@@ -115,7 +115,34 @@ body.side .cluster{background:linear-gradient(160deg,#1c2635c4,#0c121bc4)}
 .tbot{width:min(460px,100%);margin-bottom:8px}
 .trow{display:flex;gap:10px}.trow .big{font-size:18px;min-height:52px}
 #howCard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 28px));max-height:calc(100% - 40px);z-index:12}
-.ov.res{background:linear-gradient(180deg,#02060f55,#02060fcc)}
+.ov.res{background:radial-gradient(120% 70% at 50% 100%,#ff9a4a66 0%,#6a3f7a55 38%,#0a1226cc 78%),linear-gradient(180deg,#0a1226aa,#02060fdd)}
+.pass{width:min(400px,100%);max-height:100%;overflow:auto;border-radius:12px;font-family:inherit;color:#14214a;filter:drop-shadow(0 14px 26px #000a)}
+.pass .ph{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#14214a;color:#fff;border-radius:12px 12px 0 0;font-weight:800;letter-spacing:.18em;font-size:14px}
+.pass .ph i{width:70px;height:14px;background:repeating-linear-gradient(115deg,#fff 0 7px,transparent 7px 13px);opacity:.85}
+.pass .pb{position:relative;padding:14px 20px 16px;background:linear-gradient(#f6f2e8,#ece6d6);-webkit-mask:radial-gradient(circle 9px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat}
+.pass h2{margin:2px 0 8px;text-align:left;font-size:clamp(24px,7vw,30px);line-height:1.2;color:#14214a}
+.pass .route{display:flex;align-items:center;justify-content:space-between;padding:6px 6px}
+.pass .route b{display:block;font-size:34px;letter-spacing:.04em;line-height:1}
+.pass .route small{font-size:10px;letter-spacing:.14em;color:#4a587f;font-weight:700}
+.pass .route em{font-style:normal;font-size:26px;color:#14214a}
+.pass .cut{border-top:2px dashed #14214a66;margin:10px -6px}
+.pass .cut.thin{border-top:1px solid #14214a55;margin:8px 0 4px}
+.pass .rs{display:flex;align-items:center;justify-content:space-around;gap:10px;text-align:left}
+.pass .rs small{font-size:13px;font-weight:800;color:#4a587f;letter-spacing:.1em}
+.pass .rs .vl{width:1px;align-self:stretch;background:#14214a55}
+.pass .rank{font-size:76px;font-weight:900;line-height:1;margin:0;color:#14214a;text-shadow:none}
+.pass .sc{font-size:56px;font-weight:900;line-height:1.14;color:#14214a;font-variant-numeric:tabular-nums}
+.pass .prow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #14214a40;font-size:19px}
+.pass .prow span{font-weight:700;color:#2a3868}.pass .prow b{font-variant-numeric:tabular-nums;font-size:21px}
+.pass .prow.bonus{border-bottom:none;min-height:70px}
+.pass .stamp{position:absolute;right:16px;bottom:78px;transform:rotate(-8deg);padding:5px 14px 4px;border:3px solid #c0262d;border-radius:9px;color:#c0262d;text-align:center;background:#fff3;box-shadow:inset 0 0 0 2px #c0262d55;opacity:.92}
+.pass .stamp small{display:block;font-size:12px;font-weight:800;letter-spacing:.14em}
+.pass .stamp b{font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
+.ov.res:not(.hide) .stamp{animation:stampIn .5s .5s both cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampIn{from{opacity:0;transform:rotate(-8deg) scale(2.4)}to{opacity:.92;transform:rotate(-8deg) scale(1)}}
+.pass .bar{height:34px;background:repeating-linear-gradient(90deg,#14214a 0 2px,transparent 2px 4px,#14214a 4px 5px,transparent 5px 8px,#14214a 8px 11px,transparent 11px 13px)}
+.pass .pbtn{display:block;width:100%;min-height:64px;margin:10px 0 0;border:none;border-radius:14px;font-family:inherit;font-weight:800;font-size:22px;letter-spacing:.1em;color:#fff;background:linear-gradient(#27407f,#14214a);box-shadow:inset 0 1px 0 #ffffff44,0 0 0 1px #0b1430,0 4px 0 #080f26}
+.pass .pbtn:active{transform:translateY(3px);box-shadow:inset 0 2px 6px #0006,0 1px 0 #080f26}
 </style>
 </head>
 <body class="por">
@@ -177,22 +204,30 @@ body.side .cluster{background:linear-gradient(160deg,#1c2635c4,#0c121bc4)}
   <button id="bResume" class="big" type="button">再開する</button>
   <button id="bRetry1" class="big sec" type="button">最初から</button>
   <button class="big sec bSnd2" type="button">音：オン</button>
+  <button id="bBig" class="big sec" type="button">ボタン：ふつう</button>
+  <button id="bAssist" class="big sec" type="button">離着陸おまかせ：オフ</button>
 </div></div>
 
-<div id="ovResult" class="ov res hide"><div class="card">
-  <h2>羽田に到着しました</h2>
-  <div class="rank" id="rRank">A</div>
-  <div class="rows">
-    <span>得点</span><b id="rScore">0</b>
-    <span>光の輪</span><b id="rRing">0</b>
-    <span>ニアミス</span><b id="rNear">0</b>
-    <span>衝突</span><b id="rHit">0</b>
-    <span>着陸ボーナス</span><b id="rLand">0</b>
+<div id="ovResult" class="ov res hide"><div class="pass">
+  <div class="ph"><span>PACIFIC FLIGHT 180</span><i></i></div>
+  <div class="pb">
+    <h2>羽田に到着しました</h2>
+    <div class="route"><div><b>HNL</b><small>HONOLULU</small></div><em>✈</em><div><b>HND</b><small>HANEDA</small></div></div>
+    <div class="cut"></div>
+    <div class="rs"><div><small>ランク</small><div class="rank" id="rRank">A</div></div><div class="vl"></div><div><small>得点</small><div class="sc" id="rScore">0</div></div></div>
+    <div class="cut thin"></div>
+    <div class="prow"><span>光の輪</span><b id="rRing">0</b></div>
+    <div class="prow"><span>ニアミス</span><b id="rNear">0</b></div>
+    <div class="prow"><span>衝突</span><b id="rHit">0</b></div>
+    <div class="prow bonus"><span>着陸ボーナス</span><div class="stamp"><small>着陸ボーナス</small><b id="rLand">0</b></div></div>
+    <div class="cut"></div>
+    <div class="bar"></div>
   </div>
-  <button id="bRetry2" class="big" type="button">もう一度飛ぶ</button>
+  <button id="bRetry2" class="pbtn" type="button">もう一度飛ぶ</button>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
 'use strict';
 (() => {
@@ -261,7 +296,7 @@ function resetState() {
     phase: S.phase || 'title', t: 0, score: 0, combo: 0, rings: 0, ringTotal: TL.filter(e => e.type === 'ring').length,
     nearMiss: 0, hits: 0, px: 0, py: 0, pz: 0, vx: 0, vy: 0, vz: 0, bank: 0, kt: 490,
     shake: 0, hitFlash: 0, whoosh: 0, inCloud: 0, turb: 0, obstacles: [], nextId: 1, spawnIdx: 0,
-    toasts: [], parts: [], dist: 0, warned: new Set(), endT: 0, gt: 0, prev: null, altTxt: null, altV: 0, flash: 0, landBonus: 0
+    kb: 0, jolt: 0, toasts: [], parts: [], dist: 0, warned: new Set(), endT: 0, gt: 0, prev: null, altTxt: null, altV: 0, flash: 0, landBonus: 0
   });
 }
 S.view = 'auto'; S.mode = 'cockpit'; S.q = 1;
@@ -289,7 +324,7 @@ for (const b of BTN) {
     e.preventDefault(); auInit();
     try { b.setPointerCapture(e.pointerId); } catch (_) {}
     ptr.set(e.pointerId, { dir: b.dataset.dir, cl: b.dataset.cl });
-    recomputeInput(); haptic();
+    recomputeInput(); haptic(); try { if (AU.ctx && AU.on) tone(1250, .05, 'square', .05); } catch (_) {}
   });
   b.addEventListener('pointermove', e => {
     const p = ptr.get(e.pointerId); if (!p) return;
@@ -315,9 +350,12 @@ document.addEventListener('visibilitychange', () => {
 });
 addEventListener('pagehide', () => { clearInputs(); if (LIVE.includes(S.phase)) pause(); });
 document.addEventListener('gesturestart', e => e.preventDefault());
-document.addEventListener('touchmove', e => { if (!e.target.closest('.card')) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchmove', e => { if (!e.target.closest('.card, .pass')) e.preventDefault(); }, { passive: false });
 document.addEventListener('dblclick', e => e.preventDefault());
 function haptic() { if (navigator.vibrate) try { navigator.vibrate(8); } catch (_) {} }
+const SETV = (() => { try { return JSON.parse(localStorage.getItem('pf180set') || '{}'); } catch (_) { return {}; } })();
+S.big = !!SETV.big; S.assist = !!SETV.assist;
+function saveSet() { try { localStorage.setItem('pf180set', JSON.stringify({ big: S.big, assist: S.assist })); } catch (_) {} }
 
 /* =====================================================================
    4. 音（Web Audio：エンジン・接近音・雷・BGM。iOSは最初のタップで解錠）
@@ -404,7 +442,19 @@ function thunder(dist01, pan = 0) {
 const SFX = {
   ring() { tone(988, .3, 'sine', .2); setTimeout(() => tone(1480, .45, 'sine', .18), 70); setTimeout(() => tone(1976, .5, 'sine', .08), 140); },
   near() { noiseHit(.55, 3000, 400, .6, .8, 'bandpass', 0, 0, true); noiseHit(.6, 300, 90, .3, .7, 'lowpass'); },
-  hit() { tone(120, .45, 'sine', .55, 38); noiseHit(.35, 1200, 200, .5, .6); noiseHit(.15, 4000, 2000, .25, 1, 'highpass', .02, 0, true); },
+  hit() { SFX.crash(); },
+  // 衝突の破壊音：①金属が裂ける衝撃 ②低い爆ぜ ③ひしゃげる金属の唸り ④飛び散る破片 ⑤機内アラーム＋耳鳴りの余韻
+  crash() {
+    tone(95, .7, 'sine', .75, 30);                                                            // 腹に来る衝撃
+    noiseHit(.05, 6000, 2500, .8, 1, 'highpass', 0, 0, true);                                // 瞬間のバキッ
+    noiseHit(.5, 2400, 220, .6, .8, 'bandpass', .01, 0, true);                               // 裂ける金属
+    noiseHit(.9, 700, 70, .7, .6, 'lowpass', .02);                                           // 低い爆ぜ
+    tone(210, .5, 'sawtooth', .22, 55);                                                      // ひしゃげる唸り
+    tone(1380, .22, 'square', .1, 420);                                                      // 金属の悲鳴
+    for (let i = 0; i < 9; i++) noiseHit(.06 + Math.random() * .05, 2500 + Math.random() * 4500, 1200, .22, 3, 'bandpass', .12 + i * .06 + Math.random() * .05, (Math.random() - .5) * .8, true);   // 破片
+    noiseHit(1.6, 500, 90, .35, .7, 'lowpass', .25);                                         // 余韻のうなり
+    tone(2900, .9, 'sine', .05, 2850); for (let i = 0; i < 3; i++) setTimeout(() => tone(880, .14, 'square', .07), 500 + i * 220);   // 耳鳴り＋警報
+  },
   warn() { tone(740, .09, 'triangle', .1); setTimeout(() => tone(740, .09, 'triangle', .1), 140); },
   cloud() { noiseHit(1.1, 500, 2200, .3, .5, 'bandpass', 0, 0, true); },
   turb() { noiseHit(1.4, 180, 90, .4, .7, 'lowpass'); for (let i = 0; i < 4; i++) noiseHit(.12, 220, 120, .3, 1, 'lowpass', .2 + i * .27); },
@@ -646,7 +696,8 @@ function placeCluster(el, x, y) { el.style.left = x + 'px'; el.style.top = y + '
 function layout() {
   const W = innerWidth, H = innerHeight, portrait = H >= W;
   const prevMode = S.mode;
-  S.mode = S.view === 'auto' ? (portrait ? 'cockpit' : 'side') : S.view;
+  const lph = S.phase === 'pause' ? S.prev : S.phase;   // 離陸・着陸は外から見る画面（かっこいい視点）、巡航だけ縦＝操縦席
+  S.mode = S.view === 'auto' ? (portrait && lph === 'play' ? 'cockpit' : 'side') : S.view;
   document.body.classList.toggle('por', portrait); document.body.classList.toggle('lan', !portrait);
   document.body.classList.toggle('side', S.mode === 'side');
   document.getElementById('lbL').textContent = S.mode === 'side' ? '後ろへ' : '左へ';
@@ -658,14 +709,14 @@ function layout() {
   let bs; const PAD = 10, GAP = 10;
   if (S.mode === 'cockpit') {
     if (portrait) {
-      bs = clamp(Math.min(W * .19, H * .092), 60, 84);
-      const gR = clamp(Math.min(W * .115, H * .058), 34, 58);
-      const need = 14 + gR * 2.24 + 16 + (bs * 2 + GAP + PAD * 2) + sa.b + 12;
+      bs = clamp(Math.min(W * .19, H * .092) * (S.big ? 1.2 : 1), 60, S.big ? 98 : 84);
+      const gR = clamp(Math.min(W * .122, H * .064), 34, 60);
+      const need = 14 + gR * 2.62 + 16 + (bs * 2 + GAP + PAD * 2) + sa.b + 12;
       L.panelTop = Math.round(clamp(H - need, H * .5, H * .64));
       L.winTop = hudB; L.viewCY = L.winTop + (L.panelTop - L.winTop) * .5;
-      const gy = L.panelTop + 14 + gR * 1.12;
-      L.g = [{ x: W * .18, y: gy, r: gR }, { x: W * .5, y: gy, r: gR * 1.12 }, { x: W * .82, y: gy, r: gR }];
-      const rowTop = gy + gR * 1.12 + 14, rowBot = H - sa.b - 10;
+      const gy = L.panelTop + 14 + gR * 1.3;
+      L.g = [{ x: W * .165, y: gy, r: gR }, { x: W * .5, y: gy, r: gR * 1.12 }, { x: W * .835, y: gy, r: gR }];
+      const rowTop = gy + gR * 1.3 + 14, rowBot = H - sa.b - 10;
       const lw = bs + PAD * 2, lh = bs * 2 + GAP + PAD * 2, rw = bs * 2 + GAP + PAD * 2, rh = bs + PAD * 2;
       const lx = sa.l + 12, ly = rowTop + Math.max(0, (rowBot - rowTop - lh) / 2);
       const rx = W - sa.r - 12 - rw, ry = rowTop + Math.max(0, (rowBot - rowTop - rh) / 2);
@@ -673,23 +724,23 @@ function layout() {
       const mx = lx + lw + 10, mw = rx - 10 - mx, mh = Math.min(lh, 120);
       L.mfd = mw > 70 ? { x: mx, y: ly + (lh - mh) / 2, w: mw, h: mh } : null;
     } else {
-      bs = clamp(H * .16, 52, 72);
-      const gR = clamp(H * .085, 26, 44);
-      L.panelTop = Math.round(H * .66); L.winTop = hudB; L.viewCY = L.winTop + (L.panelTop - L.winTop) * .5;
-      const gy = L.panelTop + 10 + gR * 1.12;
-      L.g = [{ x: W * .37, y: gy, r: gR }, { x: W * .5, y: gy, r: gR * 1.12 }, { x: W * .63, y: gy, r: gR }];
+      bs = clamp(H * .16 * (S.big ? 1.2 : 1), 52, S.big ? 86 : 72);
+      const gR = clamp(H * .092, 26, 48);
+      L.panelTop = Math.round(H * .62); L.winTop = hudB; L.viewCY = L.winTop + (L.panelTop - L.winTop) * .5;
+      const gy = L.panelTop + 10 + gR * 1.3;
+      L.g = [{ x: W * .35, y: gy, r: gR }, { x: W * .5, y: gy, r: gR * 1.12 }, { x: W * .65, y: gy, r: gR }];
       placeCluster(padL, sa.l + 12, H - sa.b - 12 - (bs * 2 + GAP + PAD * 2));
       placeCluster(padR, W - sa.r - 12 - (bs * 2 + GAP + PAD * 2), H - sa.b - 12 - (bs + PAD * 2));
       L.mfd = null;
     }
     L.f = Math.max(W, L.panelTop - L.winTop) * .82;
   } else {
-    bs = portrait ? clamp(W * .17, 56, 78) : clamp(H * .17, 52, 76);
+    bs = (portrait ? clamp(W * .17, 56, 78) : clamp(H * .17, 52, 76)) * (S.big ? 1.2 : 1);
     L.playTop = hudB + 6; L.horizon = L.playTop + (H - L.playTop) * .78;
     L.sx0 = W * .2; L.zs = (W * .9) / CFG.VIEW_DIST;
     L.yTop = L.playTop + 34; L.yBot = L.horizon - 24;
     L.ys = (L.yBot - L.yTop) / (2 * CFG.ALT_MAX); L.yc = (L.yTop + L.yBot) / 2;
-    L.planeLen = clamp(Math.min(W * .22, (L.yBot - L.yTop) * .75), 110, 230);
+    L.planeLen = clamp(Math.min(W * .22, (L.yBot - L.yTop) * .75), 110, 230) * .7;
     placeCluster(padL, sa.l + 12, H - sa.b - 12 - (bs * 2 + GAP + PAD * 2));
     placeCluster(padR, W - sa.r - 12 - (bs * 2 + GAP + PAD * 2), H - sa.b - 12 - (bs + PAD * 2));
   }
@@ -814,14 +865,59 @@ function spawn(ev) {
   S.obstacles.push(o);
 }
 function onPath(o) { return S.mode !== 'side' || Math.abs(o.x - S.px) < CFG.SIDE_LANE; }
+/* ===== 実寸スケール：A320級 37.6m = 機体モデル68.5u を基準に、障害物は全部メートルから決める =====
+   ex = 見やすさの誇張倍率（鳥だけ。実寸のままだと点になって見えない） */
+const SZ = {
+  PLANE_M: 37.6, PLANE_U: 68.5,
+  um() { return this.PLANE_U / this.PLANE_M * CR.PS; },              // 障害物側：1m = 何u（機体は70%縮小後）
+  REAL: { cessna: { axis: 'z', m: 8.3, ex: 1 }, heli: { axis: 'z', m: 12, ex: 1 }, bird: { axis: 'x', m: 1.2, ex: 2.5 } },
+  STORM: { rx: 40, ry: 18.4 },                                         // 積乱雲：半幅・半高（u）
+  RING: { rx: 25, ry: 12.7 }                                           // 光の輪：翼幅(43u)より広い楕円
+};
+// 機体のシルエット円列（機首=+x、機体モデルのu、PS適用前）：胴体・エンジン・垂直尾翼
+const PLANE_CH = [[29.5, -.3, 1.2], [27, 0, 2], [22, 0, 3], [15, 0, 3.3], [8, 0, 3.4], [1, 0, 3.4], [-6, 0, 3.4], [-13, 0, 3.3], [-20, .3, 3], [-27, .8, 2.6], [-33, 1.5, 2], [-37, 2, 1.4],
+  [3, -3.2, 1.8], [0, -3.2, 1.8], [-26, 6, 3], [-29, 9.5, 2.8], [-31.5, 13, 2.2]];
+// 障害物のシルエット円列（メートル、機首=-x向き。[x(尾=+), y, 半径]）
+const OBS_CH = {
+  cessna: [[-4, 0, .6], [-2.5, 0, .75], [-1, .2, .85], [.5, .2, .8], [2, .2, .7], [3.4, .4, .6], [3.9, 1.3, .7], [-.6, 1.4, .5], [1, 1.4, .5]],
+  heli: [[-3.2, -.1, 1.3], [-1.6, 0, 1.55], [0, .2, 1.5], [1.4, .5, .9], [2.6, .5, .45], [3.8, .5, .4], [5, .5, .4], [5.4, .7, .8], [-4.5, 2.1, .25], [-2.5, 2.1, .25], [0, 2.1, .25], [2.5, 2.1, .25], [4.5, 2.1, .25]]
+};
+function obsCircles(o, um) {
+  if (o.type === 'bird') return o.birds.map(b => ({ x: b.dx * 10, y: b.dy * 10, r: .55 * SZ.REAL.bird.ex * um }));
+  if (o.type === 'storm') return [];
+  return OBS_CH[o.type].map(c => ({ x: c[0] * um, y: c[1] * um, r: c[2] * um }));
+}
+// 機体の円列 × 障害物の円列 の最小「距離÷半径和」（<1で接触）。積乱雲は楕円。
+function chainMin(o) {
+  const K = CR.K, KY = CR.KY, PS = CR.PS, um = SZ.um();
+  const px = S.pz * K, py = S.py * KY, ox = o.z * K, oy = o.y * KY;
+  const pa = clamp(S.vy * .11, -.2, .2), ca = Math.cos(pa), sa = Math.sin(pa);
+  const oc = o.cc || (o.cc = obsCircles(o, um));
+  if (o.hx == null) o.hx = o.type === 'storm' ? SZ.STORM.rx : Math.max(...oc.map(c => Math.abs(c.x) + c.r));
+  let best = 9;
+  for (const p of PLANE_CH) {
+    const lx = p[0] * PS, ly = p[1] * PS, pr = p[2] * PS;
+    const wx = px + lx * ca - ly * sa, wy = py + lx * sa + ly * ca;
+    if (o.type === 'storm') { best = Math.min(best, Math.hypot((ox - wx) / (SZ.STORM.rx + pr), (oy - wy) / (SZ.STORM.ry + pr))); continue; }
+    for (const c of oc) best = Math.min(best, Math.hypot(ox + c.x - wx, oy + c.y - wy) / (pr + c.r));
+  }
+  return best;
+}
+const SIDE_RY = { bird: .34, cessna: .32, heli: .36, storm: 1.45, ring: 1.0 };   // 横画面：見た目の高さに合わせた半径
+function sideSpan() {
+  if (typeof cruise3D === 'function' && cruise3D()) return { f: 30.5 * CR.PS / CR.K, b: 36 * CR.PS / CR.K, h: 3.3 * CR.PS / CR.KY };
+  const u = L.planeLen / L.zs; return { f: u * .5, b: u * .5, h: L.planeLen * .06 / L.ys };
+}
 function ellDist(o) {
   const T = CFG.TYPES[o.type], side = S.mode === 'side';
+  if (side && o.type !== 'ring') return Math.abs(o.y - S.py) / (SIDE_RY[o.type] + sideSpan().h);
   const dx = side ? 0 : o.x - S.px, dy = o.y - S.py;
   return Math.hypot(dx / (T.rx + (side ? 0 : .3)), dy / (T.ry + (side ? CFG.PLANE_HALF_H : .15)));
 }
+function hitObs(o) { o.d = 0; o.forced = 'hit'; resolve(o); }
 function resolve(o) {
   if (!onPath(o)) return;
-  const d = ellDist(o), SCR = CFG.SCORE;
+  const d = o.forced === 'hit' ? 0 : o.forced === 'near' ? 1.5 : o.forced === 'clear' ? 9 : ellDist(o), SCR = CFG.SCORE;
   if (o.type === 'ring') {
     if (d < 1) {
       S.combo = Math.min(S.combo + 1, SCR.comboMax); S.rings++;
@@ -833,12 +929,13 @@ function resolve(o) {
   if (d < 1) {
     const pen = o.type === 'storm' ? SCR.storm : SCR.hit;
     S.score = Math.max(0, S.score + pen); S.hits++; S.combo = 0; o.res = 'hit';
-    S.shake = .55; S.hitFlash = .45; if (o.type === 'storm') S.turb = Math.max(S.turb, 2.2);
+    S.shake = o.type === 'storm' ? .6 : 1; S.hitFlash = .45; if (o.type === 'storm') S.turb = Math.max(S.turb, 2.2);
+    if (S.mode === 'side') { S.kb = o.type === 'storm' ? -9 : -16; S.vy += (S.py >= o.y ? 1 : -1) * (o.type === 'storm' ? .6 : 1.6); S.jolt = 1; }   // 衝撃：後ろへはじかれ、上下によろける
     toast(`${o.type === 'storm' ? '積乱雲に突入' : '衝突'} ${pen}`, '#ff8f7a'); SFX.hit(); haptic();
     burst(o, o.type === 'bird' ? '#e8e2d8' : '#ffb070', 18);
   } else if (d < CFG.NEAR_MISS) {
     S.score += SCR.near; S.nearMiss++; o.res = 'near'; S.whoosh = .45; S.shake = Math.max(S.shake, .16);
-    toast(`ニアミス +${SCR.near}`, '#9fe0ff'); SFX.near();
+    toast(`ヒヤリ！ニアミス +${SCR.near}`, '#9fe0ff'); SFX.near(); S.shake = Math.max(S.shake, .3); burst(o, '#9fe0ff', 12);
   }
 }
 function burst(o, col, n) {
@@ -864,8 +961,9 @@ function update(dt) {
   } else {
     S.vx *= .9; S.bank += (0 - S.bank) * Math.min(1, dt * 4);
     S.vz += (lr - S.vz) * Math.min(1, dt * (lr ? 8 : 3));
-    S.pz = clamp(S.pz + S.vz * CFG.SIDE_PZ_SPEED * dt, CFG.SIDE_PZ_MIN, CFG.SIDE_PZ_MAX);
+    S.pz = clamp(S.pz + (S.vz * CFG.SIDE_PZ_SPEED + (S.kb || 0)) * dt, CFG.SIDE_PZ_MIN, CFG.SIDE_PZ_MAX);
   }
+  S.kb = (S.kb || 0) * Math.max(0, 1 - dt * 4.5); S.jolt = Math.max(0, (S.jolt || 0) - dt * 1.6);
   if (S.turb > 0) { S.turb -= dt; S.py = clamp(S.py + (Math.random() - .5) * dt * 1.4, -CFG.ALT_MAX, CFG.ALT_MAX); S.shake = Math.max(S.shake, .1); }
   S.kt += ((side ? 492 + S.vz * 28 : 490 + Math.sin(S.t * .3) * 3) + (S.turb > 0 ? (Math.random() - .5) * 12 : 0) - S.kt) * Math.min(1, dt * 3);
 
@@ -883,7 +981,22 @@ function update(dt) {
       }
     }
     const rel = o.z - S.pz;
-    if (!o.done && prev > 0 && rel <= 0) { o.done = true; resolve(o); }
+    if (S.mode === 'side' && o.type !== 'ring') {
+      // 横画面：機首から尾まで機体の長さ全体で、上下の重なりを毎フレーム調べる
+      if (cruise3D()) {
+        if (!o.done && onPath(o)) {
+          const dd = chainMin(o); o.minD = Math.min(o.minD ?? 9, dd);
+          if (dd < 1) { o.done = true; o.forced = 'hit'; resolve(o); }
+          else if ((o.z - S.pz) * CR.K < -(38 * CR.PS + (o.hx || 0))) { o.done = true; o.forced = (o.minD ?? 9) < 1.6 ? 'near' : 'clear'; resolve(o); }
+        } else if (!o.done && (o.z - S.pz) * CR.K < -(38 * CR.PS + 60)) o.done = true;
+      } else {
+      const sp = sideSpan();
+      if (!o.done && onPath(o)) {
+        if (rel < sp.f && rel > -sp.b) { const dd = ellDist(o); o.minD = Math.min(o.minD ?? 9, dd); if (dd < 1) { o.done = true; o.forced = 'hit'; resolve(o); } }
+        else if (rel <= -sp.b) { o.done = true; o.forced = (o.minD ?? 9) < 1.7 ? 'near' : 'clear'; resolve(o); }
+      } else if (!o.done && rel <= -sp.b) o.done = true;
+      }
+    } else if (!o.done && prev > 0 && rel <= 0) { o.done = true; resolve(o); }
   }
   S.obstacles = S.obstacles.filter(o => o.z - S.pz > -18);
   S.score += CFG.SCORE.perSec * dt;
@@ -891,7 +1004,7 @@ function update(dt) {
   if (S.t >= CFG.DURATION && !S.endT) { S.endT = 1; beginLanding(); }
 }
 function decay(dt) {
-  S.shake = Math.max(0, S.shake - dt * 1.4); S.hitFlash = Math.max(0, S.hitFlash - dt);
+  S.shake = Math.max(0, S.shake - dt * 1.1); S.hitFlash = Math.max(0, S.hitFlash - dt);
   S.whoosh = Math.max(0, S.whoosh - dt); S.inCloud = Math.max(0, S.inCloud - dt); S.flash = Math.max(0, S.flash - dt * 1.6);
   for (const t of S.toasts) t.life -= dt; S.toasts = S.toasts.filter(t => t.life > 0);
   for (const p of S.parts) { p.life -= dt; } S.parts = S.parts.filter(p => p.life > 0);
@@ -918,67 +1031,76 @@ function buildFrame(nk = frNight < 0 ? 0 : frNight) {
   frNight = nk;
   const { W, H } = L; FR.width = Math.round(W * DPR); FR.height = Math.round(H * DPR);
   const g = FR.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, W, H);
-  const top = L.winTop + (L.portrait ? 30 : 22), bot = L.panelTop - 12;
-  const pw = (L.portrait ? .075 : .06) * W;
-  const P = [[pw, top], [W - pw, top], [W - pw * .42, bot], [pw * .42, bot]];
-  L.win = { top, bot, P };
+  const top = L.winTop + (L.portrait ? 30 : 22), bot = L.panelTop - 12, hh = bot - top;
+  // 窓の形：左の柱は下ほど内側へ、右はセンターポストで二分。実機の風防のように下が狭い
+  const lx0 = W * .06, lx1 = W * .135, rx0 = W * .975, rx1 = W * .945;
+  const P = [[lx0, top], [rx0, top], [rx1, bot], [lx1, bot]]; L.win = { top, bot, P };
+  const xl = y => lerp(lx0, lx1, (y - top) / hh), xr = y => lerp(rx0, rx1, (y - top) / hh);
   const winPath = (gg, begin = true) => {
-    if (begin) gg.beginPath(); const r = 20;
+    if (begin) gg.beginPath(); const r = 16;
     gg.moveTo((P[0][0] + P[1][0]) / 2, P[0][1]);
     for (let i = 1; i <= 4; i++) { const a = P[i % 4], b = P[(i + 1) % 4]; gg.arcTo(a[0], a[1], b[0], b[1], r); }
     gg.closePath();
   };
+  const metal = (x0, x1, y0, y1) => { const m = g.createLinearGradient(x0, y0, x1, y1); m.addColorStop(0, mixC('#0a0d12', '#05070a', nk)); m.addColorStop(.35, mixC('#38414d', '#161c26', nk)); m.addColorStop(.55, mixC('#59636f', '#222b38', nk)); m.addColorStop(.8, mixC('#2d3540', '#10151d', nk)); m.addColorStop(1, mixC('#161b22', '#07090d', nk)); return m; };
   // 操縦席の内側（暗め）
   const ig = g.createLinearGradient(0, 0, 0, H); ig.addColorStop(0, mixC('#1a212b', '#0c1018', nk)); ig.addColorStop(.5, mixC('#10151c', '#080b11', nk)); ig.addColorStop(1, '#0b0f15');
   g.beginPath(); g.rect(0, 0, W, H); winPath(g, false); g.fillStyle = ig; g.fill('evenodd');
-  // 柱の立体感
-  for (const s of [-1, 1]) {
-    const x0 = s < 0 ? 0 : W, x1 = s < 0 ? pw * 1.15 : W - pw * 1.15;
-    const pg = g.createLinearGradient(x0, 0, x1, 0);
-    pg.addColorStop(0, '#07090d'); pg.addColorStop(.55, '#2b3440'); pg.addColorStop(.8, '#3c4654'); pg.addColorStop(1, '#1a2028');
-    g.save(); g.beginPath(); g.rect(0, 0, W, H); winPath(g, false); g.clip('evenodd');
-    g.beginPath(); g.moveTo(x0, top - 20); g.lineTo(s < 0 ? P[0][0] + 2 : P[1][0] - 2, top); g.lineTo(s < 0 ? P[3][0] + 2 : P[2][0] - 2, bot); g.lineTo(x0, bot + 20); g.closePath();
-    g.fillStyle = pg; g.fill(); g.restore();
-  }
-  // 天井側の陰
+  // 左の柱（斜め・金属）
+  g.save(); g.beginPath(); g.moveTo(0, top - 24); g.lineTo(lx0 + 3, top); g.lineTo(lx1 + 3, bot); g.lineTo(0, bot + 24); g.closePath(); g.fillStyle = metal(0, lx1 + 8, 0, 0); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(lx0 - 8, top - 3); g.lineTo(lx1 - 6, bot); g.stroke();
+  g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(lx0 + 3, top); g.lineTo(lx1 + 3, bot); g.stroke();
+  g.restore();
+  // センターポスト（右寄り・太い斜め柱）
+  const pt0 = W * .80, pt1 = W * .70, pw2 = W * .052;
+  g.save(); g.beginPath(); g.moveTo(pt0, top - 6); g.lineTo(pt0 + pw2, top - 6); g.lineTo(pt1 + pw2, bot + 6); g.lineTo(pt1, bot + 6); g.closePath();
+  g.fillStyle = metal(pt1, pt0 + pw2, 0, 0); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(pt0 + 3, top); g.lineTo(pt1 + 3, bot); g.stroke();
+  g.strokeStyle = 'rgba(0,0,0,.6)'; g.lineWidth = 2; g.beginPath(); g.moveTo(pt0 + pw2 - 2, top); g.lineTo(pt1 + pw2 - 2, bot); g.stroke(); g.restore();
+  // ボルト・リベット（柱に沿って）
+  const bolt = (x, y, r = 2.1) => { g.fillStyle = 'rgba(0,0,0,.6)'; g.beginPath(); g.arc(x + .7, y + .9, r, 0, 7); g.fill(); const bg = g.createRadialGradient(x - .6, y - .6, .2, x, y, r); bg.addColorStop(0, '#d3dae4'); bg.addColorStop(1, '#5a6472'); g.fillStyle = bg; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = .7; g.beginPath(); g.moveTo(x - r * .6, y); g.lineTo(x + r * .6, y); g.stroke(); };
+  for (let i = 1; i < 9; i++) { const y = top + hh * i / 9; bolt(xl(y) - 9, y); bolt(lerp(pt0, pt1, i / 9) + 10, top + hh * i / 9, 2.4); bolt(lerp(pt0, pt1, i / 9) + pw2 - 9, top + hh * i / 9, 2.4); }
+  // 天井側の陰と天井パネル（スイッチ列と表示灯）
   const tg = g.createLinearGradient(0, L.winTop, 0, top + 6); tg.addColorStop(0, '#0b0f15'); tg.addColorStop(1, '#232b36');
-  g.fillStyle = tg; g.fillRect(pw * .6, L.winTop, W - pw * 1.2, top - L.winTop - 1);
-  // 天井パネル（スイッチ列と表示灯）
+  g.fillStyle = tg; g.fillRect(lx0 * .6, L.winTop, W - lx0 * 1.2, top - L.winTop - 1);
   const oy = L.winTop + 3, oh = top - L.winTop - 8;
   if (oh > 8) {
-    g.fillStyle = '#20262f'; g.fillRect(pw, oy, W - pw * 2, oh);
-    g.strokeStyle = 'rgba(160,175,195,.25)'; g.lineWidth = 1; g.strokeRect(pw + .5, oy + .5, W - pw * 2 - 1, oh - 1);
-    const n = Math.floor((W - pw * 2 - 20) / 22);
+    g.fillStyle = '#20262f'; g.fillRect(lx0, oy, W - lx0 * 2, oh);
+    g.strokeStyle = 'rgba(160,175,195,.25)'; g.lineWidth = 1; g.strokeRect(lx0 + .5, oy + .5, W - lx0 * 2 - 1, oh - 1);
+    const n = Math.floor((W - lx0 * 2 - 20) / 22);
     for (let i = 0; i < n; i++) {
-      const x = pw + 12 + i * 22, lit = (i * 7 + 3) % 5;
+      const x = lx0 + 12 + i * 22, lit = (i * 7 + 3) % 5;
       g.fillStyle = '#11151b'; g.fillRect(x, oy + 3, 14, oh - 6);
       g.fillStyle = '#5d6877'; g.fillRect(x + 5, oy + 4, 4, Math.max(3, oh * .45));
       if (lit === 0 || lit === 3) { g.fillStyle = lit === 0 ? (nk > .3 ? '#ffb547' : '#c98a2a') : (nk > .3 ? '#59c8ff' : '#2c7fb0'); g.fillRect(x + 2, oy + oh - 6, 10, 2.5); }
     }
   }
-  // 窓枠（金属のリム）
-  const mg = g.createLinearGradient(0, top, 0, bot); mg.addColorStop(0, '#6f7a8a'); mg.addColorStop(.5, '#3a434f'); mg.addColorStop(1, '#5b6574');
-  winPath(g); g.lineWidth = 10; g.strokeStyle = mg; g.stroke();
-  g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,.28)'; g.save(); winPath(g); g.clip(); g.lineWidth = 3; g.stroke(); g.restore();
-  winPath(g); g.lineWidth = 2; g.strokeStyle = 'rgba(0,0,0,.6)'; g.save(); g.translate(0, 1.5); g.stroke(); g.restore();
-  // リベット
-  for (const [a, b] of [[P[0], P[3]], [P[1], P[2]]]) {
-    for (let i = 1; i < 7; i++) {
-      const k = i / 7, x = lerp(a[0], b[0], k) + (a[0] < W / 2 ? -11 : 11), y = lerp(a[1], b[1], k);
-      g.fillStyle = 'rgba(0,0,0,.6)'; g.beginPath(); g.arc(x + .6, y + .8, 2, 0, 7); g.fill();
-      g.fillStyle = '#8b96a5'; g.beginPath(); g.arc(x, y, 1.7, 0, 7); g.fill();
-    }
-  }
-  // ガラス（薄い反射と上部の遮光）
+  // 窓枠（ゴムのシールと金属のリム）
+  winPath(g); g.lineWidth = 7; g.strokeStyle = metal(0, W, 0, H); g.stroke();
+  g.save(); winPath(g); g.clip(); g.lineWidth = 5; g.strokeStyle = 'rgba(0,0,0,.65)'; g.stroke(); g.restore();
+  winPath(g); g.lineWidth = 1.2; g.strokeStyle = 'rgba(255,255,255,.3)'; g.save(); g.translate(0, -2); g.stroke(); g.restore();
+  { const rl = g.createLinearGradient(0, top, 0, bot); const ra = .34 * (1 - nk * .7); rl.addColorStop(0, `rgba(255,236,200,${ra})`); rl.addColorStop(.5, `rgba(180,210,255,${ra * .35})`); rl.addColorStop(1, 'rgba(180,210,255,0)'); g.save(); winPath(g); g.lineWidth = 3; g.strokeStyle = rl; g.stroke(); g.restore(); }   // 窓枠に外の光
+  // ガラス：うっすら青み・斜めの反射・細かい傷と汚れ・下の計器の映り込み
   g.save(); winPath(g); g.clip();
-  const rg = g.createLinearGradient(W * .1, top, W * .55, bot);
-  rg.addColorStop(0, 'rgba(255,255,255,0)'); rg.addColorStop(.42, 'rgba(255,255,255,.055)'); rg.addColorStop(.5, 'rgba(255,255,255,0)'); rg.addColorStop(.62, 'rgba(255,255,255,.035)'); rg.addColorStop(.7, 'rgba(255,255,255,0)');
-  g.fillStyle = rg; g.fillRect(0, top, W, bot - top);
-  const sg = g.createLinearGradient(0, top, 0, top + 46); sg.addColorStop(0, 'rgba(20,35,60,.45)'); sg.addColorStop(1, 'rgba(20,35,60,0)');
+  const tint = g.createLinearGradient(0, top, 0, bot); tint.addColorStop(0, 'rgba(30,80,160,.1)'); tint.addColorStop(.6, 'rgba(30,80,160,0)'); tint.addColorStop(1, 'rgba(10,20,30,.22)');
+  g.fillStyle = tint; g.fillRect(0, top, W, hh);
+  const rg = g.createLinearGradient(W * .05, top, W * .6, bot);
+  rg.addColorStop(0, 'rgba(255,255,255,0)'); rg.addColorStop(.38, 'rgba(255,255,255,.05)'); rg.addColorStop(.43, 'rgba(255,255,255,.11)'); rg.addColorStop(.47, 'rgba(255,255,255,.03)'); rg.addColorStop(.6, 'rgba(255,255,255,.04)'); rg.addColorStop(.66, 'rgba(255,255,255,0)');
+  g.fillStyle = rg; g.fillRect(0, top, W, hh);
+  const sg = g.createLinearGradient(0, top, 0, top + 46); sg.addColorStop(0, 'rgba(20,35,60,.4)'); sg.addColorStop(1, 'rgba(20,35,60,0)');
   g.fillStyle = sg; g.fillRect(0, top, W, 46);
-  // 待機中のワイパー
-  g.strokeStyle = 'rgba(12,14,18,.85)'; g.lineCap = 'round';
-  for (const s of [-1, 1]) { g.lineWidth = 4; g.beginPath(); g.moveTo(W / 2 + s * W * .08, bot - 4); g.lineTo(W / 2 + s * W * .34, bot - 16); g.stroke(); g.lineWidth = 2.5; g.beginPath(); g.moveTo(W / 2 + s * W * .1, bot - 9); g.lineTo(W / 2 + s * W * .32, bot - 19); g.stroke(); }
+  const rs = rng(99); g.lineCap = 'round';
+  for (let i = 0; i < 26; i++) { const x = W * (.1 + rs() * .8), y = top + hh * rs() * .85, l = 12 + rs() * 46, a = -.9 + rs() * 1.5; g.strokeStyle = `rgba(255,255,255,${.04 + rs() * .07})`; g.lineWidth = .6 + rs() * .5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l * .4); g.stroke(); }
+  for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(255,255,255,${.03 + rs() * .05})`; g.beginPath(); g.arc(W * rs(), top + hh * rs(), .6 + rs() * 1.2, 0, 7); g.fill(); }
+  // 待機中のワイパー（アームとブレード）
+  const wp = (px, ang, len) => {
+    const bx = px, by = bot - 3, tx = bx + Math.cos(ang) * len, ty = by + Math.sin(ang) * len;
+    g.lineCap = 'round'; g.strokeStyle = 'rgba(8,10,14,.95)'; g.lineWidth = 4; g.beginPath(); g.moveTo(bx, by); g.lineTo(lerp(bx, tx, .55), lerp(by, ty, .55) - 9); g.stroke();
+    g.lineWidth = 3.2; g.beginPath(); g.moveTo(lerp(bx, tx, .1), lerp(by, ty, .1) - 2); g.lineTo(tx, ty); g.stroke();
+    g.strokeStyle = 'rgba(190,200,215,.35)'; g.lineWidth = .9; g.beginPath(); g.moveTo(lerp(bx, tx, .1), lerp(by, ty, .1) - 3.5); g.lineTo(tx, ty - 1.6); g.stroke();
+    g.fillStyle = '#1b2028'; g.beginPath(); g.arc(bx, by, 4.2, 0, 7); g.fill(); bolt(bx, by, 1.8);
+  };
+  wp(W * .2, -.08, W * .3); wp(W * .5, -.1, W * .27);
   g.restore();
 }
 
@@ -1114,7 +1236,7 @@ function drawObjCk(o, hy, warns, TT) {
   if (pr.rz > CFG.VIEW_DIST - 22 && d < 2.2) warns.push({ x: pr.x, y: pr.y, pre: true, o });
   else if (pr.rz < 85 && pr.rz > 3 && d < 1.5) {
     const size = Math.max(30, T.rx * 2 * s * (o.type === 'storm' ? .9 : 1));
-    warns.push({ x: pr.x, y: pr.y, size, danger: o.type === 'storm' || pr.rz < 34, arrow: pr.rz < 60 ? escapeDir(o) : null, o });
+    warns.push({ x: pr.x, y: pr.y, size, danger: o.type === 'storm' || pr.rz < 34, arrow: pr.rz < 95 ? escapeDir(o) : null, o });
   }
 }
 function escapeDir(o) {
@@ -1239,10 +1361,20 @@ function drawDrops() {
 }
 
 /* ---- 計器盤 ---- */
+let _leather = null;
+function leatherPat() {
+  if (_leather) return _leather;
+  const c = document.createElement('canvas'); c.width = c.height = 48; const g = c.getContext('2d'), R = rng(5);
+  g.fillStyle = '#1b2029'; g.fillRect(0, 0, 48, 48);
+  for (let i = 0; i < 520; i++) { const a = R(); g.fillStyle = a > .5 ? `rgba(255,255,255,${.04 + R() * .06})` : `rgba(0,0,0,${.12 + R() * .15})`; g.beginPath(); g.arc(R() * 48, R() * 48, .5 + R() * .9, 0, 7); g.fill(); }
+  return _leather = ctx.createPattern(c, 'repeat');
+}
 function drawPanel() {
   const { W, H } = L, y0 = L.panelTop;
   const lip = ctx.createLinearGradient(0, y0 - 18, 0, y0 + 4); lip.addColorStop(0, '#39424f'); lip.addColorStop(.3, '#202731'); lip.addColorStop(1, '#0c1016');
   ctx.fillStyle = lip; ctx.beginPath(); ctx.moveTo(0, y0 + 4); ctx.lineTo(0, y0 - 10); ctx.quadraticCurveTo(W / 2, y0 - 26, W, y0 - 10); ctx.lineTo(W, y0 + 4); ctx.fill();
+  ctx.save(); ctx.clip(); ctx.globalAlpha = .55; ctx.fillStyle = leatherPat(); ctx.fillRect(0, y0 - 30, W, 36); ctx.restore();   // 革張りの質感
+  ctx.setLineDash([5, 4]); ctx.strokeStyle = 'rgba(160,170,185,.28)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y0 - 3); ctx.quadraticCurveTo(W / 2, y0 - 19, W, y0 - 3); ctx.stroke(); ctx.setLineDash([]);   // ステッチ
   ctx.strokeStyle = 'rgba(190,205,225,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y0 - 10); ctx.quadraticCurveTo(W / 2, y0 - 26, W, y0 - 10); ctx.stroke();
   const nk = frNight < 0 ? 0 : frNight;
   const pg = ctx.createLinearGradient(0, y0, 0, H); pg.addColorStop(0, mixC('#1b222d', '#10141c', nk)); pg.addColorStop(1, '#0a0d13');
@@ -1251,33 +1383,185 @@ function drawPanel() {
   ctx.fillStyle = glow; ctx.fillRect(0, y0 + 4, W, 56);
   drawMCP(y0, nk);
   const [g1, g2, g3] = L.g;
-  gauge(g1, '速度', S.kt / 600, Math.round(S.kt) + '', 'kt', 12, nk);
-  adi(g2);
-  if (S.altTxt) gauge(g3, '高度', S.altV, S.altTxt, '', 8, nk);
-  else gauge(g3, '高度', (S.py + CFG.ALT_MAX) / (CFG.ALT_MAX * 2), 'FL' + Math.round(370 + S.py * 20), '', 8, nk);
+  drawND(g1, nk); drawPFD(g2, nk); drawECAM(g3, nk);
   if (L.mfd) drawMFD(L.mfd);
 }
-/* グレアシールド上のオートパイロット操作盤（MCP） */
-function drawMCP(y0, nk) {
-  const W = L.W, w = Math.min(W * .84, 460), h = 20, x = W / 2 - w / 2, y = y0 - 23;
-  ctx.fillStyle = '#0d1117'; rrect(x, y, w, h, 5); ctx.fill(); ctx.strokeStyle = 'rgba(170,185,205,.35)'; ctx.lineWidth = 1; ctx.stroke();
-  const alt = S.altTxt ? S.altTxt.replace('ft', '') : String(37000 + Math.round(S.py * 2000));
-  const hdg = String(285 + Math.round(S.px * 3)).padStart(3, '0');
-  const items = [['SPD', Math.round(S.kt)], ['HDG', hdg], ['ALT', alt], ['V/S', (S.vy >= 0 ? '+' : '') + Math.round(S.vy * 900)]];
-  const cw = w / (items.length + 1.2);
-  ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-  items.forEach(([k, v], i) => {
-    const cx = x + 8 + i * cw;
-    ctx.font = '700 9px sans-serif'; ctx.fillStyle = '#8a97aa'; ctx.fillText(k, cx, y + h / 2);
-    ctx.font = '700 12px ui-monospace,Menlo,monospace'; ctx.fillStyle = nk > .4 ? '#ffb547' : '#ff9f2e'; ctx.fillText(String(v), cx + 24, y + h / 2 + .5);
-  });
-  const bx = x + w - cw * 1.15;
-  for (const [i, lab] of ['A/P', 'LNAV'].entries()) {
-    const xx = bx + i * cw * .58; ctx.fillStyle = '#1b222c'; ctx.fillRect(xx, y + 3, cw * .52, h - 6);
-    ctx.fillStyle = '#5dff9a'; ctx.fillRect(xx + 3, y + 4, cw * .52 - 6, 2); ctx.font = '700 9px sans-serif'; ctx.fillStyle = '#cfd8e6'; ctx.fillText(lab, xx + 4, y + h / 2 + 2);
+
+/* ===== A320風の液晶ディスプレイ（PFD＝姿勢と速度・高度／ND＝進路／ECAM＝エンジン） ===== */
+function lcd(G, k, nk, hk = 1.04) {
+  const w = G.r * 2 * k, h = G.r * 2 * hk, x = G.x - w / 2, y = G.y - h / 2 + (hk - 1.04) * G.r * 1.0;
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.75)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 7; ctx.fillStyle = '#10141a'; rrect(x - 7, y - 7, w + 14, h + 14, 10); ctx.fill(); ctx.restore();
+  const bg = ctx.createLinearGradient(x, y - 7, x + w * .4, y + h + 7); bg.addColorStop(0, '#7a8493'); bg.addColorStop(.12, '#47505d'); bg.addColorStop(.6, '#1f252d'); bg.addColorStop(1, '#3a424e');
+  ctx.fillStyle = bg; rrect(x - 7, y - 7, w + 14, h + 14, 10); ctx.fill();
+  ctx.strokeStyle = 'rgba(220,232,248,.5)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x - 5, y - 6.5); ctx.lineTo(x + w + 5, y - 6.5); ctx.stroke();   // 上の縁のハイライト
+  ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.beginPath(); ctx.moveTo(x - 5, y + h + 6.5); ctx.lineTo(x + w + 5, y + h + 6.5); ctx.stroke();
+  ctx.fillStyle = '#020305'; rrect(x - 2, y - 2, w + 4, h + 4, 5); ctx.fill();   // 画面のくぼみ
+  ctx.fillStyle = '#05070a'; rrect(x, y, w, h, 4); ctx.fill();
+  for (const [sx, sy] of [[x - 2, y - 2], [x + w + 2, y - 2], [x - 2, y + h + 2], [x + w + 2, y + h + 2]]) { ctx.fillStyle = '#8b95a3'; ctx.beginPath(); ctx.arc(sx, sy, 1.3, 0, 7); ctx.fill(); }
+  // 縁のつまみとランプ
+  ctx.fillStyle = '#10141a'; ctx.fillRect(x + w * .08, y + h + 1.5, w * .84, 2.2);
+  for (let i = 0; i < 4; i++) { ctx.fillStyle = '#1b2028'; ctx.beginPath(); ctx.arc(x + w * (.18 + i * .2), y + h + 2.6, 1.7, 0, 7); ctx.fill(); }
+  ctx.fillStyle = nk > .3 ? '#ffae42' : '#3ddc84'; ctx.fillRect(x + w - 9, y + h + 1, 6, 2.6);
+  return { x, y, w, h };
+}
+function lcdGlass(b, nk) {   // 画面のつや
+  const g = ctx.createLinearGradient(b.x, b.y, b.x + b.w, b.y + b.h); g.addColorStop(0, 'rgba(255,255,255,.07)'); g.addColorStop(.35, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,.02)');
+  ctx.fillStyle = g; ctx.fillRect(b.x, b.y, b.w, b.h);
+}
+function drawPFD(G, nk) {
+  const b = lcd(G, 1.3, nk, 1.42), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  const F = n => `700 ${n}px ui-monospace,Menlo,monospace`;
+  const fmaH = h * .11, hdgH = h * .1, ty = y + fmaH, th = h - fmaH - hdgH, my0 = ty + th / 2, cx = x + w / 2;
+  const kt = S.kt || 0, at = S.altTxt ? parseFloat(S.altTxt.replace(/[^0-9.]/g, '')) : 37000 + S.py * 2000;
+  // 飛行モード表示（FMA）
+  const fma = S.phase === 'takeoff' ? ['SRS', 'RWY', 'TOGA'] : S.phase === 'landing' ? ['SPEED', 'LOC', 'G/S'] : ['THR', 'CLB', 'NAV'];
+  ctx.font = F(Math.max(6, h * .06)); ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+  fma.forEach((t, i) => { ctx.fillStyle = '#5dff9a'; ctx.fillText(t, x + w * (.2 + i * .2), y + fmaH * .52); if (i) { ctx.fillStyle = '#e9eef5'; ctx.fillRect(x + w * (.1 + i * .2), y + 2, .8, fmaH - 4); } });
+  ctx.fillStyle = '#e9eef5'; ctx.fillRect(x + w * .74, y + 2, .8, fmaH - 4); ctx.fillText('AP1', x + w * .87, y + fmaH * .3); ctx.fillText('A/THR', x + w * .87, y + fmaH * .74);
+  // 姿勢球（丸）
+  const ra = Math.min(w * .27, th * .42);
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, my0, ra, 0, 7); ctx.clip(); ctx.translate(cx, my0); ctx.rotate(-S.bank * 1.4);
+  const off = clamp(S.vy * ra * 1.1 + S.py * 3, -ra * .7, ra * .7), R2 = ra * 3;
+  let gg = ctx.createLinearGradient(0, -ra + off, 0, off); gg.addColorStop(0, '#1664c4'); gg.addColorStop(1, '#40a2f4'); ctx.fillStyle = gg; ctx.fillRect(-R2, -R2 + off, R2 * 2, R2);
+  gg = ctx.createLinearGradient(0, off, 0, off + ra); gg.addColorStop(0, '#a85d22'); gg.addColorStop(1, '#68360f'); ctx.fillStyle = gg; ctx.fillRect(-R2, off, R2 * 2, R2);
+  ctx.fillStyle = '#fff'; ctx.fillRect(-R2, off - .7, R2 * 2, 1.4);
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.font = F(6); ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+  for (const p of [-20, -15, -10, -5, 5, 10, 15, 20]) { const yy = off - p * ra * .032, ww = p % 10 ? ra * .16 : ra * .3; ctx.beginPath(); ctx.moveTo(-ww, yy); ctx.lineTo(ww, yy); ctx.stroke(); if (!(p % 10)) { ctx.fillText(String(Math.abs(p)), -ww - 6, yy); ctx.fillText(String(Math.abs(p)), ww + 6, yy); } }
+  ctx.restore();
+  ctx.strokeStyle = '#05070a'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(cx, my0, ra + 1, 0, 7); ctx.stroke();
+  ctx.strokeStyle = '#e9eef5'; ctx.lineWidth = 1;
+  for (const a of [-60, -45, -30, -20, -10, 0, 10, 20, 30, 45, 60]) { const t = (a - 90) * Math.PI / 180, l = a % 30 ? 3 : 5; ctx.beginPath(); ctx.moveTo(cx + Math.cos(t) * (ra + 3), my0 + Math.sin(t) * (ra + 3)); ctx.lineTo(cx + Math.cos(t) * (ra + 3 + l), my0 + Math.sin(t) * (ra + 3 + l)); ctx.stroke(); }
+  ctx.fillStyle = '#ffd24a'; { const bt = (-S.bank * 1.4 * 57.3 - 90) * Math.PI / 180, r0 = ra + 2; ctx.beginPath(); ctx.moveTo(cx + Math.cos(bt) * r0, my0 + Math.sin(bt) * r0); ctx.lineTo(cx + Math.cos(bt + .07) * (r0 + 7), my0 + Math.sin(bt + .07) * (r0 + 7)); ctx.lineTo(cx + Math.cos(bt - .07) * (r0 + 7), my0 + Math.sin(bt - .07) * (r0 + 7)); ctx.fill(); }
+  for (const [c, lw] of [['#05070a', 4], ['#ffd24a', 2]]) { ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(cx - ra * .8, my0); ctx.lineTo(cx - ra * .3, my0); ctx.lineTo(cx - ra * .3, my0 + 5); ctx.moveTo(cx + ra * .8, my0); ctx.lineTo(cx + ra * .3, my0); ctx.lineTo(cx + ra * .3, my0 + 5); ctx.stroke(); }
+  ctx.fillStyle = '#ffd24a'; ctx.fillRect(cx - 1.5, my0 - 1.5, 3, 3);
+  // 速度テープ（左）
+  const tw = w * .17, sx = x + 2;
+  ctx.fillStyle = '#272e37'; ctx.fillRect(sx, ty, tw, th);
+  ctx.save(); ctx.beginPath(); ctx.rect(sx, ty, tw, th); ctx.clip(); const pk = th / 90; ctx.strokeStyle = '#e9eef5'; ctx.fillStyle = '#e9eef5'; ctx.font = F(6.5); ctx.textAlign = 'right'; ctx.lineWidth = 1;
+  for (let v = Math.floor((kt - 50) / 10) * 10; v <= kt + 50; v += 10) { if (v < 30) continue; const yy = my0 - (v - kt) * pk; ctx.beginPath(); ctx.moveTo(sx + tw - 5, yy); ctx.lineTo(sx + tw, yy); ctx.stroke(); if (v % 20 === 0) ctx.fillText(String(v), sx + tw - 7, yy); }
+  ctx.restore();
+  ctx.fillStyle = '#000'; ctx.strokeStyle = '#ffd24a'; ctx.lineWidth = 1.2; ctx.fillRect(sx - 1, my0 - 7, tw + 3, 14); ctx.strokeRect(sx - 1, my0 - 7, tw + 3, 14);
+  ctx.fillStyle = '#ffd24a'; ctx.beginPath(); ctx.moveTo(sx + tw + 2, my0); ctx.lineTo(sx + tw + 7, my0 - 3); ctx.lineTo(sx + tw + 7, my0 + 3); ctx.fill();
+  ctx.font = F(9).replace('700', '800'); ctx.fillStyle = '#5dff9a'; ctx.textAlign = 'center'; ctx.fillText(String(Math.round(kt)), sx + tw / 2 + .5, my0 + .5);
+  // 高度テープ（右）
+  const aw = tw * 1.2, ax = x + w - aw - 2, pf = th / 900;
+  ctx.fillStyle = '#272e37'; ctx.fillRect(ax, ty, aw, th);
+  ctx.save(); ctx.beginPath(); ctx.rect(ax, ty, aw, th); ctx.clip(); ctx.strokeStyle = '#e9eef5'; ctx.fillStyle = '#e9eef5'; ctx.font = F(6); ctx.textAlign = 'left';
+  for (let v = Math.floor((at - 450) / 100) * 100; v <= at + 450; v += 100) { const yy = my0 - (v - at) * pf; ctx.beginPath(); ctx.moveTo(ax, yy); ctx.lineTo(ax + 5, yy); ctx.stroke(); if (v % 500 === 0) ctx.fillText(String(v), ax + 7, yy); }
+  ctx.restore();
+  ctx.fillStyle = '#000'; ctx.strokeStyle = '#ffd24a'; ctx.lineWidth = 1.2; ctx.fillRect(ax - 3, my0 - 7, aw + 3, 14); ctx.strokeRect(ax - 3, my0 - 7, aw + 3, 14);
+  ctx.fillStyle = '#ffd24a'; ctx.beginPath(); ctx.moveTo(ax - 3, my0); ctx.lineTo(ax - 8, my0 - 3); ctx.lineTo(ax - 8, my0 + 3); ctx.fill();
+  ctx.font = F(8).replace('700', '800'); ctx.fillStyle = '#5dff9a'; ctx.textAlign = 'center'; ctx.fillText(String(Math.round(at)), ax + aw / 2 - 1, my0 + .5);
+  ctx.strokeStyle = '#5dd8ff'; ctx.lineWidth = 1; ctx.strokeRect(ax + aw * .2, ty + th - 11, aw * .6, 9); ctx.fillStyle = '#5dd8ff'; ctx.font = F(6); ctx.fillText('STD', ax + aw / 2, ty + th - 6.5);
+  // 方位スケール（下）
+  const hd = 285 + S.px * 3, by = y + h - hdgH;
+  ctx.fillStyle = '#20262e'; ctx.fillRect(x + tw + 4, by, w - tw - aw - 8, hdgH);
+  ctx.save(); ctx.beginPath(); ctx.rect(x + tw + 4, by, w - tw - aw - 8, hdgH); ctx.clip(); const pd = w * .011; ctx.strokeStyle = '#e9eef5'; ctx.fillStyle = '#e9eef5'; ctx.font = F(6); ctx.textAlign = 'center';
+  for (let v = Math.floor((hd - 35) / 5) * 5; v <= hd + 35; v += 5) { const xx = cx + (v - hd) * pd; ctx.beginPath(); ctx.moveTo(xx, by); ctx.lineTo(xx, by + (v % 10 ? 3 : 5)); ctx.stroke(); if (!(v % 10)) ctx.fillText(String(((Math.round(v / 10) % 36) + 36) % 36).padStart(2, '0'), xx, by + hdgH * .78); }
+  ctx.restore(); ctx.fillStyle = '#ffd24a'; ctx.beginPath(); ctx.moveTo(cx, by); ctx.lineTo(cx - 3, by - 5); ctx.lineTo(cx + 3, by - 5); ctx.fill();
+  lcdGlass(b, nk); ctx.restore();
+  ctx.fillStyle = '#7f8b9b'; ctx.font = '700 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('PFD', G.x, y + h + 13);
+}
+function drawND(G, nk) {
+  const b = lcd(G, 1.08, nk, 1.3), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  const F = n => `700 ${n}px ui-monospace,Menlo,monospace`;
+  const cx = x + w / 2, cy = y + h * .93, R = Math.min(w * .44, h * .72), hd = 285 + S.px * 3, GRN = '#4dea78';
+  // 地形・雲のレーダー風の緑線（ゆっくり流れる）
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI, 0); ctx.lineTo(cx + R, cy); ctx.lineTo(cx - R, cy); ctx.clip(); ctx.strokeStyle = GRN; ctx.lineWidth = 1;
+  const span = R * 1.5, sc = (S.gt * 5) % span, rr = rng(77);
+  for (let i = 0; i < 5; i++) { const bx = cx + (rr() - .5) * R * 1.5, by0 = cy - rr() * span, br = R * (.18 + rr() * .16), yy = ((by0 + sc - (cy - span)) % span) + (cy - span) ;
+    ctx.beginPath(); for (let k = 0; k <= 12; k++) { const a = k / 12 * Math.PI * 2, rv = br * (.6 + .4 * Math.sin(k * 2.3 + i)); const px = bx + Math.cos(a) * rv * 1.3, py = yy + Math.sin(a) * rv; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke(); }
+  ctx.restore();
+  // 距離リング（点線）
+  ctx.strokeStyle = GRN; ctx.setLineDash([3, 4]); for (const k of [.4, .75]) { ctx.beginPath(); ctx.arc(cx, cy, R * k, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); } ctx.setLineDash([]);
+  ctx.font = F(6); ctx.fillStyle = GRN; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('80', cx - R * .4 - 12, cy - R * .12); ctx.fillText('160', cx - R * .75 - 6, cy - R * .12 - 6);
+  // コンパス弧
+  ctx.strokeStyle = '#e9eef5'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+  ctx.textAlign = 'center'; ctx.fillStyle = '#e9eef5'; ctx.font = F(6.5);
+  for (let v = Math.floor((hd - 42) / 5) * 5; v <= hd + 42; v += 5) { const ang = (v - hd) * Math.PI / 180 - Math.PI / 2; if (ang < -Math.PI * .85 || ang > -Math.PI * .15) continue; const big = !(v % 10);
+    ctx.beginPath(); ctx.moveTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R); ctx.lineTo(cx + Math.cos(ang) * (R - (big ? 6 : 3)), cy + Math.sin(ang) * (R - (big ? 6 : 3))); ctx.stroke();
+    if (!(v % 30)) ctx.fillText(String(((Math.round(v / 10) % 36) + 36) % 36).padStart(2, '0'), cx + Math.cos(ang) * (R - 12), cy + Math.sin(ang) * (R - 12)); }
+  // 航路（マゼンタ）とウェイポイント
+  const bend = clamp(S.px * 1.5, -12, 12); ctx.strokeStyle = '#ff5de0'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(cx, cy - 6); ctx.lineTo(cx + bend * .3, cy - R * .5); ctx.lineTo(cx + bend, cy - R + 3); ctx.stroke();
+  const NM = ['ABNEM', 'LUTAR', 'KEKEP', 'DOLEN'], u = (S.gt * .004) % 1, c0 = Math.floor(S.gt * .004);
+  for (let i = 0; i < 2; i++) { const rel = (i * .45 + 1 - u) % 1, yy = cy - 10 - rel * (R - 20), xx = cx + bend * (cy - yy) / R; ctx.strokeStyle = i ? '#e9eef5' : '#ff5de0'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(xx, yy - 4); ctx.lineTo(xx + 4, yy); ctx.lineTo(xx, yy + 4); ctx.lineTo(xx - 4, yy); ctx.closePath(); ctx.stroke();
+    ctx.fillStyle = i ? '#e9eef5' : '#ff5de0'; ctx.font = F(6.5); ctx.textAlign = 'left'; ctx.fillText(NM[(c0 + i) % 4], xx + 7, yy + 1); }
+  // 機体シンボル
+  ctx.fillStyle = '#ffd24a'; ctx.beginPath(); ctx.moveTo(cx, cy - 9); ctx.lineTo(cx - 5, cy + 3); ctx.lineTo(cx, cy); ctx.lineTo(cx + 5, cy + 3); ctx.closePath(); ctx.fill();
+  // 方位ボックス
+  ctx.fillStyle = '#000'; ctx.strokeStyle = GRN; ctx.lineWidth = 1; ctx.fillRect(cx - 11, cy - R - 12, 22, 11); ctx.strokeRect(cx - 11, cy - R - 12, 22, 11);
+  ctx.fillStyle = GRN; ctx.font = F(8); ctx.textAlign = 'center'; ctx.fillText(String(Math.round(hd)).padStart(3, '0'), cx, cy - R - 6);
+  // 左上：速度と風、右上：次の地点
+  ctx.font = F(7); ctx.textAlign = 'left'; ctx.fillStyle = GRN; ctx.fillText('GS ' + Math.round(S.kt * .93), x + 4, y + 8); ctx.fillStyle = '#e9eef5'; ctx.fillText('TAS ' + Math.round(S.kt), x + 4, y + 17);
+  ctx.fillStyle = GRN; ctx.fillText('270/11', x + 4, y + 27);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#ff5de0'; ctx.fillText(NM[c0 % 4], x + w - 4, y + 8); ctx.fillStyle = '#e9eef5'; ctx.fillText(Math.round(hd) + '°', x + w - 4, y + 17); ctx.fillStyle = GRN; ctx.fillText(Math.max(5, Math.round(48 - (S.gt * .4) % 40)) + 'NM', x + w - 4, y + 26);
+  ctx.textAlign = 'left'; ctx.font = F(6); ctx.fillStyle = GRN; ctx.fillText('VOR1', x + 4, y + h - 14); ctx.fillText('112.80', x + 4, y + h - 7);
+  lcdGlass(b, nk); ctx.restore();
+  ctx.fillStyle = '#7f8b9b'; ctx.font = '700 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('ND', G.x, y + h + 13);
+}
+function drawECAM(G, nk) {
+  const b = lcd(G, .98, nk, 1.3), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  const F = n => `700 ${n}px ui-monospace,Menlo,monospace`, GRN = '#5dff9a', n1 = 84 + Math.sin(S.gt * .7) * .6 + (S.vz || 0) * 1.5, split = y + h * .58;
+  ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillStyle = '#6fd0ff'; ctx.font = F(6.5); ctx.fillText('N1 %', x + 4, y + 7);
+  for (const [i, ex] of [x + w * .3, x + w * .72].entries()) {
+    const cyy = y + h * .24, r = Math.min(w * .17, h * .14), a0 = Math.PI * .9, a1 = Math.PI * 2.1, v = n1 + i * .2;
+    ctx.strokeStyle = '#2e3742'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(ex, cyy, r, a0, a1); ctx.stroke();
+    ctx.strokeStyle = GRN; ctx.beginPath(); ctx.arc(ex, cyy, r, a0, a0 + (a1 - a0) * v / 100); ctx.stroke();
+    ctx.strokeStyle = '#ff4a4a'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(ex + Math.cos(a1) * (r - 3), cyy + Math.sin(a1) * (r - 3)); ctx.lineTo(ex + Math.cos(a1) * (r + 3), cyy + Math.sin(a1) * (r + 3)); ctx.stroke();
+    ctx.fillStyle = '#000'; ctx.strokeStyle = '#e9eef5'; ctx.lineWidth = 1; ctx.fillRect(ex - w * .13, cyy + r * .35, w * .26, 9); ctx.strokeRect(ex - w * .13, cyy + r * .35, w * .26, 9);
+    ctx.fillStyle = GRN; ctx.font = F(7).replace('700', '800'); ctx.textAlign = 'center'; ctx.fillText(v.toFixed(1), ex, cyy + r * .35 + 4.8);
   }
+  const rows = [['EGT °C', '746', '744'], ['N2 %', '90.6', '90.5'], ['FF kg/h', String(2700 + Math.round(Math.sin(S.gt) * 20)), '2710'], ['OIL psi', '58', '58']];
+  ctx.font = F(6);
+  rows.forEach((r, i) => { const yy = y + h * .45 + i * 7.4; ctx.textAlign = 'left'; ctx.fillStyle = '#e9eef5'; ctx.fillText(r[0], x + 4, yy); ctx.textAlign = 'right'; ctx.fillStyle = GRN; ctx.fillText(r[1], x + w * .64, yy); ctx.fillText(r[2], x + w - 4, yy); });
+  // 下の画面：油圧の系統図（HYD）
+  ctx.strokeStyle = '#39424f'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + 2, split); ctx.lineTo(x + w - 2, split); ctx.stroke();
+  ctx.fillStyle = '#6fd0ff'; ctx.textAlign = 'left'; ctx.fillText('HYD', x + 4, split + 8);
+  const fx = x + w / 2, fy = split + (y + h - split) * .5;
+  ctx.strokeStyle = '#5db8ff'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(fx, fy, w * .07, (y + h - split) * .36, 0, 0, 7); ctx.stroke();
+  ctx.strokeStyle = '#e9eef5'; ctx.beginPath(); ctx.moveTo(fx - w * .07, fy - 2); ctx.lineTo(x + 7, fy + 4); ctx.moveTo(fx + w * .07, fy - 2); ctx.lineTo(x + w - 7, fy + 4); ctx.stroke();
+  for (const [bx, lab, col] of [[x + w * .22, 'G', GRN], [fx, 'B', '#5db8ff'], [x + w * .78, 'Y', '#ffd24a']]) { ctx.strokeStyle = col; ctx.strokeRect(bx - 4, split + 3, 8, 8); ctx.fillStyle = col; ctx.font = F(6); ctx.textAlign = 'center'; ctx.fillText(lab, bx, split + 7.5); ctx.beginPath(); ctx.moveTo(bx, split + 11); ctx.lineTo(bx, fy + 1); ctx.stroke(); }
+  ctx.strokeStyle = GRN; ctx.strokeRect(x + w * .1, y + h - 11, w * .28, 8); ctx.strokeRect(x + w * .62, y + h - 11, w * .28, 8); ctx.fillStyle = GRN; ctx.fillText('AC 1', x + w * .24, y + h - 6.8); ctx.fillText('AC 2', x + w * .76, y + h - 6.8);
+  lcdGlass(b, nk); ctx.restore();
+  ctx.fillStyle = '#7f8b9b'; ctx.font = '700 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('ECAM', G.x, y + h + 13);
+}
+/* グレアシールド上のオートパイロット操作盤（FCU）：金属のベゼル・橙の表示窓・つまみ・押しボタン */
+function drawMCP(y0, nk) {
+  const W = L.W, w = Math.min(W * .94, 560), h = 32, x = W / 2 - w / 2, y = y0 - 36;
+  ctx.fillStyle = 'rgba(0,0,0,.5)'; rrect(x - 1, y + 3, w + 2, h + 2, 6); ctx.fill();
+  const bg = ctx.createLinearGradient(x, y, x, y + h); bg.addColorStop(0, '#4a525e'); bg.addColorStop(.18, '#232932'); bg.addColorStop(1, '#14181e');
+  ctx.fillStyle = bg; rrect(x, y, w, h, 5); ctx.fill(); ctx.strokeStyle = 'rgba(190,205,225,.35)'; ctx.lineWidth = 1; ctx.stroke();
+  for (const sx of [x + 4, x + w - 4]) { ctx.fillStyle = '#8b95a3'; ctx.beginPath(); ctx.arc(sx, y + 4, 1.3, 0, 7); ctx.fill(); }
+  const alt = S.altTxt ? S.altTxt.replace(/[^0-9]/g, '') : String(37000 + Math.round(S.py * 2000));
+  const hdg = String(285 + Math.round(S.px * 3)).padStart(3, '0');
+  const items = [['SPD', String(Math.round(S.kt)).padStart(3, '0'), 'MACH'], ['HDG', hdg, ''], ['ALT', alt.padStart(5, '0'), '1000'], ['V/S', String(Math.abs(Math.round(S.vy * 900))).padStart(4, '0'), '']];
+  const bw = 104, cw = (w - bw - 10) / items.length, amber = nk > .4 ? '#ffb547' : '#ff9a2e';
+  ctx.textBaseline = 'middle';
+  items.forEach(([k, v, sub], i) => {
+    const cx = x + 8 + i * cw, wx = cx, ww = cw - 28;
+    ctx.fillStyle = '#9aa6b8'; ctx.font = '700 7.5px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(k, cx + 2, y + 7);
+    ctx.fillStyle = '#05070a'; rrect(wx, y + 11, ww, 16, 2); ctx.fill(); ctx.strokeStyle = 'rgba(120,130,145,.5)'; ctx.lineWidth = .8; ctx.stroke();
+    ctx.font = `800 ${Math.min(12.5, (ww - 5) / (v.length * .62)).toFixed(1)}px ui-monospace,Menlo,monospace`; ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(255,150,40,.1)'; ctx.fillText('8'.repeat(v.length), wx + ww - 3, y + 19.5);            // 消えているセグメント
+    ctx.fillStyle = amber; ctx.shadowColor = amber; ctx.shadowBlur = 5; ctx.fillText(v, wx + ww - 3, y + 19.5); ctx.shadowBlur = 0;
+    const kx = cx + cw - 15, ky = y + 18;
+    const kg = ctx.createRadialGradient(kx - 2, ky - 2, 1, kx, ky, 8.5); kg.addColorStop(0, '#9aa3b0'); kg.addColorStop(1, '#2a3038');
+    ctx.fillStyle = kg; ctx.beginPath(); ctx.arc(kx, ky, 7.8, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.lineWidth = 1; for (let a = 0; a < 14; a++) { const t = a * Math.PI / 7; ctx.beginPath(); ctx.moveTo(kx + Math.cos(t) * 5.8, ky + Math.sin(t) * 5.8); ctx.lineTo(kx + Math.cos(t) * 7.7, ky + Math.sin(t) * 7.7); ctx.stroke(); }
+    ctx.strokeStyle = '#e9eef5'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(kx + Math.cos(i * 1.3 - 1) * 5, ky + Math.sin(i * 1.3 - 1) * 5); ctx.stroke();
+    if (sub) { ctx.fillStyle = '#8f9bad'; ctx.font = '600 5.5px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(sub, kx - 8, y + 5.5); }
+  });
+  // 押しボタン：緑の表示バー付き（AP1 AP2 A/THR が点灯）
+  const bx = x + w - bw - 2;
+  [['LOC', 0], ['AP1', 1], ['AP2', 1], ['APPR', 0], ['A/THR', 1]].forEach(([lab, on], i) => {
+    const col = i % 3, row = i < 3 ? 0 : 1, xx = bx + col * 35 + (row ? 17 : 0), yy = y + 3 + row * 15, bwid = 32;
+    ctx.fillStyle = '#10141a'; rrect(xx, yy, bwid, 13, 2); ctx.fill(); ctx.strokeStyle = 'rgba(160,170,185,.3)'; ctx.lineWidth = .8; ctx.stroke();
+    ctx.fillStyle = on ? '#3ddc84' : '#242b34'; if (on) { ctx.shadowColor = '#3ddc84'; ctx.shadowBlur = 4; } ctx.fillRect(xx + 5, yy + 1.5, bwid - 10, 2); ctx.shadowBlur = 0;
+    ctx.fillStyle = on ? '#e9eef5' : '#9aa6b8'; ctx.font = '700 6.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(lab, xx + bwid / 2, yy + 8.4);
+  });
 }
 /* スタンバイコンパスとヘッドアップディスプレイ（HUD） */
+const SHOW_HUD = false;
 function drawCockpitExtras(T) {
   if (!L.win) return;
   const W = L.W, top = L.win.top;
@@ -1290,7 +1574,8 @@ function drawCockpitExtras(T) {
   ctx.font = '700 9px ui-monospace,Menlo,monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#e8e2d0';
   for (let k = -2; k <= 2; k++) { const v = Math.round(hd) + k; ctx.fillText(String((v + 36) % 36).padStart(2, '0'), cx + (v - hd) * 15, cy + 1); }
   ctx.restore(); ctx.fillStyle = '#ffb547'; ctx.fillRect(cx - .5, cy - 9, 1, 5);
-  // HUD（透明ガラスに緑の記号）
+  // HUD（実機のA320には無いので既定では出さない）
+  if (SHOW_HUD) {
   const hw = Math.min(W * .38, 220), hh = hw * .5, hx = W / 2 - hw / 2, hy0 = cy + 18;
   ctx.fillStyle = 'rgba(140,255,190,.035)'; ctx.fillRect(hx, hy0, hw, hh);
   ctx.strokeStyle = 'rgba(150,170,180,.45)'; ctx.lineWidth = 1.5; ctx.strokeRect(hx, hy0, hw, hh);
@@ -1311,6 +1596,7 @@ function drawCockpitExtras(T) {
   ctx.textAlign = 'center'; const hd2 = 285 + S.px * 3;
   for (let k = -3; k <= 3; k++) { const v = Math.round(hd2 / 5) * 5 + k * 5, x = mx + (v - hd2) * 4.5; ctx.fillRect(x, hy0 + 6, 1, v % 10 ? 3 : 6); if (!(v % 10)) ctx.fillText(String(v / 10 | 0).padStart(2, '0'), x, hy0 + 17); }
   ctx.restore();
+  }
   // 夜は計器の明かりがガラスに映る
   if (T.nk > .3) { const g = ctx.createLinearGradient(0, L.win.bot - 50, 0, L.win.bot); g.addColorStop(0, 'rgba(255,170,80,0)'); g.addColorStop(1, `rgba(255,170,80,${.06 * T.nk})`); ctx.fillStyle = g; ctx.fillRect(0, L.win.bot - 50, W, 50); }
 }
@@ -1465,7 +1751,7 @@ function renderSide() {
     else if (rel > 0 && rel < 70 && d < 1.5) {
       const T = CFG.TYPES[o.type], size = Math.max(30, T.ry * 2 * L.ys * (o.type === 'storm' ? .9 : 1.3));
       const danger = o.type === 'storm' || rel < 32;
-      drawWarn({ x, y, size, danger, arrow: rel < 50 ? escapeDir(o) : null, o });
+      drawWarn({ x, y, size, danger, arrow: rel < 80 ? escapeDir(o) : null, o });
     }
   }
   drawParticlesSide();
@@ -1699,11 +1985,23 @@ function tdInit() {
     const sky = new THREE.Mesh(new THREE.SphereGeometry(30000, 32, 16), new THREE.ShaderMaterial({
       uniforms: TD.skyU, side: THREE.BackSide, depthWrite: false, toneMapped: false,
       vertexShader: `varying vec3 vDir; void main(){ vDir=position; vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position=p.xyww; }`,
-      fragmentShader: `varying vec3 vDir; uniform float time; uniform float moon; ${SKY_FN}
+      fragmentShader: `varying vec3 vDir; uniform float time; uniform float moon; ${SKY_FN} ${GLSL_NOISE}
         float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
         void main(){ vec3 d=normalize(vDir); vec3 c=skyc(d);
           float sd=max(dot(d,sunDir),0.);
-          c+=sunCol*(pow(sd,1800.)*(moon>.5?18.:60.) + pow(sd,90.)*(moon>.5?.4:1.2));
+          vec3 ax=normalize(cross(sunDir,vec3(0.,1.,0.))), ay=cross(ax,sunDir);
+          if(moon<.5){   // 太陽：まぶしい円盤・光のにじみ・放射状の光芒
+            c+=sunCol*(smoothstep(.99945,.99985,sd)*28.+pow(sd,260.)*1.4+pow(sd,48.)*1.0+pow(sd,7.)*.22);
+            float ang=atan(dot(d,ay),dot(d,ax)); float ray=noise(vec2(ang*7.,time*.04))*.6+noise(vec2(ang*19.,3.))*.4;
+            c+=sunCol*pow(sd,14.)*ray*.6;
+          } else {       // 月：クレーターと海（暗い模様）のある大きな満月
+            vec2 mp=vec2(dot(d,ax),dot(d,ay))/.055; float rm=length(mp);
+            if(sd>.9&&rm<1.){ float zz=sqrt(1.-rm*rm); vec3 nn=vec3(mp,zz); float lit=clamp(dot(nn,normalize(vec3(-.45,.3,.85)))*.75+.4,0.,1.);
+              float cr=noise(mp*3.2)*.5+noise(mp*7.)*.3+noise(mp*15.)*.2; float mare=smoothstep(.45,.62,noise(mp*1.7+4.));
+              vec3 mc=mix(vec3(.95,.95,.9),vec3(.52,.56,.62),mare*.75)*(.72+.5*cr);
+              c=mix(c,mc*lit*2.7,smoothstep(1.,.96,rm)); }
+            c+=vec3(.5,.65,1.)*(pow(sd,420.)*.8+pow(sd,70.)*.32+pow(sd,14.)*.1);
+          }
           vec3 sp=floor(d*520.); float st=step(.9972,h3(sp))*nightK*smoothstep(.02,.3,d.y);
           c+=vec3(.9,.95,1.)*st*(1.3+.7*sin(time*2.+h3(sp+3.)*50.));
           gl_FragColor=vec4(c,1.); }`
@@ -1779,10 +2077,23 @@ function tdInit() {
     TD.hnl = makeHonolulu(C); scene.add(TD.hnl);
     TD.hnd = makeHaneda(C); scene.add(TD.hnd);
     TD.smoke = makeSmoke(); scene.add(TD.smoke.mesh);
+    try { cruiseInit(); } catch (e) { console.warn('cruise3d off', e); }
+    loadModels();
     TD.ok = true;
     tdResize();
     setWorld('hnl');
   } catch (e) { console.warn('3D off:', e); TD.ok = false; }
+}
+/* Blender／Codexで作ったGLBモデルを読み込む（失敗したら手続きモデルのまま） */
+TD.models = {};
+function loadModels() {
+  if (!THREE.GLTFLoader) return;
+  const ld = new THREE.GLTFLoader();
+  ld.load('models/airliner.glb', g => {
+    const m = g.scene; m.traverse(o => { if (o.isMesh && o.material) { o.material.side = THREE.DoubleSide; } });
+    TD.plane.userData.body.visible = false; TD.plane.add(m); TD.models.airliner = m;
+  }, undefined, e => console.warn('airliner.glb', e));
+  for (const k of ['cessna', 'heli', 'gull']) ld.load('models/' + k + '.glb', g => { g.scene.traverse(o => { if (o.isMesh && o.material) o.material.side = THREE.DoubleSide; }); TD.models[k] = g.scene; }, undefined, () => {});
 }
 function tdResize() {
   if (!TD.ok) return;
@@ -1798,7 +2109,7 @@ function tdResize() {
 /* 操縦席の窓の中心に視点の中心を合わせる */
 function tdApplyView() {
   const cam = TD.cam, W = L.W, H = L.H;
-  if (S.mode === 'cockpit' && L.viewCY && (S.phase === 'takeoff' || S.phase === 'landing')) {
+  if (S.mode === 'cockpit' && L.viewCY && (S.phase === 'takeoff' || S.phase === 'landing' || cruise3D())) {
     const dy = H / 2 - L.viewCY; cam.fov = 62;
     if (dy > 0) cam.setViewOffset(W, H + 2 * dy, 0, 2 * dy, W, H); else cam.clearViewOffset();
   } else { cam.clearViewOffset(); cam.fov = L.portrait ? 62 : 50; }
@@ -1806,7 +2117,9 @@ function tdApplyView() {
   TD.ptsMat.uniforms.scale.value = TD.bh / (2 * Math.tan(cam.fov * Math.PI / 360));
 }
 function setWorld(w) {
-  TD.world = w; TD.hnl.visible = w === 'hnl'; TD.hnd.visible = w === 'hnd';
+  if (TD.plane) TD.plane.scale.setScalar(1);
+  TD.world = w; TD.hnl.visible = w === 'hnl'; TD.hnd.visible = w === 'hnd'; TD.sea.visible = true; if (TD.shadow) TD.shadow.visible = true; if (CR.group) CR.group.visible = false;
+  if (CR.objs) { for (const g of CR.objs.values()) CR.group.remove(g); CR.objs.clear(); }
   const C = TD.C;
   if (w === 'hnl') {   // 朝焼けのホノルル
     TD.skyU.zenith.value = C('#2e5fb0'); TD.skyU.horizon.value = C('#ffc89a');
@@ -1844,37 +2157,38 @@ function fuselageTexture() {
   for (let i = 0; i < 4000; i++) { g.fillStyle = `rgba(0,0,0,${Math.random() * .03})`; g.fillRect(Math.random() * 512, Math.random() * 2048, 2, 6); }
   const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
 }
+const GY = 5.46;   // 機体原点の接地高さ：主脚タイヤ底(-5.42)が滑走路面(y=0)にちょうど乗る
 function makeAirliner(C) {
-  const G = new THREE.Group();
+  const G = new THREE.Group(), B = new THREE.Group(); G.add(B); G.userData.body = B;
   const body = new THREE.MeshStandardMaterial({ map: fuselageTexture(), metalness: .3, roughness: .33 });
   const wingM = new THREE.MeshStandardMaterial({ color: C('#cfd6df'), metalness: .45, roughness: .4, side: THREE.DoubleSide });
   const navy = new THREE.MeshStandardMaterial({ color: C('#1c2f63'), metalness: .3, roughness: .4, side: THREE.DoubleSide });
   const gold = new THREE.MeshStandardMaterial({ color: C('#d9a640'), metalness: .6, roughness: .3, side: THREE.DoubleSide });
   const eng = new THREE.MeshStandardMaterial({ color: C('#d4d9e0'), metalness: .65, roughness: .28 });
   const dark = new THREE.MeshStandardMaterial({ color: C('#15181d'), metalness: .3, roughness: .6 });
-  const fus = new THREE.Mesh(new THREE.CylinderGeometry(2.9, 2.9, 50, 28, 1, true), body); fus.rotation.x = Math.PI / 2; G.add(fus);
+  const fus = new THREE.Mesh(new THREE.CylinderGeometry(2.9, 2.9, 50, 28, 1, true), body); fus.rotation.x = Math.PI / 2; B.add(fus);
   const nose = new THREE.Mesh(new THREE.SphereGeometry(2.9, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: C('#f4f6f9'), metalness: .3, roughness: .33 }));
-  nose.rotation.x = -Math.PI / 2; nose.scale.set(1, 2.3, 1); nose.position.z = -25; G.add(nose);
+  nose.rotation.x = -Math.PI / 2; nose.scale.set(1, 2.3, 1); nose.position.z = -25; B.add(nose);
   const tail = new THREE.Mesh(new THREE.CylinderGeometry(.5, 2.9, 13, 28, 1, true), new THREE.MeshStandardMaterial({ color: C('#eef1f5'), metalness: .3, roughness: .35 }));
-  tail.rotation.x = Math.PI / 2; tail.position.set(0, .9, 31.3); tail.rotation.x = Math.PI / 2 - .13; G.add(tail);
+  tail.rotation.x = Math.PI / 2; tail.position.set(0, .9, 31.3); tail.rotation.x = Math.PI / 2 - .13; B.add(tail);
   const wingShape = new THREE.Shape(); wingShape.moveTo(2, -6); wingShape.lineTo(31, 9); wingShape.lineTo(31, 12); wingShape.lineTo(2, 7); wingShape.closePath();
   const wg = new THREE.ExtrudeGeometry(wingShape, { depth: .7, bevelEnabled: false }); wg.rotateX(Math.PI / 2);
   for (const s of [1, -1]) {
-    const w = new THREE.Mesh(wg, wingM); w.scale.x = s; w.position.y = -1.1; w.rotation.z = s * .07; G.add(w);
-    const wl = new THREE.Mesh(new THREE.BoxGeometry(.3, 2.2, 1.6), wingM); wl.position.set(s * 31, .1, 11); G.add(wl);   // ウィングレット
-    const n = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.45, 6.5, 24), eng); n.rotation.x = Math.PI / 2; n.position.set(s * 10.5, -3.2, -2); G.add(n);
-    const intake = new THREE.Mesh(new THREE.CircleGeometry(1.55, 24), dark); intake.position.set(s * 10.5, -3.2, -5.26); intake.rotation.y = Math.PI; G.add(intake);
-    const ex = new THREE.Mesh(new THREE.ConeGeometry(1.0, 2.2, 20), dark); ex.rotation.x = Math.PI / 2; ex.position.set(s * 10.5, -3.2, 2.2); G.add(ex);
-    const py = new THREE.Mesh(new THREE.BoxGeometry(.5, 1.6, 4), wingM); py.position.set(s * 10.5, -2, -1); G.add(py);
+    const w = new THREE.Mesh(wg, wingM); w.scale.x = s; w.position.y = -1.1; w.rotation.z = s * .07; B.add(w);
+    const wl = new THREE.Mesh(new THREE.BoxGeometry(.3, 2.2, 1.6), wingM); wl.position.set(s * 31, .1, 11); B.add(wl);   // ウィングレット
+    const n = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.45, 6.5, 24), eng); n.rotation.x = Math.PI / 2; n.position.set(s * 10.5, -3.2, -2); B.add(n);
+    const intake = new THREE.Mesh(new THREE.CircleGeometry(1.55, 24), dark); intake.position.set(s * 10.5, -3.2, -5.26); intake.rotation.y = Math.PI; B.add(intake);
+    const ex = new THREE.Mesh(new THREE.ConeGeometry(1.0, 2.2, 20), dark); ex.rotation.x = Math.PI / 2; ex.position.set(s * 10.5, -3.2, 2.2); B.add(ex);
+    const py = new THREE.Mesh(new THREE.BoxGeometry(.5, 1.6, 4), wingM); py.position.set(s * 10.5, -2, -1); B.add(py);
   }
   const finShape = new THREE.Shape(); finShape.moveTo(20, 2.4); finShape.lineTo(30.5, 14.5); finShape.lineTo(34, 14.5); finShape.lineTo(36, 2.6); finShape.closePath();
   const fg = new THREE.ExtrudeGeometry(finShape, { depth: .6, bevelEnabled: false }); fg.rotateY(-Math.PI / 2); fg.translate(.3, 0, 0);
-  G.add(new THREE.Mesh(fg, navy));
+  B.add(new THREE.Mesh(fg, navy));
   const stripe = new THREE.Shape(); stripe.moveTo(24, 5); stripe.lineTo(31.5, 13.5); stripe.lineTo(32.6, 13.5); stripe.lineTo(25.4, 5); stripe.closePath();
-  const sg = new THREE.ExtrudeGeometry(stripe, { depth: .7, bevelEnabled: false }); sg.rotateY(-Math.PI / 2); sg.translate(.35, 0, 0); G.add(new THREE.Mesh(sg, gold));
+  const sg = new THREE.ExtrudeGeometry(stripe, { depth: .7, bevelEnabled: false }); sg.rotateY(-Math.PI / 2); sg.translate(.35, 0, 0); B.add(new THREE.Mesh(sg, gold));
   const stab = new THREE.Shape(); stab.moveTo(.5, 27); stab.lineTo(11, 33); stab.lineTo(11, 35); stab.lineTo(.5, 33.5); stab.closePath();
   const stg = new THREE.ExtrudeGeometry(stab, { depth: .35, bevelEnabled: false }); stg.rotateX(Math.PI / 2);
-  for (const s of [1, -1]) { const m = new THREE.Mesh(stg, wingM); m.scale.x = s; m.position.y = 1.6; G.add(m); }
+  for (const s of [1, -1]) { const m = new THREE.Mesh(stg, wingM); m.scale.x = s; m.position.y = 1.6; B.add(m); }
   // 脚（離陸で格納）
   const gear = new THREE.Group(); const strutM = new THREE.MeshStandardMaterial({ color: C('#9aa1ab'), metalness: .7, roughness: .3 });
   const wheel = new THREE.CylinderGeometry(.62, .62, .5, 16); wheel.rotateZ(Math.PI / 2);
@@ -1914,7 +2228,8 @@ function makePoints(P, col, size, kind, phase) {
   g.setAttribute('phase', new THREE.Float32BufferAttribute(phase, 1));
   const p = new THREE.Points(g, TD.ptsMat); p.frustumCulled = false; return p;
 }
-function runwayTexture(night) {
+const RWY_OPP = { '26R': '08L', '34R': '16L' };
+function runwayTexture(night, num) {
   const c = document.createElement('canvas'); c.width = 256; c.height = 4096; const g = c.getContext('2d');
   g.fillStyle = night ? '#1c1d20' : '#3b3d41'; g.fillRect(0, 0, 256, 4096);
   for (let i = 0; i < 9000; i++) { const v = Math.random(); g.fillStyle = `rgba(${v > .5 ? 255 : 0},${v > .5 ? 255 : 0},${v > .5 ? 255 : 0},${Math.random() * .05})`; g.fillRect(Math.random() * 256, Math.random() * 4096, 2, 2); }
@@ -1924,10 +2239,157 @@ function runwayTexture(night) {
   for (let y = 120; y < 3980; y += 42) g.fillRect(125, y, 6, 26);
   for (const y0 of [12, 4084 - 70]) for (let x = 20; x < 236; x += 20) if (Math.abs(x - 128) > 14) g.fillRect(x, y0, 10, 60);
   for (const y0 of [260, 3820]) for (const x of [52, 196]) g.fillRect(x - 10, y0, 20, 70);
-  g.save(); g.translate(128, 140); g.font = 'bold 54px sans-serif'; g.textAlign = 'center'; g.fillText('34R', 0, 30); g.restore();
+  g.save(); g.translate(128, 140); g.font = 'bold 54px sans-serif'; g.textAlign = 'center'; g.fillText(num || '34R', 0, 30); g.restore();
+  g.save(); g.translate(128, 3956); g.rotate(Math.PI); g.font = 'bold 54px sans-serif'; g.textAlign = 'center'; g.fillText(RWY_OPP[num] || '16L', 0, 30); g.restore();
+  for (const [y0, dir] of [[340, 1], [3760, -1]]) for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(8,8,10,${.16 + Math.random() * .16})`; g.fillRect(70 + Math.random() * 116, y0 + dir * Math.random() * 380, 6 + Math.random() * 18, 30 + Math.random() * 120); }
   const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t;
 }
+
+/* 誘導路（黄色の中心線・縁線）と停止線、滑走路わきの駐機エプロン */
+function addTaxiways(G, C, night, zs, reach) {
+  const tex = canvasTex(256, 128, (g, w, h) => {
+    g.fillStyle = night ? '#1a1c20' : '#4a4c50'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(${Math.random() > .5 ? 255 : 0},${Math.random() > .5 ? 255 : 0},${Math.random() > .5 ? 255 : 0},${Math.random() * .05})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+    g.fillStyle = night ? '#a88a1c' : '#f1c41e'; g.fillRect(0, h / 2 - 2, w, 4);            // 中心線
+    g.fillRect(0, 6, w, 2); g.fillRect(0, h - 8, w, 2);                                   // 縁線
+    for (let x = 14; x < 36; x += 8) g.fillRect(x, 6, 3, h - 12);                          // 停止線（滑走路側）
+  });
+  tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+  const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: .9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  for (const z of zs) for (const sd of [-1, 1]) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(reach, 26), mat); m.rotation.x = -Math.PI / 2; m.rotation.z = sd > 0 ? 0 : Math.PI; m.position.set(sd * (30 + reach / 2), .06, z); G.add(m);
+  }
+}
+
+/* ホノルル：流れる雲の影（昼の強い日差しの表現）。ゆっくり動かす */
+function addCloudShadows(G) {
+  const t = canvasTex(256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); for (let i = 0; i < 26; i++) { const x = Math.random() * w, y = Math.random() * h, r = 18 + Math.random() * 46; const rg = g.createRadialGradient(x, y, 2, x, y, r); rg.addColorStop(0, 'rgba(20,40,40,.5)'); rg.addColorStop(1, 'rgba(20,40,40,0)'); g.fillStyle = rg; g.beginPath(); g.ellipse(x, y, r * 1.5, r, 0, 0, 7); g.fill(); } }, [6, 12]);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(2600, 5200), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, opacity: .7, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
+  m.rotation.x = -Math.PI / 2; m.position.set(0, .09, -200); G.add(m); TD.csh = t;
+}
+/* 羽田：海上のD滑走路（桟橋部の杭）・誘導路の青い灯り・遠景のかすみ */
+function addDRunway(G, C) {
+  const x0 = 640, zc = -1500, len = 2600;
+  const deck = new THREE.Mesh(new THREE.PlaneGeometry(52, len), new THREE.MeshStandardMaterial({ map: runwayTexture(true, '23'), roughness: .9 })); deck.rotation.x = -Math.PI / 2; deck.position.set(x0, .02, zc); G.add(deck);
+  const pier = new THREE.Mesh(new THREE.BoxGeometry(70, 6, 1100), new THREE.MeshStandardMaterial({ color: C('#0e1116'), roughness: 1 })); pier.position.set(x0, -3, zc - 600); G.add(pier);
+  const pile = new THREE.BoxGeometry(2.2, 14, 2.2); const inst = new THREE.InstancedMesh(pile, new THREE.MeshStandardMaterial({ color: C('#161a22'), roughness: 1 }), 150); const mm = new THREE.Matrix4();
+  for (let i = 0; i < 150; i++) { mm.makeTranslation(x0 + (i % 6 - 2.5) * 12, -9, zc - 60 - Math.floor(i / 6) * 42); inst.setMatrixAt(i, mm); } G.add(inst);
+  const P = [], col = [], size = [], kind = [], phase = []; const add = (x, y, z, c, s) => { P.push(x, y, z); col.push(...c); size.push(s); kind.push(0); phase.push(0); };
+  for (let z = zc + len / 2; z > zc - len / 2; z -= 60) { add(x0 - 27, .5, z, [2.4, 2.2, 1.9], 1.7); add(x0 + 27, .5, z, [2.4, 2.2, 1.9], 1.7); }
+  for (let z = zc + len / 2; z > zc - len / 2; z -= 30) add(x0, .3, z, [2.4, 2.2, 1.9], 1);
+  for (let z = zc - 500; z > zc - 1500; z -= 48) for (const sd of [-1, 1]) add(x0 + sd * 38, .5, z, [.2, .5, 2.4], 1.4);
+  G.add(makePoints(P, col, size, kind, phase));
+}
 function noiseH(x, z, s) { return Math.sin(x * .0011 * s + Math.sin(z * .0007) * 2) * .5 + Math.sin(z * .0013 * s + x * .0004) * .35 + Math.sin((x + z) * .003 * s) * .15; }
+
+/* ---------------- 風景の作り込み（ホノルル離陸／羽田着陸） ---------------- */
+function canvasTex(w, h, draw, rep) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (rep) t.repeat.set(rep[0], rep[1]); return t;
+}
+function addPalms(G, C, pts, seed) {     // ヤシの木：幹と葉をまとめて描く（軽い）
+  const R = rng(seed), n = pts.length;
+  const tg = new THREE.CylinderGeometry(.22, .42, 1, 6); tg.translate(0, .5, 0);
+  const trunk = new THREE.InstancedMesh(tg, new THREE.MeshStandardMaterial({ color: C('#7a6240'), roughness: 1 }), n);
+  const fg = new THREE.PlaneGeometry(1.3, 7, 1, 4); fg.translate(0, 3.5, 0);
+  { const p = fg.attributes.position; for (let i = 0; i < p.count; i++) { const t = p.getY(i) / 7; p.setZ(i, -t * t * 2.6); p.setX(i, p.getX(i) * (1 - t * .75)); } fg.computeVertexNormals(); }
+  const fronds = new THREE.InstancedMesh(fg, new THREE.MeshStandardMaterial({ color: C('#3f7d36'), roughness: .85, side: THREE.DoubleSide }), n * 9);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s = new THREE.Vector3(), v = new THREE.Vector3(); let fi = 0;
+  pts.forEach(([x, z, sc], i) => {
+    const hgt = (9 + R() * 6) * sc, lean = (R() - .5) * .25;
+    e.set(0, 0, lean); q.setFromEuler(e); m.compose(v.set(x, 0, z), q, s.set(sc, hgt, sc)); trunk.setMatrixAt(i, m);
+    const tx = x - Math.sin(lean) * hgt, ty = Math.cos(lean) * hgt;
+    for (let k = 0; k < 9; k++) { e.set(-1.0 - R() * .35, k * .7 + R() * .3, 0, 'YXZ'); q.setFromEuler(e); m.compose(v.set(tx, ty, z), q, s.set(sc, sc, sc)); fronds.setMatrixAt(fi++, m); }
+  });
+  G.add(trunk, fronds);
+}
+function addHonoluluDetail(G, C, o) {
+  const R = rng(5150), ZS = -3600;                       // 海岸線（ワイキキ）を手前に寄せて見栄えをよくする
+  o.dh.visible = false; o.land.visible = false; o.inst.visible = false;
+  // 滑走路まわりの芝
+  const grass = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#5f8a46'; g.fillRect(0, 0, w, h); for (let i = 0; i < 1800; i++) { g.fillStyle = `rgba(${50 + R() * 50 | 0},${105 + R() * 50 | 0},${40 + R() * 30 | 0},${.1 + R() * .12})`; const rx = R() * w, ry = R() * h, rw = 1 + R() * 2, rh = 2 + R() * 4; for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) g.fillRect(rx + ox, ry + oy, rw, rh); } }, [18, 300]);
+  grass.minFilter = THREE.LinearMipmapLinearFilter; grass.anisotropy = 16; o.strip.material.map = grass; o.strip.material.color.set(0xffffff); o.strip.material.needsUpdate = true;
+  // 山並みに緑のグラデーション
+  { const p = o.mg.attributes.position, col = new Float32Array(p.count * 3), lo = C('#365f35'), mi = C('#58804a'), hi = C('#8b9a76'), hz = C('#d7bfa4'), c = new THREE.Color();
+    for (let i = 0; i < p.count; i++) { const h = p.getY(i) / 900, n = .5 + .5 * Math.sin(p.getX(i) * .004 + p.getZ(i) * .006); c.copy(lo).lerp(mi, clamp(h * 1.6 + n * .25, 0, 1)).lerp(hi, clamp(h * 1.8 - .9, 0, 1)).lerp(hz, .3); col.set([c.r, c.g, c.b], i * 3); }
+    o.mg.setAttribute('color', new THREE.BufferAttribute(col, 3)); o.mt.material.vertexColors = true; o.mt.material.fog = false; o.mt.material.color.set(0xffffff); o.mt.material.needsUpdate = true; }
+  // 陸地・砂浜・波打ち際・遠浅の海
+  const land = new THREE.Mesh(new THREE.PlaneGeometry(14000, 5600), new THREE.MeshStandardMaterial({ color: C('#5d7d4c'), roughness: 1 })); land.rotation.x = -Math.PI / 2; land.position.set(3600, -.05, ZS - 2800); G.add(land);
+  const sand = new THREE.Mesh(new THREE.PlaneGeometry(9000, 46), new THREE.MeshStandardMaterial({ color: C('#ead9ab'), roughness: 1 })); sand.rotation.x = -Math.PI / 2; sand.position.set(1200, .02, ZS + 14); G.add(sand);
+  const foam = canvasTex(256, 32, (g, w, h) => { g.clearRect(0, 0, w, h); for (let k = 0; k < 3; k++) { g.strokeStyle = `rgba(255,255,255,${.85 - k * .22})`; g.lineWidth = 3 - k * .7; g.beginPath(); for (let x = 0; x <= w; x += 4) { const y = 8 + k * 8 + Math.sin(x * .09 + k * 2) * 3; x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); } }, [70, 1]);
+  const fm = new THREE.Mesh(new THREE.PlaneGeometry(9000, 46), new THREE.MeshBasicMaterial({ map: foam, transparent: true, depthWrite: false })); fm.rotation.x = -Math.PI / 2; fm.position.set(1200, .06, ZS + 52); G.add(fm);
+  const shal = new THREE.Mesh(new THREE.PlaneGeometry(9000, 360), new THREE.MeshStandardMaterial({ color: C('#52c9c4'), roughness: .5, transparent: true, opacity: .55, depthWrite: false })); shal.rotation.x = -Math.PI / 2; shal.position.set(1200, -.4, ZS + 220); G.add(shal);
+  // ダイヤモンドヘッド（火口丘）：高さ地形＋色分け
+  { const g = new THREE.PlaneGeometry(4400, 3800, 96, 84); g.rotateX(-Math.PI / 2); const p = g.attributes.position, col = new Float32Array(p.count * 3), gl = C('#4c7b3c'), gm = C('#8d8a52'), gh = C('#a79a68'), c = new THREE.Color();
+    for (let i = 0; i < p.count; i++) { const dx = p.getX(i), dz = p.getZ(i), r = Math.hypot(dx * .85, dz), a = Math.atan2(dz, dx);
+      const fade = clamp((1 - Math.max(Math.abs(dx) / 2200, Math.abs(dz) / 1900)) * 5, 0, 1);
+      let h = 300 * Math.exp(-Math.pow((r - 900) / 380, 2)) * (.72 + .28 * Math.cos(a - .9)) - 70 * Math.exp(-Math.pow(r / 520, 2)) + 110 * Math.exp(-Math.pow(r / 1900, 2)) + 22 * noiseH(dx, dz, 3);
+      h = Math.max(0, h) * fade; p.setY(i, h); c.copy(gl).lerp(gm, clamp(h / 150, 0, 1)).lerp(gh, clamp((h - 160) / 140, 0, 1)); col.set([c.r, c.g, c.b], i * 3); }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
+    const d = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 })); d.position.set(2500, -.5, ZS - 1900); G.add(d); }
+  // ワイキキのホテル群（窓つき外壁）
+  const mkFacade = (rx, ry) => canvasTex(64, 128, (g, w, h) => { g.fillStyle = '#efe8da'; g.fillRect(0, 0, w, h); for (let r = 0; r < 16; r++) for (let c = 0; c < 6; c++) { g.fillStyle = '#7ea6c6'; g.fillRect(3 + c * 10, 3 + r * 7.8, 7, 5); g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(3 + c * 10, 8 + r * 7.8, 7, 1.2); } }, [rx, ry]);
+  const box = new THREE.BoxGeometry(1, 1, 1); box.translate(0, .5, 0); const m4 = new THREE.Matrix4(), tc = new THREE.Color();
+  for (const [hh, cnt, zr] of [[34, 50, [20, 700]], [58, 50, [200, 1100]], [92, 36, [400, 1500]], [135, 22, [700, 1800]]]) {
+    const im = new THREE.InstancedMesh(box, new THREE.MeshStandardMaterial({ map: mkFacade(4, hh / 11), roughness: .6, metalness: .1 }), cnt);
+    for (let i = 0; i < cnt; i++) { const w = 22 + R() * 26, d = 16 + R() * 20; m4.compose(new THREE.Vector3(-700 + R() * 3400, 0, ZS - zr[0] - R() * (zr[1] - zr[0])), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, (R() - .5) * .3, 0)), new THREE.Vector3(w, hh * (.9 + R() * .25), d)); im.setMatrixAt(i, m4); im.setColorAt(i, tc.setHSL(.08 + R() * .06, .2 + R() * .3, .8 + R() * .15)); }
+    G.add(im); }
+  // 空港ターミナル・管制塔・格納庫（スタート地点の左側）
+  const term = canvasTex(256, 64, (g, w, h) => { g.fillStyle = '#d3d9de'; g.fillRect(0, 0, w, h); g.fillStyle = '#41607a'; g.fillRect(0, 14, w, 30); for (let x = 0; x < w; x += 16) { g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(x, 14, 2, 30); } g.fillStyle = '#9aa6b0'; g.fillRect(0, 46, w, 6); }, [10, 1]);
+  const tm = new THREE.Mesh(new THREE.BoxGeometry(34, 16, 520), new THREE.MeshStandardMaterial({ map: term, roughness: .5, metalness: .2 })); tm.position.set(-215, 8, 1150); G.add(tm);
+  const tw = new THREE.Mesh(new THREE.CylinderGeometry(4, 5, 70, 10), new THREE.MeshStandardMaterial({ color: C('#e6e9ec'), roughness: .6 })); tw.position.set(-205, 35, 1440); G.add(tw);
+  const cab = new THREE.Mesh(new THREE.CylinderGeometry(9, 6.5, 9, 12), new THREE.MeshStandardMaterial({ color: C('#33566e'), roughness: .2, metalness: .5 })); cab.position.set(-205, 74, 1440); G.add(cab);
+  for (let i = 0; i < 3; i++) { const h = new THREE.Mesh(new THREE.BoxGeometry(46, 14, 40), new THREE.MeshStandardMaterial({ color: C('#b9c0c6'), roughness: .7 })); h.position.set(-190, 7, 720 - i * 60); G.add(h); }
+  // 誘導路（黄色い中心線）
+  const tx = new THREE.Mesh(new THREE.PlaneGeometry(22, 1500), new THREE.MeshStandardMaterial({ map: canvasTex(32, 64, (g, w, h) => { g.fillStyle = '#44464a'; g.fillRect(0, 0, w, h); g.fillStyle = '#e6c84a'; g.fillRect(15, 0, 2, 40); }, [1, 75]), roughness: .9 })); tx.rotation.x = -Math.PI / 2; tx.position.set(-120, .03, 700); G.add(tx);
+  // ヤシ：滑走路わき・ターミナル前・ビーチ沿い
+  const P = []; for (let i = 0; i < 46; i++) P.push([(R() < .5 ? -1 : 1) * (62 + R() * 28), 1300 - i * 62, .9 + R() * .3]);
+  for (let i = 0; i < 18; i++) P.push([-172 + R() * 18, 1380 - i * 28, 1]);
+  for (let i = 0; i < 90; i++) P.push([-900 + R() * 3900, ZS - 8 - R() * 60, 1.3 + R() * .8]);
+  addPalms(G, C, P, 909);
+  // 沖のヨット（白い帆）
+  const hullM = new THREE.MeshStandardMaterial({ color: C('#f4f4f2'), roughness: .5 }), sailM = new THREE.MeshStandardMaterial({ color: C('#ffffff'), roughness: .6, side: THREE.DoubleSide }), wakeM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .35, depthWrite: false });
+  for (let i = 0; i < 12; i++) { const b = new THREE.Group(), s = 2.6;
+    const hl = new THREE.Mesh(new THREE.BoxGeometry(1.4, .8, 5.2), hullM); hl.position.y = .3; b.add(hl);
+    const sl = new THREE.Mesh(new THREE.ConeGeometry(1.8, 7.5, 3), sailM); sl.scale.set(.06, 1, 1.2); sl.position.set(0, 4.7, -.2); b.add(sl);
+    const wk = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 20), wakeM); wk.rotation.x = -Math.PI / 2; wk.position.set(0, -.1, 12); b.add(wk);
+    b.scale.setScalar(s); b.position.set(-900 + R() * 2600, -.3, -700 - R() * 2600); b.rotation.y = (R() - .5) * 1.2; G.add(b); }
+}
+function addHanedaDetail(G, C, o) {
+  const R = rng(3131); o.tw.visible = false;
+  const pts = { P: [], col: [], size: [], kind: [], phase: [] };
+  const add = (x, y, z, c, s, k = 0, ph = 0) => { pts.P.push(x, y, z); pts.col.push(...c); pts.size.push(s); pts.kind.push(k); pts.phase.push(ph); };
+  const ORG = [3, 1.35, .35], WHT = [2.4, 2.3, 2.1], RED = [3, .15, .1], BLU = [1.3, 1.9, 3];
+  // 東京タワー：オレンジの骨組みライトアップ
+  { const bx = -4200, bz = -7800; const body = new THREE.Mesh(new THREE.ConeGeometry(24, 250, 4), new THREE.MeshStandardMaterial({ color: C('#241612'), roughness: .9 })); body.position.set(bx, 125, bz); body.rotation.y = Math.PI / 4; G.add(body);
+    for (const [sx, sz] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) for (let t = 0; t <= 1; t += .02) add(bx + sx * 36 * (1 - t) * .85, t * 250, bz + sz * 36 * (1 - t) * .85, ORG, 3.2);
+    for (const y of [100, 150]) for (let a = 0; a < 24; a++) { const t = a / 24 * Math.PI * 2, r = 30 * (1 - y / 250) + 8; add(bx + Math.cos(t) * r, y, bz + Math.sin(t) * r, y === 100 ? WHT : ORG, 3.4); }
+    for (let y = 250; y <= 333; y += 7) add(bx, y, bz, y > 320 ? RED : ORG, 2.4, y > 320 ? 2 : 0, y / 333); }
+  // スカイツリー：白〜青の縦ライン
+  { const bx = -6800, bz = -9800; const sh = new THREE.Mesh(new THREE.CylinderGeometry(4, 10, 560, 10), new THREE.MeshStandardMaterial({ color: C('#1c222e'), roughness: .8 })); sh.position.set(bx, 280, bz); G.add(sh);
+    for (let y = 0; y <= 600; y += 9) { const r = 10 * (1 - y / 560) + 4; for (let a = 0; a < 3; a++) { const t = a * 2.094; add(bx + Math.cos(t) * r, y, bz + Math.sin(t) * r, BLU, 2.6); } }
+    for (const [y, r] of [[350, 20], [450, 15]]) for (let a = 0; a < 30; a++) { const t = a / 30 * Math.PI * 2; add(bx + Math.cos(t) * r, y, bz + Math.sin(t) * r, WHT, 3.2); }
+    add(bx, 634, bz, RED, 5, 2, 0); }
+  // レインボーブリッジ風の吊り橋
+  { const z0 = -5200, x0 = 300, x1 = 1200, xa = 540, xb = 960;
+    for (let x = x0; x <= x1; x += 12) { add(x, 45, z0 - 7, WHT, 2); add(x, 45, z0 + 7, WHT, 2); }
+    for (const xt of [xa, xb]) for (let y = 45; y <= 120; y += 8) { add(xt, y, z0 - 8, y > 112 ? RED : WHT, 2.4, y > 112 ? 2 : 0); add(xt, y, z0 + 8, WHT, 2.4); }
+    for (let x = xa; x <= xb; x += 9) { const t = (x - xa) / (xb - xa), y = 120 - 70 * Math.pow(Math.abs(t - .5) * 2, 2) * (1 - .0); add(x, y, z0 - 8, BLU, 2); add(x, y, z0 + 8, BLU, 2); }
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(900, 4, 16), new THREE.MeshStandardMaterial({ color: C('#10131a'), roughness: .8 })); deck.position.set((x0 + x1) / 2, 43, z0); G.add(deck); }
+  // 高速道路の車列（赤と白）
+  for (const [x, z0, z1] of [[-760, 1500, -12000], [-980, 1500, -9000], [1260, 600, -9000], [1420, 600, -8000]]) for (let z = z0; z > z1; z -= 20) { add(x + 3, 1.2, z + (R() - .5) * 6, R() < .5 ? RED : WHT, 1.8); add(x - 3, 1.2, z + (R() - .5) * 6, R() < .5 ? WHT : ORG, 1.8); }
+  // 湾の船（赤・緑・白の灯り）
+  for (let i = 0; i < 14; i++) { const x = -400 + R() * 1300, z = 800 + R() * 3600; const hl = new THREE.Mesh(new THREE.BoxGeometry(10, 5, 42), new THREE.MeshStandardMaterial({ color: C('#0c0f14'), roughness: 1 })); hl.position.set(x, 2, z); hl.rotation.y = (R() - .5) * 1.4; G.add(hl);
+    add(x, 9, z, WHT, 3.2); add(x + 4, 4, z - 6, [.2, 2.6, .6], 2.4); add(x - 4, 4, z - 6, RED, 2.4); add(x, 14, z + 12, WHT, 2.8, 2, R()); }
+  // ターミナルビル（窓が灯る）・管制塔・駐機場の照明
+  const termTex = canvasTex(256, 64, (g, w, h) => { g.fillStyle = '#12161d'; g.fillRect(0, 0, w, h); for (let x = 6; x < w; x += 9) for (let y = 8; y < 52; y += 11) { g.fillStyle = R() < .8 ? `rgba(255,${190 + R() * 50 | 0},${110 + R() * 60 | 0},.95)` : '#1a1f28'; g.fillRect(x, y, 6, 6); } }, [12, 1]);
+  const tm = new THREE.Mesh(new THREE.BoxGeometry(36, 22, 640), new THREE.MeshBasicMaterial({ map: termTex })); tm.position.set(-300, 11, -430); G.add(tm);
+  const tt = new THREE.Mesh(new THREE.CylinderGeometry(4, 5, 90, 10), new THREE.MeshStandardMaterial({ color: C('#242a33'), roughness: .8 })); tt.position.set(-290, 45, -90); G.add(tt);
+  const cb = new THREE.Mesh(new THREE.CylinderGeometry(10, 7, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffd88a })); cb.position.set(-290, 96, -90); G.add(cb);
+  add(-290, 105, -90, RED, 4, 2, .3);
+  for (let z = -60; z > -760; z -= 45) { add(-250, 20, z, WHT, 4.4); add(-250, 3, z, [1.6, 1.4, 1.0], 2.4); }
+  G.add(makePoints(pts.P, pts.col, pts.size, pts.kind, pts.phase));
+}
 
 /* ---------------- ホノルル（朝）：海上の滑走路・ダイヤモンドヘッド風の火口丘・山並み・ホテル群 ---------------- */
 function makeHonolulu(C) {
@@ -1936,7 +2398,7 @@ function makeHonolulu(C) {
   strip.rotation.x = -Math.PI / 2; strip.position.set(0, -.2, -100); G.add(strip);
   const reef = new THREE.Mesh(new THREE.PlaneGeometry(420, 3900), new THREE.MeshStandardMaterial({ color: C('#4fb3b0'), roughness: .6, transparent: true, opacity: .55, depthWrite: false }));
   reef.rotation.x = -Math.PI / 2; reef.position.set(0, -.45, -100); G.add(reef);
-  const rw = new THREE.Mesh(new THREE.PlaneGeometry(60, 3000), new THREE.MeshStandardMaterial({ map: runwayTexture(false), roughness: .85 }));
+  const rw = new THREE.Mesh(new THREE.PlaneGeometry(60, 3000), new THREE.MeshStandardMaterial({ map: runwayTexture(false, '26R'), roughness: .85 }));
   rw.rotation.x = -Math.PI / 2; rw.position.set(0, 0, -100); G.add(rw);
   // 山並み（遠景・かすみ）
   const mg = new THREE.PlaneGeometry(26000, 5000, 120, 30); mg.rotateX(-Math.PI / 2);
@@ -1962,6 +2424,9 @@ function makeHonolulu(C) {
     for (let k = 0; k < 7; k++) { const l = new THREE.Mesh(new THREE.ConeGeometry(.9, 6, 4, 1, true), leaf); l.position.set(0, 12, 0); l.rotation.set(1.9, k * .9, 0); l.translateY(3); p.add(l); }
     p.position.set((R() < .5 ? -1 : 1) * (75 + R() * 30), 0, 1200 - i * 110); G.add(p);
   }
+  addTaxiways(G, C, false, [900, 450, -50, -450, -900, -1300], 70);
+  addCloudShadows(G);
+  addHonoluluDetail(G, C, { dh, land, inst, mg, mt, strip });
   return G;
 }
 
@@ -1970,7 +2435,7 @@ function makeHaneda(C) {
   const G = new THREE.Group();
   const island = new THREE.Mesh(new THREE.PlaneGeometry(900, 4200), new THREE.MeshStandardMaterial({ color: C('#16181c'), roughness: 1 }));
   island.rotation.x = -Math.PI / 2; island.position.set(-150, -.2, -1500); G.add(island);
-  const rw = new THREE.Mesh(new THREE.PlaneGeometry(60, 3000), new THREE.MeshStandardMaterial({ map: runwayTexture(true), roughness: .9 }));
+  const rw = new THREE.Mesh(new THREE.PlaneGeometry(60, 3000), new THREE.MeshStandardMaterial({ map: runwayTexture(true, '34R'), roughness: .9 }));
   rw.rotation.x = -Math.PI / 2; rw.position.set(0, 0, -1500); G.add(rw);
   const P = [], col = [], size = [], kind = [], phase = [];
   const add = (x, y, z, c, s, k = 0, ph = 0) => { P.push(x, y, z); col.push(...c); size.push(s); kind.push(k); phase.push(ph); };
@@ -2037,6 +2502,9 @@ function makeHaneda(C) {
   const tw = new THREE.Mesh(new THREE.CylinderGeometry(3, 22, 330, 4), new THREE.MeshStandardMaterial({ color: C('#2a1512'), roughness: .8 })); tw.position.set(-4200, 165, -7800); G.add(tw);
   for (let y = 60; y <= 330; y += 90) { tops.push(-4200, y, -7800); tc.push(3, .2, .1); ts.push(9); tk.push(2); tp.push(y / 330); }
   G.add(makePoints(tops, tc, ts, tk, tp));
+  addTaxiways(G, C, true, [-300, -700, -1100, -1500, -1900, -2300, -2700], 95);
+  addDRunway(G, C);
+  addHanedaDetail(G, C, { tw });
   return G;
 }
 function makeSmoke() {
@@ -2066,7 +2534,7 @@ function takeoffUpdate(dt) {
   if (!T.air) T.v = Math.min(88, T.v + (T.t > 1 ? 8.2 : 2) * dt); else T.v = Math.min(95, T.v + 2 * dt);
   T.z -= T.v * dt;
   const vr = T.v >= 72;
-  if (vr && !T.rot) { T.prompt = true; T.auto += dt; if (IN.up) { T.rot = true; T.bonus = true; } else if (T.auto > 2.6) T.rot = true; }
+  if (vr && !T.rot) { T.prompt = true; T.auto += dt; if (IN.up) { T.rot = true; T.bonus = true; } else if (T.auto > (S.assist ? .4 : 2.6)) T.rot = true; }
   if (T.rot) T.pitch = Math.min(.17, T.pitch + dt * .09);
   if (T.pitch > .1) T.air = true;
   if (T.air) { T.y += T.v * Math.sin(T.pitch) * dt * .9 + IN.up * dt * 4 - IN.down * dt * 3; T.prompt = false; }
@@ -2090,6 +2558,7 @@ function landingUpdate(dt) {
     const gust = Math.sin(D.t * .7) * 1.7 + Math.sin(D.t * 1.9 + 1) * .9 + Math.sin(D.t * 4.3) * .4;
     D.devV += ((gust + ud * 5.5) - D.devV) * Math.min(1, dt * 2.2);
     D.dev += (D.devV - D.dev * .12) * dt;
+    if (S.assist && !ud) D.dev -= D.dev * dt * 1.1;
     D.dev = clamp(D.dev, -18, 22);
     const g = glideAlt(D.z), k = clamp(g / 14, 0, 1);    // 地面近くでは自動で引き起こし
     D.alt = Math.max(0, g + D.dev * k + (1 - k) * 1.2 * (g > 0 ? 1 : 0));
@@ -2118,17 +2587,25 @@ const _v = () => new THREE.Vector3();
 function tdRender(dt) {
   if (!TD.ok) return;
   TD.clock += dt; const t = TD.clock, P = TD.plane, cam = TD.cam, ph = S.phase;
-  TD.skyU.time.value = t; TD.seaU.time.value = t; TD.ptsMat.uniforms.time.value = t; TD.postU.time.value = t % 100;
+  TD.skyU.time.value = t; TD.seaU.time.value = t; TD.ptsMat.uniforms.time.value = t; TD.postU.time.value = t % 100; if (TD.csh) { TD.csh.offset.x = t * .006; TD.csh.offset.y = t * .003; }
   const cockpit = S.mode === 'cockpit' && (ph === 'takeoff' || ph === 'landing' || (ph === 'pause' && S.prev !== 'title'));
-  P.userData.gear.visible = true;
+  const cruising = ph === 'play' || (ph === 'pause' && S.prev === 'play');
+  if (cruising && CR.ok) {
+    cruiseRender(dt, t);
+    tdApplyView(); const gr = TD.grade; TD.postU.exposure.value = gr.exposure; TD.postU.tint.value.set(...gr.tint);
+    TD.postU.sat.value = gr.sat; TD.postU.contrast.value = gr.contrast; TD.postU.vig.value = gr.vig; TD.postU.glow.value = gr.glow; TD.postU.fade.value = 0;
+    const R = TD.renderer; R.setRenderTarget(TD.rt); R.render(TD.scene, cam); TD.postU.tDiffuse.value = TD.rt.texture; R.setRenderTarget(null); R.render(TD.postScene, TD.postCam);
+    return;
+  }
+  P.visible = true; P.userData.gear.visible = true;
   P.userData.beam.visible = TD.world === 'hnd' && !cockpit;
   let fade = 0;
   if (ph === 'title' || (ph === 'result' && TD.world === 'hnl')) {
-    P.position.set(0, 4.85, 1380); P.rotation.set(0, 0, 0);
+    P.position.set(0, GY, 1380); P.rotation.set(0, 0, 0);
     const a = t * .08 + .9; cam.position.set(Math.sin(a) * 78, 7 + Math.sin(t * .2) * 2, 1380 + Math.cos(a) * 78); cam.lookAt(0, 6, 1370);
   } else if (ph === 'takeoff' || (ph === 'pause' && S.prev === 'takeoff')) {
     const T = TK;
-    P.position.set(0, 4.85 + T.y, T.z); P.rotation.set(T.pitch, 0, 0);
+    P.position.set(0, GY + T.y, T.z); P.rotation.set(T.pitch, 0, 0);
     P.userData.gear.visible = !T.gearUp;
     if (cockpit) pilotCam(P, T.pitch, 0);
     else if (T.t < 6.5) { cam.position.set(-42, 2.6, 1190); cam.lookAt(P.position.x, P.position.y + 2, P.position.z); }
@@ -2140,7 +2617,7 @@ function tdRender(dt) {
   } else if (ph === 'landing' || ph === 'result' || (ph === 'pause' && S.prev === 'landing')) {
     const D = LD;
     const pitch = D.touched ? Math.max(0, .06 - D.stopT * .05) : .05 + (D.alt < 12 ? .05 * (1 - D.alt / 12) : 0);
-    P.position.set(0, 4.85 + D.alt, D.z); P.rotation.set(pitch, 0, S.bank);
+    P.position.set(0, GY + D.alt, D.z); P.rotation.set(pitch, 0, S.bank);
     if (cockpit && ph !== 'result') pilotCam(P, pitch, S.bank);
     else if (!D.touched && D.z > 110) { cam.position.lerp(_v().set(P.position.x + 6, P.position.y + 11, P.position.z + 64), Math.min(1, dt * 4)); cam.lookAt(P.position.x, P.position.y - 4, P.position.z - 140); }
     else if (D.stopT < 3.2 && ph !== 'result') { cam.position.set(-75, 3.5, -360); cam.lookAt(P.position.x, P.position.y + 2, P.position.z); }
@@ -2151,7 +2628,7 @@ function tdRender(dt) {
   }
   // 影・煙・海の追従
   const sh = TD.shadow; if (!sh.parent) TD.scene.add(sh);
-  const alt = P.position.y - 4.85; sh.position.set(P.position.x + alt * .25, .06, P.position.z + alt * .35); sh.material.opacity = clamp(1 - alt / 70, 0, 1) * (TD.world === 'hnl' ? 1 : .5);
+  const alt = P.position.y - GY; sh.position.set(P.position.x + alt * .25, .06, P.position.z + alt * .35); sh.material.opacity = clamp(1 - alt / 70, 0, 1) * (TD.world === 'hnl' ? 1 : .5);
   TD.sea.position.set(cam.position.x, -.6, cam.position.z);
   TD.sky.position.copy(cam.position);
   TD.seaU.camPos.value.copy(cam.position); if (TD.bldU) TD.bldU.camPos.value.copy(cam.position);
@@ -2175,10 +2652,400 @@ function papiUpdate() {
 }
 
 /* =====================================================================
+   12b. 3Dの巡航（横画面）：立体の雲・雲海・太陽・3Dの他機
+   ・ゲームの判定は2Dと同じ（前後＝X軸、高さ＝Y軸、左右のずれ＝奥行き）
+   ===================================================================== */
+const CR = { K: 1.7, KY: 12.7, PS: .7, ok: false };
+/* 雲の画像を1ピクセルずつ生成：密度→太陽方向へのレイマーチで陰影（白い頂・青灰色の底・縁の銀色） */
+function genCloudTex(seed, w, h, kind) {
+  const R = rng(seed), den = new Float32Array(w * h), perm = new Float32Array(65536);
+  for (let i = 0; i < 65536; i++) perm[i] = R();
+  const vn = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, i0 = (xi & 255) + ((yi & 255) << 8), i1 = ((xi + 1) & 255) + ((yi & 255) << 8), i2 = (xi & 255) + (((yi + 1) & 255) << 8), i3 = ((xi + 1) & 255) + (((yi + 1) & 255) << 8); const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf); const a = perm[i0], b = perm[i1], c = perm[i2], d = perm[i3]; return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+  const tall = kind === 'tower', flat = kind === 'flat';
+  const baseY = h * (flat ? .62 : .86), puffs = [], n = flat ? 40 : tall ? 60 : 46;
+  for (let i = 0; i < n; i++) {
+    const px = w * (.08 + .84 * R()), center = 1 - Math.abs(px / w - .5) * (flat ? .6 : 1.75);
+    const big = i < n * .3, r = w * (flat ? .035 + .04 * R() : big ? .07 + .06 * R() : .025 + .04 * R()) * (.55 + .6 * Math.max(0, center));
+    const py = baseY - r * .6 - Math.pow(R(), big ? 1.6 : .8) * h * (tall ? .8 : flat ? .14 : .55) * Math.max(.12, center);
+    puffs.push([px, py, r]);
+  }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let d = 0;
+    const wx = x + (vn(x * .045 + 31, y * .045) - .5) * 26, wy = y + (vn(x * .045, y * .045 + 57) - .5) * 22;   // ゆがみ＝もこもこした縁
+    for (const p of puffs) { const dx = (wx - p[0]) / p[2], dy = (wy - p[1]) / (p[2] * .9); const q = dx * dx + dy * dy; if (q < 9) d += Math.exp(-q * 1.5); }
+    const f = vn(x * .03, y * .03) * .5 + vn(x * .07, y * .07) * .27 + vn(x * .16, y * .16) * .15 + vn(x * .37, y * .37) * .08;
+    d = d * (.35 + 1.15 * f) - .22;
+    d *= clamp((baseY + 5 - y) / 16, 0, 1);
+    den[y * w + x] = Math.max(0, d);
+  }
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), img = g.createImageData(w, h), D = img.data;
+  const dark = kind === 'storm';
+  const lit = dark ? [150, 156, 172] : [255, 253, 248], shd = dark ? [38, 42, 54] : [150, 166, 192], mid = dark ? [80, 86, 102] : [222, 229, 240];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x, dd = den[i]; const a = clamp((dd - .01) / .75, 0, 1); if (a <= 0) { D[i * 4 + 3] = 0; continue; }
+    let s = 0; for (let k = 1; k <= 8; k++) { const sx = (x + k * 4.2) | 0, sy = (y - k * 5.6) | 0; if (sx >= w || sy < 0) break; s += den[sy * w + sx]; }
+    const T = Math.exp(-s * .3), amb = .78 + .22 * (1 - y / h);
+    const ed = (1 - a) * T * .35;
+    for (let ch = 0; ch < 3; ch++) { const base = T > .5 ? mid[ch] + (lit[ch] - mid[ch]) * (T - .5) * 2 : shd[ch] + (mid[ch] - shd[ch]) * T * 2; D[i * 4 + ch] = clamp(base * amb + 255 * ed, 0, 255); }
+    D[i * 4 + 3] = Math.round(Math.pow(a, 1.15) * 255);
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
+}
+/* ---------------- ボリューム雲：濃さの塊を光を通しながら奥へ進んで描く（レイマーチング） ---------------- */
+const PUFF_VS = `uniform float uR,uYc,uQw,uQh; varying vec3 vW; varying vec3 vC; varying float vS;
+void main(){ vec4 c=modelMatrix*vec4(0.,0.,0.,1.); float s=length(modelMatrix[0].xyz); vS=s;
+  vec3 cw=c.xyz+vec3(0.,uYc*s,0.); vC=cw; float R=uR*s;
+  vec3 rt=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]), up=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);
+  float dd=distance(cameraPosition,cw);
+  if(dd>R*1.05){ float kk=dd/sqrt(dd*dd-R*R); vec3 wp=cw+rt*position.x*2.*R*kk+up*position.y*2.*R*kk; vW=wp; gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.); }
+  else { vec3 bk=vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]); vec3 dir=rt*(position.x*2./projectionMatrix[0][0])+up*(position.y*2./projectionMatrix[1][1])-bk; vW=cameraPosition+dir*10.; gl_Position=vec4(position.xy*2.,.9999,1.); } }`;
+const PUFF_FS = `varying vec3 vW; varying vec3 vC; varying float vS;
+uniform vec3 sunW,fogC,litC,shdC; uniform float alphaK,dark,flash,nightK,uR,uYc,uKind,uSeed;
+float h31(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),
+            mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float el(vec3 p,vec3 c,vec3 r){return 1.-length((p-c)/r);}
+float shape(vec3 p){
+  if(uKind<.5){ // 積雲
+    float e=max(el(p,vec3(0.,.1,0.),vec3(.46,.28,.3)),max(el(p,vec3(.19,.15,.02),vec3(.24,.22,.22)),max(el(p,vec3(-.2,.12,-.03),vec3(.22,.2,.22)),el(p,vec3(.02,.27,0.),vec3(.2,.15,.18)))));
+    return e*smoothstep(.0,.2,p.y);
+  } else if(uKind<1.5){ // 発達した積雲（塔）
+    float r=.2*(1.-.3*p.y)+.05;
+    float e=max(el(p,vec3(0.,.5,0.),vec3(r,.62,r)),max(el(p,vec3(0.,.12,0.),vec3(.38,.18,.3)),max(el(p,vec3(.1,.92,0.),vec3(.17,.16,.16)),el(p,vec3(-.12,.72,.04),vec3(.17,.17,.16)))));
+    return e*smoothstep(.0,.2,p.y);
+  } else if(uKind<2.5){ // 低く広がる雲
+    return el(p,vec3(0.,.05,0.),vec3(.5,.09,.3))*smoothstep(.0,.18,p.y);
+  }
+  // 積乱雲：暗い底・塔・金床
+  float e=max(el(p,vec3(0.,.05,0.),vec3(.42,.07,.32)),max(el(p,vec3(0.,.3,0.),vec3(.3,.34,.27)),max(el(p,vec3(.08,.5,0.),vec3(.2,.2,.18)),max(el(p,vec3(-.1,.42,.02),vec3(.19,.17,.17)),max(el(p,vec3(.02,.66,0.),vec3(.16,.15,.15)),el(p,vec3(0.,.6,0.),vec3(.58,.06+.035*(1.-abs(p.x)*1.7),.44)))))));
+  return e*smoothstep(.0,.18,p.y);
+}
+float dens(vec3 p){
+  float e=shape(p); if(e<-.3) return 0.;
+  vec3 q=p*vec3(8.,9.,8.)+uSeed*7.;
+  float n=0.,a=.5; for(int i=0;i<3;i++){ n+=a*(1.-abs(2.*n3(q)-1.)); q*=2.1; a*=.5; }
+  e*=smoothstep(1.,.72,length((p-vec3(0.,uYc,0.))/uR));
+  float d=e*1.6+(n-.52)*(uKind>2.5?1.05:.95)-.03;
+  return clamp(d*5.,0.,1.);
+}
+void main(){
+  vec3 ro=cameraPosition, rd=normalize(vW-ro); vec3 oc=ro-vC; float R=uR*vS;
+  float b=dot(oc,rd), c=dot(oc,oc)-R*R, hh=b*b-c; if(hh<0.) discard;
+  float sq=sqrt(hh), t0=max(-b-sq,0.), t1=-b+sq; if(t1<=t0) discard;
+  const int N=26; float dt=(t1-t0)/float(N);
+  t0+=dt*fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
+  vec3 L=normalize(sunW); vec3 acc=vec3(0.); float a=0., stU=dt/vS*34.;
+  float ld=.11;
+  for(int i=0;i<N;i++){
+    vec3 pos=ro+rd*(t0+dt*float(i)); vec3 p=(pos-vC)/vS+vec3(0.,uYc,0.);
+    float d=dens(p); if(d>.01){
+      float sh=dens(p+L*ld)+dens(p+L*ld*2.4)*.8;
+      float T=exp(-sh*6.4);
+      float cav=1.-exp(-d*3.5);
+      vec3 shd=shdC*vec3(.82,.88,1.)*mix(.5,.15,dark)*(1.+nightK*3.), top=litC*mix(1.5,.7,dark)*(1.+nightK*2.4);
+      vec3 col=mix(shd,top,T);
+      col*=mix(.5,1.,cav)*(.72+.4*clamp(p.y*1.6,0.,1.)*(1.-dark*.6)+.2*dark);
+      col+=top*pow(max(dot(rd,L),0.),9.)*(1.-T)*.7*(1.-dark*.5)*vec3(1.,.9,.75);
+      if(uKind>2.5) col*=mix(.22,1.,smoothstep(.02,.32,p.y));
+      col+=top*exp(-d*5.)*pow(max(dot(rd,L),0.),3.)*.35*(1.-dark*.6);
+      col+=vec3(.78,.62,1.)*flash*2.2*d*smoothstep(.0,.25,p.y)*exp(-length(p.xz)*2.2);
+      float al=1.-exp(-d*stU); acc+=(1.-a)*al*col; a+=(1.-a)*al; if(a>.97) break;
+    }
+  }
+  if(a<.01) discard;
+  float f=smoothstep(900.,7000.,t0); acc=mix(acc,fogC*a,f*.85);
+  gl_FragColor=vec4(acc/max(a,.001)*1.0,a*alphaK*(1.-f*.4)); }`;
+function makePuffCloud(kind, seed, alphaK = 1) {
+  const K = { cu: [0, .66, .2, 1.12, 1.12], tower: [1, .78, .55, 1.12, 1.12], flat: [2, .62, .06, 1.12, 1.12], storm: [3, .68, .27, 1.12, 1.12] }[kind];
+  const g = new THREE.PlaneGeometry(1, 1);
+  const U = { sunW: CR.pf.sunW, fogC: CR.pf.fogC, litC: CR.deckU.litC, shdC: CR.deckU.shdC, nightK: TD.skyU.nightK, alphaK: { value: alphaK }, dark: { value: kind === 'storm' ? 1 : 0 }, flash: { value: 0 }, tint: { value: new THREE.Color(1, 1, 1) },
+    uKind: { value: K[0] }, uR: { value: K[1] }, uYc: { value: K[2] }, uQw: { value: K[3] }, uQh: { value: K[4] }, uSeed: { value: (seed % 97) / 7 } };
+  const m = new THREE.ShaderMaterial({ uniforms: U, vertexShader: PUFF_VS, fragmentShader: PUFF_FS, transparent: true, depthWrite: false, toneMapped: false }); m.color = U.tint.value;
+  const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; return mesh;
+}
+function cruiseInit() {
+  const C = TD.C, G = new THREE.Group(); G.visible = false; TD.scene.add(G); CR.group = G;
+  CR.tex = {}; CR.pf = { sunW: { value: new THREE.Vector3(0, .2, -1) }, fogC: { value: TD.scene.fog.color } };
+
+  // 雲海（シェーダー：ゆがめたノイズの雲＋太陽側の明暗、すき間から海）
+  CR.deckU = { off: { value: 0 }, litC: { value: C('#ffffff') }, shdC: { value: C('#8ea0bd') }, seaC: { value: C('#1d4f86') }, hazeC: { value: C('#cfe3fb') }, camPos: { value: new THREE.Vector3() }, sunXZ: { value: new THREE.Vector2(.7, -.7) } };
+  const deck = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.ShaderMaterial({
+    uniforms: CR.deckU, toneMapped: false,
+    vertexShader: `varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: `varying vec3 vW; uniform float off; uniform vec3 litC,shdC,seaC,hazeC,camPos; uniform vec2 sunXZ; ${GLSL_NOISE}
+      float fbm(vec2 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*noise(p); p=p*2.03+vec2(17.,9.); a*=.5; } return s; }
+      void main(){
+        vec2 p=(vW.xz+vec2(off,0.))*.0032;
+        vec2 q=vec2(fbm(p),fbm(p+vec2(5.2,1.3)));
+        float f=fbm(p+q*1.3);
+        float f2=fbm(p+q*1.3+sunXZ*.05);
+        float cov=smoothstep(.36,.6,f);
+        float lit=clamp(.5+(f-f2)*5.,0.,1.);
+        vec3 cl=mix(shdC,litC,lit*.85+.15*smoothstep(.5,.8,f));
+        vec3 col=mix(seaC,cl,cov);
+        float d=length(vW.xz-camPos.xz);
+        col=mix(col,hazeC,smoothstep(250.,3200.,d));
+        gl_FragColor=vec4(col,1.); }`
+  }));
+  deck.rotation.x = -Math.PI / 2; deck.position.y = -95; G.add(deck); CR.deck = deck;
+  // 立体の雲（遠景・中景・手前）
+  CR.clouds = [];
+  const R = rng(4321);
+  const addCloud = (layer, i) => {
+    const kind = layer === 'far' ? (R() < .45 ? 'tower' : 'cu') : layer === 'low' ? 'flat' : 'cu';
+    let z, s, y, ak = 1;
+    if (layer === 'far') { z = -600 - R() * 900; s = 300 + R() * 420; y = -92; }
+    else if (layer === 'low') { z = -360 - R() * 300; s = 110 + R() * 150; y = -91 + R() * 6; }
+    else if (layer === 'mid') { z = -320 - R() * 280; s = 100 + R() * 120; y = -92 + R() * 22; }
+    else { z = 45 + R() * 30; s = 25 + R() * 30; y = -30 + R() * 70; ak = .3; }
+    const mesh = makePuffCloud(kind, 1000 + i * 37 + layer.length * 101 + ((R() * 1e4) | 0), ak);
+    mesh.scale.setScalar(s); mesh.position.set((R() - .5) * 2400, y, z);
+    mesh.userData = { layer, opacity: ak }; G.add(mesh); CR.clouds.push(mesh);
+  };
+  for (let i = 0; i < 6; i++) addCloud('far', i);
+  for (let i = 0; i < 5; i++) addCloud('low', i);
+  for (let i = 0; i < 4; i++) addCloud('mid', i);
+  for (let i = 0; i < 3; i++) addCloud('near', i);
+  // 飛行機雲
+  const tc = document.createElement('canvas'); tc.width = tc.height = 64; const tx = tc.getContext('2d'); const rg = tx.createRadialGradient(32, 32, 2, 32, 32, 32);
+  rg.addColorStop(0, 'rgba(255,255,255,.9)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); tx.fillStyle = rg; tx.fillRect(0, 0, 64, 64);
+  const N = 90, tg = new THREE.BufferGeometry(), TP = new Float32Array(N * 3); tg.setAttribute('position', new THREE.BufferAttribute(TP, 3));
+  CR.trailMat = new THREE.PointsMaterial({ size: 5, map: new THREE.CanvasTexture(tc), transparent: true, opacity: .28, depthWrite: false });
+  const trail = new THREE.Points(tg, CR.trailMat); trail.frustumCulled = false; G.add(trail);
+  CR.trail = { TP, tg, A: Array.from({ length: N }, () => ({ life: 0 })), i: 0 };
+  CR.objs = new Map();
+  CR.ok = true;
+}
+/* 他機・鳥・積乱雲・光の輪の3Dモデル */
+function fitScale(obj, axis, targetU) {   // 箱の大きさを測って、指定軸の長さをtargetU(u)にそろえる
+  obj.scale.setScalar(1); obj.updateMatrixWorld(true);
+  const sz = new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3());
+  if (sz[axis] > 1e-4) obj.scale.setScalar(targetU / sz[axis]);
+}
+function makeCessna3D() {
+  const C = TD.C, G = new THREE.Group();
+  const w = new THREE.MeshStandardMaterial({ color: C('#f3f5f8'), metalness: .2, roughness: .45, side: THREE.DoubleSide });
+  const red = new THREE.MeshStandardMaterial({ color: C('#c3342b'), metalness: .2, roughness: .45, side: THREE.DoubleSide });
+  const gl = new THREE.MeshStandardMaterial({ color: C('#253246'), metalness: .6, roughness: .2 });
+  const fus = new THREE.Mesh(new THREE.CylinderGeometry(.55, .3, 7.5, 14), w); fus.rotation.x = Math.PI / 2; G.add(fus);
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(1.05, .75, 1.9), gl); cab.position.set(0, .55, -1.1); G.add(cab);
+  const wing = new THREE.Mesh(new THREE.BoxGeometry(11, .14, 1.5), w); wing.position.set(0, 1.0, -.9); G.add(wing);
+  for (const s of [-1, 1]) { const tip = new THREE.Mesh(new THREE.BoxGeometry(1.4, .16, 1.52), red); tip.position.set(s * 4.8, 1.0, -.9); G.add(tip); const st = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1.6), w); st.position.set(s * 1.6, .3, -.9); st.rotation.z = s * .9; G.add(st); }
+  const stripe = new THREE.Mesh(new THREE.CylinderGeometry(.57, .5, 5, 14, 1, true), red); stripe.rotation.x = Math.PI / 2; stripe.scale.set(1, 1, .18); stripe.position.set(0, -.05, .3); G.add(stripe);
+  const fin = new THREE.Mesh(new THREE.BoxGeometry(.12, 1.7, 1.3), red); fin.position.set(0, .9, 3.3); fin.rotation.x = -.35; G.add(fin);
+  const hs = new THREE.Mesh(new THREE.BoxGeometry(3.6, .1, .9), w); hs.position.set(0, .15, 3.4); G.add(hs);
+  const prop = new THREE.Mesh(new THREE.CircleGeometry(1.0, 20), new THREE.MeshBasicMaterial({ color: 0x333333, transparent: true, opacity: .25, side: THREE.DoubleSide, depthWrite: false })); prop.position.z = -3.85; G.add(prop);
+  for (const x of [-.9, .9]) { const wh = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, .15, 10), gl); wh.rotation.z = Math.PI / 2; wh.position.set(x, -1.0, -1); G.add(wh); }
+  return G;
+}
+function makeHeli3D() {
+  const C = TD.C, G = new THREE.Group();
+  const b = new THREE.MeshStandardMaterial({ color: C('#1f4f8f'), metalness: .35, roughness: .4 });
+  const gl = new THREE.MeshStandardMaterial({ color: C('#7fb6e8'), metalness: .6, roughness: .15 });
+  const body = new THREE.Mesh(new THREE.SphereGeometry(1.3, 18, 12), b); body.scale.set(1, 1, 1.6); G.add(body);
+  const can = new THREE.Mesh(new THREE.SphereGeometry(1.0, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), gl); can.rotation.x = -Math.PI / 2 - .3; can.position.set(0, .1, -1.3); G.add(can);
+  const boom = new THREE.Mesh(new THREE.CylinderGeometry(.16, .3, 5.5, 8), b); boom.rotation.x = Math.PI / 2; boom.position.set(0, .3, 4.2); G.add(boom);
+  const fin = new THREE.Mesh(new THREE.BoxGeometry(.1, 1.3, .8), b); fin.position.set(0, .8, 6.8); G.add(fin);
+  const rotor = new THREE.Mesh(new THREE.CircleGeometry(5.2, 28), new THREE.MeshBasicMaterial({ color: 0x222222, transparent: true, opacity: .18, side: THREE.DoubleSide, depthWrite: false })); rotor.rotation.x = -Math.PI / 2; rotor.position.y = 1.6; G.add(rotor);
+  const blade = new THREE.Mesh(new THREE.BoxGeometry(10.4, .05, .3), new THREE.MeshStandardMaterial({ color: 0x1a1a1a })); blade.position.y = 1.62; G.add(blade); G.userData.blade = blade;
+  const sk = new THREE.MeshStandardMaterial({ color: 0x333333 });
+  for (const x of [-.8, .8]) { const s = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, 3.2), sk); s.rotation.x = Math.PI / 2; s.position.set(x, -1.45, 0); G.add(s); }
+  return G;
+}
+function makeBirds3D(o) {
+  const G = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: 0x1c1f26, side: THREE.DoubleSide });
+  const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, -.2, 0, 0, .3, 1.1, .05, .2], 3));
+  for (const bd of o.birds) {
+    const b = new THREE.Group(); const body = new THREE.Mesh(new THREE.SphereGeometry(.18, 6, 4), m); body.scale.set(1, 1, 2.2); b.add(body);
+    const l = new THREE.Mesh(wg, m), r = new THREE.Mesh(wg, m); r.scale.x = -1; b.add(l); b.add(r); b.userData = { l, r, ph: bd.ph };
+    fitScale(b, 'x', SZ.REAL.bird.m * SZ.REAL.bird.ex * SZ.um()); b.position.set(bd.dx * 10, bd.dy * 10, (Math.random() - .5) * 6); G.add(b);
+  }
+  G.userData.birds = G.children; return G;
+}
+function flashTex() { if (TD.flashT) return TD.flashT; const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), rg = g.createRadialGradient(64, 64, 2, 64, 64, 64); rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(.35, 'rgba(255,255,255,.45)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128); return TD.flashT = new THREE.CanvasTexture(c); }
+function makeStorm3D(o) {
+  const G = new THREE.Group(), pf = makePuffCloud('storm', o.id * 13 + 5, 1), sw = SZ.STORM.rx * 2.1;
+  pf.scale.setScalar(sw); pf.position.set(0, -SZ.STORM.ry * 1.05, 0); G.add(pf); G.userData.puff = pf;
+  const bolt = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: flashTex(), color: 0xc9bfff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+  bolt.scale.set(SZ.STORM.rx * 2.2, SZ.STORM.ry * 2.4, 1); bolt.position.z = 6; G.add(bolt); G.userData.flash = bolt;
+  const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 7 }, () => new THREE.Vector3())), new THREE.LineBasicMaterial({ color: 0xfffbe0, transparent: true, opacity: 0 }));
+  ln.position.z = 7; G.add(ln); G.userData.line = ln;
+  return G;
+}
+function makeRing3D() {
+  const C = TD.C, G = new THREE.Group();
+  const m = new THREE.MeshStandardMaterial({ color: C('#f2b640'), emissive: C('#7a4a08'), metalness: .8, roughness: .25 });
+  const t = new THREE.Mesh(new THREE.TorusGeometry(CFG.TYPES.ring.ry * CR.KY, .9, 12, 48), m); t.rotation.y = Math.PI / 2; t.scale.x = SZ.RING.rx / SZ.RING.ry; G.add(t);
+  const glow = new THREE.Mesh(new THREE.TorusGeometry(CFG.TYPES.ring.ry * CR.KY, 2.6, 8, 48), new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: .18, blending: THREE.AdditiveBlending, depthWrite: false }));
+  glow.rotation.y = Math.PI / 2; glow.scale.x = SZ.RING.rx / SZ.RING.ry; G.add(glow); return G;
+}
+function glbObj(o) {
+  const Mo = TD.models;
+  if (o.type === 'cessna' && Mo.cessna) { const g = new THREE.Group(), c = Mo.cessna.clone(true); g.add(c); g.userData.prop = c.getObjectByName('Prop'); return g; }
+  if (o.type === 'heli' && Mo.heli) { const g = new THREE.Group(), c = Mo.heli.clone(true); g.add(c); g.userData.rotor = c.getObjectByName('Rotor'); g.userData.tail = c.getObjectByName('TailRotor'); return g; }
+  if (o.type === 'bird' && Mo.gull) {
+    const G = new THREE.Group(); G.userData.gulls = [];
+    for (const bd of o.birds) { const c = Mo.gull.clone(true); fitScale(c, 'x', SZ.REAL.bird.m * SZ.REAL.bird.ex * SZ.um()); c.position.set(bd.dx * 10, bd.dy * 10, (Math.random() - .5) * 6); c.rotation.y = Math.PI / 2; G.add(c); G.userData.gulls.push({ l: c.getObjectByName('WingL'), r: c.getObjectByName('WingR'), ph: bd.ph }); }
+    return G;
+  }
+  return null;
+}
+function cruiseObj(o) {
+  let g = CR.objs.get(o.id);
+  if (!g) {
+    g = glbObj(o) || (o.type === 'cessna' ? makeCessna3D() : o.type === 'heli' ? makeHeli3D() : o.type === 'bird' ? makeBirds3D(o) : o.type === 'storm' ? makeStorm3D(o) : makeRing3D());
+    if (o.type === 'cessna' || o.type === 'heli') { const R_ = SZ.REAL[o.type]; fitScale(g, R_.axis, R_.m * R_.ex * SZ.um()); g.rotation.y = Math.PI / 2; }   // こちらへ向かって飛んでくる
+    CR.group.add(g); CR.objs.set(o.id, g);
+  }
+  return g;
+}
+const objPos = (o, v) => v.set(o.z * CR.K, o.y * CR.KY, -(o.x - S.px) * 16);
+function cruiseRender(dt, t) {
+  const cam = TD.cam, P = TD.plane, T = tod(), C = TD.C;
+  if (TD.world !== 'cruise') {
+    TD.world = 'cruise'; TD.hnl.visible = TD.hnd.visible = false; TD.sea.visible = false; CR.group.visible = true; TD.shadow.visible = false;
+    P.userData.gear.visible = false; P.userData.landing.visible = false; P.userData.beam.visible = false;
+  }
+  // 時間帯：空・太陽・雲の色
+  TD.skyU.zenith.value.set(COL.skyTop(T.p)).convertSRGBToLinear().multiplyScalar(.82); TD.skyU.horizon.value.set(COL.skyHor(T.p)).convertSRGBToLinear().lerp(new THREE.Color(COL.skyTop(T.p)).convertSRGBToLinear(), .42 * (1 - T.sk));
+  if (S.mode === 'cockpit') TD.skyU.horizon.value.lerp(TD.skyU.zenith.value, .6 * (1 - T.sk) * (1 - T.nk));
+  const moon = T.nk > .5;
+  if (moon) { TD.skyU.sunDir.value.set(S.mode === 'cockpit' ? .85 : -.45, S.mode === 'cockpit' ? .42 : .5, S.mode === 'cockpit' ? -.3 : -1).normalize(); TD.skyU.sunCol.value.set(.35, .42, .6); }
+  else { if (S.mode === 'cockpit') TD.skyU.sunDir.value.set(.9, .1 + .34 * T.sunH, -.55 + .5 * clamp(T.p / .65, 0, 1)).normalize(); else TD.skyU.sunDir.value.set(.75 - .9 * clamp(T.p / .65, 0, 1), .06 + .26 * T.sunH, -1).normalize(); const sc = new THREE.Color(COL.sun(T.p)).convertSRGBToLinear(); TD.skyU.sunCol.value.set(sc.r * 3.2, sc.g * 3.2, sc.b * 3.2).multiplyScalar(T.sunVis); }
+  TD.skyU.nightK.value = T.nk; TD.skyU.moon.value = moon ? 1 : 0;
+  CR.pf.sunW.value.copy(TD.skyU.sunDir.value);
+  TD.sun.position.copy(TD.skyU.sunDir.value).multiplyScalar(3000);
+  TD.sun.color.set(T.nk > .5 ? 0x8ea6ff : T.sk > .3 ? 0xffb37a : 0xfff4e0); TD.sun.intensity = 2.4 * (1 - T.nk * .8);
+  TD.hemi.color.set(T.nk > .5 ? 0x2a3560 : 0xbfdcff); TD.hemi.groundColor.set(T.nk > .5 ? 0x0a0c14 : 0xdfe6f0); TD.hemi.intensity = .9 - T.nk * .55;
+  const tint = new THREE.Color(1, 1, 1).lerp(new THREE.Color(1, .78, .62), T.sk).lerp(new THREE.Color(.2, .25, .4), T.nk);
+  for (const c of CR.clouds) c.material.color.copy(tint); CR.tint = tint;
+  CR.deckU.litC.value.copy(new THREE.Color(1, 1, 1).lerp(new THREE.Color(1, .72, .55), T.sk).lerp(new THREE.Color(.16, .2, .32), T.nk));
+  CR.deckU.shdC.value.copy(new THREE.Color('#8ea0bd').convertSRGBToLinear().lerp(new THREE.Color(.45, .3, .38), T.sk).lerp(new THREE.Color(.03, .04, .08), T.nk));
+  CR.deckU.seaC.value.set(COL.seaBot(T.p)).convertSRGBToLinear(); CR.deckU.hazeC.value.set(COL.skyHor(T.p)).convertSRGBToLinear();
+  TD.scene.fog.color.set(COL.skyHor(T.p)).convertSRGBToLinear(); TD.scene.fog.near = 900; TD.scene.fog.far = 7000;
+  TD.grade = { exposure: .95 + T.nk * .5, tint: [1.02 + T.sk * .05, 1.0, .98 + T.nk * .1], sat: 1.22, contrast: 1.1, vig: .28 + T.nk * .15, glow: .7 + T.nk * .4 };
+  // 自機（機首が+X）
+  const px = S.pz * CR.K, py = S.py * CR.KY, pitch = clamp(S.vy * .11, -.2, .2);
+  P.position.set(px, py, 0); P.rotation.set(pitch + Math.sin(t * 38) * (S.jolt || 0) * .1, -Math.PI / 2, Math.sin(t * 31) * (S.jolt || 0) * .16, 'YXZ'); P.scale.setScalar(CR.PS);
+  // 雲の流れ（遠いものほどゆっくり見える＝透視で自然な奥行き）
+  const v = CFG.SPEED * CR.K * dt;
+  CR.deckU.off.value += v;
+  for (const c of CR.clouds) {
+    c.position.x -= v * (c.userData.layer === 'near' ? 1.6 : 1);
+    const span = c.userData.layer === 'far' ? 2600 : c.userData.layer === 'near' ? 500 : 1400;
+    if (c.position.x < -span / 2 - c.scale.x / 2) c.position.x += span + c.scale.x;
+  }
+  // 他の物体
+  const live = new Set(), tmp = _v();
+  for (const o of S.obstacles) {
+    if (o.z - S.pz > CFG.VIEW_DIST + 40) continue;
+    live.add(o.id); const g = cruiseObj(o); objPos(o, g.position);
+    if (g.userData.prop) g.userData.prop.rotation.z = t * 45;
+    if (g.userData.rotor) g.userData.rotor.rotation.y = t * 22;
+    if (g.userData.tail) g.userData.tail.rotation.x = t * 40;
+    if (g.userData.gulls) for (const b of g.userData.gulls) { const f = Math.sin(t * 9 + b.ph) * .6; if (b.l) b.l.rotation.z = f; if (b.r) b.r.rotation.z = -f; }
+    if (o.type === 'heli' && g.userData.blade) g.userData.blade.rotation.y = t * 22;
+    if (o.type === 'bird' && g.userData.birds) for (const b of g.userData.birds) { const f = Math.sin(t * 11 + b.userData.ph) * .7; b.userData.l.rotation.z = f; b.userData.r.rotation.z = -f; }
+    if (o.type === 'storm') {
+      const on = (o.bolt || 0) > 0; g.userData.flash.material.opacity = on ? .45 : 0; g.userData.line.material.opacity = on ? 1 : 0;
+      if (on) { const pts = g.userData.line.geometry.attributes.position; let x = (Math.random() - .5) * 8, y = 12; for (let i = 0; i < 7; i++) { pts.setXYZ(i, x, y, 0); x += (Math.random() - .5) * 6; y -= 4.5; } pts.needsUpdate = true; }
+      for (const m of g.children) if (m.material && m.material.map) m.material.color.copy(tint);
+      if (g.userData.puff) { const u = g.userData.puff.material.uniforms; u.flash.value += ((on ? 1 : 0) - u.flash.value) * .35; }
+    }
+    if (o.type === 'storm') g.rotation.y = S.mode === 'cockpit' ? -Math.PI / 2 : 0;
+    g.visible = o.res !== 'pass' || o.type !== 'ring' ? true : (t * 8 | 0) % 2 === 0;
+  }
+  for (const [id, g] of CR.objs) if (!live.has(id)) { CR.group.remove(g); CR.objs.delete(id); }
+  // 飛行機雲（エンジン後方から）
+  const tr = CR.trail, on = S.py > -.6;
+  if (on) for (const ez of [-10.5, 10.5]) { const a = tr.A[tr.i]; tr.i = (tr.i + 1) % tr.A.length; tmp.set(ez, -3.2, 2).multiplyScalar(CR.PS).applyEuler(P.rotation).add(P.position); Object.assign(a, { life: 1.3, x: tmp.x, y: tmp.y, z: tmp.z }); }
+  tr.A.forEach((a, i) => { if (a.life > 0) { a.life -= dt; a.x -= v * .9; tr.TP[i * 3] = a.x; tr.TP[i * 3 + 1] = a.y; tr.TP[i * 3 + 2] = a.z; } else tr.TP[i * 3 + 1] = -999; });
+  tr.tg.attributes.position.needsUpdate = true; CR.trailMat.opacity = .28 * (1 - T.nk * .6);
+  if (S.mode === 'cockpit') { cockpitCruiseCam(dt, t, px, py, v); return; }
+  P.visible = true; for (const c of CR.ckClouds || []) c.visible = false; for (const c of CR.clouds) c.visible = true;
+  // カメラ：機体の右後方の横から。高さはゆっくり追う。衝突・乱気流で揺れる
+  const span = L.portrait ? 95 : 80, vw = 2 * span * Math.tan(cam.fov * Math.PI / 360) * cam.aspect, ox = vw * (L.portrait ? .14 : .19);
+  CR.camY = CR.camY === undefined ? py : CR.camY + (py * .5 - CR.camY) * Math.min(1, dt * 1.5);
+  const sh = S.shake * 5;
+  cam.position.set(px + ox + (Math.random() - .5) * sh, CR.camY + 16 + (Math.random() - .5) * sh, span);
+  cam.lookAt(px + ox, CR.camY - 2, 0);
+  TD.sky.position.copy(cam.position); CR.deck.position.set(cam.position.x, -95, 0); CR.deckU.camPos.value.copy(cam.position);
+}
+function cockpitOverlay() {
+  const { W, H } = L, cam = TD.cam, T = tod(), v = _v(), v2 = _v(), wt = L.winTop, wb = L.panelTop - 12;
+  const cx = W / 2, cy = L.viewCY;
+  if (S.whoosh > 0) speedLinesRadial(cx, cy, S.whoosh);
+  if (S.flash > 0) { ctx.fillStyle = `rgba(220,230,255,${S.flash})`; ctx.fillRect(0, wt, W, wb - wt); }
+  if (S.inCloud > 0) { ctx.fillStyle = `rgba(235,242,250,${Math.min(.6, S.inCloud * .8)})`; ctx.fillRect(0, wt, W, wb - wt); }
+  if (S.hitFlash > 0) { ctx.fillStyle = `rgba(255,120,90,${S.hitFlash * .5})`; ctx.fillRect(0, wt, W, wb - wt); }
+  ctx.save(); ctx.translate((Math.random() - .5) * S.shake * 14, (Math.random() - .5) * S.shake * 14);   // 衝撃で窓枠ごと揺れる
+  ensureFrame(T.nk); ctx.drawImage(FR, 0, 0, W, H);
+  drawCockpitExtras(T);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, wt, W, wb - wt); ctx.clip();
+  for (const o of S.obstacles) {
+    if (o.type === 'ring' || o.res) continue;
+    objPos(o, v); v.project(cam); if (v.z > 1) continue;
+    const Tt = CFG.TYPES[o.type], x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H, rz = o.z - S.pz, d = ellDist(o);
+    objPos(o, v2); v2.z += Tt.rx * 16; v2.project(cam);
+    const size = Math.max(30, Math.abs((v2.x + 1) / 2 * W - x) * 2 * (o.type === 'storm' ? .9 : 1));
+    if (rz > CFG.VIEW_DIST - 22 && d < 2.2) drawWarn({ x, y, pre: true, o });
+    else if (rz < 85 && rz > 3 && d < 1.5) drawWarn({ x, y, size, danger: o.type === 'storm' || rz < 34, arrow: rz < 95 ? escapeDir(o) : null, o });
+  }
+  ctx.restore();
+  drawPanel();
+  ctx.restore();
+}
+/* 操縦席の巡航カメラ：前方を見る。雲は前方から流れてきて、足元に雲海が広がる */
+function cockpitCruiseCam(dt, t, px, py, v) {
+  const cam = TD.cam, P = TD.plane, tm = tod();
+  P.visible = false; for (const c of CR.clouds) c.visible = false;
+  if (!CR.ckClouds) {
+    CR.ckClouds = []; const R = rng(777);
+    const mk = (layer) => {
+      const kind = layer === 'tower' ? 'tower' : layer === 'flat' ? 'flat' : 'cu', sz = layer === 'flat' ? 260 + R() * 360 : 150 + R() * 260;
+      const me = makePuffCloud(kind, 5000 + CR.ckClouds.length * 53, 1);
+      me.scale.setScalar(sz); me.position.set(300 + R() * 2600, -92 + R() * (layer === 'tower' ? 14 : 5), (R() - .5) * 1900);
+      me.rotation.y = -Math.PI / 2; me.userData = { layer }; CR.group.add(me); CR.ckClouds.push(me);
+    };
+    for (let i = 0; i < 9; i++) mk('cu'); for (let i = 0; i < 4; i++) mk('flat'); for (let i = 0; i < 5; i++) mk('tower');
+  }
+  const camX = px, span = 3000;
+  for (const c of CR.ckClouds) {
+    c.visible = true; c.material.color.copy(CR.tint || c.material.color);
+    c.position.x -= v * .9;
+    if (c.position.x < camX - 60) { c.position.x += span; c.position.z = (Math.random() - .5) * 1900; }
+  }
+  const sh = S.shake * 3, jy = Math.sin(t * 40) * (S.jolt || 0) * .05;
+  cam.position.set(px + (Math.random() - .5) * sh * .3, py + 2.4 + (Math.random() - .5) * sh * .3, 0);
+  cam.rotation.set(-.05 + clamp(S.vy * .02, -.05, .05) + jy, -Math.PI / 2, S.bank + Math.sin(t * 33) * (S.jolt || 0) * .06, 'YXZ');
+  TD.sky.position.copy(cam.position); CR.deck.position.set(cam.position.x, -95, cam.position.z); CR.deckU.camPos.value.copy(cam.position);
+}
+/* 3D巡航の上に重ねる表示（警告・計器・閃光） */
+function cruiseOverlay() {
+  const { W, H } = L, cam = TD.cam, v = _v();
+  const scr = o => { objPos(o, v); v.project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H, z: v.z }; };
+  if (S.flash > 0) { ctx.fillStyle = `rgba(220,230,255,${S.flash * .7})`; ctx.fillRect(0, 0, W, H); }
+  if (S.whoosh > 0) { ctx.strokeStyle = `rgba(255,255,255,${S.whoosh})`; ctx.lineWidth = 2; for (let i = 0; i < 14; i++) { const y = L.playTop + 20 + (i * 53 % (H - L.playTop - 40)), x = (i * 137 + S.t * 1400) % (W + 200) - 100; ctx.beginPath(); ctx.moveTo(W - x, y); ctx.lineTo(W - x + 90 + S.whoosh * 80, y); ctx.stroke(); } }
+  for (const o of S.obstacles) {
+    if (o.type === 'ring' || o.res || !onPath(o)) continue;
+    const p = scr(o), d = ellDist(o), rel = o.z - S.pz;
+    if (p.x > W - 8) { if (d < 2.2) sideEdgeWarn(clamp(p.y, L.playTop + 20, H - 40), o); }
+    else if (rel > 0 && rel < 70 && d < 1.5) {
+      const T = CFG.TYPES[o.type], v2 = _v().set(o.z * CR.K, (o.y + T.ry) * CR.KY, 0).project(cam), size = Math.max(34, Math.abs((1 - v2.y) / 2 * H - p.y) * 2.2);
+      drawWarn({ x: p.x, y: p.y, size, danger: o.type === 'storm' || rel < 32, arrow: rel < 80 ? escapeDir(o) : null, o });
+    }
+  }
+  sideInstruments();
+}
+
+/* =====================================================================
    13. 描画の切り替え（3D：タイトル・離陸・着陸／2D：巡航）
    ===================================================================== */
 const GLC = document.getElementById('gl');
-function use3D() { return TD.ok && (S.phase === 'title' || S.phase === 'takeoff' || S.phase === 'landing' || (S.phase === 'result' && S.from === 'landing') || (S.phase === 'pause' && (S.prev === 'takeoff' || S.prev === 'landing'))); }
+function cruise3D() { return TD.ok && CR.ok && (S.phase === 'play' || (S.phase === 'pause' && S.prev === 'play')); }
+function use3D() { return TD.ok && (cruise3D() || S.phase === 'title' || S.phase === 'takeoff' || S.phase === 'landing' || (S.phase === 'result' && S.from === 'landing') || (S.phase === 'pause' && (S.prev === 'takeoff' || S.prev === 'landing'))); }
 function render(dt) {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   const three = use3D();
@@ -2187,6 +3054,7 @@ function render(dt) {
     tdRender(dt);
     ctx.clearRect(0, 0, L.W, L.H);
     const ph = S.phase === 'pause' ? S.prev : S.phase;
+    if (ph === 'play') { if (S.mode === 'cockpit') cockpitOverlay(); else cruiseOverlay(); drawOverlay(); return; }
     if ((ph === 'takeoff' || ph === 'landing') && S.mode === 'cockpit') {
       ensureFrame(ph === 'landing' ? 1 : 0); ctx.drawImage(FR, 0, 0, L.W, L.H);
       drawCockpitExtras({ nk: ph === 'landing' ? 1 : 0, sk: 0 }); drawPanel();
@@ -2194,7 +3062,7 @@ function render(dt) {
     drawPhaseUI(ph);
     drawOverlay(); return;
   }
-  const sh = S.shake * 9;
+  const sh = S.shake * 16;
   ctx.save();
   if (sh > 0) ctx.translate((Math.random() - .5) * sh, (Math.random() - .5) * sh);
   if (S.mode === 'cockpit') renderCockpit(); else renderSide();
@@ -2275,15 +3143,15 @@ function start() {
 }
 function beginCruise() {
   S.phase = 'play'; S.t = 0; S.gt = TK_DUR; S.altTxt = null; S.kt = 490; S.vy = 0; S.bank = 0;
-  toast('巡航高度に到達　太平洋へ', '#cfe6ff'); phaseClass(); clearInputs();
+  toast('巡航高度に到達　太平洋へ', '#cfe6ff'); phaseClass(); layout(); clearInputs();
 }
 function beginLanding() {
   for (const id of [...AU.voices.keys()]) killVoice(id);
   if (!TD.ok) { S.landBonus = 0; finish(); return; }
-  S.phase = 'landing'; S.obstacles = []; landingStart(); phaseClass(); clearInputs();
+  S.phase = 'landing'; S.obstacles = []; landingStart(); phaseClass(); layout(); clearInputs();
 }
 function pause() { if (!LIVE.includes(S.phase)) return; S.prev = S.phase; S.phase = 'pause'; clearInputs(); $('ovPause').classList.remove('hide'); phaseClass(); }
-function resume() { if (S.phase !== 'pause') return; S.phase = S.prev; clearInputs(); $('ovPause').classList.add('hide'); auInit(); last = performance.now(); phaseClass(); }
+function resume() { if (S.phase !== 'pause') return; S.phase = S.prev; layout(); clearInputs(); $('ovPause').classList.add('hide'); auInit(); last = performance.now(); phaseClass(); }
 function togglePause() { if (LIVE.includes(S.phase)) pause(); else if (S.phase === 'pause') resume(); }
 function skip() {
   if (S.phase === 'takeoff') { if (!TK.air) toast('離陸しました', '#cfe6ff'); beginCruise(); }
@@ -2304,6 +3172,10 @@ $('bStart').addEventListener('click', start);
 $('bRetry1').addEventListener('click', start);
 $('bRetry2').addEventListener('click', start);
 $('bResume').addEventListener('click', resume);
+function setLabels() { $('bBig').textContent = 'ボタン：' + (S.big ? '大きい' : 'ふつう'); $('bAssist').textContent = '離着陸おまかせ：' + (S.assist ? 'オン' : 'オフ'); }
+$('bBig').addEventListener('click', () => { S.big = !S.big; saveSet(); setLabels(); layout(); });
+$('bAssist').addEventListener('click', () => { S.assist = !S.assist; saveSet(); setLabels(); });
+setLabels();
 $('bSkip').addEventListener('click', skip);
 $('bHow').addEventListener('click', () => { auInit(); $('howCard').classList.remove('hide'); });
 $('bHowClose').addEventListener('click', () => $('howCard').classList.add('hide'));
@@ -2345,7 +3217,11 @@ requestAnimationFrame(loop);
 window.PF180 = {
   CFG, timeline: TL, state: S,
   exportJSON() { return JSON.stringify({ version: CFG.VERSION, config: CFG, timeline: TL }, null, 2); },
-  _debug: { start, update, render, layout, setView(v) { S.view = v; layout(); }, IN, TD, TK, LD, beginCruise, beginLanding, skip, takeoffUpdate, landingUpdate }
+  _debug: { lineup(dz = [-170, -105, -45, 40, 120], dy = [0, 0, 0, 0, 0]) {   // 実寸ならべ確認：機体の横に障害物を一列に置く
+    S.phase = 'play'; S.obstacles = []; const ty = ['storm', 'cessna', 'heli', 'bird', 'ring'];
+    ty.forEach((t, i) => { const o = { id: 900 + i, type: t, x: S.px, y: S.py + dy[i], z: S.pz + dz[i] / CR.K, done: true, res: null, age: 0, ph: 0 };
+      if (t === 'bird') o.birds = Array.from({ length: 6 }, (_, k) => ({ dx: (k % 3 - 1) * .3, dy: (k % 2 - .5) * .4, ph: k })); S.obstacles.push(o); });
+  }, S, chainMin, SZ, CR, PLANE_CH, start, update, render, layout, setView(v) { S.view = v; layout(); }, IN, TD, TK, LD, beginCruise, beginLanding, skip, takeoffUpdate, landingUpdate }
 };
 })();
 </script>
