@@ -262,7 +262,7 @@ function resetState() {
     phase: S.phase || 'title', t: 0, score: 0, combo: 0, rings: 0, ringTotal: TL.filter(e => e.type === 'ring').length,
     nearMiss: 0, hits: 0, px: 0, py: 0, pz: 0, vx: 0, vy: 0, vz: 0, bank: 0, kt: 490,
     shake: 0, hitFlash: 0, whoosh: 0, inCloud: 0, turb: 0, obstacles: [], nextId: 1, spawnIdx: 0,
-    toasts: [], parts: [], dist: 0, warned: new Set(), endT: 0, gt: 0, prev: null, altTxt: null, altV: 0, flash: 0, landBonus: 0
+    kb: 0, jolt: 0, toasts: [], parts: [], dist: 0, warned: new Set(), endT: 0, gt: 0, prev: null, altTxt: null, altV: 0, flash: 0, landBonus: 0
   });
 }
 S.view = 'auto'; S.mode = 'cockpit'; S.q = 1;
@@ -891,7 +891,8 @@ function resolve(o) {
   if (d < 1) {
     const pen = o.type === 'storm' ? SCR.storm : SCR.hit;
     S.score = Math.max(0, S.score + pen); S.hits++; S.combo = 0; o.res = 'hit';
-    S.shake = .55; S.hitFlash = .45; if (o.type === 'storm') S.turb = Math.max(S.turb, 2.2);
+    S.shake = o.type === 'storm' ? .6 : 1; S.hitFlash = .45; if (o.type === 'storm') S.turb = Math.max(S.turb, 2.2);
+    if (S.mode === 'side') { S.kb = o.type === 'storm' ? -9 : -16; S.vy += (S.py >= o.y ? 1 : -1) * (o.type === 'storm' ? .6 : 1.6); S.jolt = 1; }   // 衝撃：後ろへはじかれ、上下によろける
     toast(`${o.type === 'storm' ? '積乱雲に突入' : '衝突'} ${pen}`, '#ff8f7a'); SFX.hit(); haptic();
     burst(o, o.type === 'bird' ? '#e8e2d8' : '#ffb070', 18);
   } else if (d < CFG.NEAR_MISS) {
@@ -922,8 +923,9 @@ function update(dt) {
   } else {
     S.vx *= .9; S.bank += (0 - S.bank) * Math.min(1, dt * 4);
     S.vz += (lr - S.vz) * Math.min(1, dt * (lr ? 8 : 3));
-    S.pz = clamp(S.pz + S.vz * CFG.SIDE_PZ_SPEED * dt, CFG.SIDE_PZ_MIN, CFG.SIDE_PZ_MAX);
+    S.pz = clamp(S.pz + (S.vz * CFG.SIDE_PZ_SPEED + (S.kb || 0)) * dt, CFG.SIDE_PZ_MIN, CFG.SIDE_PZ_MAX);
   }
+  S.kb = (S.kb || 0) * Math.max(0, 1 - dt * 4.5); S.jolt = Math.max(0, (S.jolt || 0) - dt * 1.6);
   if (S.turb > 0) { S.turb -= dt; S.py = clamp(S.py + (Math.random() - .5) * dt * 1.4, -CFG.ALT_MAX, CFG.ALT_MAX); S.shake = Math.max(S.shake, .1); }
   S.kt += ((side ? 492 + S.vz * 28 : 490 + Math.sin(S.t * .3) * 3) + (S.turb > 0 ? (Math.random() - .5) * 12 : 0) - S.kt) * Math.min(1, dt * 3);
 
@@ -964,7 +966,7 @@ function update(dt) {
   if (S.t >= CFG.DURATION && !S.endT) { S.endT = 1; beginLanding(); }
 }
 function decay(dt) {
-  S.shake = Math.max(0, S.shake - dt * 1.4); S.hitFlash = Math.max(0, S.hitFlash - dt);
+  S.shake = Math.max(0, S.shake - dt * 1.1); S.hitFlash = Math.max(0, S.hitFlash - dt);
   S.whoosh = Math.max(0, S.whoosh - dt); S.inCloud = Math.max(0, S.inCloud - dt); S.flash = Math.max(0, S.flash - dt * 1.6);
   for (const t of S.toasts) t.life -= dt; S.toasts = S.toasts.filter(t => t.life > 0);
   for (const p of S.parts) { p.life -= dt; } S.parts = S.parts.filter(p => p.life > 0);
@@ -2485,7 +2487,7 @@ function cruiseRender(dt, t) {
   TD.grade = { exposure: .95 + T.nk * .5, tint: [1.02 + T.sk * .05, 1.0, .98 + T.nk * .1], sat: 1.22, contrast: 1.1, vig: .28 + T.nk * .15, glow: .7 + T.nk * .4 };
   // 自機（機首が+X）
   const px = S.pz * CR.K, py = S.py * CR.KY, pitch = clamp(S.vy * .11, -.2, .2);
-  P.position.set(px, py, 0); P.rotation.set(pitch, -Math.PI / 2, 0, 'YXZ'); P.scale.setScalar(CR.PS);
+  P.position.set(px, py, 0); P.rotation.set(pitch + Math.sin(t * 38) * (S.jolt || 0) * .1, -Math.PI / 2, Math.sin(t * 31) * (S.jolt || 0) * .16, 'YXZ'); P.scale.setScalar(CR.PS);
   // 雲の流れ（遠いものほどゆっくり見える＝透視で自然な奥行き）
   const v = CFG.SPEED * CR.K * dt;
   CR.deckU.off.value += v;
@@ -2521,7 +2523,7 @@ function cruiseRender(dt, t) {
   // カメラ：機体の右後方の横から。高さはゆっくり追う。衝突・乱気流で揺れる
   const span = L.portrait ? 95 : 80, vw = 2 * span * Math.tan(cam.fov * Math.PI / 360) * cam.aspect, ox = vw * (L.portrait ? .14 : .19);
   CR.camY = CR.camY === undefined ? py : CR.camY + (py * .5 - CR.camY) * Math.min(1, dt * 1.5);
-  const sh = S.shake * 1.6;
+  const sh = S.shake * 5;
   cam.position.set(px + ox + (Math.random() - .5) * sh, CR.camY + 16 + (Math.random() - .5) * sh, span);
   cam.lookAt(px + ox, CR.camY - 2, 0);
   TD.sky.position.copy(cam.position); CR.deck.position.set(cam.position.x, -95, 0); CR.deckU.camPos.value.copy(cam.position);
@@ -2566,7 +2568,7 @@ function render(dt) {
     drawPhaseUI(ph);
     drawOverlay(); return;
   }
-  const sh = S.shake * 9;
+  const sh = S.shake * 16;
   ctx.save();
   if (sh > 0) ctx.translate((Math.random() - .5) * sh, (Math.random() - .5) * sh);
   if (S.mode === 'cockpit') renderCockpit(); else renderSide();
