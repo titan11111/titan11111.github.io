@@ -659,7 +659,8 @@ function placeCluster(el, x, y) { el.style.left = x + 'px'; el.style.top = y + '
 function layout() {
   const W = innerWidth, H = innerHeight, portrait = H >= W;
   const prevMode = S.mode;
-  S.mode = S.view === 'auto' ? (portrait ? 'cockpit' : 'side') : S.view;
+  const lph = S.phase === 'pause' ? S.prev : S.phase;   // 離陸・着陸は外から見る画面（かっこいい視点）、巡航だけ縦＝操縦席
+  S.mode = S.view === 'auto' ? (portrait && lph === 'play' ? 'cockpit' : 'side') : S.view;
   document.body.classList.toggle('por', portrait); document.body.classList.toggle('lan', !portrait);
   document.body.classList.toggle('side', S.mode === 'side');
   document.getElementById('lbL').textContent = S.mode === 'side' ? '後ろへ' : '左へ';
@@ -3059,15 +3060,15 @@ function start() {
 }
 function beginCruise() {
   S.phase = 'play'; S.t = 0; S.gt = TK_DUR; S.altTxt = null; S.kt = 490; S.vy = 0; S.bank = 0;
-  toast('巡航高度に到達　太平洋へ', '#cfe6ff'); phaseClass(); clearInputs();
+  toast('巡航高度に到達　太平洋へ', '#cfe6ff'); phaseClass(); layout(); clearInputs();
 }
 function beginLanding() {
   for (const id of [...AU.voices.keys()]) killVoice(id);
   if (!TD.ok) { S.landBonus = 0; finish(); return; }
-  S.phase = 'landing'; S.obstacles = []; landingStart(); phaseClass(); clearInputs();
+  S.phase = 'landing'; S.obstacles = []; landingStart(); phaseClass(); layout(); clearInputs();
 }
 function pause() { if (!LIVE.includes(S.phase)) return; S.prev = S.phase; S.phase = 'pause'; clearInputs(); $('ovPause').classList.remove('hide'); phaseClass(); }
-function resume() { if (S.phase !== 'pause') return; S.phase = S.prev; clearInputs(); $('ovPause').classList.add('hide'); auInit(); last = performance.now(); phaseClass(); }
+function resume() { if (S.phase !== 'pause') return; S.phase = S.prev; layout(); clearInputs(); $('ovPause').classList.add('hide'); auInit(); last = performance.now(); phaseClass(); }
 function togglePause() { if (LIVE.includes(S.phase)) pause(); else if (S.phase === 'pause') resume(); }
 function skip() {
   if (S.phase === 'takeoff') { if (!TK.air) toast('離陸しました', '#cfe6ff'); beginCruise(); }
