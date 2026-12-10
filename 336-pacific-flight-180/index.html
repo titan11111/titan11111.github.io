@@ -2609,56 +2609,73 @@ function genCloudTex(seed, w, h, kind) {
   g.putImageData(img, 0, 0);
   const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
 }
-/* ---------------- 立体の雲：小さな球（パフ）を3D空間に重ねる。各パフが太陽に向いた面だけ明るい ---------------- */
-function puffLayout(kind, R) {
-  const P = [], add = (x, y, z, r) => P.push([x, y, z, r]);
-  if (kind === 'cu') {            // 積雲：平らな底ともくもくの頭
-    for (let i = 0; i < 68; i++) { const x = (R() - .5) * .95, dome = Math.max(.05, 1 - Math.pow(x * 2.05, 2)), y = .07 + Math.pow(R(), .85) * dome * .42, z = (R() - .5) * (.25 + .45 * dome), r = (.07 + .09 * R()) * (.5 + .7 * dome) * (1 - y * .45); add(x, y, z, r); }
-    add(0, .1, 0, .17);
-  } else if (kind === 'tower') {  // 発達した積雲：背が高い
-    for (let i = 0; i < 80; i++) { const t = Math.pow(R(), .9), y = .08 + t * 1.15, w = .3 * (1 - .5 * t) + .05, x = (R() - .5) * 2 * w, z = (R() - .5) * 1.4 * w, r = (.1 + .07 * R()) * (1 - .45 * t) + .035; add(x, y, z, r); }
-    add(0, .12, 0, .22); add(0, 1.2, 0, .13);
-  } else if (kind === 'flat') {   // 低く広がる雲
-    for (let i = 0; i < 36; i++) add((R() - .5) * .96, .02 + R() * .07, (R() - .5) * .5, .06 + .06 * R());
-  } else {                        // 積乱雲：暗い底・もくもくの本体・横に張り出す金床
-    for (let i = 0; i < 18; i++) add((R() - .5) * .8, -.02 - R() * .03, (R() - .5) * .5, .06 + .05 * R());
-    for (let i = 0; i < 90; i++) { const x = (R() - .5) * .72 * (.5 + R() * .5), y = .03 + Math.pow(R(), .8) * .36 * (1 - Math.abs(x) * 1.1), z = (R() - .5) * .5, r = (.065 + .06 * R()) * (1 - y * .3); add(x, y, z, r); }
-    for (let i = 0; i < 48; i++) add((R() - .5) * 1.0 * (.55 + .45 * R()), .34 + R() * .09, (R() - .5) * .6, .05 + .05 * R());
+/* ---------------- ボリューム雲：濃さの塊を光を通しながら奥へ進んで描く（レイマーチング） ---------------- */
+const PUFF_VS = `uniform float uR,uYc,uQw,uQh; varying vec3 vW; varying vec3 vC; varying float vS;
+void main(){ vec4 c=modelMatrix*vec4(0.,0.,0.,1.); float s=length(modelMatrix[0].xyz); vS=s;
+  vec3 cw=c.xyz+vec3(0.,uYc*s,0.); vC=cw; float R=uR*s;
+  vec3 rt=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]), up=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);
+  vec3 wp=cw+rt*position.x*2.*R*uQw+up*position.y*2.*R*uQh; vW=wp;
+  gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.); }`;
+const PUFF_FS = `varying vec3 vW; varying vec3 vC; varying float vS;
+uniform vec3 sunW,fogC,litC,shdC; uniform float alphaK,dark,flash,nightK,uR,uYc,uKind,uSeed;
+float h31(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),
+            mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float el(vec3 p,vec3 c,vec3 r){return 1.-length((p-c)/r);}
+float shape(vec3 p){
+  if(uKind<.5){ // 積雲
+    float e=max(el(p,vec3(0.,.1,0.),vec3(.46,.28,.3)),max(el(p,vec3(.19,.15,.02),vec3(.24,.22,.22)),max(el(p,vec3(-.2,.12,-.03),vec3(.22,.2,.22)),el(p,vec3(.02,.27,0.),vec3(.2,.15,.18)))));
+    return e*smoothstep(-.03,.05,p.y);
+  } else if(uKind<1.5){ // 発達した積雲（塔）
+    float r=.2*(1.-.3*p.y)+.05;
+    float e=max(el(p,vec3(0.,.5,0.),vec3(r,.62,r)),max(el(p,vec3(0.,.12,0.),vec3(.38,.18,.3)),max(el(p,vec3(.1,.92,0.),vec3(.17,.16,.16)),el(p,vec3(-.12,.72,.04),vec3(.17,.17,.16)))));
+    return e*smoothstep(-.03,.05,p.y);
+  } else if(uKind<2.5){ // 低く広がる雲
+    return el(p,vec3(0.,.05,0.),vec3(.5,.09,.3))*smoothstep(-.02,.03,p.y);
   }
-  P.sort((a, b) => a[2] - b[2]);   // 奥から手前の順に描く
-  return P;
+  // 積乱雲：暗い底・塔・金床
+  float e=max(el(p,vec3(0.,.05,0.),vec3(.42,.07,.32)),max(el(p,vec3(0.,.25,0.),vec3(.25,.25,.23)),max(el(p,vec3(.07,.4,0.),vec3(.17,.15,.16)),max(el(p,vec3(-.09,.34,.02),vec3(.15,.13,.14)),el(p,vec3(0.,.44,0.),vec3(.5,.055+.03*(1.-abs(p.x)*2.),.4))))));
+  return e*smoothstep(-.02,.03,p.y);
 }
-const PUFF_VS = `attribute vec3 aOff; attribute float aR; attribute float aSeed; attribute vec3 aDir;
-varying vec2 vUv; varying float vSeed; varying vec3 vDirW; varying float vDepth;
-void main(){ float s=length(modelMatrix[0].xyz); vec4 mv=viewMatrix*modelMatrix*vec4(aOff,1.);
-  mv.xy+=position.xy*aR*s*1.5; vUv=position.xy*2.; vSeed=aSeed; vDepth=-mv.z; vDirW=normalize(mat3(modelMatrix)*aDir);
-  gl_Position=projectionMatrix*mv; }`;
-const PUFF_FS = `varying vec2 vUv; varying float vSeed; varying vec3 vDirW; varying float vDepth;
-uniform vec3 sunW,fogC,litC,shdC; uniform float alphaK,dark,flash,nightK; ${GLSL_NOISE}
+float dens(vec3 p){
+  float e=shape(p); if(e<-.3) return 0.;
+  vec3 q=p*vec3(4.5,5.5,4.5)+uSeed*7.;
+  float n=0.,a=.5; for(int i=0;i<3;i++){ n+=a*(1.-abs(2.*n3(q)-1.)); q*=2.1; a*=.5; }
+  float d=e*1.6+(n-.5)*(uKind>2.5?.95:.8)-.05;
+  return clamp(d*3.2,0.,1.);
+}
 void main(){
-  float r=length(vUv); if(r>1.) discard;
-  float n1=noise(vUv*2.4+vSeed*17.), n2=noise(vUv*5.5+vSeed*9.), n3=noise(vUv*11.+vSeed*3.);
-  float edge=(1.-r)+(n1-.5)*.6+(n2-.5)*.3+(n3-.5)*.12;
-  float a=smoothstep(.08,.62,edge); if(a<.02) discard;
-  float zz=sqrt(max(0.,1.-r*r)); vec3 nV=normalize(vec3(vUv.x,vUv.y,zz*.9+.05));
-  vec3 Lv=normalize(mat3(viewMatrix)*sunW);
-  float diff=dot(nV,Lv)*.5+.5, up=clamp(vDirW.y*.55+.5,0.,1.), cav=.55+.45*n2;
-  float lit=clamp(pow(diff,1.3)*(.3+.95*up)*cav*1.15,0.,1.);
-  float nb=1.+nightK*2.4;
-  vec3 shd=shdC*mix(.62,.22,dark)*(1.+nightK*3.), top=litC*mix(1.12,.55,dark)*nb, mid=mix(shd,top,.45);
-  vec3 col=mix(shd,mid,smoothstep(0.,.45,lit)); col=mix(col,top,smoothstep(.45,.95,lit));
-  float back=clamp(-Lv.z,0.,1.); col+=top*pow(r,2.5)*back*1.3*(1.-dark*.5)*vec3(1.,.93,.82);
-  col+=vec3(.7,.55,1.)*flash*(1.-r*.7)*(1.1-up*.5)*1.8;
-  float f=smoothstep(900.,7000.,vDepth); col=mix(col,fogC,f*.85);
-  gl_FragColor=vec4(col,a*alphaK*(1.-f*.35)); }`;
+  vec3 ro=cameraPosition, rd=normalize(vW-ro); vec3 oc=ro-vC; float R=uR*vS;
+  float b=dot(oc,rd), c=dot(oc,oc)-R*R, hh=b*b-c; if(hh<0.) discard;
+  float sq=sqrt(hh), t0=max(-b-sq,0.), t1=-b+sq; if(t1<=t0) discard;
+  const int N=26; float dt=(t1-t0)/float(N);
+  t0+=dt*fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
+  vec3 L=normalize(sunW); vec3 acc=vec3(0.); float a=0., stU=dt/vS*17.;
+  float ld=.11;
+  for(int i=0;i<N;i++){
+    vec3 pos=ro+rd*(t0+dt*float(i)); vec3 p=(pos-vC)/vS+vec3(0.,uYc,0.);
+    float d=dens(p); if(d>.01){
+      float sh=dens(p+L*ld)+dens(p+L*ld*2.4)*.8;
+      float T=exp(-sh*2.6);
+      float cav=1.-exp(-d*3.5);
+      vec3 shd=shdC*mix(.62,.2,dark)*(1.+nightK*3.), top=litC*mix(1.18,.6,dark)*(1.+nightK*2.4);
+      vec3 col=mix(shd,top,T);
+      col*=mix(.62,1.,cav)*(.72+.4*clamp(p.y*1.6,0.,1.)*(1.-dark*.6)+.2*dark);
+      col+=top*pow(max(dot(rd,L),0.),9.)*(1.-T)*.7*(1.-dark*.5)*vec3(1.,.9,.75);
+      if(uKind>2.5) col*=mix(.3,1.,smoothstep(.0,.3,p.y));
+      col+=vec3(.78,.62,1.)*flash*2.2*d*smoothstep(.0,.25,p.y)*exp(-length(p.xz)*2.2);
+      float al=1.-exp(-d*stU); acc+=(1.-a)*al*col; a+=(1.-a)*al; if(a>.97) break;
+    }
+  }
+  if(a<.01) discard;
+  float f=smoothstep(900.,7000.,t0); acc=mix(acc,fogC*a,f*.85);
+  gl_FragColor=vec4(acc/max(a,.001)*1.0,a*alphaK*(1.-f*.4)); }`;
 function makePuffCloud(kind, seed, alphaK = 1) {
-  const R = rng(seed), P = puffLayout(kind, R), n = P.length; let maxY = 0; for (const p of P) maxY = Math.max(maxY, p[1]); const cy = maxY * .42;
-  const off = new Float32Array(n * 3), rr = new Float32Array(n), sd = new Float32Array(n), dr = new Float32Array(n * 3);
-  P.forEach((p, i) => { off.set([p[0], p[1], p[2]], i * 3); rr[i] = p[3]; sd[i] = R(); const dx = p[0], dy = (p[1] - cy) * 1.4, dz = p[2], l = Math.hypot(dx, dy, dz) || 1; dr.set([dx / l, dy / l, dz / l], i * 3); });
-  const g = new THREE.InstancedBufferGeometry(), b = new THREE.PlaneGeometry(1, 1); g.index = b.index; g.setAttribute('position', b.attributes.position);
-  g.setAttribute('aOff', new THREE.InstancedBufferAttribute(off, 3)); g.setAttribute('aR', new THREE.InstancedBufferAttribute(rr, 1));
-  g.setAttribute('aSeed', new THREE.InstancedBufferAttribute(sd, 1)); g.setAttribute('aDir', new THREE.InstancedBufferAttribute(dr, 3)); g.instanceCount = n;
-  const U = { sunW: CR.pf.sunW, fogC: CR.pf.fogC, litC: CR.deckU.litC, shdC: CR.deckU.shdC, nightK: TD.skyU.nightK, alphaK: { value: alphaK }, dark: { value: kind === 'storm' ? 1 : 0 }, flash: { value: 0 }, tint: { value: new THREE.Color(1, 1, 1) } };
+  const K = { cu: [0, .6, .2, .95, .62], tower: [1, .75, .55, .5, .85], flat: [2, .6, .06, .95, .24], storm: [3, .62, .27, 1, .78] }[kind];
+  const g = new THREE.PlaneGeometry(1, 1);
+  const U = { sunW: CR.pf.sunW, fogC: CR.pf.fogC, litC: CR.deckU.litC, shdC: CR.deckU.shdC, nightK: TD.skyU.nightK, alphaK: { value: alphaK }, dark: { value: kind === 'storm' ? 1 : 0 }, flash: { value: 0 }, tint: { value: new THREE.Color(1, 1, 1) },
+    uKind: { value: K[0] }, uR: { value: K[1] }, uYc: { value: K[2] }, uQw: { value: K[3] }, uQh: { value: K[4] }, uSeed: { value: (seed % 97) / 7 } };
   const m = new THREE.ShaderMaterial({ uniforms: U, vertexShader: PUFF_VS, fragmentShader: PUFF_FS, transparent: true, depthWrite: false, toneMapped: false }); m.color = U.tint.value;
   const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; return mesh;
 }
@@ -2701,9 +2718,9 @@ function cruiseInit() {
     mesh.scale.setScalar(s); mesh.position.set((R() - .5) * 2400, y, z);
     mesh.userData = { layer, opacity: ak }; G.add(mesh); CR.clouds.push(mesh);
   };
-  for (let i = 0; i < 7; i++) addCloud('far', i);
-  for (let i = 0; i < 7; i++) addCloud('low', i);
-  for (let i = 0; i < 5; i++) addCloud('mid', i);
+  for (let i = 0; i < 6; i++) addCloud('far', i);
+  for (let i = 0; i < 5; i++) addCloud('low', i);
+  for (let i = 0; i < 4; i++) addCloud('mid', i);
   for (let i = 0; i < 3; i++) addCloud('near', i);
   // 飛行機雲
   const tc = document.createElement('canvas'); tc.width = tc.height = 64; const tx = tc.getContext('2d'); const rg = tx.createRadialGradient(32, 32, 2, 32, 32, 32);
@@ -2906,7 +2923,7 @@ function cockpitCruiseCam(dt, t, px, py, v) {
       me.scale.setScalar(sz); me.position.set(300 + R() * 2600, -92 + R() * (layer === 'tower' ? 14 : 5), (R() - .5) * 1900);
       me.rotation.y = -Math.PI / 2; me.userData = { layer }; CR.group.add(me); CR.ckClouds.push(me);
     };
-    for (let i = 0; i < 18; i++) mk('cu'); for (let i = 0; i < 12; i++) mk('flat'); for (let i = 0; i < 7; i++) mk('tower');
+    for (let i = 0; i < 9; i++) mk('cu'); for (let i = 0; i < 4; i++) mk('flat'); for (let i = 0; i < 5; i++) mk('tower');
   }
   const camX = px, span = 3000;
   for (const c of CR.ckClouds) {
