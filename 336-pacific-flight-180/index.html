@@ -1079,6 +1079,7 @@ function buildFrame(nk = frNight < 0 ? 0 : frNight) {
   winPath(g); g.lineWidth = 7; g.strokeStyle = metal(0, W, 0, H); g.stroke();
   g.save(); winPath(g); g.clip(); g.lineWidth = 5; g.strokeStyle = 'rgba(0,0,0,.65)'; g.stroke(); g.restore();
   winPath(g); g.lineWidth = 1.2; g.strokeStyle = 'rgba(255,255,255,.3)'; g.save(); g.translate(0, -2); g.stroke(); g.restore();
+  { const rl = g.createLinearGradient(0, top, 0, bot); const ra = .34 * (1 - nk * .7); rl.addColorStop(0, `rgba(255,236,200,${ra})`); rl.addColorStop(.5, `rgba(180,210,255,${ra * .35})`); rl.addColorStop(1, 'rgba(180,210,255,0)'); g.save(); winPath(g); g.lineWidth = 3; g.strokeStyle = rl; g.stroke(); g.restore(); }   // 窓枠に外の光
   // ガラス：うっすら青み・斜めの反射・細かい傷と汚れ・下の計器の映り込み
   g.save(); winPath(g); g.clip();
   const tint = g.createLinearGradient(0, top, 0, bot); tint.addColorStop(0, 'rgba(30,80,160,.1)'); tint.addColorStop(.6, 'rgba(30,80,160,0)'); tint.addColorStop(1, 'rgba(10,20,30,.22)');
