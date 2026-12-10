@@ -2268,7 +2268,9 @@ function cruiseInit() {
     else if (layer === 'low') { z = -60 - R() * 380; s = 120 + R() * 220; y = -88 + R() * 10; }
     else if (layer === 'mid') { z = -140 - R() * 260; s = 110 + R() * 160; y = -70 + R() * 50; }
     else { z = 45 + R() * 30; s = 60 + R() * 60; y = -30 + R() * 70; m.opacity = .32; }
-    mesh.scale.set(s, s * ih / iw, 1); mesh.position.set((R() - .5) * 2400, y, z);
+    const hh = s * ih / iw, bf = set === CR.tex.flat ? .12 : .36;
+    if (layer !== 'near') y = Math.max(y, -93 + bf * hh);   // 雲の底を雲海より上に（切れ目を出さない）
+    mesh.scale.set(s, hh, 1); mesh.position.set((R() - .5) * 2400, y, z);
     mesh.userData = { layer, opacity: m.opacity }; G.add(mesh); CR.clouds.push(mesh);
   };
   for (let i = 0; i < 7; i++) addCloud('far', i);
