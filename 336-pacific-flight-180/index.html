@@ -672,13 +672,13 @@ function layout() {
   if (S.mode === 'cockpit') {
     if (portrait) {
       bs = clamp(Math.min(W * .19, H * .092), 60, 84);
-      const gR = clamp(Math.min(W * .115, H * .058), 34, 58);
-      const need = 14 + gR * 2.24 + 16 + (bs * 2 + GAP + PAD * 2) + sa.b + 12;
+      const gR = clamp(Math.min(W * .122, H * .064), 34, 60);
+      const need = 14 + gR * 2.62 + 16 + (bs * 2 + GAP + PAD * 2) + sa.b + 12;
       L.panelTop = Math.round(clamp(H - need, H * .5, H * .64));
       L.winTop = hudB; L.viewCY = L.winTop + (L.panelTop - L.winTop) * .5;
-      const gy = L.panelTop + 14 + gR * 1.12;
-      L.g = [{ x: W * .18, y: gy, r: gR }, { x: W * .5, y: gy, r: gR * 1.12 }, { x: W * .82, y: gy, r: gR }];
-      const rowTop = gy + gR * 1.12 + 14, rowBot = H - sa.b - 10;
+      const gy = L.panelTop + 14 + gR * 1.3;
+      L.g = [{ x: W * .165, y: gy, r: gR }, { x: W * .5, y: gy, r: gR * 1.12 }, { x: W * .835, y: gy, r: gR }];
+      const rowTop = gy + gR * 1.3 + 14, rowBot = H - sa.b - 10;
       const lw = bs + PAD * 2, lh = bs * 2 + GAP + PAD * 2, rw = bs * 2 + GAP + PAD * 2, rh = bs + PAD * 2;
       const lx = sa.l + 12, ly = rowTop + Math.max(0, (rowBot - rowTop - lh) / 2);
       const rx = W - sa.r - 12 - rw, ry = rowTop + Math.max(0, (rowBot - rowTop - rh) / 2);
@@ -687,10 +687,10 @@ function layout() {
       L.mfd = mw > 70 ? { x: mx, y: ly + (lh - mh) / 2, w: mw, h: mh } : null;
     } else {
       bs = clamp(H * .16, 52, 72);
-      const gR = clamp(H * .085, 26, 44);
-      L.panelTop = Math.round(H * .66); L.winTop = hudB; L.viewCY = L.winTop + (L.panelTop - L.winTop) * .5;
-      const gy = L.panelTop + 10 + gR * 1.12;
-      L.g = [{ x: W * .37, y: gy, r: gR }, { x: W * .5, y: gy, r: gR * 1.12 }, { x: W * .63, y: gy, r: gR }];
+      const gR = clamp(H * .092, 26, 48);
+      L.panelTop = Math.round(H * .62); L.winTop = hudB; L.viewCY = L.winTop + (L.panelTop - L.winTop) * .5;
+      const gy = L.panelTop + 10 + gR * 1.3;
+      L.g = [{ x: W * .35, y: gy, r: gR }, { x: W * .5, y: gy, r: gR * 1.12 }, { x: W * .65, y: gy, r: gR }];
       placeCluster(padL, sa.l + 12, H - sa.b - 12 - (bs * 2 + GAP + PAD * 2));
       placeCluster(padR, W - sa.r - 12 - (bs * 2 + GAP + PAD * 2), H - sa.b - 12 - (bs + PAD * 2));
       L.mfd = null;
@@ -1351,9 +1351,12 @@ function drawPanel() {
 /* ===== A320風の液晶ディスプレイ（PFD＝姿勢と速度・高度／ND＝進路／ECAM＝エンジン） ===== */
 function lcd(G, k, nk, hk = 1.04) {
   const w = G.r * 2 * k, h = G.r * 2 * hk, x = G.x - w / 2, y = G.y - h / 2 + (hk - 1.04) * G.r * 1.0;
-  ctx.fillStyle = 'rgba(0,0,0,.55)'; rrect(x - 2, y + 3, w + 8, h + 8, 8); ctx.fill();
-  const bg = ctx.createLinearGradient(x, y, x + w, y + h); bg.addColorStop(0, '#59626f'); bg.addColorStop(.5, '#2b323c'); bg.addColorStop(1, '#46505d');
-  ctx.fillStyle = bg; rrect(x - 4, y - 4, w + 8, h + 8, 8); ctx.fill();
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.75)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 7; ctx.fillStyle = '#10141a'; rrect(x - 7, y - 7, w + 14, h + 14, 10); ctx.fill(); ctx.restore();
+  const bg = ctx.createLinearGradient(x, y - 7, x + w * .4, y + h + 7); bg.addColorStop(0, '#7a8493'); bg.addColorStop(.12, '#47505d'); bg.addColorStop(.6, '#1f252d'); bg.addColorStop(1, '#3a424e');
+  ctx.fillStyle = bg; rrect(x - 7, y - 7, w + 14, h + 14, 10); ctx.fill();
+  ctx.strokeStyle = 'rgba(220,232,248,.5)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x - 5, y - 6.5); ctx.lineTo(x + w + 5, y - 6.5); ctx.stroke();   // 上の縁のハイライト
+  ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.beginPath(); ctx.moveTo(x - 5, y + h + 6.5); ctx.lineTo(x + w + 5, y + h + 6.5); ctx.stroke();
+  ctx.fillStyle = '#020305'; rrect(x - 2, y - 2, w + 4, h + 4, 5); ctx.fill();   // 画面のくぼみ
   ctx.fillStyle = '#05070a'; rrect(x, y, w, h, 4); ctx.fill();
   for (const [sx, sy] of [[x - 2, y - 2], [x + w + 2, y - 2], [x - 2, y + h + 2], [x + w + 2, y + h + 2]]) { ctx.fillStyle = '#8b95a3'; ctx.beginPath(); ctx.arc(sx, sy, 1.3, 0, 7); ctx.fill(); }
   // 縁のつまみとランプ
@@ -1367,7 +1370,7 @@ function lcdGlass(b, nk) {   // 画面のつや
   ctx.fillStyle = g; ctx.fillRect(b.x, b.y, b.w, b.h);
 }
 function drawPFD(G, nk) {
-  const b = lcd(G, 1.3, nk, 1.18), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  const b = lcd(G, 1.3, nk, 1.42), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
   const F = n => `700 ${n}px ui-monospace,Menlo,monospace`;
   const fmaH = h * .11, hdgH = h * .1, ty = y + fmaH, th = h - fmaH - hdgH, my0 = ty + th / 2, cx = x + w / 2;
   const kt = S.kt || 0, at = S.altTxt ? parseFloat(S.altTxt.replace(/[^0-9.]/g, '')) : 37000 + S.py * 2000;
@@ -1421,7 +1424,7 @@ function drawPFD(G, nk) {
   ctx.fillStyle = '#7f8b9b'; ctx.font = '700 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('PFD', G.x, y + h + 13);
 }
 function drawND(G, nk) {
-  const b = lcd(G, 1.08, nk, 1.08), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  const b = lcd(G, 1.08, nk, 1.3), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
   const F = n => `700 ${n}px ui-monospace,Menlo,monospace`;
   const cx = x + w / 2, cy = y + h * .93, R = Math.min(w * .44, h * .72), hd = 285 + S.px * 3, GRN = '#4dea78';
   // 地形・雲のレーダー風の緑線（ゆっくり流れる）
@@ -1458,7 +1461,7 @@ function drawND(G, nk) {
   ctx.fillStyle = '#7f8b9b'; ctx.font = '700 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('ND', G.x, y + h + 13);
 }
 function drawECAM(G, nk) {
-  const b = lcd(G, .98, nk, 1.08), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  const b = lcd(G, .98, nk, 1.3), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
   const F = n => `700 ${n}px ui-monospace,Menlo,monospace`, GRN = '#5dff9a', n1 = 84 + Math.sin(S.gt * .7) * .6 + (S.vz || 0) * 1.5, split = y + h * .58;
   ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillStyle = '#6fd0ff'; ctx.font = F(6.5); ctx.fillText('N1 %', x + 4, y + 7);
   for (const [i, ex] of [x + w * .3, x + w * .72].entries()) {
