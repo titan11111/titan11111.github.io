@@ -2643,7 +2643,7 @@ float dens(vec3 p){
   vec3 q=p*vec3(4.5,5.5,4.5)+uSeed*7.;
   float n=0.,a=.5; for(int i=0;i<3;i++){ n+=a*(1.-abs(2.*n3(q)-1.)); q*=2.1; a*=.5; }
   float d=e*1.6+(n-.5)*(uKind>2.5?.95:.8)-.05;
-  return clamp(d*3.2,0.,1.);
+  return clamp(d*5.,0.,1.);
 }
 void main(){
   vec3 ro=cameraPosition, rd=normalize(vW-ro); vec3 oc=ro-vC; float R=uR*vS;
@@ -2651,19 +2651,19 @@ void main(){
   float sq=sqrt(hh), t0=max(-b-sq,0.), t1=-b+sq; if(t1<=t0) discard;
   const int N=26; float dt=(t1-t0)/float(N);
   t0+=dt*fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
-  vec3 L=normalize(sunW); vec3 acc=vec3(0.); float a=0., stU=dt/vS*17.;
+  vec3 L=normalize(sunW); vec3 acc=vec3(0.); float a=0., stU=dt/vS*34.;
   float ld=.11;
   for(int i=0;i<N;i++){
     vec3 pos=ro+rd*(t0+dt*float(i)); vec3 p=(pos-vC)/vS+vec3(0.,uYc,0.);
     float d=dens(p); if(d>.01){
       float sh=dens(p+L*ld)+dens(p+L*ld*2.4)*.8;
-      float T=exp(-sh*2.6);
+      float T=exp(-sh*4.8);
       float cav=1.-exp(-d*3.5);
       vec3 shd=shdC*mix(.62,.2,dark)*(1.+nightK*3.), top=litC*mix(1.18,.6,dark)*(1.+nightK*2.4);
       vec3 col=mix(shd,top,T);
       col*=mix(.62,1.,cav)*(.72+.4*clamp(p.y*1.6,0.,1.)*(1.-dark*.6)+.2*dark);
       col+=top*pow(max(dot(rd,L),0.),9.)*(1.-T)*.7*(1.-dark*.5)*vec3(1.,.9,.75);
-      if(uKind>2.5) col*=mix(.3,1.,smoothstep(.0,.3,p.y));
+      if(uKind>2.5) col*=mix(.22,1.,smoothstep(.02,.32,p.y));
       col+=vec3(.78,.62,1.)*flash*2.2*d*smoothstep(.0,.25,p.y)*exp(-length(p.xz)*2.2);
       float al=1.-exp(-d*stU); acc+=(1.-a)*al*col; a+=(1.-a)*al; if(a>.97) break;
     }
@@ -2672,7 +2672,7 @@ void main(){
   float f=smoothstep(900.,7000.,t0); acc=mix(acc,fogC*a,f*.85);
   gl_FragColor=vec4(acc/max(a,.001)*1.0,a*alphaK*(1.-f*.4)); }`;
 function makePuffCloud(kind, seed, alphaK = 1) {
-  const K = { cu: [0, .6, .2, .95, .62], tower: [1, .75, .55, .5, .85], flat: [2, .6, .06, .95, .24], storm: [3, .62, .27, 1, .78] }[kind];
+  const K = { cu: [0, .66, .2, 1, .8], tower: [1, .78, .55, .62, 1], flat: [2, .62, .06, 1, .35], storm: [3, .68, .27, 1, .9] }[kind];
   const g = new THREE.PlaneGeometry(1, 1);
   const U = { sunW: CR.pf.sunW, fogC: CR.pf.fogC, litC: CR.deckU.litC, shdC: CR.deckU.shdC, nightK: TD.skyU.nightK, alphaK: { value: alphaK }, dark: { value: kind === 'storm' ? 1 : 0 }, flash: { value: 0 }, tint: { value: new THREE.Color(1, 1, 1) },
     uKind: { value: K[0] }, uR: { value: K[1] }, uYc: { value: K[2] }, uQw: { value: K[3] }, uQh: { value: K[4] }, uSeed: { value: (seed % 97) / 7 } };
