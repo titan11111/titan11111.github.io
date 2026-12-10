@@ -1932,6 +1932,7 @@ function fuselageTexture() {
   for (let i = 0; i < 4000; i++) { g.fillStyle = `rgba(0,0,0,${Math.random() * .03})`; g.fillRect(Math.random() * 512, Math.random() * 2048, 2, 6); }
   const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
 }
+const GY = 5.46;   // 機体原点の接地高さ：主脚タイヤ底(-5.42)が滑走路面(y=0)にちょうど乗る
 function makeAirliner(C) {
   const G = new THREE.Group(), B = new THREE.Group(); G.add(B); G.userData.body = B;
   const body = new THREE.MeshStandardMaterial({ map: fuselageTexture(), metalness: .3, roughness: .33 });
@@ -2220,11 +2221,11 @@ function tdRender(dt) {
   P.userData.beam.visible = TD.world === 'hnd' && !cockpit;
   let fade = 0;
   if (ph === 'title' || (ph === 'result' && TD.world === 'hnl')) {
-    P.position.set(0, 4.85, 1380); P.rotation.set(0, 0, 0);
+    P.position.set(0, GY, 1380); P.rotation.set(0, 0, 0);
     const a = t * .08 + .9; cam.position.set(Math.sin(a) * 78, 7 + Math.sin(t * .2) * 2, 1380 + Math.cos(a) * 78); cam.lookAt(0, 6, 1370);
   } else if (ph === 'takeoff' || (ph === 'pause' && S.prev === 'takeoff')) {
     const T = TK;
-    P.position.set(0, 4.85 + T.y, T.z); P.rotation.set(T.pitch, 0, 0);
+    P.position.set(0, GY + T.y, T.z); P.rotation.set(T.pitch, 0, 0);
     P.userData.gear.visible = !T.gearUp;
     if (cockpit) pilotCam(P, T.pitch, 0);
     else if (T.t < 6.5) { cam.position.set(-42, 2.6, 1190); cam.lookAt(P.position.x, P.position.y + 2, P.position.z); }
@@ -2236,7 +2237,7 @@ function tdRender(dt) {
   } else if (ph === 'landing' || ph === 'result' || (ph === 'pause' && S.prev === 'landing')) {
     const D = LD;
     const pitch = D.touched ? Math.max(0, .06 - D.stopT * .05) : .05 + (D.alt < 12 ? .05 * (1 - D.alt / 12) : 0);
-    P.position.set(0, 4.85 + D.alt, D.z); P.rotation.set(pitch, 0, S.bank);
+    P.position.set(0, GY + D.alt, D.z); P.rotation.set(pitch, 0, S.bank);
     if (cockpit && ph !== 'result') pilotCam(P, pitch, S.bank);
     else if (!D.touched && D.z > 110) { cam.position.lerp(_v().set(P.position.x + 6, P.position.y + 11, P.position.z + 64), Math.min(1, dt * 4)); cam.lookAt(P.position.x, P.position.y - 4, P.position.z - 140); }
     else if (D.stopT < 3.2 && ph !== 'result') { cam.position.set(-75, 3.5, -360); cam.lookAt(P.position.x, P.position.y + 2, P.position.z); }
@@ -2247,7 +2248,7 @@ function tdRender(dt) {
   }
   // 影・煙・海の追従
   const sh = TD.shadow; if (!sh.parent) TD.scene.add(sh);
-  const alt = P.position.y - 4.85; sh.position.set(P.position.x + alt * .25, .06, P.position.z + alt * .35); sh.material.opacity = clamp(1 - alt / 70, 0, 1) * (TD.world === 'hnl' ? 1 : .5);
+  const alt = P.position.y - GY; sh.position.set(P.position.x + alt * .25, .06, P.position.z + alt * .35); sh.material.opacity = clamp(1 - alt / 70, 0, 1) * (TD.world === 'hnl' ? 1 : .5);
   TD.sea.position.set(cam.position.x, -.6, cam.position.z);
   TD.sky.position.copy(cam.position);
   TD.seaU.camPos.value.copy(cam.position); if (TD.bldU) TD.bldU.camPos.value.copy(cam.position);
