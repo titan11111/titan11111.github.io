@@ -2758,10 +2758,11 @@ function makeBirds3D(o) {
   }
   G.userData.birds = G.children; return G;
 }
+function flashTex() { if (TD.flashT) return TD.flashT; const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), rg = g.createRadialGradient(64, 64, 2, 64, 64, 64); rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(.35, 'rgba(255,255,255,.45)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128); return TD.flashT = new THREE.CanvasTexture(c); }
 function makeStorm3D(o) {
   const G = new THREE.Group(), pf = makePuffCloud('storm', o.id * 13 + 5, 1), sw = SZ.STORM.rx * 2.1;
   pf.scale.setScalar(sw); pf.position.set(0, -SZ.STORM.ry * 1.05, 0); G.add(pf); G.userData.puff = pf;
-  const bolt = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+  const bolt = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: flashTex(), color: 0xc9bfff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
   bolt.scale.set(SZ.STORM.rx * 2.2, SZ.STORM.ry * 2.4, 1); bolt.position.z = 6; G.add(bolt); G.userData.flash = bolt;
   const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 7 }, () => new THREE.Vector3())), new THREE.LineBasicMaterial({ color: 0xfffbe0, transparent: true, opacity: 0 }));
   ln.position.z = 7; G.add(ln); G.userData.line = ln;
