@@ -1943,11 +1943,23 @@ function tdInit() {
     const sky = new THREE.Mesh(new THREE.SphereGeometry(30000, 32, 16), new THREE.ShaderMaterial({
       uniforms: TD.skyU, side: THREE.BackSide, depthWrite: false, toneMapped: false,
       vertexShader: `varying vec3 vDir; void main(){ vDir=position; vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position=p.xyww; }`,
-      fragmentShader: `varying vec3 vDir; uniform float time; uniform float moon; ${SKY_FN}
+      fragmentShader: `varying vec3 vDir; uniform float time; uniform float moon; ${SKY_FN} ${GLSL_NOISE}
         float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
         void main(){ vec3 d=normalize(vDir); vec3 c=skyc(d);
           float sd=max(dot(d,sunDir),0.);
-          c+=sunCol*(pow(sd,1800.)*(moon>.5?18.:60.) + pow(sd,90.)*(moon>.5?.4:1.2));
+          vec3 ax=normalize(cross(sunDir,vec3(0.,1.,0.))), ay=cross(ax,sunDir);
+          if(moon<.5){   // 太陽：まぶしい円盤・光のにじみ・放射状の光芒
+            c+=sunCol*(smoothstep(.99945,.99985,sd)*28.+pow(sd,260.)*1.4+pow(sd,48.)*1.0+pow(sd,7.)*.22);
+            float ang=atan(dot(d,ay),dot(d,ax)); float ray=noise(vec2(ang*7.,time*.04))*.6+noise(vec2(ang*19.,3.))*.4;
+            c+=sunCol*pow(sd,14.)*ray*.6;
+          } else {       // 月：クレーターと海（暗い模様）のある大きな満月
+            vec2 mp=vec2(dot(d,ax),dot(d,ay))/.055; float rm=length(mp);
+            if(sd>.9&&rm<1.){ float zz=sqrt(1.-rm*rm); vec3 nn=vec3(mp,zz); float lit=clamp(dot(nn,normalize(vec3(-.45,.3,.85)))*.75+.4,0.,1.);
+              float cr=noise(mp*3.2)*.5+noise(mp*7.)*.3+noise(mp*15.)*.2; float mare=smoothstep(.45,.62,noise(mp*1.7+4.));
+              vec3 mc=mix(vec3(.95,.95,.9),vec3(.52,.56,.62),mare*.75)*(.72+.5*cr);
+              c=mix(c,mc*lit*2.7,smoothstep(1.,.96,rm)); }
+            c+=vec3(.5,.65,1.)*(pow(sd,420.)*.8+pow(sd,70.)*.32+pow(sd,14.)*.1);
+          }
           vec3 sp=floor(d*520.); float st=step(.9972,h3(sp))*nightK*smoothstep(.02,.3,d.y);
           c+=vec3(.9,.95,1.)*st*(1.3+.7*sin(time*2.+h3(sp+3.)*50.));
           gl_FragColor=vec4(c,1.); }`
@@ -2594,14 +2606,63 @@ function genCloudTex(seed, w, h, kind) {
   g.putImageData(img, 0, 0);
   const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
 }
+/* ---------------- 立体の雲：小さな球（パフ）を3D空間に重ねる。各パフが太陽に向いた面だけ明るい ---------------- */
+function puffLayout(kind, R) {
+  const P = [], add = (x, y, z, r) => P.push([x, y, z, r]);
+  if (kind === 'cu') {            // 積雲：平らな底ともくもくの頭
+    for (let i = 0; i < 30; i++) { const x = (R() - .5) * .95, dome = Math.max(.05, 1 - Math.pow(x * 2.05, 2)), y = .07 + Math.pow(R(), .85) * dome * .42, z = (R() - .5) * (.25 + .45 * dome), r = (.075 + .1 * R()) * (.5 + .7 * dome) * (1 - y * .45); add(x, y, z, r); }
+    add(0, .1, 0, .2);
+  } else if (kind === 'tower') {  // 発達した積雲：背が高い
+    for (let i = 0; i < 38; i++) { const t = Math.pow(R(), .9), y = .08 + t * 1.15, w = .3 * (1 - .5 * t) + .05, x = (R() - .5) * 2 * w, z = (R() - .5) * 1.4 * w, r = (.1 + .07 * R()) * (1 - .45 * t) + .035; add(x, y, z, r); }
+    add(0, .12, 0, .22); add(0, 1.2, 0, .13);
+  } else if (kind === 'flat') {   // 低く広がる雲
+    for (let i = 0; i < 18; i++) add((R() - .5) * .96, .02 + R() * .07, (R() - .5) * .5, .06 + .06 * R());
+  } else {                        // 積乱雲：暗い底・もくもくの本体・横に張り出す金床
+    for (let i = 0; i < 10; i++) add((R() - .5) * .8, -.02 - R() * .03, (R() - .5) * .5, .06 + .05 * R());
+    for (let i = 0; i < 40; i++) { const x = (R() - .5) * .72 * (.5 + R() * .5), y = .03 + Math.pow(R(), .8) * .36 * (1 - Math.abs(x) * 1.1), z = (R() - .5) * .5, r = (.065 + .06 * R()) * (1 - y * .3); add(x, y, z, r); }
+    for (let i = 0; i < 22; i++) add((R() - .5) * 1.0 * (.55 + .45 * R()), .34 + R() * .09, (R() - .5) * .6, .05 + .05 * R());
+  }
+  P.sort((a, b) => a[2] - b[2]);   // 奥から手前の順に描く
+  return P;
+}
+const PUFF_VS = `attribute vec3 aOff; attribute float aR; attribute float aSeed; attribute vec3 aDir;
+varying vec2 vUv; varying float vSeed; varying vec3 vDirW; varying float vDepth;
+void main(){ float s=length(modelMatrix[0].xyz); vec4 mv=viewMatrix*modelMatrix*vec4(aOff,1.);
+  mv.xy+=position.xy*aR*s*2.2; vUv=position.xy*2.; vSeed=aSeed; vDepth=-mv.z; vDirW=normalize(mat3(modelMatrix)*aDir);
+  gl_Position=projectionMatrix*mv; }`;
+const PUFF_FS = `varying vec2 vUv; varying float vSeed; varying vec3 vDirW; varying float vDepth;
+uniform vec3 sunW,fogC,litC,shdC; uniform float alphaK,dark,flash,nightK; ${GLSL_NOISE}
+void main(){
+  float r=length(vUv); if(r>1.) discard;
+  float n1=noise(vUv*2.4+vSeed*17.), n2=noise(vUv*5.5+vSeed*9.), n3=noise(vUv*11.+vSeed*3.);
+  float edge=(1.-r)+(n1-.5)*.6+(n2-.5)*.3+(n3-.5)*.12;
+  float a=smoothstep(0.,.5,edge); if(a<.02) discard;
+  float zz=sqrt(max(0.,1.-r*r)); vec3 nV=normalize(vec3(vUv.x,vUv.y,zz*.9+.05));
+  vec3 Lv=normalize(mat3(viewMatrix)*sunW);
+  float diff=dot(nV,Lv)*.5+.5, up=clamp(vDirW.y*.55+.5,0.,1.), cav=.55+.45*n2;
+  float lit=clamp(diff*(.4+.75*up)*cav,0.,1.);
+  float nb=1.+nightK*2.4;
+  vec3 shd=shdC*mix(.85,.3,dark)*(1.+nightK*3.), top=litC*mix(1.05,.5,dark)*nb, mid=mix(shd,top,.5);
+  vec3 col=mix(shd,mid,smoothstep(0.,.45,lit)); col=mix(col,top,smoothstep(.45,.95,lit));
+  float back=clamp(-Lv.z,0.,1.); col+=top*pow(r,2.5)*back*1.3*(1.-dark*.5)*vec3(1.,.93,.82);
+  col+=vec3(.7,.55,1.)*flash*(1.-r*.7)*(1.1-up*.5)*1.8;
+  float f=smoothstep(900.,7000.,vDepth); col=mix(col,fogC,f*.85);
+  gl_FragColor=vec4(col,a*alphaK*(1.-f*.35)); }`;
+function makePuffCloud(kind, seed, alphaK = 1) {
+  const R = rng(seed), P = puffLayout(kind, R), n = P.length; let maxY = 0; for (const p of P) maxY = Math.max(maxY, p[1]); const cy = maxY * .42;
+  const off = new Float32Array(n * 3), rr = new Float32Array(n), sd = new Float32Array(n), dr = new Float32Array(n * 3);
+  P.forEach((p, i) => { off.set([p[0], p[1], p[2]], i * 3); rr[i] = p[3]; sd[i] = R(); const dx = p[0], dy = (p[1] - cy) * 1.4, dz = p[2], l = Math.hypot(dx, dy, dz) || 1; dr.set([dx / l, dy / l, dz / l], i * 3); });
+  const g = new THREE.InstancedBufferGeometry(), b = new THREE.PlaneGeometry(1, 1); g.index = b.index; g.setAttribute('position', b.attributes.position);
+  g.setAttribute('aOff', new THREE.InstancedBufferAttribute(off, 3)); g.setAttribute('aR', new THREE.InstancedBufferAttribute(rr, 1));
+  g.setAttribute('aSeed', new THREE.InstancedBufferAttribute(sd, 1)); g.setAttribute('aDir', new THREE.InstancedBufferAttribute(dr, 3)); g.instanceCount = n;
+  const U = { sunW: CR.pf.sunW, fogC: CR.pf.fogC, litC: CR.deckU.litC, shdC: CR.deckU.shdC, nightK: TD.skyU.nightK, alphaK: { value: alphaK }, dark: { value: kind === 'storm' ? 1 : 0 }, flash: { value: 0 }, tint: { value: new THREE.Color(1, 1, 1) } };
+  const m = new THREE.ShaderMaterial({ uniforms: U, vertexShader: PUFF_VS, fragmentShader: PUFF_FS, transparent: true, depthWrite: false, toneMapped: false }); m.color = U.tint.value;
+  const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; return mesh;
+}
 function cruiseInit() {
   const C = TD.C, G = new THREE.Group(); G.visible = false; TD.scene.add(G); CR.group = G;
-  CR.tex = {
-    cu: [0, 1, 2, 3].map(i => genCloudTex(700 + i * 31, 320, 220, 'cu')),
-    tower: [0, 1].map(i => genCloudTex(900 + i * 17, 300, 360, 'tower')),
-    flat: [0, 1].map(i => genCloudTex(950 + i * 7, 360, 150, 'flat')),
-    storm: [0, 1].map(i => genCloudTex(990 + i * 11, 300, 300, 'storm'))
-  };
+  CR.tex = {}; CR.pf = { sunW: { value: new THREE.Vector3(0, .2, -1) }, fogC: { value: TD.scene.fog.color } };
+
   // 雲海（シェーダー：ゆがめたノイズの雲＋太陽側の明暗、すき間から海）
   CR.deckU = { off: { value: 0 }, litC: { value: C('#ffffff') }, shdC: { value: C('#8ea0bd') }, seaC: { value: C('#1d4f86') }, hazeC: { value: C('#cfe3fb') }, camPos: { value: new THREE.Vector3() }, sunXZ: { value: new THREE.Vector2(.7, -.7) } };
   const deck = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.ShaderMaterial({
@@ -2627,20 +2688,15 @@ function cruiseInit() {
   CR.clouds = [];
   const R = rng(4321);
   const addCloud = (layer, i) => {
-    const set = layer === 'far' ? (R() < .45 ? CR.tex.tower : CR.tex.cu) : layer === 'low' ? CR.tex.flat : CR.tex.cu;
-    const tex = set[(R() * set.length) | 0];
-    const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: true });
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m);
-    const iw = tex.image.width, ih = tex.image.height;
-    let z, s, y;
-    if (layer === 'far') { z = -600 - R() * 900; s = 300 + R() * 420; y = -100 + s * ih / iw * .32; }
-    else if (layer === 'low') { z = -60 - R() * 380; s = 120 + R() * 220; y = -88 + R() * 10; }
-    else if (layer === 'mid') { z = -140 - R() * 260; s = 110 + R() * 160; y = -70 + R() * 50; }
-    else { z = 45 + R() * 30; s = 60 + R() * 60; y = -30 + R() * 70; m.opacity = .32; }
-    const hh = s * ih / iw, bf = set === CR.tex.flat ? .12 : .36;
-    if (layer !== 'near') y = Math.max(y, -93 + bf * hh);   // 雲の底を雲海より上に（切れ目を出さない）
-    mesh.scale.set(s, hh, 1); mesh.position.set((R() - .5) * 2400, y, z);
-    mesh.userData = { layer, opacity: m.opacity }; G.add(mesh); CR.clouds.push(mesh);
+    const kind = layer === 'far' ? (R() < .45 ? 'tower' : 'cu') : layer === 'low' ? 'flat' : 'cu';
+    let z, s, y, ak = 1;
+    if (layer === 'far') { z = -600 - R() * 900; s = 300 + R() * 420; y = -92; }
+    else if (layer === 'low') { z = -60 - R() * 380; s = 120 + R() * 220; y = -91 + R() * 6; }
+    else if (layer === 'mid') { z = -140 - R() * 260; s = 110 + R() * 160; y = -92 + R() * 22; }
+    else { z = 45 + R() * 30; s = 60 + R() * 60; y = -30 + R() * 70; ak = .32; }
+    const mesh = makePuffCloud(kind, 1000 + i * 37 + layer.length * 101 + ((R() * 1e4) | 0), ak);
+    mesh.scale.setScalar(s); mesh.position.set((R() - .5) * 2400, y, z);
+    mesh.userData = { layer, opacity: ak }; G.add(mesh); CR.clouds.push(mesh);
   };
   for (let i = 0; i < 7; i++) addCloud('far', i);
   for (let i = 0; i < 7; i++) addCloud('low', i);
@@ -2703,12 +2759,8 @@ function makeBirds3D(o) {
   G.userData.birds = G.children; return G;
 }
 function makeStorm3D(o) {
-  const G = new THREE.Group(), R = rng(o.id * 13 + 5), n = 7, W = SZ.STORM.rx * .78;
-  for (let i = 0; i < n; i++) {
-    const tex = CR.tex.storm[i % 2], m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: true });
-    const s = 30 + R() * 10, me = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m); me.scale.set(s, s * tex.image.height / tex.image.width, 1);
-    me.position.set((i / (n - 1) - .5) * 2 * W + (R() - .5) * 6, (R() - .5) * 9 + 1, (R() - .5) * 8); G.add(me);
-  }
+  const G = new THREE.Group(), pf = makePuffCloud('storm', o.id * 13 + 5, 1), sw = SZ.STORM.rx * 2.1;
+  pf.scale.setScalar(sw); pf.position.set(0, -SZ.STORM.ry * 1.05, 0); G.add(pf); G.userData.puff = pf;
   const bolt = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
   bolt.scale.set(SZ.STORM.rx * 2.2, SZ.STORM.ry * 2.4, 1); bolt.position.z = 6; G.add(bolt); G.userData.flash = bolt;
   const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 7 }, () => new THREE.Vector3())), new THREE.LineBasicMaterial({ color: 0xfffbe0, transparent: true, opacity: 0 }));
@@ -2753,9 +2805,10 @@ function cruiseRender(dt, t) {
   TD.skyU.zenith.value.set(COL.skyTop(T.p)).convertSRGBToLinear().multiplyScalar(.82); TD.skyU.horizon.value.set(COL.skyHor(T.p)).convertSRGBToLinear().lerp(new THREE.Color(COL.skyTop(T.p)).convertSRGBToLinear(), .42 * (1 - T.sk));
   if (S.mode === 'cockpit') TD.skyU.horizon.value.lerp(TD.skyU.zenith.value, .6 * (1 - T.sk) * (1 - T.nk));
   const moon = T.nk > .5;
-  if (moon) { TD.skyU.sunDir.value.set(-.45, .5, -1).normalize(); TD.skyU.sunCol.value.set(.35, .42, .6); }
+  if (moon) { TD.skyU.sunDir.value.set(S.mode === 'cockpit' ? .85 : -.45, S.mode === 'cockpit' ? .42 : .5, S.mode === 'cockpit' ? -.3 : -1).normalize(); TD.skyU.sunCol.value.set(.35, .42, .6); }
   else { if (S.mode === 'cockpit') TD.skyU.sunDir.value.set(.9, .1 + .34 * T.sunH, -.55 + .5 * clamp(T.p / .65, 0, 1)).normalize(); else TD.skyU.sunDir.value.set(.75 - .9 * clamp(T.p / .65, 0, 1), .06 + .26 * T.sunH, -1).normalize(); const sc = new THREE.Color(COL.sun(T.p)).convertSRGBToLinear(); TD.skyU.sunCol.value.set(sc.r * 3.2, sc.g * 3.2, sc.b * 3.2).multiplyScalar(T.sunVis); }
   TD.skyU.nightK.value = T.nk; TD.skyU.moon.value = moon ? 1 : 0;
+  CR.pf.sunW.value.copy(TD.skyU.sunDir.value);
   TD.sun.position.copy(TD.skyU.sunDir.value).multiplyScalar(3000);
   TD.sun.color.set(T.nk > .5 ? 0x8ea6ff : T.sk > .3 ? 0xffb37a : 0xfff4e0); TD.sun.intensity = 2.4 * (1 - T.nk * .8);
   TD.hemi.color.set(T.nk > .5 ? 0x2a3560 : 0xbfdcff); TD.hemi.groundColor.set(T.nk > .5 ? 0x0a0c14 : 0xdfe6f0); TD.hemi.intensity = .9 - T.nk * .55;
@@ -2792,6 +2845,7 @@ function cruiseRender(dt, t) {
       const on = (o.bolt || 0) > 0; g.userData.flash.material.opacity = on ? .45 : 0; g.userData.line.material.opacity = on ? 1 : 0;
       if (on) { const pts = g.userData.line.geometry.attributes.position; let x = (Math.random() - .5) * 8, y = 12; for (let i = 0; i < 7; i++) { pts.setXYZ(i, x, y, 0); x += (Math.random() - .5) * 6; y -= 4.5; } pts.needsUpdate = true; }
       for (const m of g.children) if (m.material && m.material.map) m.material.color.copy(tint);
+      if (g.userData.puff) { const u = g.userData.puff.material.uniforms; u.flash.value += ((on ? 1 : 0) - u.flash.value) * .35; }
     }
     if (o.type === 'storm') g.rotation.y = S.mode === 'cockpit' ? -Math.PI / 2 : 0;
     g.visible = o.res !== 'pass' || o.type !== 'ring' ? true : (t * 8 | 0) % 2 === 0;
@@ -2843,12 +2897,9 @@ function cockpitCruiseCam(dt, t, px, py, v) {
   if (!CR.ckClouds) {
     CR.ckClouds = []; const R = rng(777);
     const mk = (layer) => {
-      const set = layer === 'tower' ? CR.tex.tower : layer === 'flat' ? CR.tex.flat : CR.tex.cu, tex = set[(R() * set.length) | 0];
-      const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: true }), me = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m);
-      const s = layer === 'flat' ? 260 + R() * 360 : 150 + R() * 260, hh = s * tex.image.height / tex.image.width;
-      const bf = layer === 'flat' ? .12 : .36;
-      me.scale.set(s, hh, 1);
-      me.position.set(300 + R() * 2600, Math.max(-92 + hh * bf + R() * (layer === 'tower' ? 18 : 6), -92), (R() - .5) * 1900);
+      const kind = layer === 'tower' ? 'tower' : layer === 'flat' ? 'flat' : 'cu', sz = layer === 'flat' ? 260 + R() * 360 : 150 + R() * 260;
+      const me = makePuffCloud(kind, 5000 + CR.ckClouds.length * 53, 1);
+      me.scale.setScalar(sz); me.position.set(300 + R() * 2600, -92 + R() * (layer === 'tower' ? 14 : 5), (R() - .5) * 1900);
       me.rotation.y = -Math.PI / 2; me.userData = { layer }; CR.group.add(me); CR.ckClouds.push(me);
     };
     for (let i = 0; i < 18; i++) mk('cu'); for (let i = 0; i < 12; i++) mk('flat'); for (let i = 0; i < 7; i++) mk('tower');
