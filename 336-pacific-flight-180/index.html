@@ -2716,7 +2716,11 @@ requestAnimationFrame(loop);
 window.PF180 = {
   CFG, timeline: TL, state: S,
   exportJSON() { return JSON.stringify({ version: CFG.VERSION, config: CFG, timeline: TL }, null, 2); },
-  _debug: { chainMin, SZ, CR, PLANE_CH, start, update, render, layout, setView(v) { S.view = v; layout(); }, IN, TD, TK, LD, beginCruise, beginLanding, skip, takeoffUpdate, landingUpdate }
+  _debug: { lineup(dz = [-170, -105, -45, 40, 120], dy = [0, 0, 0, 0, 0]) {   // 実寸ならべ確認：機体の横に障害物を一列に置く
+    S.phase = 'play'; S.obstacles = []; const ty = ['storm', 'cessna', 'heli', 'bird', 'ring'];
+    ty.forEach((t, i) => { const o = { id: 900 + i, type: t, x: S.px, y: S.py + dy[i], z: S.pz + dz[i] / CR.K, done: true, res: null, age: 0, ph: 0 };
+      if (t === 'bird') o.birds = Array.from({ length: 6 }, (_, k) => ({ dx: (k % 3 - 1) * .3, dy: (k % 2 - .5) * .4, ph: k })); S.obstacles.push(o); });
+  }, S, chainMin, SZ, CR, PLANE_CH, start, update, render, layout, setView(v) { S.view = v; layout(); }, IN, TD, TK, LD, beginCruise, beginLanding, skip, takeoffUpdate, landingUpdate }
 };
 })();
 </script>
