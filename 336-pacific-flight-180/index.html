@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="cloud-revision" content="day124-clouds-difficulty-20261210">
+<meta name="cloud-revision" content="day124-cockpit-cloud-flow-20261210">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2805,23 +2805,39 @@ const CLOUD_PHOTOS = {
   cirrus: { file: 'cirrus.png', aspect: 3 },
   tower: { file: 'cumulus-developed.png', aspect: 2 }
 };
-function makeSceneryCloud(kind, seed, opacity = 1) {
+function ensureCloudPhoto(kind) {
   const spec = CLOUD_PHOTOS[kind] || CLOUD_PHOTOS.cu;
   if (!spec.materials) {
     spec.materials = [];
-    spec.fallback = genCloudTex(seed, 384, 192, kind === 'flat' || kind === 'cirrus' ? 'flat' : 'w');
+    spec.fallback = genCloudTex(1, 384, 192, kind === 'flat' || kind === 'cirrus' ? 'flat' : 'w');
     new THREE.TextureLoader().load('assets/clouds/' + spec.file, texture => {
       texture.encoding = THREE.sRGBEncoding;
       spec.texture = texture;
       for (const material of spec.materials) { material.map = texture; material.needsUpdate = true; }
     }, undefined, () => { spec.failed = true; });
   }
+  return spec;
+}
+function makeSceneryCloud(kind, seed, opacity = 1) {
+  const spec = ensureCloudPhoto(kind);
   const material = new THREE.SpriteMaterial({ map: spec.texture || spec.fallback,
     transparent: true, opacity, depthWrite: false, alphaTest: .008, fog: true, toneMapped: false });
   spec.materials.push(material);
   const cloud = new THREE.Sprite(material);
   cloud.userData.cloudAspect = spec.aspect;
   return cloud;
+}
+/* 操縦席用。スプライトだとバンクしても絵が窓に貼り付いたままなので、機首方向を向いた板にする */
+function makeCloudCard(kind, opacity = 1) {
+  const spec = ensureCloudPhoto(kind);
+  const material = new THREE.MeshBasicMaterial({ map: spec.texture || spec.fallback,
+    transparent: true, opacity, depthWrite: false, alphaTest: .008, fog: true, toneMapped: false, side: THREE.DoubleSide });
+  spec.materials.push(material);
+  const card = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
+  card.rotation.y = -Math.PI / 2;
+  card.frustumCulled = false;
+  card.userData.cloudAspect = spec.aspect;
+  return card;
 }
 function sizeSceneryCloud(cloud, width) {
   if (cloud.isSprite) cloud.scale.set(width, width / cloud.userData.cloudAspect, 1);
@@ -3062,32 +3078,48 @@ function cockpitOverlay() {
   drawPanel();
   ctx.restore();
 }
-/* 操縦席の巡航カメラ：前方を見る。雲は前方から流れてきて、足元に雲海が広がる */
+/* 操縦席の巡航カメラ。雲は水平な層として前方から足元へ流れ、左右・上下の操作で同じ量だけずれる */
 function cockpitCruiseCam(dt, t, px, py, v) {
-  const cam = TD.cam, P = TD.plane, tm = tod();
+  const cam = TD.cam, P = TD.plane;
   P.visible = false; for (const c of CR.clouds) c.visible = false;
   if (!CR.ckClouds) {
     CR.ckClouds = []; const R = rng(777);
     const mk = (layer) => {
-      const kind = layer, sz = layer === 'cirrus' ? 650 + R() * 350 : layer === 'flat' ? 360 + R() * 360 : 200 + R() * 260;
-      const me = makeSceneryCloud(kind, 5000 + CR.ckClouds.length * 53, layer === 'cirrus' ? .45 : 1);
-      sizeSceneryCloud(me, sz); me.position.set(600 + R() * 2400, layer === 'cirrus' ? 260 + R() * 160 : -40 + R() * 50, (R() - .5) * 1900);
-      me.rotation.y = -Math.PI / 2; me.userData = { layer }; CR.group.add(me); CR.ckClouds.push(me);
+      const cirrus = layer === 'cirrus';
+      const sz = cirrus ? 980 + R() * 520 : layer === 'flat' ? 520 + R() * 340 : layer === 'tower' ? 420 + R() * 180 : 300 + R() * 240;
+      const me = makeCloudCard(layer, cirrus ? .5 : .95);
+      const aspect = me.userData.cloudAspect || 3;
+      me.scale.set(sz, sz / aspect, 1);
+      const y = cirrus ? 200 + R() * 150 : layer === 'tower' ? 10 + R() * 36 : -24 + R() * 58;
+      const baseZ = (R() - .5) * (cirrus ? 2400 : 1680);
+      me.position.set(220 + R() * 2400, y, baseZ);
+      me.userData.layer = layer; me.userData.baseZ = baseZ; me.userData.baseOp = cirrus ? .5 : .95;
+      me.userData.flow = cirrus ? .42 : layer === 'flat' ? .78 : 1;
+      CR.group.add(me); CR.ckClouds.push(me);
     };
-    for (let i = 0; i < 8; i++) mk('cu'); for (let i = 0; i < 6; i++) mk('flat'); for (let i = 0; i < 3; i++) mk('cirrus'); mk('tower');
+    for (let i = 0; i < 7; i++) mk('cu');
+    for (let i = 0; i < 6; i++) mk('flat');
+    for (let i = 0; i < 4; i++) mk('cirrus');
+    mk('tower'); mk('tower');
   }
-  const camX = px, span = 3000;
+  const camX = px, span = 3200, lat = S.px * 16;
   for (const c of CR.ckClouds) {
     c.visible = true; c.material.color.copy(CR.tint || c.material.color);
+    c.position.x -= v * (c.userData.flow || 1);
+    c.position.z = c.userData.baseZ + lat;
     const ahead = c.position.x - camX;
-    c.material.opacity = (c.userData.layer === 'cirrus' ? .45 : 1) * clamp((ahead - 100) / 240, 0, 1) * clamp((3100 - ahead) / 250, 0, 1);
-    c.position.x -= v * .9;
-    if (c.position.x < camX + 60) { c.position.x += span; c.position.z = (Math.random() - .5) * 1900; }
+    const nearFade = c.userData.layer === 'cirrus' ? 280 : 120;
+    c.material.opacity = (c.userData.baseOp || 1) * clamp(ahead / nearFade, 0, 1) * clamp((span + 200 - ahead) / 500, 0, 1);
+    if (ahead < -80) {
+      c.position.x += span;
+      c.userData.baseZ = (Math.random() - .5) * (c.userData.layer === 'cirrus' ? 2600 : 1800);
+      c.position.z = c.userData.baseZ + lat;
+    }
   }
   const sh = S.shake * 3, jy = Math.sin(t * 40) * (S.jolt || 0) * .05;
   cam.position.set(px + (Math.random() - .5) * sh * .3, py + 2.4 + (Math.random() - .5) * sh * .3, 0);
   cam.rotation.set(-.05 + clamp(S.vy * .02, -.05, .05) + jy, -Math.PI / 2, S.bank + Math.sin(t * 33) * (S.jolt || 0) * .06, 'YXZ');
-  TD.sky.position.copy(cam.position); CR.deck.position.set(cam.position.x, -95, cam.position.z); CR.deckU.camPos.value.copy(cam.position);
+  TD.sky.position.copy(cam.position); CR.deck.position.set(cam.position.x, -95, cam.position.z + lat); CR.deckU.camPos.value.copy(cam.position);
 }
 /* 3D巡航の上に重ねる表示（警告・計器・閃光） */
 function cruiseOverlay() {
