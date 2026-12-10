@@ -2204,7 +2204,8 @@ function genCloudTex(seed, w, h, kind) {
   }
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     let d = 0;
-    for (const p of puffs) { const dx = (x - p[0]) / p[2], dy = (y - p[1]) / (p[2] * .9); const q = dx * dx + dy * dy; if (q < 9) d += Math.exp(-q * 1.5); }
+    const wx = x + (vn(x * .045 + 31, y * .045) - .5) * 26, wy = y + (vn(x * .045, y * .045 + 57) - .5) * 22;   // ゆがみ＝もこもこした縁
+    for (const p of puffs) { const dx = (wx - p[0]) / p[2], dy = (wy - p[1]) / (p[2] * .9); const q = dx * dx + dy * dy; if (q < 9) d += Math.exp(-q * 1.5); }
     const f = vn(x * .03, y * .03) * .5 + vn(x * .07, y * .07) * .27 + vn(x * .16, y * .16) * .15 + vn(x * .37, y * .37) * .08;
     d = d * (.35 + 1.15 * f) - .22;
     d *= clamp((baseY + 5 - y) / 16, 0, 1);
@@ -2214,12 +2215,12 @@ function genCloudTex(seed, w, h, kind) {
   const dark = kind === 'storm';
   const lit = dark ? [150, 156, 172] : [255, 253, 248], shd = dark ? [38, 42, 54] : [150, 166, 192], mid = dark ? [80, 86, 102] : [222, 229, 240];
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    const i = y * w + x, dd = den[i]; const a = clamp((dd - .02) / .5, 0, 1); if (a <= 0) { D[i * 4 + 3] = 0; continue; }
+    const i = y * w + x, dd = den[i]; const a = clamp((dd - .01) / .75, 0, 1); if (a <= 0) { D[i * 4 + 3] = 0; continue; }
     let s = 0; for (let k = 1; k <= 8; k++) { const sx = (x + k * 4.2) | 0, sy = (y - k * 5.6) | 0; if (sx >= w || sy < 0) break; s += den[sy * w + sx]; }
     const T = Math.exp(-s * .3), amb = .78 + .22 * (1 - y / h);
     const ed = (1 - a) * T * .35;
     for (let ch = 0; ch < 3; ch++) { const base = T > .5 ? mid[ch] + (lit[ch] - mid[ch]) * (T - .5) * 2 : shd[ch] + (mid[ch] - shd[ch]) * T * 2; D[i * 4 + ch] = clamp(base * amb + 255 * ed, 0, 255); }
-    D[i * 4 + 3] = Math.round(Math.pow(a, .85) * 255);
+    D[i * 4 + 3] = Math.round(Math.pow(a, 1.15) * 255);
   }
   g.putImageData(img, 0, 0);
   const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
@@ -2263,15 +2264,15 @@ function cruiseInit() {
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m);
     const iw = tex.image.width, ih = tex.image.height;
     let z, s, y;
-    if (layer === 'far') { z = -500 - R() * 900; s = 260 + R() * 420; y = -95 + s * ih / iw * .38; }
+    if (layer === 'far') { z = -600 - R() * 900; s = 300 + R() * 420; y = -100 + s * ih / iw * .32; }
     else if (layer === 'low') { z = -60 - R() * 380; s = 120 + R() * 220; y = -88 + R() * 10; }
     else if (layer === 'mid') { z = -140 - R() * 260; s = 110 + R() * 160; y = -70 + R() * 50; }
     else { z = 45 + R() * 30; s = 60 + R() * 60; y = -30 + R() * 70; m.opacity = .32; }
     mesh.scale.set(s, s * ih / iw, 1); mesh.position.set((R() - .5) * 2400, y, z);
     mesh.userData = { layer, opacity: m.opacity }; G.add(mesh); CR.clouds.push(mesh);
   };
-  for (let i = 0; i < 10; i++) addCloud('far', i);
-  for (let i = 0; i < 9; i++) addCloud('low', i);
+  for (let i = 0; i < 7; i++) addCloud('far', i);
+  for (let i = 0; i < 7; i++) addCloud('low', i);
   for (let i = 0; i < 5; i++) addCloud('mid', i);
   for (let i = 0; i < 3; i++) addCloud('near', i);
   // 飛行機雲
@@ -2375,8 +2376,8 @@ function cruiseRender(dt, t) {
   CR.deckU.litC.value.copy(new THREE.Color(1, 1, 1).lerp(new THREE.Color(1, .72, .55), T.sk).lerp(new THREE.Color(.16, .2, .32), T.nk));
   CR.deckU.shdC.value.copy(new THREE.Color('#8ea0bd').convertSRGBToLinear().lerp(new THREE.Color(.45, .3, .38), T.sk).lerp(new THREE.Color(.03, .04, .08), T.nk));
   CR.deckU.seaC.value.set(COL.seaBot(T.p)).convertSRGBToLinear(); CR.deckU.hazeC.value.set(COL.skyHor(T.p)).convertSRGBToLinear();
-  TD.scene.fog.color.set(COL.skyHor(T.p)).convertSRGBToLinear(); TD.scene.fog.near = 700; TD.scene.fog.far = 5200;
-  TD.grade = { exposure: 1.02 + T.nk * .5, tint: [1.03 + T.sk * .04, 1.0, .97 + T.nk * .1], sat: 1.1, contrast: 1.07, vig: .3 + T.nk * .15, glow: .8 + T.nk * .4 };
+  TD.scene.fog.color.set(COL.skyHor(T.p)).convertSRGBToLinear(); TD.scene.fog.near = 900; TD.scene.fog.far = 7000;
+  TD.grade = { exposure: .95 + T.nk * .5, tint: [1.02 + T.sk * .05, 1.0, .98 + T.nk * .1], sat: 1.22, contrast: 1.1, vig: .28 + T.nk * .15, glow: .7 + T.nk * .4 };
   // 自機（機首が+X）
   const px = S.pz * CR.K, py = S.py * CR.KY, pitch = clamp(S.vy * .11, -.2, .2);
   P.position.set(px, py, 0); P.rotation.set(pitch, -Math.PI / 2, 0, 'YXZ');
@@ -2409,7 +2410,7 @@ function cruiseRender(dt, t) {
   tr.A.forEach((a, i) => { if (a.life > 0) { a.life -= dt; a.x -= v * .9; tr.TP[i * 3] = a.x; tr.TP[i * 3 + 1] = a.y; tr.TP[i * 3 + 2] = a.z; } else tr.TP[i * 3 + 1] = -999; });
   tr.tg.attributes.position.needsUpdate = true; CR.trailMat.opacity = .28 * (1 - T.nk * .6);
   // カメラ：機体の右後方の横から。高さはゆっくり追う。衝突・乱気流で揺れる
-  const span = L.portrait ? 95 : 80, vw = 2 * span * Math.tan(cam.fov * Math.PI / 360) * cam.aspect, ox = vw * (L.portrait ? .2 : .27);
+  const span = L.portrait ? 95 : 80, vw = 2 * span * Math.tan(cam.fov * Math.PI / 360) * cam.aspect, ox = vw * (L.portrait ? .14 : .19);
   CR.camY = CR.camY === undefined ? py : CR.camY + (py * .5 - CR.camY) * Math.min(1, dt * 1.5);
   const sh = S.shake * 1.6;
   cam.position.set(px + ox + (Math.random() - .5) * sh, CR.camY - 3 + (Math.random() - .5) * sh, span);
