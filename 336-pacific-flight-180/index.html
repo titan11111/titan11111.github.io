@@ -1326,11 +1326,88 @@ function drawPanel() {
   ctx.fillStyle = glow; ctx.fillRect(0, y0 + 4, W, 56);
   drawMCP(y0, nk);
   const [g1, g2, g3] = L.g;
-  gauge(g1, '速度', S.kt / 600, Math.round(S.kt) + '', 'kt', 12, nk);
-  adi(g2);
-  if (S.altTxt) gauge(g3, '高度', S.altV, S.altTxt, '', 8, nk);
-  else gauge(g3, '高度', (S.py + CFG.ALT_MAX) / (CFG.ALT_MAX * 2), 'FL' + Math.round(370 + S.py * 20), '', 8, nk);
+  drawND(g1, nk); drawPFD(g2, nk); drawECAM(g3, nk);
   if (L.mfd) drawMFD(L.mfd);
+}
+
+/* ===== A320風の液晶ディスプレイ（PFD＝姿勢と速度・高度／ND＝進路／ECAM＝エンジン） ===== */
+function lcd(G, k, nk) {
+  const w = G.r * 2 * k, h = G.r * 2 * 1.04, x = G.x - w / 2, y = G.y - h / 2;
+  ctx.fillStyle = 'rgba(0,0,0,.55)'; rrect(x - 2, y + 3, w + 8, h + 8, 8); ctx.fill();
+  const bg = ctx.createLinearGradient(x, y, x + w, y + h); bg.addColorStop(0, '#59626f'); bg.addColorStop(.5, '#2b323c'); bg.addColorStop(1, '#46505d');
+  ctx.fillStyle = bg; rrect(x - 4, y - 4, w + 8, h + 8, 8); ctx.fill();
+  ctx.fillStyle = '#05070a'; rrect(x, y, w, h, 4); ctx.fill();
+  for (const [sx, sy] of [[x - 2, y - 2], [x + w + 2, y - 2], [x - 2, y + h + 2], [x + w + 2, y + h + 2]]) { ctx.fillStyle = '#8b95a3'; ctx.beginPath(); ctx.arc(sx, sy, 1.3, 0, 7); ctx.fill(); }
+  return { x, y, w, h };
+}
+function lcdGlass(b, nk) {   // 画面のつや
+  const g = ctx.createLinearGradient(b.x, b.y, b.x + b.w, b.y + b.h); g.addColorStop(0, 'rgba(255,255,255,.07)'); g.addColorStop(.35, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,.02)');
+  ctx.fillStyle = g; ctx.fillRect(b.x, b.y, b.w, b.h);
+}
+function drawPFD(G, nk) {
+  const b = lcd(G, 1.22, nk), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  const cx = x + w / 2, cy = y + h * .46, R = Math.max(w, h);
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(-S.bank * 1.4); const off = clamp(S.vy * h * .9, -h * .35, h * .35) + S.py * 3;
+  ctx.fillStyle = '#2d7bd6'; ctx.fillRect(-R, -R + off, R * 2, R); ctx.fillStyle = '#8a5a2c'; ctx.fillRect(-R, off, R * 2, R);
+  ctx.fillStyle = '#fff'; ctx.fillRect(-R, off - .7, R * 2, 1.4);
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.font = '700 7px ui-monospace,Menlo,monospace'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const k of [-2, -1, 1, 2]) { const yy = off - k * h * .13, ww = k % 2 ? w * .12 : w * .2; ctx.beginPath(); ctx.moveTo(-ww, yy); ctx.lineTo(ww, yy); ctx.stroke(); if (!(k % 2)) { ctx.fillText(String(Math.abs(k) * 5), -ww - 8, yy); ctx.fillText(String(Math.abs(k) * 5), ww + 8, yy); } }
+  ctx.restore();
+  // 速度テープ（左）・高度テープ（右）
+  const tw = w * .17;
+  ctx.fillStyle = 'rgba(22,26,32,.82)'; ctx.fillRect(x, y, tw, h * .92); ctx.fillRect(x + w - tw * 1.05, y, tw * 1.05, h * .92);
+  ctx.font = '700 8px ui-monospace,Menlo,monospace'; ctx.textBaseline = 'middle';
+  const kt = S.kt, at = S.altTxt ? parseFloat(S.altTxt.replace(/[^0-9.]/g, '')) : 37000 + S.py * 2000;
+  ctx.textAlign = 'right'; ctx.fillStyle = '#e9eef5';
+  for (let k = -3; k <= 3; k++) { const v = Math.round(kt / 20) * 20 + k * 20, yy = cy - (v - kt) * h * .0085; if (yy > y + 8 && yy < y + h * .88) { ctx.fillText(String(v), x + tw - 4, yy); ctx.fillRect(x + tw - 2, yy - .4, 2, .8); } }
+  ctx.textAlign = 'left';
+  for (let k = -3; k <= 3; k++) { const v = Math.round(at / 200) * 200 + k * 200, yy = cy - (v - at) * h * .0009; if (yy > y + 8 && yy < y + h * .88) { ctx.fillText(String(v), x + w - tw * 1.05 + 4, yy); ctx.fillRect(x + w - tw * 1.05 - 2, yy - .4, 2, .8); } }
+  ctx.fillStyle = '#000'; ctx.strokeStyle = '#ffd24a'; ctx.lineWidth = 1.2;
+  ctx.fillRect(x + 2, cy - 7, tw + 1, 14); ctx.strokeRect(x + 2, cy - 7, tw + 1, 14); ctx.fillRect(x + w - tw * 1.05 - 3, cy - 7, tw * 1.05 + 2, 14); ctx.strokeRect(x + w - tw * 1.05 - 3, cy - 7, tw * 1.05 + 2, 14);
+  ctx.font = '800 10px ui-monospace,Menlo,monospace'; ctx.fillStyle = '#5dff9a'; ctx.textAlign = 'center'; ctx.fillText(String(Math.round(kt)), x + 2 + (tw + 1) / 2, cy); ctx.fillText(String(Math.round(at)), x + w - tw * 1.05 - 3 + (tw * 1.05 + 2) / 2, cy);
+  // 機体シンボル
+  ctx.strokeStyle = '#ffd24a'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(cx - w * .2, cy); ctx.lineTo(cx - w * .07, cy); ctx.lineTo(cx - w * .07, cy + 5); ctx.moveTo(cx + w * .2, cy); ctx.lineTo(cx + w * .07, cy); ctx.lineTo(cx + w * .07, cy + 5); ctx.stroke();
+  ctx.fillStyle = '#ffd24a'; ctx.fillRect(cx - 1.5, cy - 1.5, 3, 3);
+  // 傾き目盛と方位
+  ctx.save(); ctx.translate(cx, cy); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; const rr = h * .42;
+  for (const a of [-60, -45, -30, -20, -10, 0, 10, 20, 30, 45, 60]) { const t = (a - 90) * Math.PI / 180; ctx.beginPath(); ctx.moveTo(Math.cos(t) * rr, Math.sin(t) * rr); ctx.lineTo(Math.cos(t) * (rr - (a % 30 ? 3 : 5)), Math.sin(t) * (rr - (a % 30 ? 3 : 5))); ctx.stroke(); }
+  ctx.fillStyle = '#ffd24a'; ctx.beginPath(); const bt = (-S.bank * 1.4 * 57.3 - 90) * Math.PI / 180; ctx.moveTo(Math.cos(bt) * (rr - 1), Math.sin(bt) * (rr - 1)); ctx.lineTo(Math.cos(bt + .06) * (rr - 8), Math.sin(bt + .06) * (rr - 8)); ctx.lineTo(Math.cos(bt - .06) * (rr - 8), Math.sin(bt - .06) * (rr - 8)); ctx.fill();
+  ctx.restore();
+  ctx.fillStyle = 'rgba(22,26,32,.85)'; ctx.fillRect(x + tw, y + h * .92, w - tw * 2.05, h * .08 + 1);
+  ctx.font = '700 8px ui-monospace,Menlo,monospace'; ctx.fillStyle = '#e9eef5'; ctx.textAlign = 'center'; ctx.fillText(String(285 + Math.round(S.px * 3)).padStart(3, '0') + '°', cx, y + h * .96);
+  lcdGlass(b, nk); ctx.restore();
+  ctx.fillStyle = '#7f8b9b'; ctx.font = '700 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('PFD', G.x, y + h + 13);
+}
+function drawND(G, nk) {
+  const b = lcd(G, 1.1, nk), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  const cx = x + w / 2, cy = y + h * .9, R = Math.min(w * .46, h * .78), hd = 285 + S.px * 3;
+  ctx.strokeStyle = '#e9eef5'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
+  ctx.font = '700 7px ui-monospace,Menlo,monospace'; ctx.fillStyle = '#e9eef5'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (let d = -40; d <= 40; d += 5) { const a = (d - 90 - (hd % 5) * 0) * Math.PI / 180, big = !((Math.round(hd / 5) * 5 + d) % 10); const ang = (d - (hd - Math.round(hd / 5) * 5)) * Math.PI / 180 - Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R); ctx.lineTo(cx + Math.cos(ang) * (R - (big ? 6 : 3)), cy + Math.sin(ang) * (R - (big ? 6 : 3))); ctx.stroke(); if (big && !((Math.round(hd / 5) * 5 + d) % 30)) ctx.fillText(String(((Math.round(hd / 5) * 5 + d) / 10 + 36) % 36 | 0).padStart(2, '0'), cx + Math.cos(ang) * (R - 13), cy + Math.sin(ang) * (R - 13)); }
+  ctx.strokeStyle = 'rgba(180,230,255,.55)'; ctx.setLineDash([3, 4]); for (const k of [.33, .66]) { ctx.beginPath(); ctx.arc(cx, cy, R * k, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke(); } ctx.setLineDash([]);
+  ctx.strokeStyle = '#ff4fd8'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(cx, cy - 6); ctx.lineTo(cx, cy - R + 4); ctx.stroke();
+  ctx.fillStyle = '#ffd24a'; ctx.beginPath(); ctx.moveTo(cx, cy - 8); ctx.lineTo(cx - 5, cy + 3); ctx.lineTo(cx + 5, cy + 3); ctx.closePath(); ctx.fill();
+  ctx.font = '700 8px ui-monospace,Menlo,monospace'; ctx.textAlign = 'left'; ctx.fillStyle = '#5dff9a'; ctx.fillText('GS ' + Math.round(S.kt * .93), x + 4, y + 8); ctx.fillStyle = '#e9eef5'; ctx.fillText('TRK ' + Math.round(hd), x + 4, y + 18);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#5dd8ff'; ctx.fillText('HNL→HND', x + w - 4, y + 8);
+  lcdGlass(b, nk); ctx.restore();
+  ctx.fillStyle = '#7f8b9b'; ctx.font = '700 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('ND', G.x, y + h + 13);
+}
+function drawECAM(G, nk) {
+  const b = lcd(G, 1.0, nk), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  const n1 = 84 + Math.sin(S.gt * .7) * .6 + S.vz * 1.5;
+  ctx.font = '700 7px ui-monospace,Menlo,monospace'; ctx.textBaseline = 'middle';
+  ctx.textAlign = 'center'; ctx.fillStyle = '#e9eef5'; ctx.fillText('N1 %', x + w / 2, y + 8);
+  for (const [i, ex] of [x + w * .3, x + w * .7].entries()) {
+    const cyy = y + h * .36, r = Math.min(w * .2, h * .24);
+    ctx.strokeStyle = '#2e3742'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(ex, cyy, r, Math.PI * .75, Math.PI * 2.25); ctx.stroke();
+    ctx.strokeStyle = '#5dff9a'; ctx.beginPath(); ctx.arc(ex, cyy, r, Math.PI * .75, Math.PI * (.75 + 1.5 * n1 / 100 + i * .01)); ctx.stroke();
+    ctx.fillStyle = '#5dff9a'; ctx.font = '800 9px ui-monospace,Menlo,monospace'; ctx.fillText((n1 + i * .2).toFixed(1), ex, cyy + 1);
+  }
+  ctx.font = '700 7px ui-monospace,Menlo,monospace'; ctx.textAlign = 'left'; ctx.fillStyle = '#e9eef5';
+  ctx.fillText('EGT', x + 5, y + h * .68); ctx.fillText('F.USED', x + 5, y + h * .8); ctx.fillText('FOB', x + 5, y + h * .92);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#5dff9a'; ctx.fillText('612 / 618', x + w - 5, y + h * .68); ctx.fillText(String(Math.round(2600 + S.gt * 9)) + ' KG', x + w - 5, y + h * .8); ctx.fillText(String(Math.max(3800, Math.round(14200 - S.gt * 40))) + ' KG', x + w - 5, y + h * .92);
+  lcdGlass(b, nk); ctx.restore();
+  ctx.fillStyle = '#7f8b9b'; ctx.font = '700 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('ECAM', G.x, y + h + 13);
 }
 /* グレアシールド上のオートパイロット操作盤（MCP） */
 function drawMCP(y0, nk) {
