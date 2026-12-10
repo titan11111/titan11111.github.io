@@ -1779,6 +1779,7 @@ function tdInit() {
     TD.hnl = makeHonolulu(C); scene.add(TD.hnl);
     TD.hnd = makeHaneda(C); scene.add(TD.hnd);
     TD.smoke = makeSmoke(); scene.add(TD.smoke.mesh);
+    try { cruiseInit(); } catch (e) { console.warn('cruise3d off', e); }
     TD.ok = true;
     tdResize();
     setWorld('hnl');
@@ -1806,7 +1807,8 @@ function tdApplyView() {
   TD.ptsMat.uniforms.scale.value = TD.bh / (2 * Math.tan(cam.fov * Math.PI / 360));
 }
 function setWorld(w) {
-  TD.world = w; TD.hnl.visible = w === 'hnl'; TD.hnd.visible = w === 'hnd';
+  TD.world = w; TD.hnl.visible = w === 'hnl'; TD.hnd.visible = w === 'hnd'; TD.sea.visible = true; if (TD.shadow) TD.shadow.visible = true; if (CR.group) CR.group.visible = false;
+  if (CR.objs) { for (const g of CR.objs.values()) CR.group.remove(g); CR.objs.clear(); }
   const C = TD.C;
   if (w === 'hnl') {   // 朝焼けのホノルル
     TD.skyU.zenith.value = C('#2e5fb0'); TD.skyU.horizon.value = C('#ffc89a');
@@ -2120,6 +2122,14 @@ function tdRender(dt) {
   TD.clock += dt; const t = TD.clock, P = TD.plane, cam = TD.cam, ph = S.phase;
   TD.skyU.time.value = t; TD.seaU.time.value = t; TD.ptsMat.uniforms.time.value = t; TD.postU.time.value = t % 100;
   const cockpit = S.mode === 'cockpit' && (ph === 'takeoff' || ph === 'landing' || (ph === 'pause' && S.prev !== 'title'));
+  const cruising = ph === 'play' || (ph === 'pause' && S.prev === 'play');
+  if (cruising && CR.ok) {
+    cruiseRender(dt, t);
+    tdApplyView(); const gr = TD.grade; TD.postU.exposure.value = gr.exposure; TD.postU.tint.value.set(...gr.tint);
+    TD.postU.sat.value = gr.sat; TD.postU.contrast.value = gr.contrast; TD.postU.vig.value = gr.vig; TD.postU.glow.value = gr.glow; TD.postU.fade.value = 0;
+    const R = TD.renderer; R.setRenderTarget(TD.rt); R.render(TD.scene, cam); TD.postU.tDiffuse.value = TD.rt.texture; R.setRenderTarget(null); R.render(TD.postScene, TD.postCam);
+    return;
+  }
   P.userData.gear.visible = true;
   P.userData.beam.visible = TD.world === 'hnd' && !cockpit;
   let fade = 0;
@@ -2175,10 +2185,261 @@ function papiUpdate() {
 }
 
 /* =====================================================================
+   12b. 3Dの巡航（横画面）：立体の雲・雲海・太陽・3Dの他機
+   ・ゲームの判定は2Dと同じ（前後＝X軸、高さ＝Y軸、左右のずれ＝奥行き）
+   ===================================================================== */
+const CR = { K: 1.7, KY: 12.7, ok: false };
+/* 雲の画像を1ピクセルずつ生成：密度→太陽方向へのレイマーチで陰影（白い頂・青灰色の底・縁の銀色） */
+function genCloudTex(seed, w, h, kind) {
+  const R = rng(seed), den = new Float32Array(w * h), perm = new Float32Array(65536);
+  for (let i = 0; i < 65536; i++) perm[i] = R();
+  const vn = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, i0 = (xi & 255) + ((yi & 255) << 8), i1 = ((xi + 1) & 255) + ((yi & 255) << 8), i2 = (xi & 255) + (((yi + 1) & 255) << 8), i3 = ((xi + 1) & 255) + (((yi + 1) & 255) << 8); const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf); const a = perm[i0], b = perm[i1], c = perm[i2], d = perm[i3]; return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+  const tall = kind === 'tower', flat = kind === 'flat';
+  const baseY = h * (flat ? .62 : .84), puffs = [], n = flat ? 26 : tall ? 30 : 20;
+  for (let i = 0; i < n; i++) {
+    const px = w * (.1 + .8 * R()), center = 1 - Math.abs(px / w - .5) * (flat ? .6 : 1.7);
+    const r = w * (flat ? .05 + .05 * R() : .06 + .08 * R()) * (.55 + .6 * Math.max(0, center));
+    const py = baseY - r * .55 - R() * h * (tall ? .78 : flat ? .12 : .5) * Math.max(.15, center);
+    puffs.push([px, py, r]);
+  }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let d = 0;
+    for (const p of puffs) { const dx = (x - p[0]) / p[2], dy = (y - p[1]) / (p[2] * .9); const q = dx * dx + dy * dy; if (q < 9) d += Math.exp(-q * 1.5); }
+    const f = vn(x * .03, y * .03) * .5 + vn(x * .07, y * .07) * .27 + vn(x * .16, y * .16) * .15 + vn(x * .37, y * .37) * .08;
+    d = d * (.45 + 1.0 * f) - .2;
+    d *= clamp((baseY + 5 - y) / 16, 0, 1);
+    den[y * w + x] = Math.max(0, d);
+  }
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), img = g.createImageData(w, h), D = img.data;
+  const dark = kind === 'storm';
+  const lit = dark ? [150, 156, 172] : [255, 252, 244], shd = dark ? [38, 42, 54] : [128, 145, 172], mid = dark ? [80, 86, 102] : [205, 214, 228];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x, dd = den[i]; const a = clamp((dd - .02) / .5, 0, 1); if (a <= 0) { D[i * 4 + 3] = 0; continue; }
+    let s = 0; for (let k = 1; k <= 8; k++) { const sx = (x + k * 4.2) | 0, sy = (y - k * 5.6) | 0; if (sx >= w || sy < 0) break; s += den[sy * w + sx]; }
+    const T = Math.exp(-s * .42), amb = .7 + .3 * (1 - y / h);
+    const ed = (1 - a) * T * .35;
+    for (let ch = 0; ch < 3; ch++) { const base = T > .5 ? mid[ch] + (lit[ch] - mid[ch]) * (T - .5) * 2 : shd[ch] + (mid[ch] - shd[ch]) * T * 2; D[i * 4 + ch] = clamp(base * amb + 255 * ed, 0, 255); }
+    D[i * 4 + 3] = Math.round(Math.pow(a, .85) * 255);
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
+}
+function cruiseInit() {
+  const C = TD.C, G = new THREE.Group(); G.visible = false; TD.scene.add(G); CR.group = G;
+  CR.tex = {
+    cu: [0, 1, 2, 3].map(i => genCloudTex(700 + i * 31, 320, 220, 'cu')),
+    tower: [0, 1].map(i => genCloudTex(900 + i * 17, 300, 360, 'tower')),
+    flat: [0, 1].map(i => genCloudTex(950 + i * 7, 360, 150, 'flat')),
+    storm: [0, 1].map(i => genCloudTex(990 + i * 11, 300, 300, 'storm'))
+  };
+  // 雲海（シェーダー：ゆがめたノイズの雲＋太陽側の明暗、すき間から海）
+  CR.deckU = { off: { value: 0 }, litC: { value: C('#ffffff') }, shdC: { value: C('#8ea0bd') }, seaC: { value: C('#1d4f86') }, hazeC: { value: C('#cfe3fb') }, camPos: { value: new THREE.Vector3() }, sunXZ: { value: new THREE.Vector2(.7, -.7) } };
+  const deck = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.ShaderMaterial({
+    uniforms: CR.deckU, toneMapped: false,
+    vertexShader: `varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: `varying vec3 vW; uniform float off; uniform vec3 litC,shdC,seaC,hazeC,camPos; uniform vec2 sunXZ; ${GLSL_NOISE}
+      float fbm(vec2 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*noise(p); p=p*2.03+vec2(17.,9.); a*=.5; } return s; }
+      void main(){
+        vec2 p=(vW.xz+vec2(off,0.))*.0032;
+        vec2 q=vec2(fbm(p),fbm(p+vec2(5.2,1.3)));
+        float f=fbm(p+q*1.3);
+        float f2=fbm(p+q*1.3+sunXZ*.05);
+        float cov=smoothstep(.36,.6,f);
+        float lit=clamp(.5+(f-f2)*5.,0.,1.);
+        vec3 cl=mix(shdC,litC,lit*.85+.15*smoothstep(.5,.8,f));
+        vec3 col=mix(seaC,cl,cov);
+        float d=length(vW.xz-camPos.xz);
+        col=mix(col,hazeC,smoothstep(250.,3200.,d));
+        gl_FragColor=vec4(col,1.); }`
+  }));
+  deck.rotation.x = -Math.PI / 2; deck.position.y = -95; G.add(deck); CR.deck = deck;
+  // 立体の雲（遠景・中景・手前）
+  CR.clouds = [];
+  const R = rng(4321);
+  const addCloud = (layer, i) => {
+    const set = layer === 'far' ? (R() < .45 ? CR.tex.tower : CR.tex.cu) : layer === 'low' ? CR.tex.flat : CR.tex.cu;
+    const tex = set[(R() * set.length) | 0];
+    const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: true });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m);
+    const iw = tex.image.width, ih = tex.image.height;
+    let z, s, y;
+    if (layer === 'far') { z = -500 - R() * 900; s = 260 + R() * 420; y = -95 + s * ih / iw * .38; }
+    else if (layer === 'low') { z = -60 - R() * 380; s = 120 + R() * 220; y = -88 + R() * 10; }
+    else if (layer === 'mid') { z = -40 - R() * 140; s = 50 + R() * 90; y = -40 + R() * 90; }
+    else { z = 45 + R() * 30; s = 60 + R() * 60; y = -30 + R() * 70; m.opacity = .32; }
+    mesh.scale.set(s, s * ih / iw, 1); mesh.position.set((R() - .5) * 2400, y, z);
+    mesh.userData = { layer, opacity: m.opacity }; G.add(mesh); CR.clouds.push(mesh);
+  };
+  for (let i = 0; i < 10; i++) addCloud('far', i);
+  for (let i = 0; i < 9; i++) addCloud('low', i);
+  for (let i = 0; i < 9; i++) addCloud('mid', i);
+  for (let i = 0; i < 3; i++) addCloud('near', i);
+  // 飛行機雲
+  const tc = document.createElement('canvas'); tc.width = tc.height = 64; const tx = tc.getContext('2d'); const rg = tx.createRadialGradient(32, 32, 2, 32, 32, 32);
+  rg.addColorStop(0, 'rgba(255,255,255,.9)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); tx.fillStyle = rg; tx.fillRect(0, 0, 64, 64);
+  const N = 90, tg = new THREE.BufferGeometry(), TP = new Float32Array(N * 3); tg.setAttribute('position', new THREE.BufferAttribute(TP, 3));
+  CR.trailMat = new THREE.PointsMaterial({ size: 5, map: new THREE.CanvasTexture(tc), transparent: true, opacity: .28, depthWrite: false });
+  const trail = new THREE.Points(tg, CR.trailMat); trail.frustumCulled = false; G.add(trail);
+  CR.trail = { TP, tg, A: Array.from({ length: N }, () => ({ life: 0 })), i: 0 };
+  CR.objs = new Map();
+  CR.ok = true;
+}
+/* 他機・鳥・積乱雲・光の輪の3Dモデル */
+function makeCessna3D() {
+  const C = TD.C, G = new THREE.Group();
+  const w = new THREE.MeshStandardMaterial({ color: C('#f3f5f8'), metalness: .2, roughness: .45, side: THREE.DoubleSide });
+  const red = new THREE.MeshStandardMaterial({ color: C('#c3342b'), metalness: .2, roughness: .45, side: THREE.DoubleSide });
+  const gl = new THREE.MeshStandardMaterial({ color: C('#253246'), metalness: .6, roughness: .2 });
+  const fus = new THREE.Mesh(new THREE.CylinderGeometry(.55, .3, 7.5, 14), w); fus.rotation.x = Math.PI / 2; G.add(fus);
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(1.05, .75, 1.9), gl); cab.position.set(0, .55, -1.1); G.add(cab);
+  const wing = new THREE.Mesh(new THREE.BoxGeometry(11, .14, 1.5), w); wing.position.set(0, 1.0, -.9); G.add(wing);
+  for (const s of [-1, 1]) { const tip = new THREE.Mesh(new THREE.BoxGeometry(1.4, .16, 1.52), red); tip.position.set(s * 4.8, 1.0, -.9); G.add(tip); const st = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1.6), w); st.position.set(s * 1.6, .3, -.9); st.rotation.z = s * .9; G.add(st); }
+  const stripe = new THREE.Mesh(new THREE.CylinderGeometry(.57, .5, 5, 14, 1, true), red); stripe.rotation.x = Math.PI / 2; stripe.scale.set(1, 1, .18); stripe.position.set(0, -.05, .3); G.add(stripe);
+  const fin = new THREE.Mesh(new THREE.BoxGeometry(.12, 1.7, 1.3), red); fin.position.set(0, .9, 3.3); fin.rotation.x = -.35; G.add(fin);
+  const hs = new THREE.Mesh(new THREE.BoxGeometry(3.6, .1, .9), w); hs.position.set(0, .15, 3.4); G.add(hs);
+  const prop = new THREE.Mesh(new THREE.CircleGeometry(1.0, 20), new THREE.MeshBasicMaterial({ color: 0x333333, transparent: true, opacity: .25, side: THREE.DoubleSide, depthWrite: false })); prop.position.z = -3.85; G.add(prop);
+  for (const x of [-.9, .9]) { const wh = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, .15, 10), gl); wh.rotation.z = Math.PI / 2; wh.position.set(x, -1.0, -1); G.add(wh); }
+  G.scale.setScalar(1.7); return G;
+}
+function makeHeli3D() {
+  const C = TD.C, G = new THREE.Group();
+  const b = new THREE.MeshStandardMaterial({ color: C('#1f4f8f'), metalness: .35, roughness: .4 });
+  const gl = new THREE.MeshStandardMaterial({ color: C('#7fb6e8'), metalness: .6, roughness: .15 });
+  const body = new THREE.Mesh(new THREE.SphereGeometry(1.3, 18, 12), b); body.scale.set(1, 1, 1.6); G.add(body);
+  const can = new THREE.Mesh(new THREE.SphereGeometry(1.0, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), gl); can.rotation.x = -Math.PI / 2 - .3; can.position.set(0, .1, -1.3); G.add(can);
+  const boom = new THREE.Mesh(new THREE.CylinderGeometry(.16, .3, 5.5, 8), b); boom.rotation.x = Math.PI / 2; boom.position.set(0, .3, 4.2); G.add(boom);
+  const fin = new THREE.Mesh(new THREE.BoxGeometry(.1, 1.3, .8), b); fin.position.set(0, .8, 6.8); G.add(fin);
+  const rotor = new THREE.Mesh(new THREE.CircleGeometry(5.2, 28), new THREE.MeshBasicMaterial({ color: 0x222222, transparent: true, opacity: .18, side: THREE.DoubleSide, depthWrite: false })); rotor.rotation.x = -Math.PI / 2; rotor.position.y = 1.6; G.add(rotor);
+  const blade = new THREE.Mesh(new THREE.BoxGeometry(10.4, .05, .3), new THREE.MeshStandardMaterial({ color: 0x1a1a1a })); blade.position.y = 1.62; G.add(blade); G.userData.blade = blade;
+  const sk = new THREE.MeshStandardMaterial({ color: 0x333333 });
+  for (const x of [-.8, .8]) { const s = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, 3.2), sk); s.rotation.x = Math.PI / 2; s.position.set(x, -1.45, 0); G.add(s); }
+  G.scale.setScalar(1.6); return G;
+}
+function makeBirds3D(o) {
+  const G = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: 0x1c1f26, side: THREE.DoubleSide });
+  const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, -.2, 0, 0, .3, 1.1, .05, .2], 3));
+  for (const bd of o.birds) {
+    const b = new THREE.Group(); const body = new THREE.Mesh(new THREE.SphereGeometry(.18, 6, 4), m); body.scale.set(1, 1, 2.2); b.add(body);
+    const l = new THREE.Mesh(wg, m), r = new THREE.Mesh(wg, m); r.scale.x = -1; b.add(l); b.add(r); b.userData = { l, r, ph: bd.ph };
+    b.position.set(bd.dx * 10, bd.dy * 10, (Math.random() - .5) * 6); b.scale.setScalar(1.8); G.add(b);
+  }
+  G.userData.birds = G.children; return G;
+}
+function makeStorm3D(o) {
+  const G = new THREE.Group(), R = rng(o.id * 13 + 5);
+  for (let i = 0; i < 4; i++) {
+    const tex = CR.tex.storm[i % 2], m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: true });
+    const s = 30 + R() * 22, me = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m); me.scale.set(s, s * tex.image.height / tex.image.width, 1);
+    me.position.set((R() - .5) * 18, (R() - .5) * 10 + 2, (R() - .5) * 8); G.add(me);
+  }
+  const bolt = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+  bolt.scale.set(45, 40, 1); bolt.position.z = 6; G.add(bolt); G.userData.flash = bolt;
+  const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 7 }, () => new THREE.Vector3())), new THREE.LineBasicMaterial({ color: 0xfffbe0, transparent: true, opacity: 0 }));
+  ln.position.z = 7; G.add(ln); G.userData.line = ln;
+  return G;
+}
+function makeRing3D() {
+  const C = TD.C, G = new THREE.Group();
+  const m = new THREE.MeshStandardMaterial({ color: C('#f2b640'), emissive: C('#7a4a08'), metalness: .8, roughness: .25 });
+  const t = new THREE.Mesh(new THREE.TorusGeometry(CFG.TYPES.ring.ry * CR.KY, .9, 12, 48), m); t.rotation.y = Math.PI / 2; G.add(t);
+  const glow = new THREE.Mesh(new THREE.TorusGeometry(CFG.TYPES.ring.ry * CR.KY, 2.6, 8, 48), new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: .18, blending: THREE.AdditiveBlending, depthWrite: false }));
+  glow.rotation.y = Math.PI / 2; G.add(glow); return G;
+}
+function cruiseObj(o) {
+  let g = CR.objs.get(o.id);
+  if (!g) {
+    g = o.type === 'cessna' ? makeCessna3D() : o.type === 'heli' ? makeHeli3D() : o.type === 'bird' ? makeBirds3D(o) : o.type === 'storm' ? makeStorm3D(o) : makeRing3D();
+    if (o.type === 'cessna' || o.type === 'heli') g.rotation.y = Math.PI / 2;   // こちらへ向かって飛んでくる
+    CR.group.add(g); CR.objs.set(o.id, g);
+  }
+  return g;
+}
+const objPos = (o, v) => v.set(o.z * CR.K, o.y * CR.KY, -(o.x - S.px) * 16);
+function cruiseRender(dt, t) {
+  const cam = TD.cam, P = TD.plane, T = tod(), C = TD.C;
+  if (TD.world !== 'cruise') {
+    TD.world = 'cruise'; TD.hnl.visible = TD.hnd.visible = false; TD.sea.visible = false; CR.group.visible = true; TD.shadow.visible = false;
+    P.userData.gear.visible = false;
+  }
+  // 時間帯：空・太陽・雲の色
+  TD.skyU.zenith.value.set(COL.skyTop(T.p)).convertSRGBToLinear(); TD.skyU.horizon.value.set(COL.skyHor(T.p)).convertSRGBToLinear();
+  const moon = T.nk > .5;
+  if (moon) { TD.skyU.sunDir.value.set(-.45, .5, -1).normalize(); TD.skyU.sunCol.value.set(.35, .42, .6); }
+  else { TD.skyU.sunDir.value.set(.75 - .9 * clamp(T.p / .65, 0, 1), .05 + .55 * T.sunH, -1).normalize(); const sc = new THREE.Color(COL.sun(T.p)).convertSRGBToLinear(); TD.skyU.sunCol.value.set(sc.r * 3.2, sc.g * 3.2, sc.b * 3.2).multiplyScalar(T.sunVis); }
+  TD.skyU.nightK.value = T.nk; TD.skyU.moon.value = moon ? 1 : 0;
+  TD.sun.position.copy(TD.skyU.sunDir.value).multiplyScalar(3000);
+  TD.sun.color.set(T.nk > .5 ? 0x8ea6ff : T.sk > .3 ? 0xffb37a : 0xfff4e0); TD.sun.intensity = 2.4 * (1 - T.nk * .8);
+  TD.hemi.color.set(T.nk > .5 ? 0x2a3560 : 0xbfdcff); TD.hemi.groundColor.set(T.nk > .5 ? 0x0a0c14 : 0xdfe6f0); TD.hemi.intensity = .9 - T.nk * .55;
+  const tint = new THREE.Color(1, 1, 1).lerp(new THREE.Color(1, .78, .62), T.sk).lerp(new THREE.Color(.2, .25, .4), T.nk);
+  for (const c of CR.clouds) c.material.color.copy(tint);
+  CR.deckU.litC.value.copy(new THREE.Color(1, 1, 1).lerp(new THREE.Color(1, .72, .55), T.sk).lerp(new THREE.Color(.16, .2, .32), T.nk));
+  CR.deckU.shdC.value.copy(new THREE.Color('#8ea0bd').convertSRGBToLinear().lerp(new THREE.Color(.45, .3, .38), T.sk).lerp(new THREE.Color(.03, .04, .08), T.nk));
+  CR.deckU.seaC.value.set(COL.seaBot(T.p)).convertSRGBToLinear(); CR.deckU.hazeC.value.set(COL.skyHor(T.p)).convertSRGBToLinear();
+  TD.scene.fog.color.set(COL.skyHor(T.p)).convertSRGBToLinear(); TD.scene.fog.near = 400; TD.scene.fog.far = 2600;
+  TD.grade = { exposure: 1.02 + T.nk * .5, tint: [1.03 + T.sk * .04, 1.0, .97 + T.nk * .1], sat: 1.1, contrast: 1.07, vig: .3 + T.nk * .15, glow: .8 + T.nk * .4 };
+  // 自機（機首が+X）
+  const px = S.pz * CR.K, py = S.py * CR.KY, pitch = clamp(S.vy * .11, -.2, .2);
+  P.position.set(px, py, 0); P.rotation.set(pitch, -Math.PI / 2, 0, 'YXZ');
+  // 雲の流れ（遠いものほどゆっくり見える＝透視で自然な奥行き）
+  const v = CFG.SPEED * CR.K * dt;
+  CR.deckU.off.value += v;
+  for (const c of CR.clouds) {
+    c.position.x -= v * (c.userData.layer === 'near' ? 1.6 : 1);
+    const span = c.userData.layer === 'far' ? 2600 : c.userData.layer === 'near' ? 500 : 1400;
+    if (c.position.x < -span / 2 - c.scale.x / 2) c.position.x += span + c.scale.x;
+  }
+  // 他の物体
+  const live = new Set(), tmp = _v();
+  for (const o of S.obstacles) {
+    if (o.z - S.pz > CFG.VIEW_DIST + 40) continue;
+    live.add(o.id); const g = cruiseObj(o); objPos(o, g.position);
+    if (o.type === 'heli') g.userData.blade.rotation.y = t * 22;
+    if (o.type === 'bird') for (const b of g.userData.birds) { const f = Math.sin(t * 11 + b.userData.ph) * .7; b.userData.l.rotation.z = f; b.userData.r.rotation.z = -f; }
+    if (o.type === 'storm') {
+      const on = (o.bolt || 0) > 0; g.userData.flash.material.opacity = on ? .45 : 0; g.userData.line.material.opacity = on ? 1 : 0;
+      if (on) { const pts = g.userData.line.geometry.attributes.position; let x = (Math.random() - .5) * 8, y = 12; for (let i = 0; i < 7; i++) { pts.setXYZ(i, x, y, 0); x += (Math.random() - .5) * 6; y -= 4.5; } pts.needsUpdate = true; }
+      for (const m of g.children) if (m.material && m.material.map) m.material.color.copy(tint);
+    }
+    g.visible = o.res !== 'pass' || o.type !== 'ring' ? true : (t * 8 | 0) % 2 === 0;
+  }
+  for (const [id, g] of CR.objs) if (!live.has(id)) { CR.group.remove(g); CR.objs.delete(id); }
+  // 飛行機雲（エンジン後方から）
+  const tr = CR.trail, on = S.py > -.6;
+  if (on) for (const ez of [-10.5, 10.5]) { const a = tr.A[tr.i]; tr.i = (tr.i + 1) % tr.A.length; tmp.set(-2, -3.2, ez).applyEuler(P.rotation).add(P.position); Object.assign(a, { life: 1.3, x: tmp.x, y: tmp.y, z: tmp.z }); }
+  tr.A.forEach((a, i) => { if (a.life > 0) { a.life -= dt; a.x -= v * .9; tr.TP[i * 3] = a.x; tr.TP[i * 3 + 1] = a.y; tr.TP[i * 3 + 2] = a.z; } else tr.TP[i * 3 + 1] = -999; });
+  tr.tg.attributes.position.needsUpdate = true; CR.trailMat.opacity = .28 * (1 - T.nk * .6);
+  // カメラ：機体の右後方の横から。高さはゆっくり追う。衝突・乱気流で揺れる
+  const span = L.portrait ? 95 : 120;
+  CR.camY = CR.camY === undefined ? py : CR.camY + (py * .45 - CR.camY) * Math.min(1, dt * 1.5);
+  const sh = S.shake * 1.6;
+  cam.position.set(px + span * .36 + (Math.random() - .5) * sh, CR.camY + 7 + (Math.random() - .5) * sh, span);
+  cam.lookAt(px + span * .36, CR.camY + 2, 0);
+  TD.sky.position.copy(cam.position); CR.deck.position.set(cam.position.x, -95, 0); CR.deckU.camPos.value.copy(cam.position);
+}
+/* 3D巡航の上に重ねる表示（警告・計器・閃光） */
+function cruiseOverlay() {
+  const { W, H } = L, cam = TD.cam, v = _v();
+  const scr = o => { objPos(o, v); v.project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H, z: v.z }; };
+  if (S.flash > 0) { ctx.fillStyle = `rgba(220,230,255,${S.flash * .7})`; ctx.fillRect(0, 0, W, H); }
+  if (S.whoosh > 0) { ctx.strokeStyle = `rgba(255,255,255,${S.whoosh})`; ctx.lineWidth = 2; for (let i = 0; i < 14; i++) { const y = L.playTop + 20 + (i * 53 % (H - L.playTop - 40)), x = (i * 137 + S.t * 1400) % (W + 200) - 100; ctx.beginPath(); ctx.moveTo(W - x, y); ctx.lineTo(W - x + 90 + S.whoosh * 80, y); ctx.stroke(); } }
+  for (const o of S.obstacles) {
+    if (o.type === 'ring' || o.res || !onPath(o)) continue;
+    const p = scr(o), d = ellDist(o), rel = o.z - S.pz;
+    if (p.x > W - 8) { if (d < 2.2) sideEdgeWarn(clamp(p.y, L.playTop + 20, H - 40), o); }
+    else if (rel > 0 && rel < 70 && d < 1.5) {
+      const T = CFG.TYPES[o.type], v2 = _v().set(o.z * CR.K, (o.y + T.ry) * CR.KY, 0).project(cam), size = Math.max(34, Math.abs((1 - v2.y) / 2 * H - p.y) * 2.2);
+      drawWarn({ x: p.x, y: p.y, size, danger: o.type === 'storm' || rel < 32, arrow: rel < 50 ? escapeDir(o) : null, o });
+    }
+  }
+  sideInstruments();
+}
+
+/* =====================================================================
    13. 描画の切り替え（3D：タイトル・離陸・着陸／2D：巡航）
    ===================================================================== */
 const GLC = document.getElementById('gl');
-function use3D() { return TD.ok && (S.phase === 'title' || S.phase === 'takeoff' || S.phase === 'landing' || (S.phase === 'result' && S.from === 'landing') || (S.phase === 'pause' && (S.prev === 'takeoff' || S.prev === 'landing'))); }
+function cruise3D() { return TD.ok && CR.ok && S.mode === 'side' && (S.phase === 'play' || (S.phase === 'pause' && S.prev === 'play')); }
+function use3D() { return TD.ok && (cruise3D() || S.phase === 'title' || S.phase === 'takeoff' || S.phase === 'landing' || (S.phase === 'result' && S.from === 'landing') || (S.phase === 'pause' && (S.prev === 'takeoff' || S.prev === 'landing'))); }
 function render(dt) {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   const three = use3D();
@@ -2187,6 +2448,7 @@ function render(dt) {
     tdRender(dt);
     ctx.clearRect(0, 0, L.W, L.H);
     const ph = S.phase === 'pause' ? S.prev : S.phase;
+    if (ph === 'play') { cruiseOverlay(); drawOverlay(); return; }
     if ((ph === 'takeoff' || ph === 'landing') && S.mode === 'cockpit') {
       ensureFrame(ph === 'landing' ? 1 : 0); ctx.drawImage(FR, 0, 0, L.W, L.H);
       drawCockpitExtras({ nk: ph === 'landing' ? 1 : 0, sk: 0 }); drawPanel();
