@@ -177,6 +177,8 @@ body.side .cluster{background:linear-gradient(160deg,#1c2635c4,#0c121bc4)}
   <button id="bResume" class="big" type="button">再開する</button>
   <button id="bRetry1" class="big sec" type="button">最初から</button>
   <button class="big sec bSnd2" type="button">音：オン</button>
+  <button id="bBig" class="big sec" type="button">ボタン：ふつう</button>
+  <button id="bAssist" class="big sec" type="button">離着陸おまかせ：オフ</button>
 </div></div>
 
 <div id="ovResult" class="ov res hide"><div class="card">
@@ -290,7 +292,7 @@ for (const b of BTN) {
     e.preventDefault(); auInit();
     try { b.setPointerCapture(e.pointerId); } catch (_) {}
     ptr.set(e.pointerId, { dir: b.dataset.dir, cl: b.dataset.cl });
-    recomputeInput(); haptic();
+    recomputeInput(); haptic(); try { if (AU.ctx && AU.on) tone(1250, .05, 'square', .05); } catch (_) {}
   });
   b.addEventListener('pointermove', e => {
     const p = ptr.get(e.pointerId); if (!p) return;
@@ -319,6 +321,9 @@ document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('touchmove', e => { if (!e.target.closest('.card')) e.preventDefault(); }, { passive: false });
 document.addEventListener('dblclick', e => e.preventDefault());
 function haptic() { if (navigator.vibrate) try { navigator.vibrate(8); } catch (_) {} }
+const SETV = (() => { try { return JSON.parse(localStorage.getItem('pf180set') || '{}'); } catch (_) { return {}; } })();
+S.big = !!SETV.big; S.assist = !!SETV.assist;
+function saveSet() { try { localStorage.setItem('pf180set', JSON.stringify({ big: S.big, assist: S.assist })); } catch (_) {} }
 
 /* =====================================================================
    4. 音（Web Audio：エンジン・接近音・雷・BGM。iOSは最初のタップで解錠）
@@ -672,7 +677,7 @@ function layout() {
   let bs; const PAD = 10, GAP = 10;
   if (S.mode === 'cockpit') {
     if (portrait) {
-      bs = clamp(Math.min(W * .19, H * .092), 60, 84);
+      bs = clamp(Math.min(W * .19, H * .092) * (S.big ? 1.2 : 1), 60, S.big ? 98 : 84);
       const gR = clamp(Math.min(W * .122, H * .064), 34, 60);
       const need = 14 + gR * 2.62 + 16 + (bs * 2 + GAP + PAD * 2) + sa.b + 12;
       L.panelTop = Math.round(clamp(H - need, H * .5, H * .64));
@@ -687,7 +692,7 @@ function layout() {
       const mx = lx + lw + 10, mw = rx - 10 - mx, mh = Math.min(lh, 120);
       L.mfd = mw > 70 ? { x: mx, y: ly + (lh - mh) / 2, w: mw, h: mh } : null;
     } else {
-      bs = clamp(H * .16, 52, 72);
+      bs = clamp(H * .16 * (S.big ? 1.2 : 1), 52, S.big ? 86 : 72);
       const gR = clamp(H * .092, 26, 48);
       L.panelTop = Math.round(H * .62); L.winTop = hudB; L.viewCY = L.winTop + (L.panelTop - L.winTop) * .5;
       const gy = L.panelTop + 10 + gR * 1.3;
@@ -698,7 +703,7 @@ function layout() {
     }
     L.f = Math.max(W, L.panelTop - L.winTop) * .82;
   } else {
-    bs = portrait ? clamp(W * .17, 56, 78) : clamp(H * .17, 52, 76);
+    bs = (portrait ? clamp(W * .17, 56, 78) : clamp(H * .17, 52, 76)) * (S.big ? 1.2 : 1);
     L.playTop = hudB + 6; L.horizon = L.playTop + (H - L.playTop) * .78;
     L.sx0 = W * .2; L.zs = (W * .9) / CFG.VIEW_DIST;
     L.yTop = L.playTop + 34; L.yBot = L.horizon - 24;
@@ -898,7 +903,7 @@ function resolve(o) {
     burst(o, o.type === 'bird' ? '#e8e2d8' : '#ffb070', 18);
   } else if (d < CFG.NEAR_MISS) {
     S.score += SCR.near; S.nearMiss++; o.res = 'near'; S.whoosh = .45; S.shake = Math.max(S.shake, .16);
-    toast(`ニアミス +${SCR.near}`, '#9fe0ff'); SFX.near();
+    toast(`ヒヤリ！ニアミス +${SCR.near}`, '#9fe0ff'); SFX.near(); S.shake = Math.max(S.shake, .3); burst(o, '#9fe0ff', 12);
   }
 }
 function burst(o, col, n) {
@@ -1198,7 +1203,7 @@ function drawObjCk(o, hy, warns, TT) {
   if (pr.rz > CFG.VIEW_DIST - 22 && d < 2.2) warns.push({ x: pr.x, y: pr.y, pre: true, o });
   else if (pr.rz < 85 && pr.rz > 3 && d < 1.5) {
     const size = Math.max(30, T.rx * 2 * s * (o.type === 'storm' ? .9 : 1));
-    warns.push({ x: pr.x, y: pr.y, size, danger: o.type === 'storm' || pr.rz < 34, arrow: pr.rz < 60 ? escapeDir(o) : null, o });
+    warns.push({ x: pr.x, y: pr.y, size, danger: o.type === 'storm' || pr.rz < 34, arrow: pr.rz < 95 ? escapeDir(o) : null, o });
   }
 }
 function escapeDir(o) {
@@ -1713,7 +1718,7 @@ function renderSide() {
     else if (rel > 0 && rel < 70 && d < 1.5) {
       const T = CFG.TYPES[o.type], size = Math.max(30, T.ry * 2 * L.ys * (o.type === 'storm' ? .9 : 1.3));
       const danger = o.type === 'storm' || rel < 32;
-      drawWarn({ x, y, size, danger, arrow: rel < 50 ? escapeDir(o) : null, o });
+      drawWarn({ x, y, size, danger, arrow: rel < 80 ? escapeDir(o) : null, o });
     }
   }
   drawParticlesSide();
@@ -2453,7 +2458,7 @@ function takeoffUpdate(dt) {
   if (!T.air) T.v = Math.min(88, T.v + (T.t > 1 ? 8.2 : 2) * dt); else T.v = Math.min(95, T.v + 2 * dt);
   T.z -= T.v * dt;
   const vr = T.v >= 72;
-  if (vr && !T.rot) { T.prompt = true; T.auto += dt; if (IN.up) { T.rot = true; T.bonus = true; } else if (T.auto > 2.6) T.rot = true; }
+  if (vr && !T.rot) { T.prompt = true; T.auto += dt; if (IN.up) { T.rot = true; T.bonus = true; } else if (T.auto > (S.assist ? .4 : 2.6)) T.rot = true; }
   if (T.rot) T.pitch = Math.min(.17, T.pitch + dt * .09);
   if (T.pitch > .1) T.air = true;
   if (T.air) { T.y += T.v * Math.sin(T.pitch) * dt * .9 + IN.up * dt * 4 - IN.down * dt * 3; T.prompt = false; }
@@ -2477,6 +2482,7 @@ function landingUpdate(dt) {
     const gust = Math.sin(D.t * .7) * 1.7 + Math.sin(D.t * 1.9 + 1) * .9 + Math.sin(D.t * 4.3) * .4;
     D.devV += ((gust + ud * 5.5) - D.devV) * Math.min(1, dt * 2.2);
     D.dev += (D.devV - D.dev * .12) * dt;
+    if (S.assist && !ud) D.dev -= D.dev * dt * 1.1;
     D.dev = clamp(D.dev, -18, 22);
     const g = glideAlt(D.z), k = clamp(g / 14, 0, 1);    // 地面近くでは自動で引き起こし
     D.alt = Math.max(0, g + D.dev * k + (1 - k) * 1.2 * (g > 0 ? 1 : 0));
@@ -2908,7 +2914,7 @@ function cockpitOverlay() {
     objPos(o, v2); v2.z += Tt.rx * 16; v2.project(cam);
     const size = Math.max(30, Math.abs((v2.x + 1) / 2 * W - x) * 2 * (o.type === 'storm' ? .9 : 1));
     if (rz > CFG.VIEW_DIST - 22 && d < 2.2) drawWarn({ x, y, pre: true, o });
-    else if (rz < 85 && rz > 3 && d < 1.5) drawWarn({ x, y, size, danger: o.type === 'storm' || rz < 34, arrow: rz < 60 ? escapeDir(o) : null, o });
+    else if (rz < 85 && rz > 3 && d < 1.5) drawWarn({ x, y, size, danger: o.type === 'storm' || rz < 34, arrow: rz < 95 ? escapeDir(o) : null, o });
   }
   ctx.restore();
   drawPanel();
@@ -2951,7 +2957,7 @@ function cruiseOverlay() {
     if (p.x > W - 8) { if (d < 2.2) sideEdgeWarn(clamp(p.y, L.playTop + 20, H - 40), o); }
     else if (rel > 0 && rel < 70 && d < 1.5) {
       const T = CFG.TYPES[o.type], v2 = _v().set(o.z * CR.K, (o.y + T.ry) * CR.KY, 0).project(cam), size = Math.max(34, Math.abs((1 - v2.y) / 2 * H - p.y) * 2.2);
-      drawWarn({ x: p.x, y: p.y, size, danger: o.type === 'storm' || rel < 32, arrow: rel < 50 ? escapeDir(o) : null, o });
+      drawWarn({ x: p.x, y: p.y, size, danger: o.type === 'storm' || rel < 32, arrow: rel < 80 ? escapeDir(o) : null, o });
     }
   }
   sideInstruments();
@@ -3089,6 +3095,10 @@ $('bStart').addEventListener('click', start);
 $('bRetry1').addEventListener('click', start);
 $('bRetry2').addEventListener('click', start);
 $('bResume').addEventListener('click', resume);
+function setLabels() { $('bBig').textContent = 'ボタン：' + (S.big ? '大きい' : 'ふつう'); $('bAssist').textContent = '離着陸おまかせ：' + (S.assist ? 'オン' : 'オフ'); }
+$('bBig').addEventListener('click', () => { S.big = !S.big; saveSet(); setLabels(); layout(); });
+$('bAssist').addEventListener('click', () => { S.assist = !S.assist; saveSet(); setLabels(); });
+setLabels();
 $('bSkip').addEventListener('click', skip);
 $('bHow').addEventListener('click', () => { auInit(); $('howCard').classList.remove('hide'); });
 $('bHowClose').addEventListener('click', () => $('howCard').classList.add('hide'));
