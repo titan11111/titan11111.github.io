@@ -1350,7 +1350,7 @@ function drawPanel() {
 
 /* ===== A320風の液晶ディスプレイ（PFD＝姿勢と速度・高度／ND＝進路／ECAM＝エンジン） ===== */
 function lcd(G, k, nk, hk = 1.04) {
-  const w = G.r * 2 * k, h = G.r * 2 * hk, x = G.x - w / 2, y = G.y - h / 2 + (hk - 1.04) * G.r * .6;
+  const w = G.r * 2 * k, h = G.r * 2 * hk, x = G.x - w / 2, y = G.y - h / 2 + (hk - 1.04) * G.r * 1.0;
   ctx.fillStyle = 'rgba(0,0,0,.55)'; rrect(x - 2, y + 3, w + 8, h + 8, 8); ctx.fill();
   const bg = ctx.createLinearGradient(x, y, x + w, y + h); bg.addColorStop(0, '#59626f'); bg.addColorStop(.5, '#2b323c'); bg.addColorStop(1, '#46505d');
   ctx.fillStyle = bg; rrect(x - 4, y - 4, w + 8, h + 8, 8); ctx.fill();
@@ -1367,7 +1367,7 @@ function lcdGlass(b, nk) {   // 画面のつや
   ctx.fillStyle = g; ctx.fillRect(b.x, b.y, b.w, b.h);
 }
 function drawPFD(G, nk) {
-  const b = lcd(G, 1.5, nk, 1.3), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  const b = lcd(G, 1.3, nk, 1.18), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
   const cx = x + w / 2, cy = y + h * .46, R = Math.max(w, h);
   ctx.save(); ctx.translate(cx, cy); ctx.rotate(-S.bank * 1.4); const off = clamp(S.vy * h * .9, -h * .35, h * .35) + S.py * 3;
   ctx.fillStyle = '#2d7bd6'; ctx.fillRect(-R, -R + off, R * 2, R); ctx.fillStyle = '#8a5a2c'; ctx.fillRect(-R, off, R * 2, R);
@@ -1401,7 +1401,7 @@ function drawPFD(G, nk) {
   ctx.fillStyle = '#7f8b9b'; ctx.font = '700 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('PFD', G.x, y + h + 13);
 }
 function drawND(G, nk) {
-  const b = lcd(G, 1.25, nk, 1.12), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  const b = lcd(G, 1.08, nk, 1.08), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
   const cx = x + w / 2, cy = y + h * .9, R = Math.min(w * .46, h * .78), hd = 285 + S.px * 3;
   ctx.strokeStyle = '#e9eef5'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
   ctx.font = '700 7px ui-monospace,Menlo,monospace'; ctx.fillStyle = '#e9eef5'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -1415,7 +1415,7 @@ function drawND(G, nk) {
   ctx.fillStyle = '#7f8b9b'; ctx.font = '700 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('ND', G.x, y + h + 13);
 }
 function drawECAM(G, nk) {
-  const b = lcd(G, 1.15, nk, 1.12), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  const b = lcd(G, .98, nk, 1.08), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
   const n1 = 84 + Math.sin(S.gt * .7) * .6 + S.vz * 1.5;
   ctx.font = '700 7px ui-monospace,Menlo,monospace'; ctx.textBaseline = 'middle';
   ctx.textAlign = 'center'; ctx.fillStyle = '#e9eef5'; ctx.fillText('N1 %', x + w / 2, y + 8);
