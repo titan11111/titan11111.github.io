@@ -2474,6 +2474,7 @@ function cruiseRender(dt, t) {
   }
   // 時間帯：空・太陽・雲の色
   TD.skyU.zenith.value.set(COL.skyTop(T.p)).convertSRGBToLinear().multiplyScalar(.82); TD.skyU.horizon.value.set(COL.skyHor(T.p)).convertSRGBToLinear().lerp(new THREE.Color(COL.skyTop(T.p)).convertSRGBToLinear(), .42 * (1 - T.sk));
+  if (S.mode === 'cockpit') TD.skyU.horizon.value.lerp(TD.skyU.zenith.value, .35 * (1 - T.sk) * (1 - T.nk));
   const moon = T.nk > .5;
   if (moon) { TD.skyU.sunDir.value.set(-.45, .5, -1).normalize(); TD.skyU.sunCol.value.set(.35, .42, .6); }
   else { if (S.mode === 'cockpit') TD.skyU.sunDir.value.set(.9, .1 + .34 * T.sunH, -.55 + .5 * clamp(T.p / .65, 0, 1)).normalize(); else TD.skyU.sunDir.value.set(.75 - .9 * clamp(T.p / .65, 0, 1), .06 + .26 * T.sunH, -1).normalize(); const sc = new THREE.Color(COL.sun(T.p)).convertSRGBToLinear(); TD.skyU.sunCol.value.set(sc.r * 3.2, sc.g * 3.2, sc.b * 3.2).multiplyScalar(T.sunVis); }
@@ -2515,7 +2516,7 @@ function cruiseRender(dt, t) {
       if (on) { const pts = g.userData.line.geometry.attributes.position; let x = (Math.random() - .5) * 8, y = 12; for (let i = 0; i < 7; i++) { pts.setXYZ(i, x, y, 0); x += (Math.random() - .5) * 6; y -= 4.5; } pts.needsUpdate = true; }
       for (const m of g.children) if (m.material && m.material.map) m.material.color.copy(tint);
     }
-    if (o.type === 'storm') g.rotation.y = S.mode === 'cockpit' ? Math.PI / 2 : 0;
+    if (o.type === 'storm') g.rotation.y = S.mode === 'cockpit' ? -Math.PI / 2 : 0;
     g.visible = o.res !== 'pass' || o.type !== 'ring' ? true : (t * 8 | 0) % 2 === 0;
   }
   for (const [id, g] of CR.objs) if (!live.has(id)) { CR.group.remove(g); CR.objs.delete(id); }
@@ -2571,7 +2572,7 @@ function cockpitCruiseCam(dt, t, px, py, v) {
       const bf = layer === 'flat' ? .12 : .36;
       me.scale.set(s, hh, 1);
       me.position.set(300 + R() * 2600, Math.max(-92 + hh * bf + R() * (layer === 'tower' ? 18 : 6), -92), (R() - .5) * 1900);
-      me.rotation.y = Math.PI / 2; me.userData = { layer }; CR.group.add(me); CR.ckClouds.push(me);
+      me.rotation.y = -Math.PI / 2; me.userData = { layer }; CR.group.add(me); CR.ckClouds.push(me);
     };
     for (let i = 0; i < 18; i++) mk('cu'); for (let i = 0; i < 12; i++) mk('flat'); for (let i = 0; i < 7; i++) mk('tower');
   }
