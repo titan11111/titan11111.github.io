@@ -993,67 +993,75 @@ function buildFrame(nk = frNight < 0 ? 0 : frNight) {
   frNight = nk;
   const { W, H } = L; FR.width = Math.round(W * DPR); FR.height = Math.round(H * DPR);
   const g = FR.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, W, H);
-  const top = L.winTop + (L.portrait ? 30 : 22), bot = L.panelTop - 12;
-  const pw = (L.portrait ? .075 : .06) * W;
-  const P = [[pw, top], [W - pw, top], [W - pw * .42, bot], [pw * .42, bot]];
-  L.win = { top, bot, P };
+  const top = L.winTop + (L.portrait ? 30 : 22), bot = L.panelTop - 12, hh = bot - top;
+  // 窓の形：左の柱は下ほど内側へ、右はセンターポストで二分。実機の風防のように下が狭い
+  const lx0 = W * .06, lx1 = W * .135, rx0 = W * .975, rx1 = W * .945;
+  const P = [[lx0, top], [rx0, top], [rx1, bot], [lx1, bot]]; L.win = { top, bot, P };
+  const xl = y => lerp(lx0, lx1, (y - top) / hh), xr = y => lerp(rx0, rx1, (y - top) / hh);
   const winPath = (gg, begin = true) => {
-    if (begin) gg.beginPath(); const r = 20;
+    if (begin) gg.beginPath(); const r = 16;
     gg.moveTo((P[0][0] + P[1][0]) / 2, P[0][1]);
     for (let i = 1; i <= 4; i++) { const a = P[i % 4], b = P[(i + 1) % 4]; gg.arcTo(a[0], a[1], b[0], b[1], r); }
     gg.closePath();
   };
+  const metal = (x0, x1, y0, y1) => { const m = g.createLinearGradient(x0, y0, x1, y1); m.addColorStop(0, mixC('#0a0d12', '#05070a', nk)); m.addColorStop(.35, mixC('#38414d', '#161c26', nk)); m.addColorStop(.55, mixC('#59636f', '#222b38', nk)); m.addColorStop(.8, mixC('#2d3540', '#10151d', nk)); m.addColorStop(1, mixC('#161b22', '#07090d', nk)); return m; };
   // 操縦席の内側（暗め）
   const ig = g.createLinearGradient(0, 0, 0, H); ig.addColorStop(0, mixC('#1a212b', '#0c1018', nk)); ig.addColorStop(.5, mixC('#10151c', '#080b11', nk)); ig.addColorStop(1, '#0b0f15');
   g.beginPath(); g.rect(0, 0, W, H); winPath(g, false); g.fillStyle = ig; g.fill('evenodd');
-  // 柱の立体感
-  for (const s of [-1, 1]) {
-    const x0 = s < 0 ? 0 : W, x1 = s < 0 ? pw * 1.15 : W - pw * 1.15;
-    const pg = g.createLinearGradient(x0, 0, x1, 0);
-    pg.addColorStop(0, '#07090d'); pg.addColorStop(.55, '#2b3440'); pg.addColorStop(.8, '#3c4654'); pg.addColorStop(1, '#1a2028');
-    g.save(); g.beginPath(); g.rect(0, 0, W, H); winPath(g, false); g.clip('evenodd');
-    g.beginPath(); g.moveTo(x0, top - 20); g.lineTo(s < 0 ? P[0][0] + 2 : P[1][0] - 2, top); g.lineTo(s < 0 ? P[3][0] + 2 : P[2][0] - 2, bot); g.lineTo(x0, bot + 20); g.closePath();
-    g.fillStyle = pg; g.fill(); g.restore();
-  }
-  // 天井側の陰
+  // 左の柱（斜め・金属）
+  g.save(); g.beginPath(); g.moveTo(0, top - 24); g.lineTo(lx0 + 3, top); g.lineTo(lx1 + 3, bot); g.lineTo(0, bot + 24); g.closePath(); g.fillStyle = metal(0, lx1 + 8, 0, 0); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(lx0 - 8, top - 3); g.lineTo(lx1 - 6, bot); g.stroke();
+  g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(lx0 + 3, top); g.lineTo(lx1 + 3, bot); g.stroke();
+  g.restore();
+  // センターポスト（右寄り・太い斜め柱）
+  const pt0 = W * .80, pt1 = W * .70, pw2 = W * .052;
+  g.save(); g.beginPath(); g.moveTo(pt0, top - 6); g.lineTo(pt0 + pw2, top - 6); g.lineTo(pt1 + pw2, bot + 6); g.lineTo(pt1, bot + 6); g.closePath();
+  g.fillStyle = metal(pt1, pt0 + pw2, 0, 0); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(pt0 + 3, top); g.lineTo(pt1 + 3, bot); g.stroke();
+  g.strokeStyle = 'rgba(0,0,0,.6)'; g.lineWidth = 2; g.beginPath(); g.moveTo(pt0 + pw2 - 2, top); g.lineTo(pt1 + pw2 - 2, bot); g.stroke(); g.restore();
+  // ボルト・リベット（柱に沿って）
+  const bolt = (x, y, r = 2.1) => { g.fillStyle = 'rgba(0,0,0,.6)'; g.beginPath(); g.arc(x + .7, y + .9, r, 0, 7); g.fill(); const bg = g.createRadialGradient(x - .6, y - .6, .2, x, y, r); bg.addColorStop(0, '#d3dae4'); bg.addColorStop(1, '#5a6472'); g.fillStyle = bg; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = .7; g.beginPath(); g.moveTo(x - r * .6, y); g.lineTo(x + r * .6, y); g.stroke(); };
+  for (let i = 1; i < 9; i++) { const y = top + hh * i / 9; bolt(xl(y) - 9, y); bolt(lerp(pt0, pt1, i / 9) + 10, top + hh * i / 9, 2.4); bolt(lerp(pt0, pt1, i / 9) + pw2 - 9, top + hh * i / 9, 2.4); }
+  // 天井側の陰と天井パネル（スイッチ列と表示灯）
   const tg = g.createLinearGradient(0, L.winTop, 0, top + 6); tg.addColorStop(0, '#0b0f15'); tg.addColorStop(1, '#232b36');
-  g.fillStyle = tg; g.fillRect(pw * .6, L.winTop, W - pw * 1.2, top - L.winTop - 1);
-  // 天井パネル（スイッチ列と表示灯）
+  g.fillStyle = tg; g.fillRect(lx0 * .6, L.winTop, W - lx0 * 1.2, top - L.winTop - 1);
   const oy = L.winTop + 3, oh = top - L.winTop - 8;
   if (oh > 8) {
-    g.fillStyle = '#20262f'; g.fillRect(pw, oy, W - pw * 2, oh);
-    g.strokeStyle = 'rgba(160,175,195,.25)'; g.lineWidth = 1; g.strokeRect(pw + .5, oy + .5, W - pw * 2 - 1, oh - 1);
-    const n = Math.floor((W - pw * 2 - 20) / 22);
+    g.fillStyle = '#20262f'; g.fillRect(lx0, oy, W - lx0 * 2, oh);
+    g.strokeStyle = 'rgba(160,175,195,.25)'; g.lineWidth = 1; g.strokeRect(lx0 + .5, oy + .5, W - lx0 * 2 - 1, oh - 1);
+    const n = Math.floor((W - lx0 * 2 - 20) / 22);
     for (let i = 0; i < n; i++) {
-      const x = pw + 12 + i * 22, lit = (i * 7 + 3) % 5;
+      const x = lx0 + 12 + i * 22, lit = (i * 7 + 3) % 5;
       g.fillStyle = '#11151b'; g.fillRect(x, oy + 3, 14, oh - 6);
       g.fillStyle = '#5d6877'; g.fillRect(x + 5, oy + 4, 4, Math.max(3, oh * .45));
       if (lit === 0 || lit === 3) { g.fillStyle = lit === 0 ? (nk > .3 ? '#ffb547' : '#c98a2a') : (nk > .3 ? '#59c8ff' : '#2c7fb0'); g.fillRect(x + 2, oy + oh - 6, 10, 2.5); }
     }
   }
-  // 窓枠（金属のリム）
-  const mg = g.createLinearGradient(0, top, 0, bot); mg.addColorStop(0, '#6f7a8a'); mg.addColorStop(.5, '#3a434f'); mg.addColorStop(1, '#5b6574');
-  winPath(g); g.lineWidth = 10; g.strokeStyle = mg; g.stroke();
-  g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,.28)'; g.save(); winPath(g); g.clip(); g.lineWidth = 3; g.stroke(); g.restore();
-  winPath(g); g.lineWidth = 2; g.strokeStyle = 'rgba(0,0,0,.6)'; g.save(); g.translate(0, 1.5); g.stroke(); g.restore();
-  // リベット
-  for (const [a, b] of [[P[0], P[3]], [P[1], P[2]]]) {
-    for (let i = 1; i < 7; i++) {
-      const k = i / 7, x = lerp(a[0], b[0], k) + (a[0] < W / 2 ? -11 : 11), y = lerp(a[1], b[1], k);
-      g.fillStyle = 'rgba(0,0,0,.6)'; g.beginPath(); g.arc(x + .6, y + .8, 2, 0, 7); g.fill();
-      g.fillStyle = '#8b96a5'; g.beginPath(); g.arc(x, y, 1.7, 0, 7); g.fill();
-    }
-  }
-  // ガラス（薄い反射と上部の遮光）
+  // 窓枠（ゴムのシールと金属のリム）
+  winPath(g); g.lineWidth = 7; g.strokeStyle = metal(0, W, 0, H); g.stroke();
+  g.save(); winPath(g); g.clip(); g.lineWidth = 5; g.strokeStyle = 'rgba(0,0,0,.65)'; g.stroke(); g.restore();
+  winPath(g); g.lineWidth = 1.2; g.strokeStyle = 'rgba(255,255,255,.3)'; g.save(); g.translate(0, -2); g.stroke(); g.restore();
+  // ガラス：うっすら青み・斜めの反射・細かい傷と汚れ・下の計器の映り込み
   g.save(); winPath(g); g.clip();
-  const rg = g.createLinearGradient(W * .1, top, W * .55, bot);
-  rg.addColorStop(0, 'rgba(255,255,255,0)'); rg.addColorStop(.42, 'rgba(255,255,255,.055)'); rg.addColorStop(.5, 'rgba(255,255,255,0)'); rg.addColorStop(.62, 'rgba(255,255,255,.035)'); rg.addColorStop(.7, 'rgba(255,255,255,0)');
-  g.fillStyle = rg; g.fillRect(0, top, W, bot - top);
-  const sg = g.createLinearGradient(0, top, 0, top + 46); sg.addColorStop(0, 'rgba(20,35,60,.45)'); sg.addColorStop(1, 'rgba(20,35,60,0)');
+  const tint = g.createLinearGradient(0, top, 0, bot); tint.addColorStop(0, 'rgba(30,80,160,.1)'); tint.addColorStop(.6, 'rgba(30,80,160,0)'); tint.addColorStop(1, 'rgba(10,20,30,.22)');
+  g.fillStyle = tint; g.fillRect(0, top, W, hh);
+  const rg = g.createLinearGradient(W * .05, top, W * .6, bot);
+  rg.addColorStop(0, 'rgba(255,255,255,0)'); rg.addColorStop(.38, 'rgba(255,255,255,.05)'); rg.addColorStop(.43, 'rgba(255,255,255,.11)'); rg.addColorStop(.47, 'rgba(255,255,255,.03)'); rg.addColorStop(.6, 'rgba(255,255,255,.04)'); rg.addColorStop(.66, 'rgba(255,255,255,0)');
+  g.fillStyle = rg; g.fillRect(0, top, W, hh);
+  const sg = g.createLinearGradient(0, top, 0, top + 46); sg.addColorStop(0, 'rgba(20,35,60,.4)'); sg.addColorStop(1, 'rgba(20,35,60,0)');
   g.fillStyle = sg; g.fillRect(0, top, W, 46);
-  // 待機中のワイパー
-  g.strokeStyle = 'rgba(12,14,18,.85)'; g.lineCap = 'round';
-  for (const s of [-1, 1]) { g.lineWidth = 4; g.beginPath(); g.moveTo(W / 2 + s * W * .08, bot - 4); g.lineTo(W / 2 + s * W * .34, bot - 16); g.stroke(); g.lineWidth = 2.5; g.beginPath(); g.moveTo(W / 2 + s * W * .1, bot - 9); g.lineTo(W / 2 + s * W * .32, bot - 19); g.stroke(); }
+  const rs = rng(99); g.lineCap = 'round';
+  for (let i = 0; i < 26; i++) { const x = W * (.1 + rs() * .8), y = top + hh * rs() * .85, l = 12 + rs() * 46, a = -.9 + rs() * 1.5; g.strokeStyle = `rgba(255,255,255,${.04 + rs() * .07})`; g.lineWidth = .6 + rs() * .5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l * .4); g.stroke(); }
+  for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(255,255,255,${.03 + rs() * .05})`; g.beginPath(); g.arc(W * rs(), top + hh * rs(), .6 + rs() * 1.2, 0, 7); g.fill(); }
+  // 待機中のワイパー（アームとブレード）
+  const wp = (px, ang, len) => {
+    const bx = px, by = bot - 3, tx = bx + Math.cos(ang) * len, ty = by + Math.sin(ang) * len;
+    g.lineCap = 'round'; g.strokeStyle = 'rgba(8,10,14,.95)'; g.lineWidth = 4; g.beginPath(); g.moveTo(bx, by); g.lineTo(lerp(bx, tx, .55), lerp(by, ty, .55) - 9); g.stroke();
+    g.lineWidth = 3.2; g.beginPath(); g.moveTo(lerp(bx, tx, .1), lerp(by, ty, .1) - 2); g.lineTo(tx, ty); g.stroke();
+    g.strokeStyle = 'rgba(190,200,215,.35)'; g.lineWidth = .9; g.beginPath(); g.moveTo(lerp(bx, tx, .1), lerp(by, ty, .1) - 3.5); g.lineTo(tx, ty - 1.6); g.stroke();
+    g.fillStyle = '#1b2028'; g.beginPath(); g.arc(bx, by, 4.2, 0, 7); g.fill(); bolt(bx, by, 1.8);
+  };
+  wp(W * .2, -.08, W * .3); wp(W * .5, -.1, W * .27);
   g.restore();
 }
 
@@ -1314,10 +1322,20 @@ function drawDrops() {
 }
 
 /* ---- 計器盤 ---- */
+let _leather = null;
+function leatherPat() {
+  if (_leather) return _leather;
+  const c = document.createElement('canvas'); c.width = c.height = 48; const g = c.getContext('2d'), R = rng(5);
+  g.fillStyle = '#1b2029'; g.fillRect(0, 0, 48, 48);
+  for (let i = 0; i < 520; i++) { const a = R(); g.fillStyle = a > .5 ? `rgba(255,255,255,${.04 + R() * .06})` : `rgba(0,0,0,${.12 + R() * .15})`; g.beginPath(); g.arc(R() * 48, R() * 48, .5 + R() * .9, 0, 7); g.fill(); }
+  return _leather = ctx.createPattern(c, 'repeat');
+}
 function drawPanel() {
   const { W, H } = L, y0 = L.panelTop;
   const lip = ctx.createLinearGradient(0, y0 - 18, 0, y0 + 4); lip.addColorStop(0, '#39424f'); lip.addColorStop(.3, '#202731'); lip.addColorStop(1, '#0c1016');
   ctx.fillStyle = lip; ctx.beginPath(); ctx.moveTo(0, y0 + 4); ctx.lineTo(0, y0 - 10); ctx.quadraticCurveTo(W / 2, y0 - 26, W, y0 - 10); ctx.lineTo(W, y0 + 4); ctx.fill();
+  ctx.save(); ctx.clip(); ctx.globalAlpha = .55; ctx.fillStyle = leatherPat(); ctx.fillRect(0, y0 - 30, W, 36); ctx.restore();   // 革張りの質感
+  ctx.setLineDash([5, 4]); ctx.strokeStyle = 'rgba(160,170,185,.28)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y0 - 3); ctx.quadraticCurveTo(W / 2, y0 - 19, W, y0 - 3); ctx.stroke(); ctx.setLineDash([]);   // ステッチ
   ctx.strokeStyle = 'rgba(190,205,225,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y0 - 10); ctx.quadraticCurveTo(W / 2, y0 - 26, W, y0 - 10); ctx.stroke();
   const nk = frNight < 0 ? 0 : frNight;
   const pg = ctx.createLinearGradient(0, y0, 0, H); pg.addColorStop(0, mixC('#1b222d', '#10141c', nk)); pg.addColorStop(1, '#0a0d13');
@@ -1331,13 +1349,17 @@ function drawPanel() {
 }
 
 /* ===== A320風の液晶ディスプレイ（PFD＝姿勢と速度・高度／ND＝進路／ECAM＝エンジン） ===== */
-function lcd(G, k, nk) {
-  const w = G.r * 2 * k, h = G.r * 2 * 1.04, x = G.x - w / 2, y = G.y - h / 2;
+function lcd(G, k, nk, hk = 1.04) {
+  const w = G.r * 2 * k, h = G.r * 2 * hk, x = G.x - w / 2, y = G.y - h / 2 + (hk - 1.04) * G.r * .6;
   ctx.fillStyle = 'rgba(0,0,0,.55)'; rrect(x - 2, y + 3, w + 8, h + 8, 8); ctx.fill();
   const bg = ctx.createLinearGradient(x, y, x + w, y + h); bg.addColorStop(0, '#59626f'); bg.addColorStop(.5, '#2b323c'); bg.addColorStop(1, '#46505d');
   ctx.fillStyle = bg; rrect(x - 4, y - 4, w + 8, h + 8, 8); ctx.fill();
   ctx.fillStyle = '#05070a'; rrect(x, y, w, h, 4); ctx.fill();
   for (const [sx, sy] of [[x - 2, y - 2], [x + w + 2, y - 2], [x - 2, y + h + 2], [x + w + 2, y + h + 2]]) { ctx.fillStyle = '#8b95a3'; ctx.beginPath(); ctx.arc(sx, sy, 1.3, 0, 7); ctx.fill(); }
+  // 縁のつまみとランプ
+  ctx.fillStyle = '#10141a'; ctx.fillRect(x + w * .08, y + h + 1.5, w * .84, 2.2);
+  for (let i = 0; i < 4; i++) { ctx.fillStyle = '#1b2028'; ctx.beginPath(); ctx.arc(x + w * (.18 + i * .2), y + h + 2.6, 1.7, 0, 7); ctx.fill(); }
+  ctx.fillStyle = nk > .3 ? '#ffae42' : '#3ddc84'; ctx.fillRect(x + w - 9, y + h + 1, 6, 2.6);
   return { x, y, w, h };
 }
 function lcdGlass(b, nk) {   // 画面のつや
@@ -1345,7 +1367,7 @@ function lcdGlass(b, nk) {   // 画面のつや
   ctx.fillStyle = g; ctx.fillRect(b.x, b.y, b.w, b.h);
 }
 function drawPFD(G, nk) {
-  const b = lcd(G, 1.22, nk), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  const b = lcd(G, 1.5, nk, 1.3), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
   const cx = x + w / 2, cy = y + h * .46, R = Math.max(w, h);
   ctx.save(); ctx.translate(cx, cy); ctx.rotate(-S.bank * 1.4); const off = clamp(S.vy * h * .9, -h * .35, h * .35) + S.py * 3;
   ctx.fillStyle = '#2d7bd6'; ctx.fillRect(-R, -R + off, R * 2, R); ctx.fillStyle = '#8a5a2c'; ctx.fillRect(-R, off, R * 2, R);
@@ -1379,7 +1401,7 @@ function drawPFD(G, nk) {
   ctx.fillStyle = '#7f8b9b'; ctx.font = '700 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('PFD', G.x, y + h + 13);
 }
 function drawND(G, nk) {
-  const b = lcd(G, 1.1, nk), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  const b = lcd(G, 1.25, nk, 1.12), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
   const cx = x + w / 2, cy = y + h * .9, R = Math.min(w * .46, h * .78), hd = 285 + S.px * 3;
   ctx.strokeStyle = '#e9eef5'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
   ctx.font = '700 7px ui-monospace,Menlo,monospace'; ctx.fillStyle = '#e9eef5'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -1393,7 +1415,7 @@ function drawND(G, nk) {
   ctx.fillStyle = '#7f8b9b'; ctx.font = '700 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('ND', G.x, y + h + 13);
 }
 function drawECAM(G, nk) {
-  const b = lcd(G, 1.0, nk), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  const b = lcd(G, 1.15, nk, 1.12), { x, y, w, h } = b; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
   const n1 = 84 + Math.sin(S.gt * .7) * .6 + S.vz * 1.5;
   ctx.font = '700 7px ui-monospace,Menlo,monospace'; ctx.textBaseline = 'middle';
   ctx.textAlign = 'center'; ctx.fillStyle = '#e9eef5'; ctx.fillText('N1 %', x + w / 2, y + 8);
@@ -1409,25 +1431,34 @@ function drawECAM(G, nk) {
   lcdGlass(b, nk); ctx.restore();
   ctx.fillStyle = '#7f8b9b'; ctx.font = '700 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('ECAM', G.x, y + h + 13);
 }
-/* グレアシールド上のオートパイロット操作盤（MCP） */
+/* グレアシールド上のオートパイロット操作盤（FCU）：金属のベゼル・橙の表示窓・つまみ・押しボタン */
 function drawMCP(y0, nk) {
-  const W = L.W, w = Math.min(W * .84, 460), h = 20, x = W / 2 - w / 2, y = y0 - 23;
-  ctx.fillStyle = '#0d1117'; rrect(x, y, w, h, 5); ctx.fill(); ctx.strokeStyle = 'rgba(170,185,205,.35)'; ctx.lineWidth = 1; ctx.stroke();
-  const alt = S.altTxt ? S.altTxt.replace('ft', '') : String(37000 + Math.round(S.py * 2000));
+  const W = L.W, w = Math.min(W * .9, 520), h = 30, x = W / 2 - w / 2, y = y0 - 34;
+  ctx.fillStyle = 'rgba(0,0,0,.5)'; rrect(x - 1, y + 3, w + 2, h + 2, 6); ctx.fill();
+  const bg = ctx.createLinearGradient(x, y, x, y + h); bg.addColorStop(0, '#4a525e'); bg.addColorStop(.18, '#232932'); bg.addColorStop(1, '#14181e');
+  ctx.fillStyle = bg; rrect(x, y, w, h, 5); ctx.fill(); ctx.strokeStyle = 'rgba(190,205,225,.35)'; ctx.lineWidth = 1; ctx.stroke();
+  const alt = S.altTxt ? S.altTxt.replace(/[^0-9]/g, '') : String(37000 + Math.round(S.py * 2000));
   const hdg = String(285 + Math.round(S.px * 3)).padStart(3, '0');
-  const items = [['SPD', Math.round(S.kt)], ['HDG', hdg], ['ALT', alt], ['V/S', (S.vy >= 0 ? '+' : '') + Math.round(S.vy * 900)]];
-  const cw = w / (items.length + 1.2);
-  ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  const items = [['SPD', String(Math.round(S.kt))], ['HDG', hdg], ['ALT', alt], ['V/S', (S.vy >= 0 ? '+' : '-') + String(Math.abs(Math.round(S.vy * 900))).padStart(4, '0')]];
+  const cw = (w - 120) / items.length, amber = nk > .4 ? '#ffb547' : '#ff9a2e';
+  ctx.textBaseline = 'middle';
   items.forEach(([k, v], i) => {
-    const cx = x + 8 + i * cw;
-    ctx.font = '700 9px sans-serif'; ctx.fillStyle = '#8a97aa'; ctx.fillText(k, cx, y + h / 2);
-    ctx.font = '700 12px ui-monospace,Menlo,monospace'; ctx.fillStyle = nk > .4 ? '#ffb547' : '#ff9f2e'; ctx.fillText(String(v), cx + 24, y + h / 2 + .5);
+    const cx = x + 10 + i * cw, wx = cx + 2, ww = cw - 30;
+    ctx.fillStyle = '#8f9bad'; ctx.font = '700 8px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(k, cx, y + 8);
+    ctx.fillStyle = '#05070a'; rrect(wx, y + 12, ww, 14, 2); ctx.fill();
+    ctx.font = '800 12px ui-monospace,Menlo,monospace'; ctx.fillStyle = amber; ctx.shadowColor = amber; ctx.shadowBlur = 5; ctx.textAlign = 'right'; ctx.fillText(v, wx + ww - 3, y + 19.5); ctx.shadowBlur = 0;
+    const kx = cx + cw - 14, ky = y + 17;                                                     // つまみ（ぎざぎざ）
+    const kg = ctx.createRadialGradient(kx - 2, ky - 2, 1, kx, ky, 8); kg.addColorStop(0, '#8a93a0'); kg.addColorStop(1, '#2a3038');
+    ctx.fillStyle = kg; ctx.beginPath(); ctx.arc(kx, ky, 7.5, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 1; for (let a = 0; a < 12; a++) { const t = a * Math.PI / 6; ctx.beginPath(); ctx.moveTo(kx + Math.cos(t) * 5.6, ky + Math.sin(t) * 5.6); ctx.lineTo(kx + Math.cos(t) * 7.4, ky + Math.sin(t) * 7.4); ctx.stroke(); }
+    ctx.strokeStyle = '#e9eef5'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(kx + Math.cos(i * 1.3 - 1) * 5, ky + Math.sin(i * 1.3 - 1) * 5); ctx.stroke();
   });
-  const bx = x + w - cw * 1.15;
-  for (const [i, lab] of ['A/P', 'LNAV'].entries()) {
-    const xx = bx + i * cw * .58; ctx.fillStyle = '#1b222c'; ctx.fillRect(xx, y + 3, cw * .52, h - 6);
-    ctx.fillStyle = '#5dff9a'; ctx.fillRect(xx + 3, y + 4, cw * .52 - 6, 2); ctx.font = '700 9px sans-serif'; ctx.fillStyle = '#cfd8e6'; ctx.fillText(lab, xx + 4, y + h / 2 + 2);
-  }
+  const bx = x + w - 108;
+  [['AP1', 1], ['LOC', 0], ['APPR', 0], ['A/THR', 1]].forEach(([lab, on], i) => {
+    const xx = bx + (i % 2) * 52, yy = y + 4 + Math.floor(i / 2) * 12;
+    ctx.fillStyle = '#10141a'; rrect(xx, yy, 48, 10, 2); ctx.fill(); ctx.fillStyle = on ? '#3ddc84' : '#2a313b'; ctx.fillRect(xx + 3, yy + 1.5, 42, 1.6);
+    ctx.fillStyle = on ? '#e9eef5' : '#8f9bad'; ctx.font = '700 7px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(lab, xx + 24, yy + 6.6);
+  });
 }
 /* スタンバイコンパスとヘッドアップディスプレイ（HUD） */
 const SHOW_HUD = false;
@@ -2551,7 +2582,7 @@ function cruiseRender(dt, t) {
   }
   // 時間帯：空・太陽・雲の色
   TD.skyU.zenith.value.set(COL.skyTop(T.p)).convertSRGBToLinear().multiplyScalar(.82); TD.skyU.horizon.value.set(COL.skyHor(T.p)).convertSRGBToLinear().lerp(new THREE.Color(COL.skyTop(T.p)).convertSRGBToLinear(), .42 * (1 - T.sk));
-  if (S.mode === 'cockpit') TD.skyU.horizon.value.lerp(TD.skyU.zenith.value, .35 * (1 - T.sk) * (1 - T.nk));
+  if (S.mode === 'cockpit') TD.skyU.horizon.value.lerp(TD.skyU.zenith.value, .6 * (1 - T.sk) * (1 - T.nk));
   const moon = T.nk > .5;
   if (moon) { TD.skyU.sunDir.value.set(-.45, .5, -1).normalize(); TD.skyU.sunCol.value.set(.35, .42, .6); }
   else { if (S.mode === 'cockpit') TD.skyU.sunDir.value.set(.9, .1 + .34 * T.sunH, -.55 + .5 * clamp(T.p / .65, 0, 1)).normalize(); else TD.skyU.sunDir.value.set(.75 - .9 * clamp(T.p / .65, 0, 1), .06 + .26 * T.sunH, -1).normalize(); const sc = new THREE.Color(COL.sun(T.p)).convertSRGBToLinear(); TD.skyU.sunCol.value.set(sc.r * 3.2, sc.g * 3.2, sc.b * 3.2).multiplyScalar(T.sunVis); }
