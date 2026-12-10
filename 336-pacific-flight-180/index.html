@@ -115,7 +115,34 @@ body.side .cluster{background:linear-gradient(160deg,#1c2635c4,#0c121bc4)}
 .tbot{width:min(460px,100%);margin-bottom:8px}
 .trow{display:flex;gap:10px}.trow .big{font-size:18px;min-height:52px}
 #howCard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 28px));max-height:calc(100% - 40px);z-index:12}
-.ov.res{background:linear-gradient(180deg,#02060f55,#02060fcc)}
+.ov.res{background:radial-gradient(120% 70% at 50% 100%,#ff9a4a66 0%,#6a3f7a55 38%,#0a1226cc 78%),linear-gradient(180deg,#0a1226aa,#02060fdd)}
+.pass{width:min(400px,100%);max-height:100%;overflow:auto;border-radius:12px;font-family:inherit;color:#14214a;filter:drop-shadow(0 14px 26px #000a)}
+.pass .ph{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#14214a;color:#fff;border-radius:12px 12px 0 0;font-weight:800;letter-spacing:.18em;font-size:14px}
+.pass .ph i{width:70px;height:14px;background:repeating-linear-gradient(115deg,#fff 0 7px,transparent 7px 13px);opacity:.85}
+.pass .pb{position:relative;padding:14px 20px 16px;background:linear-gradient(#f6f2e8,#ece6d6);-webkit-mask:radial-gradient(circle 9px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat}
+.pass h2{margin:2px 0 8px;text-align:left;font-size:clamp(24px,7vw,30px);line-height:1.2;color:#14214a}
+.pass .route{display:flex;align-items:center;justify-content:space-between;padding:6px 6px}
+.pass .route b{display:block;font-size:34px;letter-spacing:.04em;line-height:1}
+.pass .route small{font-size:10px;letter-spacing:.14em;color:#4a587f;font-weight:700}
+.pass .route em{font-style:normal;font-size:26px;color:#14214a}
+.pass .cut{border-top:2px dashed #14214a66;margin:10px -6px}
+.pass .cut.thin{border-top:1px solid #14214a55;margin:8px 0 4px}
+.pass .rs{display:flex;align-items:center;justify-content:space-around;gap:10px;text-align:left}
+.pass .rs small{font-size:13px;font-weight:800;color:#4a587f;letter-spacing:.1em}
+.pass .rs .vl{width:1px;align-self:stretch;background:#14214a55}
+.pass .rank{font-size:76px;font-weight:900;line-height:1;margin:0;color:#14214a;text-shadow:none}
+.pass .sc{font-size:56px;font-weight:900;line-height:1.14;color:#14214a;font-variant-numeric:tabular-nums}
+.pass .prow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #14214a40;font-size:19px}
+.pass .prow span{font-weight:700;color:#2a3868}.pass .prow b{font-variant-numeric:tabular-nums;font-size:21px}
+.pass .prow.bonus{border-bottom:none;min-height:70px}
+.pass .stamp{position:absolute;right:16px;bottom:78px;transform:rotate(-8deg);padding:5px 14px 4px;border:3px solid #c0262d;border-radius:9px;color:#c0262d;text-align:center;background:#fff3;box-shadow:inset 0 0 0 2px #c0262d55;opacity:.92}
+.pass .stamp small{display:block;font-size:12px;font-weight:800;letter-spacing:.14em}
+.pass .stamp b{font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
+.ov.res:not(.hide) .stamp{animation:stampIn .5s .5s both cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampIn{from{opacity:0;transform:rotate(-8deg) scale(2.4)}to{opacity:.92;transform:rotate(-8deg) scale(1)}}
+.pass .bar{height:34px;background:repeating-linear-gradient(90deg,#14214a 0 2px,transparent 2px 4px,#14214a 4px 5px,transparent 5px 8px,#14214a 8px 11px,transparent 11px 13px)}
+.pass .pbtn{display:block;width:100%;min-height:64px;margin:10px 0 0;border:none;border-radius:14px;font-family:inherit;font-weight:800;font-size:22px;letter-spacing:.1em;color:#fff;background:linear-gradient(#27407f,#14214a);box-shadow:inset 0 1px 0 #ffffff44,0 0 0 1px #0b1430,0 4px 0 #080f26}
+.pass .pbtn:active{transform:translateY(3px);box-shadow:inset 0 2px 6px #0006,0 1px 0 #080f26}
 </style>
 </head>
 <body class="por">
@@ -181,17 +208,22 @@ body.side .cluster{background:linear-gradient(160deg,#1c2635c4,#0c121bc4)}
   <button id="bAssist" class="big sec" type="button">離着陸おまかせ：オフ</button>
 </div></div>
 
-<div id="ovResult" class="ov res hide"><div class="card">
-  <h2>羽田に到着しました</h2>
-  <div class="rank" id="rRank">A</div>
-  <div class="rows">
-    <span>得点</span><b id="rScore">0</b>
-    <span>光の輪</span><b id="rRing">0</b>
-    <span>ニアミス</span><b id="rNear">0</b>
-    <span>衝突</span><b id="rHit">0</b>
-    <span>着陸ボーナス</span><b id="rLand">0</b>
+<div id="ovResult" class="ov res hide"><div class="pass">
+  <div class="ph"><span>PACIFIC FLIGHT 180</span><i></i></div>
+  <div class="pb">
+    <h2>羽田に到着しました</h2>
+    <div class="route"><div><b>HNL</b><small>HONOLULU</small></div><em>✈</em><div><b>HND</b><small>HANEDA</small></div></div>
+    <div class="cut"></div>
+    <div class="rs"><div><small>ランク</small><div class="rank" id="rRank">A</div></div><div class="vl"></div><div><small>得点</small><div class="sc" id="rScore">0</div></div></div>
+    <div class="cut thin"></div>
+    <div class="prow"><span>光の輪</span><b id="rRing">0</b></div>
+    <div class="prow"><span>ニアミス</span><b id="rNear">0</b></div>
+    <div class="prow"><span>衝突</span><b id="rHit">0</b></div>
+    <div class="prow bonus"><span>着陸ボーナス</span><div class="stamp"><small>着陸ボーナス</small><b id="rLand">0</b></div></div>
+    <div class="cut"></div>
+    <div class="bar"></div>
   </div>
-  <button id="bRetry2" class="big" type="button">もう一度飛ぶ</button>
+  <button id="bRetry2" class="pbtn" type="button">もう一度飛ぶ</button>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -318,7 +350,7 @@ document.addEventListener('visibilitychange', () => {
 });
 addEventListener('pagehide', () => { clearInputs(); if (LIVE.includes(S.phase)) pause(); });
 document.addEventListener('gesturestart', e => e.preventDefault());
-document.addEventListener('touchmove', e => { if (!e.target.closest('.card')) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchmove', e => { if (!e.target.closest('.card, .pass')) e.preventDefault(); }, { passive: false });
 document.addEventListener('dblclick', e => e.preventDefault());
 function haptic() { if (navigator.vibrate) try { navigator.vibrate(8); } catch (_) {} }
 const SETV = (() => { try { return JSON.parse(localStorage.getItem('pf180set') || '{}'); } catch (_) { return {}; } })();
