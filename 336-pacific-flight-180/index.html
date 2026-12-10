@@ -2360,13 +2360,13 @@ function cruiseRender(dt, t) {
   const cam = TD.cam, P = TD.plane, T = tod(), C = TD.C;
   if (TD.world !== 'cruise') {
     TD.world = 'cruise'; TD.hnl.visible = TD.hnd.visible = false; TD.sea.visible = false; CR.group.visible = true; TD.shadow.visible = false;
-    P.userData.gear.visible = false;
+    P.userData.gear.visible = false; P.userData.landing.visible = false; P.userData.beam.visible = false;
   }
   // 時間帯：空・太陽・雲の色
-  TD.skyU.zenith.value.set(COL.skyTop(T.p)).convertSRGBToLinear().multiplyScalar(.82); TD.skyU.horizon.value.set(COL.skyHor(T.p)).convertSRGBToLinear();
+  TD.skyU.zenith.value.set(COL.skyTop(T.p)).convertSRGBToLinear().multiplyScalar(.82); TD.skyU.horizon.value.set(COL.skyHor(T.p)).convertSRGBToLinear().lerp(new THREE.Color(COL.skyTop(T.p)).convertSRGBToLinear(), .42 * (1 - T.sk));
   const moon = T.nk > .5;
   if (moon) { TD.skyU.sunDir.value.set(-.45, .5, -1).normalize(); TD.skyU.sunCol.value.set(.35, .42, .6); }
-  else { TD.skyU.sunDir.value.set(.75 - .9 * clamp(T.p / .65, 0, 1), .05 + .55 * T.sunH, -1).normalize(); const sc = new THREE.Color(COL.sun(T.p)).convertSRGBToLinear(); TD.skyU.sunCol.value.set(sc.r * 3.2, sc.g * 3.2, sc.b * 3.2).multiplyScalar(T.sunVis); }
+  else { TD.skyU.sunDir.value.set(.75 - .9 * clamp(T.p / .65, 0, 1), .06 + .26 * T.sunH, -1).normalize(); const sc = new THREE.Color(COL.sun(T.p)).convertSRGBToLinear(); TD.skyU.sunCol.value.set(sc.r * 3.2, sc.g * 3.2, sc.b * 3.2).multiplyScalar(T.sunVis); }
   TD.skyU.nightK.value = T.nk; TD.skyU.moon.value = moon ? 1 : 0;
   TD.sun.position.copy(TD.skyU.sunDir.value).multiplyScalar(3000);
   TD.sun.color.set(T.nk > .5 ? 0x8ea6ff : T.sk > .3 ? 0xffb37a : 0xfff4e0); TD.sun.intensity = 2.4 * (1 - T.nk * .8);
@@ -2413,8 +2413,8 @@ function cruiseRender(dt, t) {
   const span = L.portrait ? 95 : 80, vw = 2 * span * Math.tan(cam.fov * Math.PI / 360) * cam.aspect, ox = vw * (L.portrait ? .14 : .19);
   CR.camY = CR.camY === undefined ? py : CR.camY + (py * .5 - CR.camY) * Math.min(1, dt * 1.5);
   const sh = S.shake * 1.6;
-  cam.position.set(px + ox + (Math.random() - .5) * sh, CR.camY - 3 + (Math.random() - .5) * sh, span);
-  cam.lookAt(px + ox, CR.camY + 1.5, 0);
+  cam.position.set(px + ox + (Math.random() - .5) * sh, CR.camY + 6 + (Math.random() - .5) * sh, span);
+  cam.lookAt(px + ox, CR.camY - 1, 0);
   TD.sky.position.copy(cam.position); CR.deck.position.set(cam.position.x, -95, 0); CR.deckU.camPos.value.copy(cam.position);
 }
 /* 3D巡航の上に重ねる表示（警告・計器・閃光） */
