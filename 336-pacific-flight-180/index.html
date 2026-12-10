@@ -2626,17 +2626,17 @@ float el(vec3 p,vec3 c,vec3 r){return 1.-length((p-c)/r);}
 float shape(vec3 p){
   if(uKind<.5){ // 積雲
     float e=max(el(p,vec3(0.,.1,0.),vec3(.46,.28,.3)),max(el(p,vec3(.19,.15,.02),vec3(.24,.22,.22)),max(el(p,vec3(-.2,.12,-.03),vec3(.22,.2,.22)),el(p,vec3(.02,.27,0.),vec3(.2,.15,.18)))));
-    return e*smoothstep(-.03,.05,p.y);
+    return e*smoothstep(-.1,.16,p.y);
   } else if(uKind<1.5){ // 発達した積雲（塔）
     float r=.2*(1.-.3*p.y)+.05;
     float e=max(el(p,vec3(0.,.5,0.),vec3(r,.62,r)),max(el(p,vec3(0.,.12,0.),vec3(.38,.18,.3)),max(el(p,vec3(.1,.92,0.),vec3(.17,.16,.16)),el(p,vec3(-.12,.72,.04),vec3(.17,.17,.16)))));
-    return e*smoothstep(-.03,.05,p.y);
+    return e*smoothstep(-.1,.16,p.y);
   } else if(uKind<2.5){ // 低く広がる雲
-    return el(p,vec3(0.,.05,0.),vec3(.5,.09,.3))*smoothstep(-.02,.03,p.y);
+    return el(p,vec3(0.,.05,0.),vec3(.5,.09,.3))*smoothstep(-.12,.14,p.y);
   }
   // 積乱雲：暗い底・塔・金床
   float e=max(el(p,vec3(0.,.05,0.),vec3(.42,.07,.32)),max(el(p,vec3(0.,.25,0.),vec3(.25,.25,.23)),max(el(p,vec3(.07,.4,0.),vec3(.17,.15,.16)),max(el(p,vec3(-.09,.34,.02),vec3(.15,.13,.14)),el(p,vec3(0.,.44,0.),vec3(.5,.055+.03*(1.-abs(p.x)*2.),.4))))));
-  return e*smoothstep(-.02,.03,p.y);
+  return e*smoothstep(-.12,.14,p.y);
 }
 float dens(vec3 p){
   float e=shape(p); if(e<-.3) return 0.;
