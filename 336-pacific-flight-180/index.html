@@ -156,6 +156,23 @@ body.side .cluster{background:linear-gradient(160deg,#1c2635c4,#0c121bc4)}
 #rDifficulty{font-size:15px;font-weight:700;color:#2a3868;margin-top:4px}
 .chooseDifficulty{font-size:18px}
 @media(max-height:500px){.ov.title{gap:8px}.tlogo{margin-top:0}.tlogo h1{font-size:38px}.tlogo .route{margin:5px auto}.tlogo .sub{font-size:12px}.difficulty{margin-bottom:6px;padding-top:2px}.difficulty-options button{min-height:44px}.tbot .big{min-height:48px;font-size:18px}.tbot .note{margin-top:8px}}
+#incBox{position:fixed;left:50%;transform:translateX(-50%);top:52%;width:min(340px,92vw);box-sizing:border-box;padding:10px 14px 12px;border-radius:14px;
+  background:#1a0d10ee;border:2px solid #ff6a5a;color:#fff;text-align:center;z-index:6;pointer-events:none}
+@media (orientation:landscape){#incBox{top:74px}}
+#incBox .ih{font-size:18px;font-weight:800;color:#ffd0c8}#incBox .ih span{margin-right:8px;color:#ff8a7a}
+#incSay{font-size:14px;margin:4px 0;color:#e8eef7}
+#incArrow{font-size:30px;font-weight:900;color:#ffe08a;line-height:1.3}
+#incBox.ok{border-color:#3ddc84;background:#0b1f16ee}#incBox.ng{border-color:#ffae42}
+.ibar,.itime{height:10px;border-radius:6px;background:#ffffff22;overflow:hidden;margin-top:6px}.itime{height:4px}
+.ibar i{display:block;height:100%;background:#3ddc84}.itime i{display:block;height:100%;background:#ff6a5a}
+#incFx{position:fixed;inset:0;pointer-events:none;z-index:3}
+#incFx.red{box-shadow:inset 0 0 90px 20px #ff2a1aaa;animation:incp .7s infinite alternate}
+#incFx.smoke{background:radial-gradient(circle at 30% 70%,#8888 0,#7776 25%,transparent 60%),radial-gradient(circle at 75% 60%,#9997 0,transparent 50%)}
+#incFx.ice{box-shadow:inset 0 0 80px 36px #d8f0ffcc}
+#incFx.fog{background:#e8eef755}
+#incFx.rain{background:repeating-linear-gradient(105deg,transparent 0 14px,#bcd6ff44 14px 16px);animation:incr .25s linear infinite}
+@keyframes incp{to{opacity:.35}}@keyframes incr{to{background-position:-30px 60px}}
+#incFx.hide,#incBox.hide{display:none}
 </style>
 </head>
 <body class="por">
@@ -214,10 +231,20 @@ body.side .cluster{background:linear-gradient(160deg,#1c2635c4,#0c121bc4)}
     <li><span class="k">◀ ▶</span><span>左右に動く（右手）<br><small style="color:#9fb0c6">横から見る画面では「前後」に動く</small></span></li>
     <li><span class="k">光の輪</span><span>金色の輪をくぐると得点。続けるとボーナス</span></li>
     <li><span class="k">よける</span><span>鳥・セスナ機・ヘリ・<b style="color:#ffb3a0">黒い積乱雲</b></span></li>
+    <li><span class="k">危険発生</span><span>赤い表示が出たら、矢印のボタンを長押しして回避</span></li>
     <li><span class="k">着陸</span><span>4つのランプが「白2・赤2」になるよう▲▼で合わせる</span></li>
     <li><span class="k">画面</span><span>縦持ち＝操縦席から　横持ち＝外から見る</span></li>
   </ul>
   <button id="bHowClose" class="big" type="button">とじる</button>
+</div>
+
+<div id="incFx" class="hide"></div>
+<div id="incBox" class="hide" role="alert">
+  <div class="ih"><span id="incNo"></span><b id="incName"></b></div>
+  <div id="incSay"></div>
+  <div id="incArrow"></div>
+  <div class="ibar"><i id="incProg"></i></div>
+  <div class="itime"><i id="incTime"></i></div>
 </div>
 
 <div id="ovPause" class="ov hide"><div class="card">
@@ -243,6 +270,7 @@ body.side .cluster{background:linear-gradient(160deg,#1c2635c4,#0c121bc4)}
     <div class="prow"><span>光の輪</span><b id="rRing">0</b></div>
     <div class="prow"><span>ニアミス</span><b id="rNear">0</b></div>
     <div class="prow"><span>衝突</span><b id="rHit">0</b></div>
+    <div class="prow"><span>危険回避</span><b id="rInc">0</b></div>
     <div class="prow bonus"><span>着陸ボーナス</span><div class="stamp"><small>着陸ボーナス</small><b id="rLand">0</b></div></div>
     <div class="cut"></div>
     <div class="bar"></div>
@@ -328,8 +356,9 @@ function resetState() {
     phase: S.phase || 'title', t: 0, score: 0, combo: 0, rings: 0, ringTotal: TL.filter(e => e.type === 'ring').length,
     nearMiss: 0, hits: 0, px: 0, py: 0, pz: 0, vx: 0, vy: 0, vz: 0, bank: 0, kt: 490,
     shake: 0, hitFlash: 0, whoosh: 0, inCloud: 0, turb: 0, obstacles: [], nextId: 1, spawnIdx: 0,
-    kb: 0, jolt: 0, toasts: [], parts: [], dist: 0, warned: new Set(), endT: 0, gt: 0, prev: null, altTxt: null, altV: 0, flash: 0, landBonus: 0
+    kb: 0, jolt: 0, toasts: [], parts: [], dist: 0, warned: new Set(), endT: 0, gt: 0, prev: null, altTxt: null, altV: 0, flash: 0, landBonus: 0, inc: null, incPlan: [], incSeen: 0, incOk: 0
   });
+  const fx = document.getElementById('incFx'); if (fx) fx.className = 'hide';
 }
 S.view = 'auto'; S.mode = 'cockpit'; S.q = 1;
 resetState();
@@ -978,7 +1007,7 @@ function burst(o, col, n) {
 }
 function update(dt) {
   if (S.phase !== 'play') return;
-  S.t += dt; S.gt = TK_DUR + S.t;
+  if (!S.inc) { S.t += dt; S.gt = TK_DUR + S.t; }
   AU.n1 += (.78 - AU.n1) * Math.min(1, dt * .5); AU.wind = .75 + (S.mode === 'side' ? S.vz * .2 : 0);
   const side = S.mode === 'side';
   const ud = IN.up - IN.down, lr = IN.right - IN.left;
@@ -999,6 +1028,8 @@ function update(dt) {
   if (S.turb > 0) { S.turb -= dt; S.py = clamp(S.py + (Math.random() - .5) * dt * 1.4, -CFG.ALT_MAX, CFG.ALT_MAX); S.shake = Math.max(S.shake, .1); }
   S.kt += ((side ? 492 + S.vz * 28 : 490 + Math.sin(S.t * .3) * 3) + (S.turb > 0 ? (Math.random() - .5) * 12 : 0) - S.kt) * Math.min(1, dt * 3);
 
+  if (S.inc) { incUpdate(dt); decay(dt); return; }
+  const nx = S.incPlan[S.incSeen]; if (nx && S.t >= nx.t) { openIncident(nx.i); return; }
   while (S.spawnIdx < TL.length && TL[S.spawnIdx].t <= S.t) spawn(TL[S.spawnIdx++]);
   for (const o of S.obstacles) {
     const prev = o.z - S.pz; o.z -= CFG.SPEED * dt; o.age += dt;
@@ -1034,6 +1065,64 @@ function update(dt) {
   S.score += CFG.SCORE.perSec * dt;
   decay(dt);
   if (S.t >= CFG.DURATION && !S.endT) { S.endT = 1; beginLanding(); }
+}
+/* ===== 危険・インシデント：操縦で回避する（1回のプレイで3つ、ランダム） ===== */
+const INCIDENTS = [
+  { name: 'バードストライク', say: '鳥の群れ！ 横へよけて機体を確認', steps: ['LR'], fx: 'red', shake: .2 },
+  { name: 'エンジントラブル', say: '機体が左へ流れる！ 連携して立て直せ', steps: ['right', 'up'], fx: 'red', shake: .12 },
+  { name: '突発的な乱気流', say: '矢印の通りに姿勢を戻せ', steps: ['up', 'right', 'down', 'left'], fx: '', shake: .32, hold: .55 },
+  { name: '機内バッテリーの発煙', say: '早く発見！ 高度を下げて着陸に備える', steps: ['down'], fx: 'smoke', shake: .05, hold: 2 },
+  { name: '滑走路への誤進入', say: '管制から連絡！ 上昇してやり直し', steps: ['up'], fx: 'red', shake: .05, hold: 1.8 },
+  { name: 'ウインドシア', say: '急な下降気流！ 全力で上昇', steps: ['up'], fx: 'rain', shake: .25, hold: 2.2 },
+  { name: '機体への着氷', say: '翼に氷！ 低い高度へ逃げる', steps: ['down'], fx: 'ice', shake: .08, hold: 2 },
+  { name: '客室の気圧異常', say: '乗客を守れ！ 急いで降下', steps: ['down'], fx: 'fog', shake: .15, hold: 2.4 },
+  { name: '悪天候の滑走路逸脱リスク', say: '安全優先！ 上昇してから横風を修正', steps: ['up', 'left'], fx: 'rain', shake: .2 },
+  { name: '複数の機器の異常', say: '落ち着いて、1つずつ順番に対応', steps: ['left', 'up', 'right', 'down'], fx: 'red', shake: .1, hold: .6 }
+];
+// 上昇中・巡航中・着陸前で、起きてもおかしくないものを分けて抽選
+const INC_SLOTS = [{ at: [.08, .16], pool: [0, 1] }, { at: [.42, .58], pool: [1, 2, 3, 6, 7, 9] }, { at: [.8, .88], pool: [4, 5, 8] }];
+const INC_LIMIT = { easy: 12, normal: 9, hard: 7 };
+const ARROW = { up: '▲ 上昇', down: '▼ 下降', left: '◀ 左へ', right: '▶ 右へ', LR: '◀ よけて ▶' };
+function planIncidents() {
+  const used = new Set();
+  return INC_SLOTS.map(sl => {
+    const pool = sl.pool.filter(i => !used.has(i)), i = pool[Math.random() * pool.length | 0]; used.add(i);
+    return { t: CFG.DURATION * (sl.at[0] + Math.random() * (sl.at[1] - sl.at[0])), i };
+  });
+}
+function openIncident(i) {
+  const d = INCIDENTS[i], lim = INC_LIMIT[S.difficulty] || 9;
+  S.inc = { i, d, step: 0, p: 0, left: lim, lim, done: 0, ok: false }; S.obstacles = [];
+  if (i === 0) S.obstacles.push({ id: 990, type: 'bird', x: S.px, y: S.py, z: S.pz + 55, done: true, res: null, age: 0, ph: 0, birds: Array.from({ length: 9 }, (_, k) => ({ dx: (k % 3 - 1) * .45, dy: ((k / 3 | 0) - 1) * .35, ph: k })) });
+  $('incBox').classList.remove('ok', 'ng'); $('incNo').textContent = String(i + 1).padStart(2, '0'); $('incName').textContent = d.name; $('incSay').textContent = d.say;
+  $('incFx').className = d.fx || 'hide';
+  SFX.warn(); if (i === 0) SFX.near(); if (i === 2 || i === 5) SFX.turb();
+}
+function incUpdate(dt) {
+  const c = S.inc, d = c.d;
+  for (const o of S.obstacles) { o.z -= 7 * dt; o.age += dt; }
+  S.obstacles = S.obstacles.filter(o => o.z - S.pz > 2);
+  if (c.done > 0) { c.done -= dt; if (c.done <= 0) { S.inc = null; $('incFx').className = 'hide'; } return; }
+  c.left -= dt;
+  const want = d.steps[c.step], on = want === 'LR' ? IN.left !== IN.right : IN[want], hold = d.hold || 1.2;
+  c.p = on ? c.p + dt : Math.max(0, c.p - dt * .5);
+  if (!on) { S.shake = Math.max(S.shake, d.shake); S.py = clamp(S.py + (Math.random() - .5) * dt * d.shake * 6, -CFG.ALT_MAX, CFG.ALT_MAX); }
+  if (c.p >= hold) { c.step++; c.p = 0; if (c.step < d.steps.length) SFX.warn(); }
+  if (c.step >= d.steps.length) { c.ok = true; S.score += 150; S.incOk++; SFX.ring(); }
+  else if (c.left <= 0) { S.score = Math.max(0, S.score - 100); S.shake = .5; SFX.miss(); }
+  else return;
+  S.incSeen++; c.done = 2; $('incFx').className = 'hide';
+  $('incBox').classList.add(c.ok ? 'ok' : 'ng');
+  $('incSay').textContent = c.ok ? '乗客・乗務員は無事です' : '対応が遅れた…次は素早く';
+}
+function incDraw() {
+  const c = S.inc, show = !!c && S.phase === 'play';
+  $('incBox').classList.toggle('hide', !show);
+  if (S.phase !== 'play') $('incFx').classList.add('hide'); else if (c && !c.done && c.d.fx) $('incFx').className = c.d.fx;
+  if (!show) return;
+  $('incArrow').textContent = c.done ? (c.ok ? '回避成功！ +150' : '回避失敗 −100') : ARROW[c.d.steps[c.step]] + (c.d.steps.length > 1 ? `（${c.step + 1}/${c.d.steps.length}）` : '');
+  $('incProg').style.width = (c.done ? (c.ok ? 100 : 0) : c.p / (c.d.hold || 1.2) * 100) + '%';
+  $('incTime').style.width = (c.done ? 0 : c.left / c.lim * 100) + '%';
 }
 function decay(dt) {
   S.shake = Math.max(0, S.shake - dt * 1.1); S.hitFlash = Math.max(0, S.hitFlash - dt);
@@ -1680,7 +1769,8 @@ function drawMFD(m) {
     ctx.fillText(nm, cx, m.y + m.h * .45);
     const dir = th.type === 'ring' ? ((th.y - S.py) > .4 ? '▲ 上に輪' : (th.y - S.py) < -.4 ? '▼ 下に輪' : '● 正面') : (ellDist(th) < 1.5 ? 'よけて！' : '注意');
     ctx.font = `700 ${f1 - 1}px sans-serif`; ctx.fillStyle = '#cfe6ff'; ctx.fillText(dir, cx, m.y + m.h * .7);
-  } else { ctx.fillStyle = '#7dffb8'; ctx.font = `700 ${f1}px sans-serif`; ctx.fillText('異常なし', cx, m.y + m.h * .52); }
+  } else if (S.inc && !S.inc.done) { ctx.fillStyle = '#ff8a7a'; ctx.font = `700 ${f1}px sans-serif`; ctx.fillText('危険発生', cx, m.y + m.h * .52); }
+  else { ctx.fillStyle = '#7dffb8'; ctx.font = `700 ${f1}px sans-serif`; ctx.fillText('異常なし', cx, m.y + m.h * .52); }
   if (S.combo > 1) { ctx.fillStyle = '#ffd77a'; ctx.font = `700 ${f1 - 3}px sans-serif`; ctx.fillText('連続 ×' + S.combo, cx, m.y + m.h * .9); }
 }
 function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
@@ -3268,7 +3358,7 @@ function phaseClass() {
 }
 const LIVE = ['takeoff', 'play', 'landing'];
 function start() {
-  auInit(); const v = S.view; resetState(); S.view = v; S.difficulty = selectedDifficulty; CFG.SPEED = DIFFICULTIES[S.difficulty].speed;
+  auInit(); const v = S.view; resetState(); S.incPlan = planIncidents(); S.view = v; S.difficulty = selectedDifficulty; CFG.SPEED = DIFFICULTIES[S.difficulty].speed;
   $('pDifficulty').textContent = '難易度：' + DIFFICULTIES[S.difficulty].name; S.warned = new Set(); S.from = null;
   $('ovTitle').classList.add('hide'); $('ovResult').classList.add('hide'); $('ovPause').classList.add('hide'); $('howCard').classList.add('hide');
   for (const id of [...AU.voices.keys()]) killVoice(id);
@@ -3302,7 +3392,7 @@ function finish() {
   const sc = Math.floor(S.score), rank = CFG.RANK.find(([, v]) => sc >= v)[0];
   $('rDifficulty').textContent = '難易度：' + DIFFICULTIES[S.difficulty || 'normal'].name;
   $('rRank').textContent = rank; $('rScore').textContent = sc; $('rRing').textContent = `${S.rings} / ${S.ringTotal}`;
-  $('rNear').textContent = S.nearMiss; $('rHit').textContent = S.hits; $('rLand').textContent = TD.ok ? (LD.bonus || 0) : '—';
+  $('rNear').textContent = S.nearMiss; $('rHit').textContent = S.hits; $('rInc').textContent = `${S.incOk} / ${S.incSeen}`; $('rLand').textContent = TD.ok ? (LD.bonus || 0) : '—';
   setTimeout(() => $('ovResult').classList.remove('hide'), 900);
   tone(660, .3, 'sine', .2); setTimeout(() => tone(880, .3, 'sine', .2), 160); setTimeout(() => tone(1320, .5, 'sine', .2), 320);
 }
@@ -3357,7 +3447,7 @@ function loop(now) {
   else if (ph === 'takeoff') { takeoffUpdate(dt); decay(dt); }
   else if (ph === 'landing') { landingUpdate(dt); decay(dt); }
   else if (ph === 'title' || ph === 'result') { updateScenery(dt, .6); decay(dt); if (ph === 'result' && S.from === 'landing') landingUpdateIdle(dt); AU.n1 += ((ph === 'title' ? .3 : .18) - AU.n1) * Math.min(1, dt); AU.wind = 0; }
-  render(ph === 'pause' ? 0 : dt); updateHUD(); engineTick();
+  render(ph === 'pause' ? 0 : dt); incDraw(); updateHUD(); engineTick();
   if (LIVE.includes(ph) && S.q) { perfAcc += dt; perfN++; if (perfN >= 120) { if (perfAcc / perfN > .024) { S.q = 0; layout(); tdResize(); } perfAcc = 0; perfN = 0; } }
 }
 function landingUpdateIdle(dt) { LD.v = Math.max(0, (LD.v || 0) - dt * 8); LD.z -= LD.v * dt; LD.stopT = (LD.stopT || 0) + dt; }
@@ -3375,7 +3465,7 @@ window.PF180 = {
     S.phase = 'play'; S.obstacles = []; const ty = ['storm', 'cessna', 'heli', 'bird', 'ring'];
     ty.forEach((t, i) => { const o = { id: 900 + i, type: t, x: S.px, y: S.py + dy[i], z: S.pz + dz[i] / CR.K, done: true, res: null, age: 0, ph: 0 };
       if (t === 'bird') o.birds = Array.from({ length: 6 }, (_, k) => ({ dx: (k % 3 - 1) * .3, dy: (k % 2 - .5) * .4, ph: k })); S.obstacles.push(o); });
-  }, S, chainMin, SZ, CR, PLANE_CH, start, update, render, layout, setView(v) { S.view = v; layout(); }, IN, TD, TK, LD, beginCruise, beginLanding, skip, takeoffUpdate, landingUpdate }
+  }, S, chainMin, SZ, CR, PLANE_CH, start, update, render, layout, setView(v) { S.view = v; layout(); }, IN, TD, TK, LD, beginCruise, beginLanding, skip, takeoffUpdate, landingUpdate, openIncident }
 };
 })();
 </script>
