@@ -1,5 +1,12 @@
 window.HUB_GAMES = [
   {
+    "repo": "337-miteore-deshiyo",
+    "title": "みておれ！弟子よ",
+    "one": "仙人がキラキラ弟子の期待に応えて、ランダム8つの試練に挑む",
+    "created": "2026-12-11",
+    "url": "https://titan11111.github.io/337-miteore-deshiyo/"
+  },
+  {
     "repo": "240-bear-studio",
     "title": "3Dくまさんスタジオ",
     "one": "",
