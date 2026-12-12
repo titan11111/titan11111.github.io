@@ -836,6 +836,24 @@ txt('歩 '+this.steps+' / 24',290,92,15,'#2a1a10');txt('沈み',22,92,12,'#2a1a1
 );
 ['tense','calm','night','calm','fun','tense','fun','fun','night','night','calm','tense','fun','fun','calm','tense','night'].forEach((b,i)=>{if(TRIALS[i]&&!TRIALS[i].bgm)TRIALS[i].bgm=b;});
 
+
+/* ===== 追加：仙人と弟子の声（ブラウザの読み上げ） ===== */
+const VOICE={list:[],last:'',liveT:0,ok:'speechSynthesis' in window};
+function loadVoices(){try{VOICE.list=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang));}catch(_){}}
+if(VOICE.ok){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices);}catch(_){}}
+function say(text,who,interrupt){if(!VOICE.ok||BGM.mute)return;try{
+const t=String(text).replace(/[✨★☆●○⚡💧📖]/g,'').replace(/[（(][^）)]*[）)]/g,'').replace(/〜/g,'ー').trim();if(!t)return;
+if(interrupt)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';const L=VOICE.list;
+if(L.length){const m=L.find(v=>/otoya|hattori|ichiro|keita|daichi|male|男性/i.test(v.name)),f=L.find(v=>/kyoko|o-ren|haruka|nanami|sayaka|female|女性/i.test(v.name));u.voice=who==='sage'?(m||L[0]):(f||L[L.length>1?1:0]);}
+if(who==='sage'){u.pitch=.5;u.rate=.82;}else{u.pitch=1.75;u.rate=1.15;}u.volume=1;speechSynthesis.speak(u);}catch(_){}}
+function voiceUnlock(){if(!VOICE.ok||VOICE.unlocked)return;VOICE.unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(_){}}
+function voiceTick(dt){VOICE.liveT-=dt;if(!VOICE.done)VOICE.done=new Set();const k=a=>{if(VOICE.done.has(a))return false;VOICE.done.add(a);return true;};const id=ti+'_'+results.length;
+if(state==='intro'){const tr=TRIALS[ORDER[ti]];if(stT>.15&&k('ia'+id))say(tr.expect.join(''),'deshi',true);if(stT>1.25&&k('ib'+id))say('みておれ。','sage');}
+else if(state==='result'&&stT>.35){if(k('r'+results.length)){say(reactLine,'deshi',true);say(sageLine,'sage');}}
+else if(state==='ending'&&stT>.6){if(k('e'+results.length)){if(sparkle<=0)say('師匠…さようなら…','deshi',true);else{say(wins>=6?'師匠、一生ついていきます！':'師匠…まだ、信じてますから！','deshi',true);say(wins>=6?'ふぉっふぉっ。見ておったか。':'……明日から本気を出すわい。','sage');}}}
+else if(state==='title'){VOICE.done.clear();}}
+function voiceLive(text){if(VOICE.liveT>0)return;VOICE.liveT=1.4;say(text,'deshi',true);}
+
 /* ---------- game flow ---------- */
 let state='title',stT=0,ti=0,sparkle=60,wins=0,cur=null,results=[],lastWin=false,reactLine='',sageLine='';
 /* ---- 盛り（見栄）・連続成功・スコア・弟子の実況 ---- */
@@ -843,7 +861,7 @@ let BOAST=false,combo=0,maxCombo=0,score=0,boasts=[],gain=0,gainS=0,best=0,newBe
 try{best=+localStorage.getItem('miteore_best')||0}catch(_){}
 const LIVE={t:0,s:'',good:true,idle:3};
 const LIVE_OK=['すごっ！','さすが！','きゃー！✨','師匠〜！','見えない速さ…！','神…！'],LIVE_NG=['あっ…','えっ…','し、師匠？','（見てない見てない）','だいじょうぶ…？'],LIVE_IDLE=['師匠ファイト〜！','ドキドキ…','目が離せない…！','がんばれ〜！'],LIVE_BOAST=['盛ってる…！','本気の師匠だ…！','速すぎて見えない！'];
-function live(g){if(state!=='game'||!cur||cur.status)return;if(LIVE.t>.75&&LIVE.good===(g>0))return;LIVE.good=g>0;LIVE.s=g>0?(BOAST&&Math.random()<.35?pick(LIVE_BOAST):pick(LIVE_OK)):pick(LIVE_NG);LIVE.t=1.1;LIVE.idle=rand(3.5,5.5);}
+function live(g){if(state!=='game'||!cur||cur.status)return;if(LIVE.t>.75&&LIVE.good===(g>0))return;LIVE.good=g>0;LIVE.s=g>0?(BOAST&&Math.random()<.35?pick(LIVE_BOAST):pick(LIVE_OK)):pick(LIVE_NG);LIVE.t=1.1;voiceLive(LIVE.s);LIVE.idle=rand(3.5,5.5);}
 const WIN_R=['さすが師匠ーー！！✨','一生ついていきます！！','師匠、神…！','キラキラが止まりません！','やっぱり本物だ…！'];
 const LOSE_R=['……師匠？','あれ…今のは…わざと…ですよね？','（期待がしぼむ音）','き、今日は調子が…ですよね…','……見なかったことにします'];
 const WIN_S=['ふぉっふぉっ。造作もない。','見ておったか？','これが年季というものじゃ。'];
@@ -851,7 +869,7 @@ const LOSE_S=['……今のは準備運動じゃ。','修行が足りぬのは�
 let ORDER=[...Array(8).keys()];
 function startGame(){ORDER=[...Array(TRIALS.length).keys()];for(let i=ORDER.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ORDER[i],ORDER[j]]=[ORDER[j],ORDER[i]];}ORDER=ORDER.slice(0,8);ti=0;sparkle=60;wins=0;results=[];combo=0;maxCombo=0;score=0;boasts=[];newBest=false;toIntro();}
 function toIntro(){state='intro';stT=0;CAM.x=0;CAM.yt=0;CAM.z=1.12;CAM.zt=1;}
-function startTrial(b){BOAST=!!b;boasts.push(BOAST);cur=TRIALS[ORDER[ti]].make();if(BOAST&&ORDER[ti]===10){cur.T=cur.t=15;}LIVE.t=0;LIVE.idle=2.5;state='game';stT=0;CAM.x=0;CAM.y=0;CAM.yt=0;CAM.z=1.14;CAM.zt=1;PARTS=[];}
+function startTrial(b){try{if(VOICE.ok)speechSynthesis.cancel();}catch(_){}BOAST=!!b;boasts.push(BOAST);cur=TRIALS[ORDER[ti]].make();if(BOAST&&ORDER[ti]===10){cur.T=cur.t=15;}LIVE.t=0;LIVE.idle=2.5;state='game';stT=0;CAM.x=0;CAM.y=0;CAM.yt=0;CAM.z=1.14;CAM.zt=1;PARTS=[];}
 function goResult(){lastWin=cur.status==='win';results.push(lastWin);
 if(lastWin){combo++;maxCombo=Math.max(maxCombo,combo);gain=(BOAST?22:12)+Math.min(combo-1,4)*2;gainS=(BOAST?200:100)+(combo-1)*20;score+=gainS;}else{combo=0;gain=BOAST?-30:-25;gainS=0;}
 if(lastWin){writeDiary(ORDER[ti],BOAST);}else diaryNew=false;
@@ -862,7 +880,7 @@ function toEnding(){state='ending';stT=0;if(score>best){best=score;newBest=true;
 function nextAfterResult(){if(sparkle<=0){toEnding();return;}ti++;if(ti>=ORDER.length){toEnding();}else toIntro();}
 
 function pos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};}
-cv.addEventListener('pointerdown',e=>{e.preventDefault();if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(_){}if(AC)initBus();}if(AC&&AC.state==='suspended')AC.resume();
+cv.addEventListener('pointerdown',e=>{e.preventDefault();if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(_){}if(AC)initBus();}voiceUnlock();if(AC&&AC.state==='suspended')AC.resume();
 const p=pos(e);
 if(state==='title'){if(p.x>304&&p.y<62){BGM.mute=!BGM.mute;try{localStorage.setItem('miteore_mute',BGM.mute?'1':'0')}catch(_){}BGM.cur='?';SFX.tap();return;}SFX.tap();if(p.y>592&&p.y<634&&p.x>100&&p.x<260){state='diary';dp=0;stT=0;}else startGame();}
 else if(state==='diary'){if(p.y>584&&p.y<624){if(p.x<120&&dp>0){dp--;SFX.tap();}else if(p.x>240&&dp<1){dp++;SFX.tap();}else if(p.x>=120&&p.x<=240){SFX.tap();state='title';stT=0;}}}
@@ -954,7 +972,7 @@ ctx.setTransform(SC*DPR,0,0,SC*DPR,0,0);ctx.fillStyle='#120c1e';ctx.fillRect(0,0
 if(state==='title')drawTitle();else if(state==='intro')drawIntro();
 else if(state==='game'){cur.draw();drawParts();drawHUD();if(cur.status){txtO(cur.status==='win'?'成功！':'失敗…',180,330,48,cur.status==='win'?'#ffe27a':'#c0c8e0','#2a1a3a',8,'center',MF);}}
 else if(state==='result')drawResult();else if(state==='ending')drawEnding();else if(state==='diary')drawDiary();
-updateBGM();postFX();requestAnimationFrame(loop);}
+updateBGM();voiceTick(dt);if(SFXB)SFXB.gain.value=BGM.mute?0:1;postFX();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 </script>
 </body>
