@@ -2,12 +2,19 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="みておれ！">
+<meta name="theme-color" content="#120c1e">
+<link rel="apple-touch-icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>みておれ！弟子よ 〜キラキラ弟子の期待に応えよ〜</title>
-<meta name="claude:search" content="仙人が、目をキラキラさせた弟子の期待に応えて、毎回ランダムに選ばれる8つの試練に挑むブラウザのミニゲーム集。BGMと効果音、立体的な光の演出つき。千年岩割り、筋斗雲、火渡り、とら捕まえ、念力、雷受け、無の境地などをタップ・長押し・なぞりでこなし、弟子の日記に記録される。縦長スマホ向けの和風キャンバスゲーム。">
+<meta name="claude:search" content="仙人が、目をキラキラさせた弟子の期待に応えて、毎回ランダムに選ばれる8つの試練に挑むブラウザのミニゲーム集。BGMと効果音、ずんだもんとちび式じいの声、立体的な光の演出つき。千年岩割り、筋斗雲、火渡り、とら捕まえ、念力、雷受け、無の境地などをタップ・長押し・なぞりでこなし、弟子の日記に記録される。縦長スマホ向けの和風キャンバスゲーム。">
 <style>
 html,body{margin:0;height:100%;background:#120c1e;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-canvas{display:block;margin:0 auto;touch-action:none}
+canvas{display:block;margin:0 auto;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none}
+html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
@@ -401,7 +408,7 @@ const m={show:'よく見ておれ…',lower:'よく見ておれ…',shuffle:'シ
 txtO(m,180,200,24,'#fff','#3a1a4a',6);txt('壺 '+(this.round+1)+' / 2',180,240,15,'#e0c8f0');}}}},
 
 {title:'ろうそくを一息で消す',expect:['ろうそくなんて','師匠なら一息ですよね！'],how:['長押しで息を吸い、ゲージの「金の帯」で離す！','弱すぎると消えず、強すぎると弟子が飛ぶ。','3段すべて消せば成功。しくじり3回で失敗。'],win:'一息で全消し！',fail:'ろうそくは燃え続けた…',
-make(){return{T:22,t:22,row:0,b:0,hold:false,fails:0,out:[false,false,false],outT:[0,0,0],fx:'',fxT:0,blown:0,bands:[[.30,.50],[.56,.72],[.80,.90]],
+make(){return{T:22,t:22,row:0,b:0,hold:false,fails:0,out:[false,false,false],outT:[0,0,0],fx:'',fxT:0,blown:0,bands:[[.33,.48],[.58,.70],[.80,.875]],
 update(dt){this.t-=dt;if(this.hold){this.b+=dt*.62;if(this.b>=1){this.b=1;this.release();}}this.fxT-=dt;this.blown=Math.max(0,this.blown-dt);for(let i=0;i<3;i++)if(this.out[i])this.outT[i]+=dt;if(this.t<=0&&!this.status)this.status='lose';},
 down(){if(this.fxT>0)return;this.hold=true;this.b=0;SFX.tap();},up(){if(this.hold)this.release();},
 release(){this.hold=false;const[lo,hi]=this.bands[this.row];
@@ -485,15 +492,15 @@ function drawPeach(x,y,r=11){ctx.fillStyle='#ffb0b8';ctx.beginPath();ctx.arc(x,y
 ctx.strokeStyle='rgba(200,60,90,.6)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x-3,y,x,y+r);ctx.stroke();ctx.fillStyle='#4aa03a';ctx.beginPath();ctx.ellipse(x+5,y-r,6,3,-.5,0,TAU);ctx.fill();}
 
 TRIALS.push(
-{title:'人食いとらを捕まえる',pal:'day',expect:['とらだって師匠なら','手なずけますよね！'],how:['とらが飛びかかってくる！','ギリギリまで引きつけてタップで背に乗れ。','早すぎも遅すぎもダメ。3回乗れば成功。'],win:'とらが子猫みたいになった！',fail:'ガブッ！…師匠〜！',diary:'師匠が人食いとらの背中に乗った。とらがゴロゴロいってた。',
+{title:'人食いとらを捕まえる',pal:'day',expect:['とらだって師匠なら','手なずけますよね！'],how:['とらが飛びかかってくる！','ギリギリまで引きつけてタップで背に乗れ。','早すぎも遅すぎもダメ。4回乗れば成功じゃ。'],win:'とらが子猫みたいになった！',fail:'ガブッ！…師匠〜！',diary:'師匠が人食いとらの背中に乗った。とらがゴロゴロいってた。',
 make(){return{T:99,t:99,ok:0,ng:0,ph:'wait',pt:rand(1,1.6),L:.95,k:0,res:'',
 update(dt){this.pt-=dt;
 if(this.ph==='wait'&&this.pt<=0){this.ph='shake';this.pt=rand(.6,1.4);}
 else if(this.ph==='shake'&&this.pt<=0){this.ph='leap';this.k=0;SFX.roar();}
 else if(this.ph==='leap'){this.k+=dt/this.L;if(this.k>=1)this.miss('bite');}
-else if(this.ph==='res'&&this.pt<=0){if(this.ng>=3)this.status='lose';else if(this.ok>=3)this.status='win';else{this.ph='wait';this.pt=rand(.7,1.5);this.L=Math.max(.55,this.L-.13);}}},
+else if(this.ph==='res'&&this.pt<=0){if(this.ng>=2)this.status='lose';else if(this.ok>=4)this.status='win';else{this.ph='wait';this.pt=rand(.7,1.5);this.L=Math.max(.5,this.L-.12);}}},
 miss(r){this.ng++;this.res=r;this.ph='res';this.pt=1;SFX.bad();shake(r==='bite'?13:4);if(r==='bite')burst(110,430,14,'#ff8060',160,300,.5,4);},
-down(){if(this.ph==='leap'){if(this.k>=.55&&this.k<.97){this.ok++;this.res='ride';this.ph='res';this.pt=1.2;SFX.ok();shake(6);burst(110,420,18,'#ffe96a',180,200,.6,3);}else this.miss('early');}else if(this.ph==='shake')this.miss('early');},
+down(){if(this.ph==='leap'){if(this.k>=.62&&this.k<.95){this.ok++;this.res='ride';this.ph='res';this.pt=1.2;SFX.ok();shake(6);burst(110,420,18,'#ffe96a',180,200,.6,3);}else this.miss('early');}else if(this.ph==='shake')this.miss('early');},
 draw(){drawWorld('day',{layers:3,sun:{x:290,y:100,r:22}});ctx.fillStyle='#5a7a3a';ctx.fillRect(0,480,W,160);ctx.fillStyle='#4a6a2e';for(let i=0;i<9;i++)ctx.fillRect(i*44+6,500+(i%3)*16,20,4);
 const bs=this.ph==='shake'?rand(-4,4):0;ctx.fillStyle='#2e6a2a';for(const c of[[290,462,34],[322,470,28],[262,474,26],[305,440,26]]){ctx.beginPath();ctx.arc(c[0]+bs,c[1],c[2],0,TAU);ctx.fill();}
 if(this.ph==='shake'){ctx.fillStyle='#ffe04a';ctx.beginPath();ctx.ellipse(282+bs,452,4,3,0,0,TAU);ctx.ellipse(298+bs,452,4,3,0,0,TAU);ctx.fill();txtO('ガサガサ…',290,392,18,'#fff','#2a4a1a',4);}
@@ -503,7 +510,7 @@ else if(this.ph==='res'&&this.res==='ride'){drawTiger(180,478,1,{happy:1});drawS
 else if(this.ph==='res'&&this.res==='bite'){drawSage(110,482,1.05,{eyes:'x',rot:.3});drawTiger(130,452,.9,{roar:1});txtO('ガブッ！',140,320,30,'#fff','#c0302a',6);}
 else if(this.ph==='res'&&this.res==='early'){drawSage(110,482,1.05,{eyes:'open'});drawTiger(310+(1-this.pt)*120,470,.9,{run:1,rot:0,flip:1});txtO('早すぎ！逃げられた',180,320,20,'#fff','#8a5a1a',5);}
 else drawSage(110,482,1.05,{staff:true});
-drawFG({grass:1,col:'rgba(18,30,12,.92)'});txt('乗った '+'★'.repeat(this.ok)+'☆'.repeat(3-this.ok),180,570,18,'#fff');txt('しくじり '+'●'.repeat(this.ng)+'○'.repeat(3-this.ng),180,600,15,'#ffb0a0');}}}},
+drawFG({grass:1,col:'rgba(18,30,12,.92)'});txt('乗った '+'★'.repeat(this.ok)+'☆'.repeat(4-this.ok),180,570,18,'#fff');txt('しくじり '+'●'.repeat(this.ng)+'○'.repeat(2-this.ng),180,600,15,'#ffb0a0');}}}},
 
 {title:'念力で仙桃を落とす',pal:'morning',expect:['念力で桃を','取ってくれるんですか！？'],how:['なぞった道すじを念の玉が飛ぶ（タップは直進）','桃に当てて落とせ。カラスに当たると消える。','16秒で桃を4つ落とせば成功じゃ。'],win:'桃が弟子の手にポトン！',fail:'桃は木の上のまま…',diary:'師匠の念力で桃が降ってきた。甘かった。',
 make(){const pe=[[64,150],[112,118],[176,100],[240,120],[294,150],[146,172],[214,176]];return{T:16,t:16,n:0,peaches:pe.map(p=>({x:p[0],y:p[1],st:'on',vy:0})),path:null,ball:null,crows:[],ct:.8,
@@ -533,10 +540,10 @@ if(this.ball){const b=this.ball;ctx.save();ctx.globalCompositeOperation='lighter
 const g=ctx.createRadialGradient(b.x,b.y,1,b.x,b.y,18);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.4,'rgba(170,140,255,.9)');g.addColorStop(1,'rgba(120,80,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(b.x,b.y,18,0,TAU);ctx.fill();ctx.restore();}
 drawFG({grass:1,col:'rgba(30,24,12,.9)'});txtO('桃 '+this.n+' / 4',180,560,22,'#fff','#8a3a5a',5);txt('なぞる or タップで念を飛ばせ！',180,600,13,'rgba(255,255,255,.85)');}}}},
 
-{title:'分身の術',pal:'sunset',expect:['師匠が何人にも','増えるところ見たいです！'],how:['光の輪が縮んで、白い円に重なった瞬間タップ！','当たるたびに分身が1人増える。','8回当てれば成功。5回はずすと失敗じゃ。'],win:'師匠が9人！弟子大混乱！',fail:'分身がぜんぶ消えた…',diary:'師匠が9人になった。どれが本物か聞いたら全員「わしじゃ」って言った。',
+{title:'分身の術',pal:'sunset',expect:['師匠が何人にも','増えるところ見たいです！'],how:['光の輪が縮んで、白い円に重なった瞬間タップ！','当たるたびに分身が1人増える。','8回当てれば成功。3回はずすと失敗じゃ。'],win:'師匠が9人！弟子大混乱！',fail:'分身がぜんぶ消えた…',diary:'師匠が9人になった。どれが本物か聞いたら全員「わしじゃ」って言った。',
 make(){return{T:99,t:99,hit:0,miss:0,iv:.9,ph:0,fx:'',fxT:0,tapped:false,pop:0,
-update(dt){this.ph+=dt/this.iv;this.fxT-=dt;this.pop=Math.max(0,this.pop-dt*3);if(this.ph>=1.2){if(!this.tapped){this.miss++;this.fx='遅い！';this.fxT=.5;SFX.bad();}this.ph-=1;this.tapped=false;this.iv=Math.max(.6,this.iv-.025);if(this.miss>=5)this.status='lose';}},
-down(){if(this.tapped||this.ph<.25)return;this.tapped=true;const d=Math.abs(this.ph-1)*this.iv;if(d<.14){this.hit++;this.pop=1;SFX.ok();tone(880+this.hit*80,.1,'sine',.05);this.fx=d<.06?'完璧！':'よし！';this.fxT=.5;shake(3);burst(180,410,10,'#ffe96a',140,100,.4,3);if(this.hit>=8)this.status='win';}else{this.miss++;this.fx='ずれた…';this.fxT=.5;SFX.bad();if(this.miss>=5)this.status='lose';}},
+update(dt){this.ph+=dt/this.iv;this.fxT-=dt;this.pop=Math.max(0,this.pop-dt*3);if(this.ph>=1.2){if(!this.tapped){this.miss++;this.fx='遅い！';this.fxT=.5;SFX.bad();}this.ph-=1;this.tapped=false;this.iv=Math.max(.5,this.iv-.03);if(this.miss>=3)this.status='lose';}},
+down(){if(this.tapped||this.ph<.25)return;this.tapped=true;const d=Math.abs(this.ph-1)*this.iv;if(d<.085){this.hit++;this.pop=1;SFX.ok();tone(880+this.hit*80,.1,'sine',.05);this.fx=d<.06?'完璧！':'よし！';this.fxT=.5;shake(3);burst(180,410,10,'#ffe96a',140,100,.4,3);if(this.hit>=8)this.status='win';}else{this.miss++;this.fx='ずれた…';this.fxT=.5;SFX.bad();if(this.miss>=3)this.status='lose';}},
 draw(){drawWorld('sunset',{sun:{x:180,y:250,r:46},rays:{x:180,y:250,dir:1.57,a:.1}});ctx.fillStyle='#5a3a2a';ctx.fillRect(0,500,W,140);
 const cl=[];for(let i=0;i<this.hit;i++){const a=i*TAU/8+GT*.9;cl.push({x:180+Math.cos(a)*125,y:505+Math.sin(a)*34,z:Math.sin(a)});}
 const dc=c=>{ctx.globalAlpha=.55+.25*(c.z+1)/2;drawSage(c.x,c.y,.75+.12*(c.z+1)/2,{pose:'fist',eyes:'open'});ctx.globalAlpha=1;};
@@ -545,7 +552,7 @@ const s=1.1+this.pop*.15;drawSage(180,505,s,{pose:this.pop>0?'fist':'pray',eyes:
 const ok=this.ph>.86&&this.ph<1.14;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=4;ctx.beginPath();ctx.arc(180,410,42,0,TAU);ctx.stroke();
 if(!this.tapped){const r=42+(1-this.ph)*150;if(r>8){ctx.strokeStyle=ok?'#7fffb0':'#ffd34d';ctx.lineWidth=ok?7:5;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=12;ctx.beginPath();ctx.arc(180,410,r,0,TAU);ctx.stroke();ctx.shadowBlur=0;}}
 if(this.fxT>0)txtO(this.fx,180,250,30,'#fff',this.fx.length>3?'#5a2a6a':'#2a6a3a',6);
-txtO('分身 '+this.hit+' / 8',180,150,24,'#fff','#5a2a1a',5);txt('はずれ '+'●'.repeat(this.miss)+'○'.repeat(5-this.miss),180,580,15,'#ffb0a0');txt('輪が白い円に重なったらタップ！',180,610,13,'rgba(255,255,255,.85)');}}}},
+txtO('分身 '+this.hit+' / 8',180,150,24,'#fff','#5a2a1a',5);txt('はずれ '+'●'.repeat(this.miss)+'○'.repeat(3-this.miss),180,580,15,'#ffb0a0');txt('輪が白い円に重なったらタップ！',180,610,13,'rgba(255,255,255,.85)');}}}},
 
 {title:'座ったまま空中浮遊',pal:'day',expect:['座ったまま','空に浮けるんですよね！'],how:['タップでふわっと浮く。気力が切れると浮けぬ。','飛んでくる鳥やハチをよけろ！','3回ぶつかると失敗。14秒耐えよ！'],win:'雲の上で座禅を組んだ！',fail:'ハチに刺されて墜落…',diary:'師匠が座ったまま空を飛んでた。ハチより速かった。',
 make(){return{T:14,t:14,y:440,vy:0,st:1,hits:0,inv:0,obs:[],sp:1.1,
@@ -566,14 +573,14 @@ ctx.fillStyle='#4a6a3a';ctx.fillRect(0,540,W,100);drawDisciple(300,610,.8,sparkl
 txt('気力',22,568,12,'#fff','left');bar(56,560,180,14,this.st,this.st>.1?'#9ae0ff':'#ff7a7a','rgba(0,0,0,.35)');txt('ぶつかり '+'●'.repeat(this.hits)+'○'.repeat(3-this.hits),130,600,14,'#fff');txt('タップで浮く！',130,624,13,'rgba(255,255,255,.85)');}}}},
 
 {title:'雷を指一本で受け止める',pal:'gray',expect:['雷も指一本で','止められるって本当ですか！？'],how:['空が光った場所へ、指で師匠を動かせ！','雷が落ちる瞬間に真下にいれば受け止める。','9本中6本受け止めれば成功じゃ。'],win:'雷を指先でパチッと消した！',fail:'しびれて髪がチリチリ…',diary:'雷が師匠の指で止まった。師匠のひげが少し光ってた。',
-make(){return{T:99,t:99,x:180,tx:180,got:0,miss:0,ph:'wait',pt:1,mx:180,warn:1,bolt:0,res:'',scorch:[],
+make(){return{T:99,t:99,x:180,tx:180,got:0,miss:0,ph:'wait',pt:1,mx:180,warn:.85,bolt:0,res:'',scorch:[],
 update(dt){this.x+=(this.tx-this.x)*Math.min(1,dt*7);this.pt-=dt;this.bolt-=dt;
 if(this.ph==='wait'&&this.pt<=0){this.ph='warn';this.pt=this.warn;this.mx=rand(40,320);if(Math.abs(this.mx-this.x)<70)this.mx=clamp(this.x+(Math.random()<.5?-1:1)*rand(90,170),40,320);tone(1400,.08,'sine',.04);}
 else if(this.ph==='warn'&&this.pt<=0){this.bolt=.4;SFX.thunder();
-if(Math.abs(this.x-this.mx)<30){this.got++;this.res='catch';SFX.ok();shake(7);burst(this.mx,382,22,'#fff7a0',200,60,.6,3);}
+if(Math.abs(this.x-this.mx)<24){this.got++;this.res='catch';SFX.ok();shake(7);burst(this.mx,382,22,'#fff7a0',200,60,.6,3);}
 else{this.miss++;this.res='miss';SFX.hit();shake(13);this.scorch.push(this.mx);burst(this.mx,482,16,'#ffd060',180,400,.6,4);}
 this.ph='res';this.pt=.7;}
-else if(this.ph==='res'&&this.pt<=0){if(this.got>=6)this.status='win';else if(this.miss>=4)this.status='lose';else{this.ph='wait';this.pt=rand(.25,.6);this.warn=Math.max(.6,this.warn-.06);}}},
+else if(this.ph==='res'&&this.pt<=0){if(this.got>=6)this.status='win';else if(this.miss>=4)this.status='lose';else{this.ph='wait';this.pt=rand(.25,.6);this.warn=Math.max(.45,this.warn-.06);}}},
 down(x){this.tx=clamp(x,30,330);},move(x){this.tx=clamp(x,30,330);},
 draw(){drawWorld('gray',{layers:3});ctx.fillStyle='#2a2a34';ctx.fillRect(0,482,W,158);for(const s of this.scorch){ctx.fillStyle='rgba(10,10,10,.6)';ctx.beginPath();ctx.ellipse(s,486,22,5,0,0,TAU);ctx.fill();}
 ctx.fillStyle='#24242e';for(let i=0;i<9;i++){ctx.beginPath();ctx.ellipse(i*46+Math.sin(GT*.5+i)*8,78+(i%2)*14,44,26,0,0,TAU);ctx.fill();}
@@ -756,17 +763,17 @@ ctx.restore();}
 function drawThug(x,y,side,windup,out){ctx.save();ctx.translate(x,y);if(out)ctx.rotate(out);if(side===0)ctx.scale(-1,1);drawRuffian(0,0,windup?'tele':'wait',2,null);ctx.restore();}
 
 TRIALS.push(
-{title:'食事しながら暴漢を撃退',pal:'sunset',bgm:'tense',expect:['ご飯中に襲われても','師匠なら平気ですよね！'],how:['まん中タップでご飯をひと口。','左右から暴漢！「！」が出たらその側をタップ。','20口食べきれば成功。3回殴られたら失敗じゃ。'],win:'完食！暴漢はみんな星になった',fail:'ご飯もろとも吹っ飛ばされた…',diary:'師匠はご飯を食べながら暴漢を全員追い払った。お茶もこぼさなかった。',
+{title:'食事しながら暴漢を撃退',pal:'sunset',bgm:'tense',expect:['ご飯中に襲われても','師匠なら平気ですよね！'],how:['まん中タップでひと口。かんでる間は食べられぬ。','左右から暴漢！「！」が出たらその側をタップ。','18口食べきれば成功。3回殴られたら失敗じゃ。'],win:'完食！暴漢はみんな星になった',fail:'ご飯もろとも吹っ飛ばされた…',diary:'師匠はご飯を食べながら暴漢を全員追い払った。お茶もこぼさなかった。',
 make(){return{T:26,t:26,bites:0,hits:0,th:[],sp:1.3,cool:[0,0],atk:[0,0],eatT:0,stars:[],
-inR(h){const d=Math.abs(h.x-180);return d>=56&&d<150;},
+inR(h){const d=Math.abs(h.x-180);return d>=56&&d<128;},
 update(dt){this.t-=dt;this.sp-=dt;this.eatT-=dt;for(const i of[0,1]){this.cool[i]-=dt;this.atk[i]-=dt;}
 for(const s of this.stars)s.t-=dt;this.stars=this.stars.filter(s=>s.t>0);
-if(this.sp<=0){this.sp=rand(1.1,1.8)*(this.t<13?.8:1);const side=Math.random()<.5?0:1;if(!this.th.some(h=>h.side===side&&!h.out))this.th.push({side,x:side?400:-40,v:rand(70,100)*(this.t<13?1.25:1),out:0,vy:0,y:0,r:0});}
+if(this.sp<=0){this.sp=rand(.9,1.5)*(this.t<14?.8:1);const sides=this.t<14&&Math.random()<.4?[0,1]:[Math.random()<.5?0:1];for(const side of sides)if(!this.th.some(h=>h.side===side&&!h.out))this.th.push({side,x:side?400:-40,v:rand(85,115)*(this.t<14?1.35:1),out:0,vy:0,y:0,r:0});}
 for(const h of this.th){if(h.out){h.x+=(h.side?1:-1)*380*dt;h.vy+=700*dt;h.y+=h.vy*dt;h.r+=dt*(h.side?9:-9);continue;}
 h.x+=(h.side?-1:1)*h.v*dt;if(Math.abs(h.x-180)<56){this.hits++;SFX.punch();shake(10);burst(180,420,14,'#ffe14a',160,300,.5,4);live(-1);h.out=1;h.vy=-160;if(this.hits>=3)this.status='lose';}}
 this.th=this.th.filter(h=>h.y<500&&h.x>-160&&h.x<520);if(this.t<=0&&!this.status)this.status='lose';},
 down(x){const side=x<120?0:x>240?1:-1;
-if(side<0){if(this.eatT>0)return;this.eatT=.14;this.bites++;SFX.munch();burst(180,438,3,'#fff',60,300,.3,3);if(this.bites>=20)this.status='win';return;}
+if(side<0){if(this.eatT>0){this.choke=.4;return;}this.eatT=.5;this.bites++;SFX.munch();burst(180,438,3,'#fff',60,300,.3,3);if(this.bites>=18)this.status='win';return;}
 if(this.cool[side]>0)return;this.cool[side]=.32;this.atk[side]=.22;SFX.whoosh();
 const h=this.th.find(h=>!h.out&&h.side===side&&this.inR(h));if(h){h.out=1;h.vy=-420;SFX.punch();live(1);shake(5);burst(h.x,420,12,'#fff',180,200,.5,3);this.stars.push({x:h.x,y:330,t:.7});}},
 draw(){drawBG('#4a2a24','#2a1812',false);rays(300,70,'255,210,150',.12,2.2);
@@ -777,7 +784,7 @@ motes(ctx,'dust',18,1);
 for(const h of this.th)if(!h.out){if(this.inR(h))txtO('！',h.x,360,34,'#ffe14a','#7a2a0a',6);}
 drawSage(180,470,1.1,{pose:'sit',eyes:this.eatT>0?'':'open',puff:this.eatT>0});
 ctx.fillStyle='#5a3418';rr(110,470,140,26,6);ctx.fill();ctx.fillStyle='#3a2010';ctx.fillRect(120,496,10,26);ctx.fillRect(230,496,10,26);
-const rice=1-this.bites/20;ctx.fillStyle='#3a5a8a';ctx.beginPath();ctx.ellipse(180,466,22,10,0,0,Math.PI);ctx.fill();ctx.fillStyle='#2a4a7a';ctx.fillRect(158,458,44,8);
+const rice=1-this.bites/18;ctx.fillStyle='#3a5a8a';ctx.beginPath();ctx.ellipse(180,466,22,10,0,0,Math.PI);ctx.fill();ctx.fillStyle='#2a4a7a';ctx.fillRect(158,458,44,8);
 if(rice>0){ctx.fillStyle='#fffdf4';ctx.beginPath();ctx.ellipse(180,458,20,4+rice*10,0,Math.PI,0);ctx.fill();}
 ctx.fillStyle='#9a6a3a';ctx.fillRect(214,452,12,14);ctx.fillStyle='#6a8a4a';ctx.fillRect(216,454,8,4);
 ctx.strokeStyle='#7a4a20';ctx.lineWidth=3;ctx.beginPath();if(this.eatT>0){ctx.moveTo(196,446);ctx.lineTo(182,404);ctx.moveTo(200,448);ctx.lineTo(186,406);}else{ctx.moveTo(198,452);ctx.lineTo(188,430);ctx.moveTo(202,452);ctx.lineTo(192,430);}ctx.stroke();
@@ -785,14 +792,14 @@ for(const i of[0,1])if(this.atk[i]>0){const dir=i?1:-1;ctx.strokeStyle='#7a4a20'
 for(const h of this.th)drawThug(h.x,500+h.y,h.side,!h.out&&this.inR(h),h.out?h.r:0);
 for(const s of this.stars){star(s.x,s.y-(.7-s.t)*80,10,'#ffe96a',GT*6);}
 for(const [x,l] of[[60,'◀ 撃退'],[180,'食べる'],[300,'撃退 ▶']]){rr(x-56,580,112,40,10);ctx.fillStyle='rgba(30,16,10,.55)';ctx.fill();txt(l,x,600,15,'#fff');}
-txt('ご飯 '+this.bites+' / 20',120,550,16,'#fff');txt('殴られ '+'●'.repeat(this.hits)+'○'.repeat(3-this.hits),260,550,14,'#ffb0a0');}}}},
+if(this.choke>0){this.choke-=1/60;txtO('もぐもぐ中じゃ',180,330,16,'#fff','#5a3a1a',4);}txt('ご飯 '+this.bites+' / 18',120,550,16,'#fff');txt('殴られ '+'●'.repeat(this.hits)+'○'.repeat(3-this.hits),260,550,14,'#ffb0a0');}}}},
 
 {title:'銃弾をよける',pal:'sunset',bgm:'tense',expect:['鉄砲で撃たれても','師匠には当たりませんよね！'],how:['悪党が赤い光でねらってくる。','光が強く光ったら発射の合図！','左・中・右をタップして逃げろ。10発よけきれ！'],win:'10発ぜんぶ見切った！',fail:'ひげに穴があいた…',diary:'悪党の鉄砲の弾を、師匠は全部よけた。体がぐにゃっと曲がってた。',
 make(){return{T:99,t:99,LX:[80,180,280],lane:1,lx:180,aim:180,shots:0,hits:0,ph:'aim',pt:1.3,lock:-1,bul:null,slow:0,res:'',rt:0,flash:0,
 update(dt){const sdt=dt*(this.slow>0?.35:1);this.slow-=dt;this.rt-=dt;this.flash-=dt;this.lx+=(this.LX[this.lane]-this.lx)*Math.min(1,dt*16);this.pt-=sdt;
-if(this.ph==='aim'){this.aim+=(this.lx-this.aim)*Math.min(1,dt*3.2);if(this.pt<=0){this.ph='lock';this.lock=this.lane;this.aim=this.LX[this.lock];this.pt=.34;SFX.zap();}}
+if(this.ph==='aim'){this.aim+=(this.lx-this.aim)*Math.min(1,dt*3.2);if(this.pt<=0){this.ph='lock';this.lock=this.lane;this.aim=this.LX[this.lock];this.pt=Math.max(.17,.27-this.shots*.01);SFX.zap();}}
 else if(this.ph==='lock'&&this.pt<=0){this.ph='fire';this.flash=.12;SFX.gun();shake(4);this.bul={tx:this.LX[this.lock],t:0,chk:0,tr:[]};}
-else if(this.ph==='fire'){const b=this.bul;b.t+=sdt*3.1;b.x=lerp(190,b.tx,b.t);b.y=lerp(160,600,b.t);b.tr.push({x:b.x,y:b.y});if(b.tr.length>10)b.tr.shift();
+else if(this.ph==='fire'){const b=this.bul;b.t+=sdt*3.6;b.x=lerp(190,b.tx,b.t);b.y=lerp(160,600,b.t);b.tr.push({x:b.x,y:b.y});if(b.tr.length>10)b.tr.shift();
 if(b.t>.78&&!b.chk){b.chk=1;if(Math.abs(this.lx-b.tx)<45){this.hits++;this.res='hit';SFX.punch();shake(9);burst(this.lx,470,14,'#ff9060',160,300,.5,3);live(-1);}else{this.res='dodge';this.slow=.4;SFX.ric();live(1);}this.rt=.7;}
 if(b.t>=1){this.bul=null;this.shots++;if(this.hits>=3)this.status='lose';else if(this.shots>=10)this.status='win';else{this.ph='aim';this.pt=rand(.5,1.0)*Math.max(.6,1-this.shots*.04);}}}},
 down(x){const l=x<130?0:x>230?2:1;if(l!==this.lane){this.lane=l;SFX.whoosh();}},
@@ -813,14 +820,14 @@ if(this.rt>0&&this.res==='dodge')txtO(pick(['ぬるっ','ひょい','見えて�
 txt('よけた '+(this.shots-this.hits)+' / 10',110,616,15,'#fff');txt('被弾 '+'●'.repeat(this.hits)+'○'.repeat(3-this.hits),260,616,14,'#ffb0a0');}}}},
 
 {title:'水面を走って渡る',pal:'morning',bgm:'none',expect:['水の上も走れるって','本当ですか！？'],how:['流れてくる●が輪に重なった瞬間にタップ！','リズムに乗れば水に沈まない。','24歩で向こう岸。沈みきったら失敗じゃ。'],win:'足も濡らさず渡りきった！',fail:'ブクブク…沈んだ…',diary:'師匠が湖の上を走って渡った。あとで、こっそり足をふいてた。',
-make(){const iv=.42;return{T:99,t:99,iv,beats:Array.from({length:60},(_,i)=>({t:1.4+i*iv,done:0})),tt:0,steps:0,sink:0,tk:0,fx:'',fxT:0,cam:0,
+make(){const iv=.42;return{T:99,t:99,iv,beats:(()=>{const a=[];let t=1.4;for(let i=0;i<60;i++){a.push({t,done:0});t+=Math.max(.31,.44-i*.005);}return a;})(),tt:0,steps:0,sink:0,tk:0,fx:'',fxT:0,cam:0,
 update(dt){this.tt+=dt;this.fxT-=dt;this.cam+=(this.steps*34-this.cam)*Math.min(1,dt*5);CAM.x=this.cam;
 while(this.tk<this.beats.length&&this.beats[this.tk].t<=this.tt){SFX.tick();this.tk++;}
-for(const b of this.beats)if(!b.done&&this.tt>b.t+.17){b.done=2;this.sink+=.2;this.fx='ドボッ';this.fxT=.4;SFX.splash();live(-1);}
+for(const b of this.beats)if(!b.done&&this.tt>b.t+.1){b.done=2;this.sink+=.26;this.fx='ドボッ';this.fxT=.4;SFX.splash();live(-1);}
 this.sink=Math.max(0,this.sink-dt*.03);if(this.sink>=1){this.sink=1;this.status='lose';}},
-down(){const b=this.beats.find(b=>!b.done&&Math.abs(this.tt-b.t)<.17);
-if(b){b.done=1;this.steps++;const d=Math.abs(this.tt-b.t);this.sink=Math.max(0,this.sink-(d<.06?.08:.04));this.fx=d<.06?'完璧！':'よし';this.fxT=.35;SFX.step();SFX.splash();burst(150,488,8,'#cfefff',120,500,.45,3);if(this.steps>=24)this.status='win';}
-else{this.sink+=.08;this.fx='あせるな';this.fxT=.35;SFX.bad();}},
+down(){const b=this.beats.find(b=>!b.done&&Math.abs(this.tt-b.t)<.1);
+if(b){b.done=1;this.steps++;const d=Math.abs(this.tt-b.t);this.sink=Math.max(0,this.sink-(d<.05?.06:.02));this.fx=d<.06?'完璧！':'よし';this.fxT=.35;SFX.step();SFX.splash();burst(150,488,8,'#cfefff',120,500,.45,3);if(this.steps>=24)this.status='win';}
+else{this.sink+=.12;this.fx='あせるな';this.fxT=.35;SFX.bad();}},
 draw(){drawWorld('morning',{layers:3,horizon:-30,sun:{x:290,y:110,r:24},rays:{x:290,y:110,dir:2.1,a:.12}});
 const wy=470;const g=ctx.createLinearGradient(0,wy,0,H);g.addColorStop(0,'#4aa0d0');g.addColorStop(1,'#1a5a8a');ctx.fillStyle=g;ctx.fillRect(0,wy,W,H-wy);
 ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=2;for(let i=0;i<14;i++){const x=((i*60-this.cam*1.0)%480+480)%480-60,y=wy+12+(i%4)*22;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+12,y-4,x+24,y);ctx.stroke();}
@@ -838,21 +845,34 @@ txt('歩 '+this.steps+' / 24',290,92,15,'#2a1a10');txt('沈み',22,92,12,'#2a1a1
 
 
 /* ===== 追加：仙人と弟子の声（ブラウザの読み上げ） ===== */
-const VOICE={list:[],last:'',liveT:0,ok:'speechSynthesis' in window};
-function loadVoices(){try{VOICE.list=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang));}catch(_){}}
-if(VOICE.ok){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices);}catch(_){}}
-function say(text,who,interrupt){if(!VOICE.ok||BGM.mute)return;try{
-const t=String(text).replace(/[✨★☆●○⚡💧📖]/g,'').replace(/[（(][^）)]*[）)]/g,'').replace(/[〜～]/g,'').replace(/ー{2,}/g,'ー').replace(/…+/g,'、').replace(/^[、。\s]+/,'').replace(/([！？!?])[！？!?]+/g,'$1').trim();if(!t)return;
-if(interrupt)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';const L=VOICE.list;
-if(L.length){const m=L.find(v=>/otoya|hattori|ichiro|keita|daichi|male|男性/i.test(v.name)),f=L.find(v=>/kyoko|o-ren|haruka|nanami|sayaka|female|女性/i.test(v.name));u.voice=who==='sage'?(m||L[0]):(f||L[0]);}
-if(who==='sage'){u.pitch=.6;u.rate=.85;}else{u.pitch=1.2;u.rate=1.05;}u.volume=1;speechSynthesis.speak(u);}catch(_){}}
-function voiceUnlock(){if(!VOICE.ok||VOICE.unlocked)return;VOICE.unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(_){}}
+const VOICE={liveT:0};
+const VOXMAN={"師匠なら千年岩も一撃ですよね！|deshi": "a10d20fc38.mp3", "師匠の心なら筋斗雲もスッと乗れますよね！|deshi": "4e08444f9a.mp3", "火の上なんて師匠にはお散歩ですよね！|deshi": "46a7654314.mp3", "マイナス0度の滝なんて師匠なら余裕ですよね！|deshi": "50d565a40b.mp3", "頭に水を張っても一滴もこぼさないんですよね！|deshi": "2568507f8d.mp3", "荒くれ者の技なんてぜんぶ見切れますよね！|deshi": "1acff8ce4f.mp3", "飛ぶハエも箸でつまめるって本当ですか！|deshi": "673f5a8f04.mp3", "葉っぱ一枚に乗って川を渡れるって聞きました！|deshi": "082794f6da.mp3", "師匠の千里眼なら壺の中も見えるんですよね！|deshi": "0282a46933.mp3", "ろうそくなんて師匠なら一息ですよね！|deshi": "4a8cdba2ab.mp3", "師匠、無の境地、見せてください！|deshi": "39bafcebc8.mp3", "とらだって師匠なら手なずけますよね！|deshi": "62ad37264d.mp3", "念力で桃を取ってくれるんですか！|deshi": "fc80c6e067.mp3", "師匠が何人にも増えるところ見たいです！|deshi": "f4b88634ed.mp3", "座ったまま空に浮けるんですよね！|deshi": "2472ca8fd2.mp3", "雷も指一本で止められるって本当ですか！|deshi": "9784f483cd.mp3", "土砂降りでも師匠は濡れないんですよね！|deshi": "850373883d.mp3", "ご飯中に襲われても師匠なら平気ですよね！|deshi": "9a9f67d40e.mp3", "鉄砲で撃たれても師匠には当たりませんよね！|deshi": "8c53ffffcb.mp3", "水の上も走れるって本当ですか！|deshi": "bb69b67ad1.mp3", "みておれ。|sage": "366a0734f7.mp3", "さすが師匠ー！|deshi": "70d7adb04e.mp3", "一生ついていきます！|deshi": "d15a44b874.mp3", "師匠、神、！|deshi": "9e0643deb2.mp3", "キラキラが止まりません！|deshi": "f7b4c5af1e.mp3", "やっぱり本物だ、！|deshi": "7b967f35ee.mp3", "すごっ！|deshi": "ae5df87e54.mp3", "さすが！|deshi": "bede130eda.mp3", "きゃー！|deshi": "60e0d81017.mp3", "師匠！|deshi": "af5fef0bba.mp3", "見えない速さ、！|deshi": "80aad9a93a.mp3", "神、！|deshi": "c718c76901.mp3", "盛ってる、！|deshi": "411cb116d8.mp3", "本気の師匠だ、！|deshi": "f77f10a358.mp3", "速すぎて見えない！|deshi": "25f6097da1.mp3", "師匠？|deshi": "36c05b1dd3.mp3", "あれ、今のは、わざと、ですよね？|deshi": "8732c551a9.mp3", "き、今日は調子が、ですよね、|deshi": "e7da767864.mp3", "見なかったことにします|deshi": "7d95e5adf3.mp3", "あっ、|deshi": "a2ad4e5103.mp3", "えっ、|deshi": "73ab624caa.mp3", "し、師匠？|deshi": "de41c266a8.mp3", "だいじょうぶ、？|deshi": "ef387d0e12.mp3", "ふぉっふぉっ。造作もない。|sage": "856a31e8b2.mp3", "見ておったか？|sage": "7264d56978.mp3", "これが年季というものじゃ。|sage": "b800711da5.mp3", "今のは準備運動じゃ。|sage": "2c1a5399dc.mp3", "修行が足りぬのは、わしじゃったか。|sage": "b95b76b744.mp3", "腰がのう。|sage": "3815076326.mp3", "師匠、さようなら、|deshi": "1394553b46.mp3", "師匠、一生ついていきます！|deshi": "f382e9f99e.mp3", "師匠、まだ、信じてますから！|deshi": "388645f94f.mp3", "ふぉっふぉっ。見ておったか。|sage": "1a6ef1f798.mp3", "明日から本気を出すわい。|sage": "5be78b6887.mp3"};
+const VOX={buf:{},loading:false,src:null,endAt:0};
+function vClean(t){return String(t).replace(/[✨★☆●○⚡💧📖]/g,'').replace(/[（(][^）)]*[）)]/g,'').replace(/[〜～]/g,'').replace(/ー{2,}/g,'ー').replace(/…+/g,'、').replace(/^[、。\s]+/,'').replace(/([！？!?])[！？!?]+/g,'$1').trim();}
+function voxLoad(){if(VOX.loading||!AC)return;VOX.loading=true;for(const k in VOXMAN){fetch('voice/'+VOXMAN[k]).then(r=>r.arrayBuffer()).then(ab=>new Promise((ok,ng)=>AC.decodeAudioData(ab,ok,ng))).then(b=>{VOX.buf[k]=b;}).catch(()=>{});}}
+let VOXB=null;
+function say(text,who,interrupt){if(BGM.mute||!AC)return;try{initBus();if(!VOXB){VOXB=AC.createGain();VOXB.gain.value=1.15;VOXB.connect(MASTER);}
+const b=VOX.buf[vClean(text)+'|'+who];if(!b)return;const now=AC.currentTime;
+if(interrupt&&VOX.src){try{VOX.src.stop()}catch(_){}VOX.endAt=now;}
+const t0=Math.max(now+.02,VOX.endAt+.08);const s=AC.createBufferSource();s.buffer=b;s.connect(VOXB);s.start(t0);VOX.src=s;VOX.endAt=t0+b.duration;
+if(BGMB){BGMB.gain.cancelScheduledValues(now);BGMB.gain.setTargetAtTime(.22,t0,.05);BGMB.gain.setTargetAtTime(.55,VOX.endAt,.3);}}catch(_){}}
+function voiceUnlock(){voxLoad();}
 function voiceTick(dt){VOICE.liveT-=dt;if(!VOICE.done)VOICE.done=new Set();const k=a=>{if(VOICE.done.has(a))return false;VOICE.done.add(a);return true;};const id=ti+'_'+results.length;
 if(state==='intro'){const tr=TRIALS[ORDER[ti]];if(stT>.15&&k('ia'+id))say(tr.expect.join(''),'deshi',true);if(stT>1.25&&k('ib'+id))say('みておれ。','sage');}
 else if(state==='result'&&stT>.35){if(k('r'+results.length)){say(reactLine,'deshi',true);say(sageLine,'sage');}}
 else if(state==='ending'&&stT>.6){if(k('e'+results.length)){if(sparkle<=0)say('師匠…さようなら…','deshi',true);else{say(wins>=6?'師匠、一生ついていきます！':'師匠…まだ、信じてますから！','deshi',true);say(wins>=6?'ふぉっふぉっ。見ておったか。':'……明日から本気を出すわい。','sage');}}}
 else if(state==='title'){VOICE.done.clear();}}
 function voiceLive(text){if(VOICE.liveT>0)return;VOICE.liveT=1.4;say(text,'deshi',true);}
+
+
+/* ===== 追加：iPhone対応 ===== */
+try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(_){}
+for(const ev of['gesturestart','gesturechange','dblclick','contextmenu'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchend',()=>{if(AC&&AC.state!=='running')AC.resume();},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume();});
+const PERF={ema:1/60,t:0};
+function perfWatch(dt){PERF.t+=dt;PERF.ema+=(dt-PERF.ema)*.05;if(GL&&PERF.t>4&&PERF.ema>.027){GL=null;GLC.style.display='none';cv.style.opacity='1';}}
 
 /* ---------- game flow ---------- */
 let state='title',stT=0,ti=0,sparkle=60,wins=0,cur=null,results=[],lastWin=false,reactLine='',sageLine='';
@@ -869,7 +889,7 @@ const LOSE_S=['……今のは準備運動じゃ。','修行が足りぬのは�
 let ORDER=[...Array(8).keys()];
 function startGame(){ORDER=[...Array(TRIALS.length).keys()];for(let i=ORDER.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ORDER[i],ORDER[j]]=[ORDER[j],ORDER[i]];}ORDER=ORDER.slice(0,8);ti=0;sparkle=60;wins=0;results=[];combo=0;maxCombo=0;score=0;boasts=[];newBest=false;toIntro();}
 function toIntro(){state='intro';stT=0;CAM.x=0;CAM.yt=0;CAM.z=1.12;CAM.zt=1;}
-function startTrial(b){try{if(VOICE.ok)speechSynthesis.cancel();}catch(_){}BOAST=!!b;boasts.push(BOAST);cur=TRIALS[ORDER[ti]].make();if(BOAST&&ORDER[ti]===10){cur.T=cur.t=15;}LIVE.t=0;LIVE.idle=2.5;state='game';stT=0;CAM.x=0;CAM.y=0;CAM.yt=0;CAM.z=1.14;CAM.zt=1;PARTS=[];}
+function startTrial(b){try{if(VOX.src){VOX.src.stop();VOX.endAt=0;}}catch(_){}BOAST=!!b;boasts.push(BOAST);cur=TRIALS[ORDER[ti]].make();if(BOAST&&ORDER[ti]===10){cur.T=cur.t=15;}LIVE.t=0;LIVE.idle=2.5;state='game';stT=0;CAM.x=0;CAM.y=0;CAM.yt=0;CAM.z=1.14;CAM.zt=1;PARTS=[];}
 function goResult(){lastWin=cur.status==='win';results.push(lastWin);
 if(lastWin){combo++;maxCombo=Math.max(maxCombo,combo);gain=(BOAST?22:12)+Math.min(combo-1,4)*2;gainS=(BOAST?200:100)+(combo-1)*20;score+=gainS;}else{combo=0;gain=BOAST?-30:-25;gainS=0;}
 if(lastWin){writeDiary(ORDER[ti],BOAST);}else diaryNew=false;
@@ -917,7 +937,7 @@ ctx.strokeStyle='rgba(255,240,190,.8)';ctx.lineWidth=2.5;for(let i=0;i<3;i++){co
 drawDisciple(dx,dy-hop,1.35,100);for(let i=0;i<10;i++){const a=GT*.9+i*TAU/10,r=62+Math.sin(GT*3+i)*10;star(dx+Math.cos(a)*r,dy-72-hop+Math.sin(a)*r*.8,3+3*Math.abs(Math.sin(GT*4+i)),i%3?'#ffe96a':'#fff',GT*3+i);}
 for(let i=0;i<6;i++){const k=(GT*.7+i/6)%1;ctx.globalAlpha=1-k;star(dx-30+hash(i,5)*60,dy-110-k*90,4,'#ffd0f0',GT*4);}ctx.globalAlpha=1;}drawFG({branch:1,col:'rgba(30,12,24,.92)',motes:'petal',mn:10});
 bubble(165,290,185,['師匠なら','できますよね！✨'],250,380,14);
-txt(TRIALS.length+'の試練から8つ・毎回ランダム',180,528,15,'#fff6d0');if(best>0)txt('ハイスコア '+best,180,550,12,'rgba(255,246,208,.8)');if(Math.sin(GT*4)>-.3)txtO('TAP TO START',180,574,22,'#fff','#5a2a1a',5);rr(105,596,150,34,12);ctx.fillStyle='rgba(251,243,220,.92)';ctx.fill();ctx.strokeStyle='#8a3b2a';ctx.lineWidth=2;ctx.stroke();txt('📖 弟子の日記 '+diaryCount()+'/'+TRIALS.length,180,613,13,'#5a2a1a');rr(312,12,38,38,10);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fill();txt(BGM.mute?'🔇':'🔊',331,32,18,'#fff');}
+txt(TRIALS.length+'の試練から8つ・毎回ランダム',180,528,15,'#fff6d0');if(best>0)txt('ハイスコア '+best,180,550,12,'rgba(255,246,208,.8)');if(Math.sin(GT*4)>-.3)txtO('TAP TO START',180,574,22,'#fff','#5a2a1a',5);rr(105,596,150,34,12);ctx.fillStyle='rgba(251,243,220,.92)';ctx.fill();ctx.strokeStyle='#8a3b2a';ctx.lineWidth=2;ctx.stroke();txt('📖 弟子の日記 '+diaryCount()+'/'+TRIALS.length,180,613,13,'#5a2a1a');rr(312,12,38,38,10);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fill();txt(BGM.mute?'🔇':'🔊',331,32,18,'#fff');txt('音声：VOICEVOX:ずんだもん／VOICEVOX:ちび式じい',180,634,9,'rgba(255,246,208,.75)','center',GF,'normal');}
 
 function drawIntro(){const tr=TRIALS[ORDER[ti]];drawWorld(tr.pal||'day');ctx.fillStyle='#5a4a3a';ctx.fillRect(0,500,W,140);
 drawSage(110,505,1.4,{staff:stT<1.3,pose:stT>=1.3?'fist':'stand',eyes:stT>=1.3?'open':''});drawDisciple(262,505,1.3,sparkle);drawFG({grass:1});
@@ -972,7 +992,7 @@ ctx.setTransform(SC*DPR,0,0,SC*DPR,0,0);ctx.fillStyle='#120c1e';ctx.fillRect(0,0
 if(state==='title')drawTitle();else if(state==='intro')drawIntro();
 else if(state==='game'){cur.draw();drawParts();drawHUD();if(cur.status){txtO(cur.status==='win'?'成功！':'失敗…',180,330,48,cur.status==='win'?'#ffe27a':'#c0c8e0','#2a1a3a',8,'center',MF);}}
 else if(state==='result')drawResult();else if(state==='ending')drawEnding();else if(state==='diary')drawDiary();
-updateBGM();voiceTick(dt);if(SFXB)SFXB.gain.value=BGM.mute?0:1;postFX();requestAnimationFrame(loop);}
+updateBGM();voiceTick(dt);perfWatch(dt);if(SFXB)SFXB.gain.value=BGM.mute?0:1;postFX();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 </script>
 </body>
