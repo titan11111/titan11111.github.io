@@ -10,8 +10,8 @@
 html,body{width:100%;height:100%;overflow:hidden;background:#1b1a22;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;color:#fff;touch-action:none}
 #game{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 #hud{position:fixed;left:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 10px 0 10px;display:flex;gap:8px;align-items:center;pointer-events:none;z-index:5}
-#portrait{width:58px;height:58px;border-radius:50%;border:3px solid #e5a93c;background:#2a3348;overflow:hidden;box-shadow:0 2px 6px #0008}
-#portrait canvas{width:100%;height:100%;image-rendering:pixelated}
+#portrait{width:64px;height:64px;border-radius:50%;border:3px solid #e5a93c;background:#f6efdf;overflow:hidden;box-shadow:0 2px 6px #0008}
+#portrait img{width:100%;height:100%;object-fit:cover;display:block}
 #stat{background:#141826cc;border:2px solid #e5a93c88;border-radius:10px;padding:5px 10px}
 #stat .nm{font-size:14px;color:#f3e3c0;letter-spacing:1px}
 .bar{width:150px;height:14px;background:#000;border:2px solid #e5a93c;border-radius:6px;overflow:hidden;margin-top:3px;position:relative}
@@ -64,7 +64,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1b1a22;font-family:
 <canvas id="game"></canvas>
 
 <div id="hud">
-  <div id="portrait"><canvas id="pcv" width="16" height="16"></canvas></div>
+  <div id="portrait"><img src="data:image/jpeg;base64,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" alt="師匠"></div>
   <div id="stat">
     <div class="nm">師匠　Lv.1</div>
     <div class="bar"><i id="hpbar" style="width:100%"></i><span id="hptxt">100 / 100</span></div>
@@ -105,13 +105,13 @@ import * as THREE from 'three';
 const canvas = document.getElementById('game');
 const renderer = new THREE.WebGLRenderer({canvas, antialias:false});
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-let pixelMode = true;
+let pixelMode = false;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xb9c9c4);
-scene.fog = new THREE.Fog(0xb9c9c4, 38, 85);
-const camera = new THREE.PerspectiveCamera(45, 1, 0.5, 200);
+scene.fog = new THREE.Fog(0xb9c9c4, 60, 120);
+const camera = new THREE.PerspectiveCamera(22, 1, 1, 260);
 
 function resize(){
   const w = innerWidth, h = innerHeight;
@@ -524,7 +524,7 @@ tapBtn('btnGfx',()=>{pixelMode=!pixelMode;resize();toast(pixelMode?'ドット表
 
 // ================= サウンド =================
 const audio={ctx:null,muted:false,master:null};
-function initAudio(){ if(audio.ctx)return; const C=window.AudioContext||window.webkitAudioContext; audio.ctx=new C(); audio.master=audio.ctx.createGain(); audio.master.gain.value=0.5; audio.master.connect(audio.ctx.destination); startBGM(); }
+function initAudio(){ if(audio.ctx)return; const C=window.AudioContext||window.webkitAudioContext; audio.ctx=new C(); audio.master=audio.ctx.createGain(); audio.master.gain.value=0.5; audio.master.connect(audio.ctx.destination); startBGM(); loadVoices(); }
 function tone(f,dur=0.2,type='triangle',vol=0.2,when=0,slide=0){ if(!audio.ctx||audio.muted)return; const c=audio.ctx,t=c.currentTime+when;
   const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,t+dur);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.01);g.gain.exponentialRampToValueAtTime(0.001,t+dur);o.connect(g);g.connect(audio.master);o.start(t);o.stop(t+dur+0.05);}
@@ -538,6 +538,12 @@ const sfx={
   bell:()=>{ if(!audio.ctx||audio.muted)return; [196,392.5,523,784,1175].forEach((f,i)=>tone(f,4-i*0.5,'sine',0.3/(i+1)));},
   gaha:()=>{[180,160,140].forEach((f,i)=>tone(f,0.15,'square',0.1,i*0.15));}
 };
+// ---- VOICEVOX ボイス ----
+const VOICES='m_intro m_seal m_seal2 m_notyet m_onemore m_lantok m_brute m_sun m_altar m_mirrorok m_final m_final2 m_lit m_nen m_fumu d_intro1 d_intro2 d_seal d_seal2 d_stele d_lantok d_lantng d_good d_scared d_sasuga d_cool d_wrong d_mirrorok d_final s_shop2 s_stele h_s h_end h_yg h_ig h_l0 h_l1 h_l2 h_b0 h_b1 h_m0 h_m1 h_m2 h_lx g_intro g_rule g_again g_q1 g_q2 g_q3 g_q4 g_q5 g_q6 g_ok g_ng g_lose1 g_lose2 g_after'.split(' ');
+const vbuf={}; let vSrc=null, voiceOn=true;
+function loadVoices(){ for(const id of VOICES){ fetch('voices/mn_'+id+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(a=>a&&audio.ctx.decodeAudioData(a,b=>vbuf[id]=b,()=>{})).catch(()=>{}); } }
+function voice(id){ if(!id||!audio.ctx||audio.muted||!voiceOn||!vbuf[id])return; if(vSrc){try{vSrc.stop();}catch(e){}}
+  const s=audio.ctx.createBufferSource(); s.buffer=vbuf[id]; const g=audio.ctx.createGain(); g.gain.value=1.6; s.connect(g); g.connect(audio.master); s.start(); vSrc=s; }
 function startBGM(){ // 五音音階のゆるい曲
   const scale=[293.7,329.6,392,440,493.9,587.3,659.3,784];
   const pat=[0,2,4,3,2,4,5,4, 3,2,0,1,2,-1,2,-1, 4,5,7,5,4,3,2,3, 2,1,0,2,1,-1,0,-1];
@@ -557,7 +563,7 @@ function nextLine(){
   if(typing){clearInterval(typing);typing=null;dtxt.textContent=dtxt.dataset.full;if(curLine&&curLine[2])showChoices(curLine[2]);return;}
   if(!queue.length){dlg.style.display='none';dlgOpen=false;const f=dlgDone;dlgDone=null;f&&f();return;}
   const L=queue.shift(); curLine=L; dwho.textContent=L[0]; const full=L[1]; dtxt.dataset.full=full; dtxt.textContent=''; dch.innerHTML='';
-  dnxt.style.display=L[2]?'none':'block';
+  dnxt.style.display=L[2]?'none':'block'; voice(L[3]);
   if(L[0]==='弟子')showBub('D','✨',1200); if(L[0]==='師匠')showBub('S','ドヤァ',1000,true);
   let k=0; typing=setInterval(()=>{dtxt.textContent=full.slice(0,++k); if(k%2)sfx.tick(); if(k>=full.length){clearInterval(typing);typing=null; if(L[2])showChoices(L[2]);}},28);
 }
@@ -569,18 +575,13 @@ dlg.addEventListener('mousedown',e=>{if(!dch.children.length)nextLine();});
 
 const bubs={S:document.getElementById('bubS'),D:document.getElementById('bubD'),G:document.getElementById('bubG')};
 const bubT={S:0,D:0,G:0};
-function showBub(k,txt,ms=2000,doya=false){const b=bubs[k];b.textContent=txt;b.className='bub'+(doya?' doya':'');b.style.display='block';bubT[k]=performance.now()+ms;}
+function showBub(k,txt,ms=2000,doya=false,vid){if(vid&&!dlgOpen)voice(vid);const b=bubs[k];b.textContent=txt;b.className='bub'+(doya?' doya':'');b.style.display='block';bubT[k]=performance.now()+ms;}
 function toast(t,ms=1600){const el=document.getElementById('toast');el.textContent=t;el.style.opacity=1;clearTimeout(el._t);el._t=setTimeout(()=>el.style.opacity=0,ms);}
 function setGoal(t){document.getElementById('goal').textContent=t;}
 function updHUD(){
   document.getElementById('hpbar').style.width=S.hp+'%'; document.getElementById('hptxt').textContent=`${S.hp} / 100`;
   document.getElementById('items').textContent=`陽の勾玉 ${S.yo?'●':'―'} ／ 陰の勾玉 ${S.inn?'●':'―'}　ヒント ${S.hints}`;
 }
-// ポートレート（ドット）
-(()=>{const g=document.getElementById('pcv').getContext('2d');const px=['................','.....wwwww......','....wwwwwww.....','...wwsssssww....','...wssssssssw...','...ws.k..k.sw...','...wsssssssw....','...wwwwwwwww....','....wwwwwww.....','....wwwwwww.....','.....wwwww......','......www.......','......www.......','................','................','................'];
-  const col={w:'#f4f4f2',s:'#f0c9a0',k:'#333'};g.fillStyle='#3a4a6a';g.fillRect(0,0,16,16);
-  px.forEach((r,y)=>[...r].forEach((c,x)=>{if(col[c]){g.fillStyle=col[c];g.fillRect(x,y,1,1);}}));})();
-
 // ================= インタラクション =================
 function interactables(){
   const list=[];
@@ -588,52 +589,52 @@ function interactables(){
   list.push({p:stele.position,r:2.0,name:'石碑',f:actStele});
   lanterns.forEach(L=>list.push({p:L.g.position,r:1.9,name:L.k+'の灯籠',f:()=>actLantern(L)}));
   if(!S.bruteDone) list.push({p:new THREE.Vector3(0,0,-12),r:2.8,name:'剛腕',f:actBrute});
-  else list.push({p:brute.g.position,r:2.4,name:'剛腕',f:()=>say([['剛腕','ガハハ…わしの負けだ。\n奥の鏡はわしにはさっぱりわからん！']])});
+  else list.push({p:brute.g.position,r:2.4,name:'剛腕',f:()=>say([['剛腕','ガハハ…わしの負けだ。\n奥の鏡はわしにはさっぱりわからん！',null,'g_after']])});
   mirrors.forEach(m=>list.push({p:m.g.position,r:1.8,name:'鏡',f:()=>actMirror(m)}));
-  list.push({p:sunStone.g.position,r:1.9,name:'日輪石',f:()=>say([['師匠','…まばゆい光を放っておる。\nこの光をどこかに導けということか。']])});
+  list.push({p:sunStone.g.position,r:1.9,name:'日輪石',f:()=>say([['師匠','…まばゆい光を放っておる。\nこの光をどこかに導けということか。',null,'m_sun']])});
   list.push({p:moonAltar.g.position,r:1.9,name:'月の祭壇',f:actAltar});
-  list.push({p:new THREE.Vector3(13,0,6.6),r:2,name:'商人',f:()=>say([['商人','おや仙人さま！\n東の空から龍が昇り、夜は亀が眠る…\nこの村の言い伝えでございますよ。']])});
+  list.push({p:new THREE.Vector3(13,0,6.6),r:2,name:'商人',f:()=>say([['商人','おや仙人さま！\n東の空から龍が昇り、夜は亀が眠る…\nこの村の言い伝えでございますよ。',null,'s_shop2']])});
   if(yoGem.visible) list.push({p:yoGem.position,r:1.6,name:'陽の勾玉',f:pickYo});
   if(inGem.visible) list.push({p:inGem.position,r:1.8,name:'陰の勾玉',f:pickIn});
   return list;
 }
 let nearest=null;
 function findNearest(){ let best=null,bd=1e9; for(const it of interactables()){const d=Math.hypot(it.p.x-pPos.x,it.p.z-pPos.z); if(d<it.r&&d<bd){bd=d;best=it;}} return best; }
-function pressA(){ if(!S.started||S.ending)return; initAudio(); if(dlgOpen){ if(!dch.children.length) nextLine(); return; } if(nearest) nearest.f(); else {showBub('S','ふむ…',800);} }
+function pressA(){ if(!S.started||S.ending)return; initAudio(); if(dlgOpen){ if(!dch.children.length) nextLine(); return; } if(nearest) nearest.f(); else {showBub('S','ふむ…',800,false,'m_fumu');} }
 
 function actBell(){
   if(!S.readSeal){ S.readSeal=true;
-    say([['師匠','小鐘にお札が貼られておる…\n「陰と陽、二つの勾玉をそろえし者のみ、鐘を鳴らすべし」'],
-         ['弟子','師匠！台座に丸いくぼみが二つありますよ！'],
-         ['師匠','ほう。勾玉を探せということじゃな。みておれ！弟子よ'],
-         ['弟子','はいっ！師匠ならできますよね！✨']],()=>setGoal('陽と陰、二つの勾玉を探せ')); return; }
+    say([['師匠','小鐘にお札が貼られておる…\n「陰と陽、二つの勾玉をそろえし者のみ、鐘を鳴らすべし」',null,'m_seal'],
+         ['弟子','師匠！台座に丸いくぼみが二つありますよ！',null,'d_seal'],
+         ['師匠','ほう。勾玉を探せということじゃな。みておれ！弟子よ',null,'m_seal2'],
+         ['弟子','はいっ！師匠ならできますよね！✨',null,'d_seal2']],()=>setGoal('陽と陰、二つの勾玉を探せ')); return; }
   if(S.yo&&!S.placedYo){S.placedYo=true;bell.slotY.material=ME(0xff5030,0x802000);sfx.ok();burst(bell.slotY.getWorldPosition(new THREE.Vector3()),0xff8050);}
   if(S.inn&&!S.placedIn){S.placedIn=true;bell.slotI.material=ME(0x5060ff,0x101880);sfx.ok();burst(bell.slotI.getWorldPosition(new THREE.Vector3()),0x8090ff);}
   if(S.placedYo&&S.placedIn){ finale(); return; }
   const n=(S.placedYo?1:0)+(S.placedIn?1:0);
-  say([['師匠',n?`勾玉を一つはめた。あと一つじゃ。`:'まだ勾玉が足りぬ。\n陰と陽、二つそろえねばな。']]);
+  say([['師匠',n?`勾玉を一つはめた。あと一つじゃ。`:'まだ勾玉が足りぬ。\n陰と陽、二つそろえねばな。',null,n?'m_onemore':'m_notyet']]);
 }
 function actStele(){
   S.readStele=true;
-  say([['石碑','「日の巡りに従い、灯をともせ。\n　朝に青き龍、昼に朱き鳥、\n　夕べに白き虎、夜に黒き亀。」'],
-       ['弟子','四つの灯籠に、それぞれ動物の字が彫ってありましたよね！']]);
+  say([['石碑','「日の巡りに従い、灯をともせ。\n　朝に青き龍、昼に朱き鳥、\n　夕べに白き虎、夜に黒き亀。」',null,'s_stele'],
+       ['弟子','四つの灯籠に、それぞれ動物の字が彫ってありましたよね！',null,'d_stele']]);
 }
 function actLantern(L){
-  if(S.lanternDone){say([['師匠','灯は静かにゆらめいておる。']]);return;}
+  if(S.lanternDone){say([['師匠','灯は静かにゆらめいておる。',null,'m_lit']]);return;}
   if(L.lit){showBub('S','もう灯っておる',900);return;}
   L.lit=true; sfx.fire(); lightLantern(L,true); burst(L.g.position.clone().setY(2),0xffa040,10,2);
   S.lanternSeq.push(L.k);
   const k=S.lanternSeq.length;
   if(S.lanternSeq[k-1]!==ORDER[k-1]){
     setTimeout(()=>{ sfx.ng(); lanterns.forEach(l=>{l.lit=false;lightLantern(l,false);}); S.lanternSeq=[];
-      showBub('D','あれっ…消えちゃいました！',1800); S.hp=Math.max(10,S.hp-5); updHUD(); },500);
+      showBub('D','あれっ…消えちゃいました！',1800,false,'d_lantng'); S.hp=Math.max(10,S.hp-5); updHUD(); },500);
     return;
   }
   if(k===4){ S.lanternDone=true;
     setTimeout(()=>{ sfx.get(); yoGem.visible=true; yoGem.position.set(0,1.2,-1); burst(yoGem.position,0xff8050,30,4);
-      say([['弟子','八卦の陣が光ってます！師匠すごーい！✨'],['師匠','フォッフォッ。日の巡りを読めば造作もない。\n陣の中央に勾玉が現れたぞ。']]);
+      say([['弟子','八卦の陣が光ってます！師匠すごーい！✨',null,'d_lantok'],['師匠','フォッフォッ。日の巡りを読めば造作もない。\n陣の中央に勾玉が現れたぞ。',null,'m_lantok']]);
       setGoal('陣の中央の勾玉を拾え'); },700);
-  } else showBub('D','いい感じです！',900);
+  } else showBub('D','いい感じです！',900,false,'d_good');
 }
 function lightLantern(L,on){
   L.fire.material=on?ME(0xffc060,0xff8a20):new THREE.MeshLambertMaterial({color:0x3a3a36});
@@ -647,73 +648,74 @@ function pickIn(){ inGem.visible=false; S.inn=true; sfx.get(); updHUD(); toast('
 
 // 山賊のなぞなぞ
 const RIDDLES=[
-  {q:'パンはパンでも、\n食べられないパンはなーんだ？',a:['フライパン','メロンパン','あんパン']},
-  {q:'上は大水、下は大火事。\nこれなーんだ？',a:['お風呂','火山','滝']},
-  {q:'切っても切っても\n切れないものはなーんだ？',a:['水','竹','縄']},
-  {q:'いつも前にあるのに、\n決して見えないものはなーんだ？',a:['未来','背中','鼻']},
-  {q:'穴だらけなのに、\n台所で大活躍する道具はなーんだ？',a:['ザル','鍋','包丁']},
-  {q:'使えば使うほど\n小さくなる白いものはなーんだ？',a:['石けん','雪だるま','豆腐']},
+  {v:'g_q1',q:'パンはパンでも、\n食べられないパンはなーんだ？',a:['フライパン','メロンパン','あんパン']},
+  {v:'g_q2',q:'上は大水、下は大火事。\nこれなーんだ？',a:['お風呂','火山','滝']},
+  {v:'g_q3',q:'切っても切っても\n切れないものはなーんだ？',a:['水','竹','縄']},
+  {v:'g_q4',q:'いつも前にあるのに、\n決して見えないものはなーんだ？',a:['未来','背中','鼻']},
+  {v:'g_q5',q:'穴だらけなのに、\n台所で大活躍する道具はなーんだ？',a:['ザル','鍋','包丁']},
+  {v:'g_q6',q:'使えば使うほど\n小さくなる白いものはなーんだ？',a:['石けん','雪だるま','豆腐']},
 ];
 let rset=[], ridx=0;
 function actBrute(){
   if(!S.bruteMet){ S.bruteMet=true; sfx.gaha();
-    say([['剛腕','ガハハハ！ここから先は通さんぞ、ジジイ！'],['弟子','し、師匠…！こわい…！'],
-         ['師匠','落ち着け弟子よ。力でなく知恵で通ってみせよう。'],
-         ['剛腕','ほう、知恵比べか！面白い。\nわしのなぞなぞに三つ続けて答えられたら通してやる！']],startRiddles); return; }
-  say([['剛腕','また来たか！なぞなぞ勝負だ！']],startRiddles);
+    say([['剛腕','ガハハハ！ここから先は通さんぞ、ジジイ！',null,'g_intro'],['弟子','し、師匠…！こわい…！',null,'d_scared'],
+         ['師匠','落ち着け弟子よ。力でなく知恵で通ってみせよう。',null,'m_brute'],
+         ['剛腕','ほう、知恵比べか！面白い。\nわしのなぞなぞに三つ続けて答えられたら通してやる！',null,'g_rule']],startRiddles); return; }
+  say([['剛腕','また来たか！なぞなぞ勝負だ！',null,'g_again']],startRiddles);
 }
 function startRiddles(){ rset=[...RIDDLES].sort(()=>Math.random()-.5).slice(0,3); ridx=0; askRiddle(); }
 function askRiddle(){
   const R=rset[ridx]; const opts=R.a.map((t,i)=>({t,ok:i===0})).sort(()=>Math.random()-.5);
-  say([['剛腕',`【第${ridx+1}問】\n`+R.q, opts.map(o=>({t:o.t,f:()=>answer(o.ok,o.t)}))]]);
+  say([['剛腕',`【第${ridx+1}問】\n`+R.q, opts.map(o=>({t:o.t,f:()=>answer(o.ok,o.t)})), R.v]]);
 }
 function answer(ok,t){
-  if(ok){ sfx.ok(); ridx++; showBub('D','さすが師匠！✨',1200);
+  if(ok){ sfx.ok(); ridx++; showBub('D','さすが師匠！✨',1200,false,'d_sasuga');
     if(ridx>=3){ S.bruteDone=true; bruteCol.off=true;
-      say([['剛腕','ぐぬぬ…三問とも正解だと！？'],['剛腕','ガハハ…参った！通るがいい！'],['弟子','師匠、かっこいいーー！✨✨']],()=>{
+      say([['剛腕','ぐぬぬ…三問とも正解だと！？',null,'g_lose1'],['剛腕','ガハハ…参った！通るがいい！',null,'g_lose2'],['弟子','師匠、かっこいいーー！✨✨',null,'d_cool']],()=>{
         sfx.get(); brute.target=new THREE.Vector3(-4.5,0,-12.6); bruteLabel.visible=false; setGoal('鏡の庭：光を月の祭壇へ');});
-    } else say([['剛腕',`「${t}」…正解だ！次！`]],askRiddle);
+    } else say([['剛腕',`「${t}」…正解だ！次！`,null,'g_ok']],askRiddle);
   } else { sfx.gaha(); S.hp=Math.max(10,S.hp-10); updHUD(); brute.swing=1;
-    say([['剛腕',`「${t}」だと？ガハハ、ハズレだ！\n出直してこい！`],['弟子','師匠…！？（でも信じてます！）']]);
+    say([['剛腕',`「${t}」だと？ガハハ、ハズレだ！\n出直してこい！`,null,'g_ng'],['弟子','師匠…！？（でも信じてます！）',null,'d_wrong']]);
     pPos.z+=1.5; }
 }
 // 鏡
 function actMirror(m){
   if(S.mirrorDone){showBub('S','もう光は届いておる',900);return;}
   m.t = m.t==='A'?'B':'A'; m.target += Math.PI/2; sfx.nen();
-  burst(m.g.position.clone().setY(1.4),0x9fd8ff,10,2); showBub('S','念力っ！',700,true);
+  burst(m.g.position.clone().setY(1.4),0x9fd8ff,10,2); showBub('S','念力っ！',700,true,'m_nen');
   master.nen=0.5;
   const hit=traceBeam();
   if(hit){ S.mirrorDone=true; setTimeout(()=>{ sfx.get(); moonAltar.o.material=ME(0xc8d0ff,0x4050c0); inGem.visible=true; inGem.position.copy(moonAltar.g.position).setY(2.2); burst(inGem.position,0x8090ff,30,4);
-    say([['弟子','光が祭壇に届きました！月が光ってます！✨'],['師匠','うむ。陽の光を受けてこそ月は輝く…\n陰の勾玉じゃ。']]); setGoal('祭壇の勾玉を拾え'); },500); }
+    say([['弟子','光が祭壇に届きました！月が光ってます！✨',null,'d_mirrorok'],['師匠','うむ。陽の光を受けてこそ月は輝く…\n陰の勾玉じゃ。',null,'m_mirrorok']]); setGoal('祭壇の勾玉を拾え'); },500); }
 }
-function actAltar(){ if(S.mirrorDone){ if(inGem.visible)pickIn(); else showBub('S','月が静かに光っておる',1000);} else say([['師匠','祭壇の玉は冷たく沈んでおる…\n光を当てれば目覚めるかもしれん。']]); }
+function actAltar(){ if(S.mirrorDone){ if(inGem.visible)pickIn(); else showBub('S','月が静かに光っておる',1000);} else say([['師匠','祭壇の玉は冷たく沈んでおる…\n光を当てれば目覚めるかもしれん。',null,'m_altar']]); }
 
 // ヒント
 function pressHint(){
   if(!S.started||S.ending||dlgOpen)return; initAudio();
   let key,lines;
-  if(!S.readSeal){key='s';lines=['小鐘にお札が貼ってあります！\n左下の鐘楼を調べてみましょう師匠！'];}
-  else if(S.yo&&S.inn){key='end';lines=['勾玉がそろいました！\n小鐘の台座にはめましょう！'];}
-  else if(yoGem.visible){key='yg';lines=['八卦の陣の真ん中に勾玉がありますよ！'];}
-  else if(inGem.visible){key='ig';lines=['祭壇の上に勾玉が！'];}
+  let vids=null;
+  if(!S.readSeal){key='s';lines=['小鐘にお札が貼ってあります！\n左下の鐘楼を調べてみましょう師匠！'];vids=['h_s'];}
+  else if(S.yo&&S.inn){key='end';lines=['勾玉がそろいました！\n小鐘の台座にはめましょう！'];vids=['h_end'];}
+  else if(yoGem.visible){key='yg';lines=['八卦の陣の真ん中に勾玉がありますよ！'];vids=['h_yg'];}
+  else if(inGem.visible){key='ig';lines=['祭壇の上に勾玉が！'];vids=['h_ig'];}
   else if(!S.lanternDone && (!S.bruteDone || S.lanternSeq.length || Math.hypot(pPos.x,pPos.z)<12)){
-    key='l'; lines=['石碑（入口の左）に灯籠の順番が書いてあるかも…？','「朝・昼・夕・夜」の順番ですよね！\n龍が朝で…亀が夜…！','龍 → 鳥 → 虎 → 亀 の順に灯すんですね！✨'];}
-  else if(!S.bruteDone){key='b';lines=['北の門に大きな山賊が…！\n師匠の知恵で勝負です！','なぞなぞは落ち着いて考えれば大丈夫です！'];}
-  else if(!S.mirrorDone){key='m';lines=['鏡を調べると念力で向きが変わります！\n日輪石の光を月の祭壇へ！','光が石に当たると止まっちゃいます。\n最初の鏡で光を奥（北）に曲げては…？','奥の二枚の鏡で光を右へ、それから手前へ曲げれば祭壇です！'];}
-  else {key='l';lines=['灯籠の謎がまだです！石碑を見ましょう！','龍 → 鳥 → 虎 → 亀 の順です！'];}
+    key='l'; lines=['石碑（入口の左）に灯籠の順番が書いてあるかも…？','「朝・昼・夕・夜」の順番ですよね！\n龍が朝で…亀が夜…！','龍 → 鳥 → 虎 → 亀 の順に灯すんですね！✨'];vids=['h_l0','h_l1','h_l2'];}
+  else if(!S.bruteDone){key='b';lines=['北の門に大きな山賊が…！\n師匠の知恵で勝負です！','なぞなぞは落ち着いて考えれば大丈夫です！'];vids=['h_b0','h_b1'];}
+  else if(!S.mirrorDone){key='m';lines=['鏡を調べると念力で向きが変わります！\n日輪石の光を月の祭壇へ！','光が石に当たると止まっちゃいます。\n最初の鏡で光を奥（北）に曲げては…？','奥の二枚の鏡で光を右へ、それから手前へ曲げれば祭壇です！'];vids=['h_m0','h_m1','h_m2'];}
+  else {key='l';lines=['灯籠の謎がまだです！石碑を見ましょう！','龍 → 鳥 → 虎 → 亀 の順です！'];vids=['h_lx','h_l2'];}
   const lv=S.hintLv[key]||0; S.hintLv[key]=Math.min(lv+1,lines.length-1); S.hints++; updHUD();
-  say([['弟子',lines[Math.min(lv,lines.length-1)]]]);
+  const li=Math.min(lv,lines.length-1); say([['弟子',lines[li],null,vids&&vids[li]]]);
 }
 
 // フィナーレ
 function finale(){
   S.ending=true; const secs=Math.round((performance.now()-S.t0)/1000);
-  say([['師匠','陰と陽、ここにそろった。\n…みておれ！弟子よ！']],()=>{
+  say([['師匠','陰と陽、ここにそろった。\n…みておれ！弟子よ！',null,'m_final']],()=>{
     sfx.bell(); bell.seal.visible=false; bell.sealMark.visible=false; bell.swingT=0;
     burst(new THREE.Vector3(-15,4,14),0xffe070,60,6); camFocus={x:-15,z:14,t:0};
     setTimeout(()=>{sfx.bell();burst(new THREE.Vector3(-15,4,14),0xfff0b0,40,5);},1600);
-    setTimeout(()=>say([['弟子','鳴りましたーー！！\nやっぱり師匠はすごいです！！✨✨✨'],['師匠','フォッフォッフォッ。\n（…内心ヒヤヒヤしたのは内緒じゃ）']],()=>showDiary(secs)),2600);
+    setTimeout(()=>say([['弟子','鳴りましたーー！！\nやっぱり師匠はすごいです！！✨✨✨',null,'d_final'],['師匠','フォッフォッフォッ。\n（…内心ヒヤヒヤしたのは内緒じゃ）',null,'m_final2']],()=>showDiary(secs)),2600);
   });
 }
 function showDiary(secs){
@@ -735,9 +737,9 @@ let camFocus=null;
 document.getElementById('startBtn').addEventListener('click',()=>{
   initAudio(); document.getElementById('title').style.display='none'; S.started=true; S.t0=performance.now(); updHUD(); traceBeam();
   setTimeout(()=>say([
-    ['弟子','師匠！大変です！\n村の「試練の小鐘」が、ふしぎな封印で鳴らなくなっちゃいました！'],
-    ['弟子','師匠ならできますよね！✨'],
-    ['師匠','フォッフォッ。みておれ！弟子よ。'],
+    ['弟子','師匠！大変です！\n村の「試練の小鐘」が、ふしぎな封印で鳴らなくなっちゃいました！',null,'d_intro1'],
+    ['弟子','師匠ならできますよね！✨',null,'d_intro2'],
+    ['師匠','フォッフォッ。みておれ！弟子よ。',null,'m_intro'],
   ],()=>{ setGoal('左下の「試練の小鐘」を調べよ'); setTimeout(()=>{document.getElementById('banner').style.opacity=0.85;},500);}),400);
 });
 
@@ -767,7 +769,7 @@ function loop(){
   master.armL.rotation.x=master.nen>0?-1.2:(moving?-Math.sin(walkT)*0.3:0);
   if(master.nen>0){master.nen-=dt;master.orb.material.emissive.setHex(0xffd060);} else master.orb.material.emissive.setHex(0x5a3a00);
   // 弟子がついてくる
-  const behind=new THREE.Vector3(pPos.x-Math.sin(pYaw)*1.6+Math.cos(pYaw)*0.9,0,pPos.z-Math.cos(pYaw)*1.6-Math.sin(pYaw)*0.9);
+  const behind=new THREE.Vector3(pPos.x-Math.sin(pYaw)*0.5+Math.cos(pYaw)*1.3,0,pPos.z-Math.cos(pYaw)*0.5-Math.sin(pYaw)*1.3);
   const dd=behind.distanceTo(dPos); let dm=false;
   if(dd>0.4){dPos.lerp(behind,Math.min(1,dt*(dd>3?5:3)));collide(dPos,0.35);dm=true;}
   deshi.g.position.set(dPos.x,0,dPos.z);
@@ -798,9 +800,9 @@ function loop(){
   // カメラ
   camYaw+=(camYawT-camYaw)*Math.min(1,dt*6);
   const fc=camFocus?new THREE.Vector3(camFocus.x,0,camFocus.z):master.g.position;
-  const portrait=camera.aspect<0.8; const dist=(camFocus?13:17)*(portrait?1.45:1), pitch=0.9;
+  const portrait=camera.aspect<0.8; const span=(portrait?28:18)*(camFocus?0.75:1); const dist=span/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))), pitch=0.8; scene.fog.near=dist+8; scene.fog.far=dist+60;
   const cx=fc.x+Math.sin(camYaw)*dist*Math.cos(pitch), cz=fc.z+Math.cos(camYaw)*dist*Math.cos(pitch), cy=dist*Math.sin(pitch);
-  camera.position.lerp(new THREE.Vector3(cx,cy,cz),Math.min(1,dt*5)); camera.lookAt(fc.x,1.2,fc.z);
+  camera.position.lerp(new THREE.Vector3(cx,cy,cz),Math.min(1,dt*5)); camera.lookAt(fc.x,0.8,fc.z);
   const behindWall = pPos.z<-13.2 && Math.cos(camYaw)>0.3;
   for(const m of wallMeshes){const o=behindWall?0.25:1; m.material.opacity+=(o-m.material.opacity)*Math.min(1,dt*8); m.castShadow=!behindWall;}
   gateSign.visible=!behindWall;
