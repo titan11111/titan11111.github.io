@@ -92,6 +92,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1b1a22;font-family:
   <h2>〜 小鐘の謎 〜</h2>
   <div class="sub">3D謎解き　キラキラ弟子の期待に応えよ</div>
   <button class="big" id="startBtn">はじめる</button>
+  <div style="margin-top:14px;display:flex;gap:8px;justify-content:center"><a href="index.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#fff;color:#3b2a1a">Lv.1</a><a href="lv2.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.2</a><span style="padding:6px 10px;font-size:13px;opacity:.6">Lv.3〜 準備中</span></div>
   <div class="how">左パッド：あるく　Ａ：しらべる<br>弟：弟子にヒントをきく　⟲⟳：カメラ回転<br>（PC：WASD / Space / H / Q・E）</div>
 </div>
 
@@ -728,7 +729,7 @@ function showDiary(secs){
   きょう、師匠が「試練の小鐘」の謎を解きました。<br>
   灯籠に日の巡りの順で火をともし、山賊の剛腕になぞなぞで勝ち、念力で鏡を動かして光を月の祭壇に届けました。<br>
   かかった時間：${m}分${s}秒　ヒント：${S.hints}回<br>
-  <div class="rank">称号「${rank}」</div>${c}<br><div style="text-align:center;margin-top:10px"><button class="big" onclick="location.reload()">もう一度</button></div>`;
+  <div class="rank">称号「${rank}」</div>${c}<br><div style="text-align:center;margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="big" onclick="location.reload()">もう一度</button><button class="big" style="background:#3f7a4a" onclick="location.href='lv2.html'">次の試練へ Lv.2</button></div>`;
   document.getElementById('diary').style.display='flex';
 }
 let camFocus=null;
