@@ -842,10 +842,10 @@ const VOICE={list:[],last:'',liveT:0,ok:'speechSynthesis' in window};
 function loadVoices(){try{VOICE.list=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang));}catch(_){}}
 if(VOICE.ok){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices);}catch(_){}}
 function say(text,who,interrupt){if(!VOICE.ok||BGM.mute)return;try{
-const t=String(text).replace(/[✨★☆●○⚡💧📖]/g,'').replace(/[（(][^）)]*[）)]/g,'').replace(/〜/g,'ー').trim();if(!t)return;
+const t=String(text).replace(/[✨★☆●○⚡💧📖]/g,'').replace(/[（(][^）)]*[）)]/g,'').replace(/[〜～]/g,'').replace(/ー{2,}/g,'ー').replace(/…+/g,'、').replace(/^[、。\s]+/,'').replace(/([！？!?])[！？!?]+/g,'$1').trim();if(!t)return;
 if(interrupt)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';const L=VOICE.list;
-if(L.length){const m=L.find(v=>/otoya|hattori|ichiro|keita|daichi|male|男性/i.test(v.name)),f=L.find(v=>/kyoko|o-ren|haruka|nanami|sayaka|female|女性/i.test(v.name));u.voice=who==='sage'?(m||L[0]):(f||L[L.length>1?1:0]);}
-if(who==='sage'){u.pitch=.5;u.rate=.82;}else{u.pitch=1.75;u.rate=1.15;}u.volume=1;speechSynthesis.speak(u);}catch(_){}}
+if(L.length){const m=L.find(v=>/otoya|hattori|ichiro|keita|daichi|male|男性/i.test(v.name)),f=L.find(v=>/kyoko|o-ren|haruka|nanami|sayaka|female|女性/i.test(v.name));u.voice=who==='sage'?(m||L[0]):(f||L[0]);}
+if(who==='sage'){u.pitch=.6;u.rate=.85;}else{u.pitch=1.2;u.rate=1.05;}u.volume=1;speechSynthesis.speak(u);}catch(_){}}
 function voiceUnlock(){if(!VOICE.ok||VOICE.unlocked)return;VOICE.unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(_){}}
 function voiceTick(dt){VOICE.liveT-=dt;if(!VOICE.done)VOICE.done=new Set();const k=a=>{if(VOICE.done.has(a))return false;VOICE.done.add(a);return true;};const id=ti+'_'+results.length;
 if(state==='intro'){const tr=TRIALS[ORDER[ti]];if(stT>.15&&k('ia'+id))say(tr.expect.join(''),'deshi',true);if(stT>1.25&&k('ib'+id))say('みておれ。','sage');}
