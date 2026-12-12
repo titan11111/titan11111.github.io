@@ -270,10 +270,12 @@ for(let i=0;i<34;i++){fogPuff(rand(10,16),rand(-18.5,-5.5),rand(3,5.5),rand(.45,
 
 // 立て札
 function signBoard(x,z,label){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
-  cyl(0.08,0.08,1.6,0x6b4428,0,0.8,0,g,5); box(1.2,0.7,0.08,0xc8a878,0,1.5,0,g);
-  const s=textSprite(label,'#fff','rgba(20,24,38,.7)',34,0.45);s.position.set(0,2.3,0);g.add(s);addCircle(x,z,0.5);return g;}
+  cyl(0.1,0.1,1.9,0x6b4428,0,0.95,0,g,5); box(1.6,0.9,0.1,0xd8b888,0,1.75,0,g); box(1.7,0.08,0.14,0x6b4428,0,2.24,0,g);
+  const s=textSprite('📜'+label,'#3b2a1a','rgba(255,233,160,.95)',38,0.6);s.position.set(0,2.85,0);g.add(s);addCircle(x,z,0.5);return g;}
 const entSign=signBoard(2.6,11.5,'立て札');
 const wallSign=signBoard(-3.6,-12.6,'立て札');
+const narikoSign=signBoard(-8.6,4.0,'立て札');
+const swampSign=signBoard(10.4,-2.0,'立て札');
 
 // ---------- 謎①：鳴子の旋律 ----------
 const NOTE={ド:261.6,レ:293.7,ミ:329.6,ソ:392.0,ラ:440.0};
@@ -294,11 +296,11 @@ const narikos=NARIKO_ORDER.map((n,i)=>{
   box(0.06,0.4,0.02,NCOL[n],0.17,-0.55,0.12,g); // リボン
   return {n,g,x,swing:0,pos:new THREE.Vector3(x,0,NZ+0.9)};
 });
-const soundStone=(()=>{const g=new THREE.Group();g.position.set(NX,0,NZ+4.6);scene.add(g);
+const soundStone=(()=>{const g=new THREE.Group();g.position.set(NX-4.4,0,NZ+1.8);scene.add(g);
   const r=sph(0.75,0x7d7b75,0,0.5,0,g,7); r.scale.set(1.2,0.8,1);
   box(0.5,0.04,0.3,0x3a3a36,0,1.02,0.2,g);
   const s=textSprite('音の石','#fff','rgba(20,24,38,.7)',34,0.45);s.position.set(0,1.9,0);g.add(s);
-  addCircle(NX,NZ+4.6,0.9); return g;})();
+  addCircle(NX-4.4,NZ+1.8,0.9); return g;})();
 
 // ---------- 謎②：霧の沼（狐の足あと） ----------
 const SW_X0=11.1, SW_Z0=-7.2, CS=1.9, SW_COLS=3, SW_ROWS=6;
@@ -464,7 +466,7 @@ const sfx={
   gaha:()=>{[180,160,140].forEach((f,i)=>tone(f,0.15,'square',0.1,i*0.15));}
 };
 // ---- VOICEVOX ボイス ----
-const VOICES='d2_crossed d2_final d2_intro1 d2_melody d2_ngmelody d2_readwall d2_regrow d2_trick d2_wallok d2_which d2_windok d_good d_intro2 f2_after f2_give f2_ok f2_wait h2_b0 h2_b1 h2_b2 h2_end h2_f0 h2_f1 h2_f2 h2_pick h2_sign h2_w0 h2_w1 h2_w2 m2_either m2_final m2_final2 m2_fox m2_intro m2_melody m2_onemore m2_sei m2_shrine m2_wall m2_windok m_fumu m_nen n2_sign n2_spirit n2_wall'.split(' ');
+const VOICES='n2_nariko n2_swamp d2_swamp d2_crossed d2_final d2_intro1 d2_melody d2_ngmelody d2_readwall d2_regrow d2_trick d2_wallok d2_which d2_windok d_good d_intro2 f2_after f2_give f2_ok f2_wait h2_b0 h2_b1 h2_b2 h2_end h2_f0 h2_f1 h2_f2 h2_pick h2_sign h2_w0 h2_w1 h2_w2 m2_either m2_final m2_final2 m2_fox m2_intro m2_melody m2_onemore m2_sei m2_shrine m2_wall m2_windok m_fumu m_nen n2_sign n2_spirit n2_wall'.split(' ');
 const vbuf={}; let vSrc=null, voiceOn=true;
 function loadVoices(){ for(const id of VOICES){ fetch('voices/mn_'+id+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(a=>a&&audio.ctx.decodeAudioData(a,b=>vbuf[id]=b,()=>{})).catch(()=>{}); } }
 function voice(id){ if(!id||!audio.ctx||audio.muted||!voiceOn||!vbuf[id])return; if(vSrc){try{vSrc.stop();}catch(e){}}
@@ -515,6 +517,8 @@ function interactables(){
   const list=[];
   list.push({p:entSign.position,r:1.9,name:'立て札',f:actEntSign});
   list.push({p:wallSign.position,r:1.9,name:'立て札',f:actWallSign});
+  list.push({p:narikoSign.position,r:1.9,name:'立て札',f:()=>say([['立て札','「音の石の歌を、鳴子でなぞれ。\n　長き竹は低く、短き竹は高く鳴る」',null,'n2_nariko']])});
+  list.push({p:swampSign.position,r:1.9,name:'立て札',f:()=>say([['立て札','「霧の沼。狐の歩みをなぞりて渡れ。\n　踏み外せば、狐に化かされる」',null,'n2_swamp'],['弟子','狐の歩み…足あとのことでしょうか？',null,'d2_swamp']])});
   narikos.forEach(n=>list.push({p:n.pos,r:1.3,name:'鳴子',f:()=>actNariko(n)}));
   list.push({p:soundStone.position,r:1.9,name:'音の石',f:actSoundStone});
   list.push({p:fox.g.position,r:2.0,name:'狐',f:actFox});
