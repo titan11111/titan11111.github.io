@@ -1,0 +1,81 @@
+{
+  "result": "PASS",
+  "pages": [
+    {
+      "page": "index.html",
+      "stage": 1,
+      "name": "小鐘に残る手掛かり",
+      "bpm": 94,
+      "page_errors": []
+    },
+    {
+      "page": "lv2.html",
+      "stage": 2,
+      "name": "竹影に消えた足音",
+      "bpm": 72,
+      "page_errors": []
+    },
+    {
+      "page": "lv3.html",
+      "stage": 3,
+      "name": "水底の証言",
+      "bpm": 86,
+      "page_errors": []
+    },
+    {
+      "page": "lv4.html",
+      "stage": 4,
+      "name": "妖怪市・午前零時",
+      "bpm": 114,
+      "page_errors": []
+    },
+    {
+      "page": "lv5.html",
+      "stage": 5,
+      "name": "天響・最後の推理",
+      "bpm": 90,
+      "page_errors": []
+    }
+  ],
+  "offline_audio": [
+    {
+      "stage": 1,
+      "rms": 0.0024611769540148045,
+      "peak": 0.029872700572013855,
+      "signature": -0.6930607404005699
+    },
+    {
+      "stage": 2,
+      "rms": 0.0037522111803033774,
+      "peak": 0.02990163117647171,
+      "signature": -0.34226115095121656
+    },
+    {
+      "stage": 3,
+      "rms": 0.002706307810286909,
+      "peak": 0.02864161692559719,
+      "signature": -0.18125368839283493
+    },
+    {
+      "stage": 4,
+      "rms": 0.002404526276497536,
+      "peak": 0.03565127030014992,
+      "signature": 0.7535945252033072
+    },
+    {
+      "stage": 5,
+      "rms": 0.0037697831883275372,
+      "peak": 0.032039012759923935,
+      "signature": -0.764662454896694
+    }
+  ],
+  "checks": [
+    "each page starts its own stage score",
+    "five non-silent distinct rendered waveforms",
+    "rendered peaks below clipping",
+    "Lv4 furigana is ようかいいち"
+  ],
+  "human_listening": "NOT_TESTED",
+  "physical_iPhone": "NOT_TESTED",
+  "earlier_levels_cdn": "replayed from identical r160 local dependency in test"
+}

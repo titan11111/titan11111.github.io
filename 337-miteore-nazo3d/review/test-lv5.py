@@ -33,6 +33,7 @@ async def main():
         assert await page.locator('a[aria-current="page"]').inner_text()=='Lv.5'
         await page.locator('#startBtn').tap()
         await page.wait_for_timeout(350)
+        await page.wait_for_function('__d.voiceStats && __d.voiceStats.played>0')
 
         async def drain():
             for _ in range(30):
@@ -118,13 +119,24 @@ async def main():
         await page.wait_for_function("document.getElementById('diary').style.display==='flex'")
         assert '第一の旅・完' in await page.locator('#diaryPage').inner_text()
         await page.screenshot(path=str(HERE/'lv5-ending-mobile.png'))
+        await page.wait_for_function("__d.voiceStats.lastFile && __d.voiceStats.lastFile===__d.audio.dialogue.stats.lastFile")
+        manifest=await page.evaluate('__d.audio.dialogue.ready.then(m=>({count:m.entries.length,diary:m.lookup.get("弟子\\n"+m.diary).file}))')
+        await page.wait_for_function('(file)=>__d.voiceStats.lastFile===file',arg=manifest['diary'])
+        voiceCheck=await page.evaluate('''async()=>{
+          const m=await __d.audio.dialogue.ready;let checked=0,seconds=0;
+          for(const e of m.entries){const b=await __d.audio.dialogue.buffer(e.file),data=b.getChannelData(0);let energy=0;for(let i=0;i<data.length;i+=100)energy+=data[i]*data[i];if(energy<.0001)throw Error('Silent voice '+e.file);checked++;seconds+=b.duration;}
+          return {checked,seconds,stats:__d.voiceStats};
+        }''')
+        assert voiceCheck['checked']==106
+        assert not voiceCheck['stats']['missing'],voiceCheck
+        assert not voiceCheck['stats']['errors'],voiceCheck
         # Title and controls remain inside a short landscape viewport.
         await page.set_viewport_size({'width':844,'height':390})
         await page.reload(wait_until='networkidle')
         await page.wait_for_function('window.__d')
         await page.screenshot(path=str(HERE/'lv5-title-landscape.png'))
         assert await page.evaluate("document.getElementById('startBtn').getBoundingClientRect().bottom<=innerHeight")
-        report={'result':'PASS','mobile_viewport':'390x844','landscape_viewport':'844x390','checks':['GLB characters load','title links','closed gate collision','keyboard movement','focus-loss reset','independent two-finger input and cancellation','readable entrance sign','wrong element resets','five elements solved through interactions','Lv.1 brute dialogue and portrait','wrong balance retry','1+9-3=7 awards seal','wrong star retry','east-south-west awards seal','three seals open gate','bell choice reaches ending'],'page_errors':errors,'failed_http_responses':missing,'physical_iPhone':'NOT_TESTED','new_dialogue_voice':'NOT_RECORDED'}
+        report={'result':'PASS','mobile_viewport':'390x844','landscape_viewport':'844x390','checks':['GLB characters load','title links','closed gate collision','keyboard movement','focus-loss reset','independent two-finger input and cancellation','readable entrance sign','wrong element resets','five elements solved through interactions','Lv.1 brute dialogue and portrait','wrong balance retry','1+9-3=7 awards seal','wrong star retry','east-south-west awards seal','three seals open gate','bell choice reaches ending','all 106 dialogue buffers decode and contain audio','intro and final diary playback start','no dialogue mapping gaps in tested flow'],'voice_validation':voiceCheck,'page_errors':errors,'failed_http_responses':missing,'physical_iPhone':'NOT_TESTED','new_dialogue_voice':'RECORDED_AND_BROWSER_DECODED','human_listening':'NOT_TESTED'}
         assert not errors,errors
         assert not missing,missing
         (HERE/'lv5-test-results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))

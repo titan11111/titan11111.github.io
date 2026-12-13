@@ -61,6 +61,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1b1a22;font-family:
 #diary h3{font-family:serif;font-size:22px;color:#8c3827;margin-bottom:6px}
 #diary .rank{font-size:26px;font-family:serif;color:#c0392b;text-align:center;margin:8px 0}
 #toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-size:24px;font-weight:bold;color:#ffe9a0;text-shadow:0 0 10px #f90,2px 2px 0 #5a2a14;z-index:25;pointer-events:none;opacity:0;transition:opacity .4s;text-align:center;white-space:nowrap}
+.credits{margin-top:12px;font-size:11px;line-height:1.7;color:#fff;max-width:95%;touch-action:manipulation}.credits summary{cursor:pointer;padding:5px}.credits p{padding:6px;background:#173748}
 /* Final chapter: warm gold, blue haze, readable compact controls. */
 #game{image-rendering:auto;touch-action:none}
 #title{background:radial-gradient(ellipse at 50% 20%,#f6dfaa33,transparent 55%),linear-gradient(160deg,#163346e8,#345c75ef 60%,#d4b680f5);padding:16px;overflow:auto}
@@ -132,13 +133,15 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1b1a22;font-family:
   <h2>最終章 〜 雲の上の仙人山 〜</h2>
   <div class="sub">五行・天秤・星辰の試練。その先で、ふたりの鐘を。</div>
   <button class="big" id="startBtn">雲の上へ</button>
-  <nav class="levels" aria-label="レベル選択"><a href="index.html">Lv.1</a><a href="lv2.html">Lv.2</a><a href="lv3.html">Lv.3</a><a href="lv4.html">Lv.4</a><a href="lv5.html" aria-current="page">Lv.5</a></nav>
+  <nav class="levels" aria-label="レベル選択"><a href="index.html">Lv.1</a><a href="lv2.html">Lv.2</a><a href="lv3.html">Lv.3</a><a href="lv4.html">Lv.4</a><a href="lv5.html" aria-current="page">Lv.5</a></nav><details class="credits"><summary>音声・音楽</summary><p>VOICEVOX:ちび式じい／ずんだもん／青山龍星<br>オリジナルBGM：各ステージ専用スコア</p></details>
   <div class="how">左パッド：あるく　Ａ：しらべる<br>弟：弟子にヒントをきく　⟲⟳：カメラ回転<br>（PC：WASD・矢印 / Space・Enter / H / Q・R）</div>
 </div>
 
 <div class="screen" id="diary"><div class="page" id="diaryPage"></div></div>
 
 <script>window.__lv5LoadWatch=setTimeout(()=>{document.getElementById("loadError").hidden=false;},15000);</script>
+<script src="shared/stage-music.js"></script>
+<script src="shared/dialogue-voice.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three-r160/three.module.min.js","three/addons/":"./vendor/three-r160/"}}</script>
 <!-- TITAN_CONTROLLER_BEGIN -->
 <script data-titan-controller="1">
@@ -551,7 +554,7 @@ addEventListener('keydown',e=>{
 function tapBtn(id,fn){const el=document.getElementById(id);el.setAttribute('role','button');el.tabIndex=0;
  el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.code==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();fn();}});}
 tapBtn('btnL',()=>camYawT+=Math.PI/4);tapBtn('btnR',()=>camYawT-=Math.PI/4);
-tapBtn('btnSnd',()=>{initAudio();audio.muted=!audio.muted;if(audio.master)audio.master.gain.value=audio.muted?0:.5;document.getElementById('btnSnd').style.opacity=audio.muted?.4:1;});
+tapBtn('btnSnd',()=>{initAudio();audio.muted=!audio.muted;if(audio.muted)audio.dialogue?.stop();if(audio.master)audio.master.gain.value=audio.muted?0:.5;document.getElementById('btnSnd').style.opacity=audio.muted?.4:1;});
 tapBtn('btnGfx',()=>{pixelMode=!pixelMode;resize();toast(pixelMode?'ドット表示':'高精細表示');});
 let swipeId=null,swipeX=0;
 canvas.addEventListener('pointerdown',e=>{swipeId=e.pointerId;swipeX=e.clientX;canvas.setPointerCapture(e.pointerId);});
@@ -561,7 +564,7 @@ addEventListener('blur',()=>{swipeId=null;});
 
 // ================= サウンド =================
 const audio={ctx:null,muted:false,master:null};
-function initAudio(){ if(audio.ctx){if(audio.ctx.state==='suspended')audio.ctx.resume();return;} const C=window.AudioContext||window.webkitAudioContext; audio.ctx=new C(); audio.master=audio.ctx.createGain(); audio.master.gain.value=0.5; audio.master.connect(audio.ctx.destination); audio.ctx.resume(); startBGM(); loadVoices(); }
+function initAudio(){ if(audio.ctx){if(audio.ctx.state==='suspended')audio.ctx.resume();return;} const C=window.AudioContext||window.webkitAudioContext; audio.ctx=new C(); audio.master=audio.ctx.createGain(); audio.master.gain.value=0.5; audio.master.connect(audio.ctx.destination); audio.ctx.resume(); audio.dialogue=DialogueVoice.create(audio.ctx,audio.master,{isMuted:()=>audio.muted,onError:()=>toast('音声の読み込みに失敗しました。通信を確認してください',2400)}); startBGM(); loadVoices(); }
 function tone(f,dur=0.2,type='triangle',vol=0.2,when=0,slide=0){ if(!audio.ctx||audio.muted)return; const c=audio.ctx,t=c.currentTime+when;
   const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,t+dur);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.01);g.gain.exponentialRampToValueAtTime(0.001,t+dur);o.connect(g);g.connect(audio.master);o.start(t);o.stop(t+dur+0.05);}
@@ -581,32 +584,25 @@ const vbuf={}; let vSrc=null, voiceOn=true;
 function loadVoices(){ for(const id of VOICES){ fetch('voices/mn_'+id+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(a=>a&&audio.ctx.decodeAudioData(a,b=>vbuf[id]=b,()=>{})).catch(()=>{}); } }
 function voice(id){ if(!id||!audio.ctx||audio.muted||!voiceOn||!vbuf[id])return; if(vSrc){try{vSrc.stop();}catch(e){}}
   const s=audio.ctx.createBufferSource(); s.buffer=vbuf[id]; const g=audio.ctx.createGain(); g.gain.value=1.6; s.connect(g); g.connect(audio.master); s.start(); vSrc=s; }
-function startBGM(){ // 五音音階のゆるい曲
-  const scale=[293.7,329.6,392,440,493.9,587.3,659.3,784];
-  const pat=[0,2,4,3,2,4,5,4, 3,2,0,1,2,-1,2,-1, 4,5,7,5,4,3,2,3, 2,1,0,2,1,-1,0,-1];
-  let step=0;
-  setInterval(()=>{ if(!audio.ctx||audio.muted||document.hidden||S.ending)return; const n=pat[step%pat.length];
-    if(n>=0)tone(scale[n],0.45,'triangle',0.06);
-    if(step%8===0)tone(scale[0]/2,1.6,'sine',0.07);
-    if(step%8===4)tone(scale[3]/2,1.2,'sine',0.05);
-    step++; },300);
+function startBGM(){
+ audio.music=StageMusic.start(audio.ctx,audio.master,5,{isMuted:()=>audio.muted,isEnding:()=>S.ending,duck:()=>dlgOpen});
 }
 
 // ================= UI =================
 const dlg=document.getElementById('dlg'),dwho=document.getElementById('dwho'),dtxt=document.getElementById('dtxt'),dch=document.getElementById('choices'),dnxt=document.getElementById('dnxt');
 let queue=[], dlgOpen=false, dlgDone=null, typing=null, curLine=null;
-function say(lines,done){ queue=lines.slice(); dlgDone=done||null; dlgOpen=true; dlg.style.display='block'; nextLine(); }
+function say(lines,done){ audio.dialogue?.prefetch(lines); queue=lines.slice(); dlgDone=done||null; dlgOpen=true; dlg.style.display='block'; nextLine(); }
 function nextLine(){
   if(typing){clearInterval(typing);typing=null;dtxt.textContent=dtxt.dataset.full;if(curLine&&curLine[2])showChoices(curLine[2]);return;}
-  if(!queue.length){dlg.style.display='none';dlgOpen=false;setFace('師匠');const f=dlgDone;dlgDone=null;f&&f();return;}
+  if(!queue.length){audio.dialogue?.stop();dlg.style.display='none';dlgOpen=false;setFace('師匠');const f=dlgDone;dlgDone=null;f&&f();return;}
   if(vSrc){try{vSrc.stop();}catch(e){}}
   const L=queue.shift(); curLine=L; dwho.textContent=L[0]; clearTimeout(faceT); setFace(L[0]); const full=L[1]; dtxt.dataset.full=full; dtxt.textContent=''; dch.innerHTML='';
-  dnxt.style.display=L[2]?'none':'block'; voice(L[3]);
+  dnxt.style.display=L[2]?'none':'block'; audio.dialogue?.play(L[0],full);
   if(L[0]==='弟子')showBub('D','✨',1200); if(L[0]==='師匠')showBub('S','ドヤァ',1000,true);
-  let k=0; typing=setInterval(()=>{dtxt.textContent=full.slice(0,++k); if(k%2)sfx.tick(); if(k>=full.length){clearInterval(typing);typing=null; if(L[2])showChoices(L[2]);}},28);
+  let k=0; typing=setInterval(()=>{dtxt.textContent=full.slice(0,++k);  if(k>=full.length){clearInterval(typing);typing=null; if(L[2])showChoices(L[2]);}},28);
 }
 function showChoices(ch){ dch.innerHTML=''; dch.classList.toggle('grid',ch.length>4); ch.forEach(c=>{const b=document.createElement('button');b.textContent=c.t;
-  const go=e=>{e.preventDefault();e.stopPropagation();dch.innerHTML='';dlg.style.display='none';dlgOpen=false;queue=[];setFace('師匠');c.f();};
+  const go=e=>{e.preventDefault();e.stopPropagation();audio.dialogue?.stop();dch.innerHTML='';dlg.style.display='none';dlgOpen=false;queue=[];setFace('師匠');c.f();};
   b.addEventListener('click',go);dch.appendChild(b);}); }
 dlg.addEventListener('click',e=>{if(!dch.children.length)nextLine();});
 
@@ -742,6 +738,7 @@ function showDiary(){const secs=Math.round((performance.now()-S.t0)/1000),m=Math
  const rank=S.hints===0?'天響の大仙人':S.hints<=4?'雲上の仙人':'絆の仙人';
  document.getElementById('diaryPage').innerHTML=`<h3>弟子の日記・最終章</h3>雲の上の仙人山にて<br>村で出会った大男の剛腕さんが、今度は力を貸してくれました。師匠の知恵も、剛腕さんの力も、ひとりではできないことにつながりました。<br>三人で鳴らした鐘の音を、ぼくは忘れません。<br><div class="rank">称号「${rank}」</div>三つの試練、すべて達成<br>時間 ${m}分${s}秒 ／ ヒント ${S.hints}回<br><strong>「みておれ！弟子よ」 第一の旅・完</strong><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="big" onclick="location.reload()">もう一度</button><a class="big" style="text-decoration:none;background:#365968" href="index.html">Lv.1へ</a></div>`;
  document.getElementById('diary').style.display='flex';
+ audio.dialogue?.ready.then(m=>audio.dialogue.play('弟子',m.diary));
 }
 document.getElementById('startBtn').addEventListener('click',()=>{initAudio();document.getElementById('title').style.display='none';S.started=true;S.t0=performance.now();updHUD();updGoal();
  setTimeout(()=>say([
@@ -822,7 +819,7 @@ function loop(){
 }
 clearTimeout(loadWatch); document.getElementById('loadError').hidden=true;
 loop();
-if(location.hash==='#debug')window.__d={S,pPos,dPos,pressA,pressHint,nextLine,findNearest,input,collide,interactables,master,deshi,altars,bell,get dlgOpen(){return dlgOpen},get nearest(){return nearest},get camYaw(){return camYaw},renderer,scene};
+if(location.hash==='#debug')window.__d={S,pPos,dPos,pressA,pressHint,nextLine,findNearest,input,collide,interactables,master,deshi,altars,bell,get dlgOpen(){return dlgOpen},get nearest(){return nearest},get camYaw(){return camYaw},renderer,scene,audio,get voiceStats(){return audio.dialogue?.stats}};
 </script>
 </body>
 </html>

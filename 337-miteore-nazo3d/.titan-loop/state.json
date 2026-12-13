@@ -17,14 +17,14 @@
   ],
   "verification": {
     "result": "PASS",
-    "checked_at": "2026-12-13T00:50:33.405520+00:00",
+    "checked_at": "2026-12-13T05:47:43.864445+00:00",
     "component_sha256": "72293b9c7bafd736eefb2c8a3b57628b92f9ee447be6466f0ac614f6b57d7431",
     "html": "lv5.html",
-    "html_sha256": "81c1876e1153efd526371a5bdc2554af9e2add6d47973bf267f07de589c0dc10",
-    "log": ".titan-loop/runs/20261213T005033-bc9ff49a.txt",
-    "log_sha256": "b7bf97f3b6bd0ac7d658ec7f0fd33cb7179bf50e472eea9dd394ec65840ae4c8",
+    "html_sha256": "cd81bfc2c37582640fd54528ecfd6cd980736cf9144706fca5b86ebd0c7b4427",
+    "log": ".titan-loop/runs/20261213T054743-251a45dc.txt",
+    "log_sha256": "a29b65beef8fe1c63fb638c8b777eb2a65979174674ff5c6d1330693ee4054e8",
     "coverage": "controller-state-regression-and-exact-embedding",
     "device_check": "NOT_TESTED"
   },
-  "updated_at": "2026-12-13T00:50:33.405752+00:00"
+  "updated_at": "2026-12-13T05:47:43.864737+00:00"
 }
