@@ -2,10 +2,10 @@
   "stats": {
     "version": "1.0.0",
     "stage": 5,
-    "pbr": 220,
-    "normalMaps": 220,
-    "roughnessMaps": 220,
-    "aoReceivers": 220,
+    "pbr": 222,
+    "normalMaps": 222,
+    "roughnessMaps": 222,
+    "aoReceivers": 222,
     "hdr": true,
     "softShadows": true,
     "rigged": 3,
@@ -13,7 +13,7 @@
     "spatialSounds": 3,
     "bellPlays": 0,
     "footsteps": 1,
-    "frames": 33
+    "frames": 37
   },
   "animations": [
     "Idle",
@@ -21,14 +21,14 @@
     "PushBell"
   ],
   "skinBones": 22,
-  "ikError": 0.03704979564321388,
+  "ikError": 0.0698497521167626,
   "standard": true,
   "normal": true,
   "roughness": true,
   "environment": true,
   "aoTexture": 512,
   "fog": true,
-  "drawCalls": 115,
+  "drawCalls": 113,
   "result": "PASS",
   "errors": [],
   "physical_iPhone": "NOT_TESTED",

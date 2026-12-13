@@ -9,6 +9,7 @@ async def main():
  async with async_playwright() as p:
   b=await p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox','--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
   page=await b.new_page(viewport={'width':1000,'height':700});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
+  await page.add_init_script("localStorage.setItem('miteore-stage-progress-v1',JSON.stringify({version:1,completed:[1,2,3,4]}))")
   await page.goto(f'http://127.0.0.1:{server.server_port}/337-miteore-nazo3d/lv5.html#debug',wait_until='networkidle')
   await page.wait_for_function('__d.realism.stats.rigged===3');await page.locator('#startBtn').click();await page.wait_for_timeout(500)
   for _ in range(10):

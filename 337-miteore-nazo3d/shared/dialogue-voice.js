@@ -4,7 +4,7 @@
  function create(ctx,out,{isMuted=()=>false,onError=()=>{}}={}){
   let token=0,source=null;const buffers=new Map(),pending=new Map();
   const stats={requested:0,played:0,missing:[],errors:[],lastFile:null};
-  const ready=fetch('voices/manifest-lv5.json').then(r=>{if(!r.ok)throw Error('Voice manifest HTTP '+r.status);return r.json();}).then(m=>{m.lookup=new Map(m.entries.map(e=>[e.key,e]));return m;});
+  const ready=fetch('voices/manifest-lv5.json?v=readings-1').then(r=>{if(!r.ok)throw Error('Voice manifest HTTP '+r.status);return r.json();}).then(m=>{m.lookup=new Map(m.entries.map(e=>[e.key,e]));return m;});
   function stop(){token++;if(source){try{source.stop();}catch(e){}source=null;}}
   async function buffer(file){
    if(buffers.has(file))return buffers.get(file);

@@ -139,6 +139,7 @@ gl_FragColor.rgb=mix(gl_FragColor.rgb,realFog,groundHaze);`);
  function tick(dt,t,moving,discipleMoving){
   stats.frames++;audioInit();updateActor(actors.master,dt,t,moving);updateActor(actors.deshi,dt,t,discipleMoving);
   if(actors.brute)updateActor(actors.brute,dt,t,!!actors.brute.target||stage===5&&state().gateOpen&&!state().ending);
+  if(actors.merchant)updateActor(actors.merchant,dt,t,false);
   if(audioSystem){audioSystem.listener.position.copy(actors.master.g.position);audioSystem.listener.position.y+=1.5;audioSystem.listener.quaternion.copy(camera.quaternion);}
   if(t-lastShadow>.3){lastShadow=t;const p=actors.master.g.position;sun.position.set(p.x+lightOffset.x,lightOffset.y,p.z+lightOffset.z);sunTarget.position.set(p.x,0,p.z);sunTarget.updateMatrixWorld();}
   for(const m of mist){m.sp.position.x=m.x+Math.sin(t*.07+m.phase)*2;m.sp.position.y=m.y+Math.sin(t*.13+m.phase)*.3;}

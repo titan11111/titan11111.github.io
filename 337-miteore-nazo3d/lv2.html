@@ -62,6 +62,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1b1a22;font-family:
 #diary .rank{font-size:26px;font-family:serif;color:#c0392b;text-align:center;margin:8px 0}
 #toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-size:24px;font-weight:bold;color:#ffe9a0;text-shadow:0 0 10px #f90,2px 2px 0 #5a2a14;z-index:25;pointer-events:none;opacity:0;transition:opacity .4s;text-align:center;white-space:nowrap}
 [data-titan-controls]{z-index:10!important}[data-titan-action]{background:#204864ee!important;border-color:#eac88d!important;font-size:14px!important}#game{touch-action:none}#dlg{max-height:calc(100dvh - 220px);overflow-y:auto;touch-action:pan-y}html,body{touch-action:manipulation}</style>
+<link rel="stylesheet" href="shared/dialogue-layout.css?v=speaker-1">
+<script src="shared/stage-progress.js?v=progress-1" defer></script>
 </head>
 <body>
 <canvas id="game"></canvas>
@@ -96,12 +98,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1b1a22;font-family:
   <div class="sub">3D謎解き　キラキラ弟子の期待に応えよ</div>
   <button class="big" id="startBtn">はじめる</button>
   <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a href="index.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.1</a><a href="lv2.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#fff;color:#3b2a1a">Lv.2</a><a href="lv3.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.3</a><a href="lv4.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.4</a><a href="lv5.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#254c70;color:#fff;border:1px solid #ffdf95">Lv.5</a></div>
-  <div class="how">左パッド：あるく　Ａ：しらべる<br>弟：弟子にヒントをきく　⟲⟳：カメラ回転<br>（PC：WASD / Space / H / Q・R）</div>
+  <details style="font-size:10px;margin-top:6px"><summary>音声クレジット</summary>VOICEVOX:ちび式じい／ずんだもん／青山龍星（再生成分）</details><div class="how">左パッド：あるく　Ａ：しらべる<br>弟子：ヒントをきく　⟲⟳：カメラ回転<br>（PC：WASD / Space / H / Q・R）</div>
 </div>
 
 <div class="screen" id="diary"><div class="page" id="diaryPage"></div></div>
 
-<script src="shared/stage-music.js"></script>
+<script src="shared/stage-music.js?v=adventure-2"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three-r160/three.module.min.js","three/addons/":"./vendor/three-r160/"}}</script>
 <!-- TITAN_CONTROLLER_BEGIN -->
 <script data-titan-controller="1">
@@ -223,7 +225,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1b1a22;font-family:
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {createRealism,installCharacter} from './shared/realism.js';
+import {createRealism,installCharacter} from './shared/realism.js?v=reference-2';
 
 // ================= 基本セットアップ =================
 const canvas = document.getElementById('game');
@@ -530,8 +532,8 @@ function makeDisciple(){
 }
 const master=makeMaster(); scene.add(master.g);
 const deshi=makeDisciple(); scene.add(deshi.g);
-const GLB_SHISHO='models/realism/master.glb';
-const GLB_DESHI='models/realism/disciple.glb';
+const GLB_SHISHO='models/realism/master.glb?v=reference-2';
+const GLB_DESHI='models/realism/disciple.glb?v=reference-2';
 // ---- Blenderで作った3Dモデルに差し替え（読めなければ簡易モデルのまま） ----
 const rotX=(o,v)=>{o.rotation.x=(o.userData.base?o.userData.base.x:0)+v;};
 const rotZ=(o,v)=>{o.rotation.z=(o.userData.base?o.userData.base.z:0)+v;};
@@ -559,7 +561,7 @@ master.g.position.copy(pPos); deshi.g.position.copy(dPos);
 let camYaw=0, camYawT=0;
 
 // ================= 入力 =================
-const input=TitanController.mount({actions:{hint:'弟・ヒント',act:'Ａ・しらべる'},deadzone:.12});
+const input=TitanController.mount({actions:{hint:'弟子',act:'Ａ・しらべる'},deadzone:.12});
 // Discrete interactions fire on pointerdown, so short taps survive a slow frame.
 document.querySelector('[data-titan-action="act"]').addEventListener('pointerdown',()=>pressA());
 document.querySelector('[data-titan-action="hint"]').addEventListener('pointerdown',()=>pressHint());
@@ -599,9 +601,9 @@ const sfx={
   gaha:()=>{[180,160,140].forEach((f,i)=>tone(f,0.15,'square',0.1,i*0.15));}
 };
 // ---- VOICEVOX ボイス ----
-const VOICES='n2_nariko n2_swamp d2_swamp d2_crossed d2_final d2_intro1 d2_melody d2_ngmelody d2_readwall d2_regrow d2_trick d2_wallok d2_which d2_windok d_good d_intro2 f2_after f2_give f2_ok f2_wait h2_b0 h2_b1 h2_b2 h2_end h2_f0 h2_f1 h2_f2 h2_pick h2_sign h2_w0 h2_w1 h2_w2 m2_either m2_final m2_final2 m2_fox m2_intro m2_melody m2_onemore m2_sei m2_shrine m2_wall m2_windok m_fumu m_nen n2_sign n2_spirit n2_wall'.split(' ');
+const VOICES='entry_h2_sign n2_nariko n2_swamp d2_swamp d2_crossed d2_final d2_intro1 d2_melody d2_ngmelody d2_readwall d2_regrow d2_trick d2_wallok d2_which d2_windok d_good d_intro2 f2_after f2_give f2_ok f2_wait h2_b0 h2_b1 h2_b2 h2_end h2_f0 h2_f1 h2_f2 h2_pick h2_sign h2_w0 h2_w1 h2_w2 m2_either m2_final m2_final2 m2_fox m2_intro m2_melody m2_onemore m2_sei m2_shrine m2_wall m2_windok m_fumu m_nen n2_sign n2_spirit n2_wall'.split(' ');
 const vbuf={}; let vSrc=null, voiceOn=true;
-function loadVoices(){ for(const id of VOICES){ fetch('voices/mn_'+id+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(a=>a&&audio.ctx.decodeAudioData(a,b=>vbuf[id]=b,()=>{})).catch(()=>{}); } }
+async function loadVoices(){ const overrides=await fetch('voices/reading-overrides.json?v=readings-1').then(r=>{if(!r.ok)throw Error('Reading overrides '+r.status);return r.json();}); for(const id of VOICES){ fetch(overrides[id]||'voices/mn_'+id+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(a=>a&&audio.ctx.decodeAudioData(a,b=>vbuf[id]=b,()=>{})).catch(()=>{}); } }
 function voice(id){ if(!id||!audio.ctx||audio.muted||!voiceOn||!vbuf[id])return; if(vSrc){try{vSrc.stop();}catch(e){}}
   const s=audio.ctx.createBufferSource(); s.buffer=vbuf[id]; const g=audio.ctx.createGain(); g.gain.value=1.6; s.connect(g); g.connect(audio.master); s.start(); vSrc=s; }
 function startBGM(){
@@ -615,7 +617,7 @@ function say(lines,done){ queue=lines.slice(); dlgDone=done||null; dlgOpen=true;
 function nextLine(){
   if(typing){clearInterval(typing);typing=null;dtxt.textContent=dtxt.dataset.full;if(curLine&&curLine[2])showChoices(curLine[2]);return;}
   if(!queue.length){dlg.style.display='none';dlgOpen=false;setFace('師匠');const f=dlgDone;dlgDone=null;f&&f();return;}
-  const L=queue.shift(); curLine=L; dwho.textContent=L[0]; clearTimeout(faceT); setFace(L[0]); const full=L[1]; dtxt.dataset.full=full; dtxt.textContent=''; dch.innerHTML='';
+  const L=queue.shift(); dlg.scrollTop=0; curLine=L; dwho.textContent=L[0]; clearTimeout(faceT); setFace(L[0]); const full=L[1]; dtxt.dataset.full=full; dtxt.textContent=''; dch.innerHTML='';
   dnxt.style.display=L[2]?'none':'block'; voice(L[3]);
   if(L[0]==='弟子')showBub('D','✨',1200); if(L[0]==='師匠')showBub('S','ドヤァ',1000,true);
   let k=0; typing=setInterval(()=>{dtxt.textContent=full.slice(0,++k); if(k%2)sfx.tick(); if(k>=full.length){clearInterval(typing);typing=null; if(L[2])showChoices(L[2]);}},28);
@@ -760,7 +762,7 @@ function pressHint(){
   if(!S.started||S.ending||dlgOpen)return; initAudio();
   let key,lines,vids;
   const dW=Math.hypot(pPos.x-NX,pPos.z-NZ), dF=Math.hypot(pPos.x-13,pPos.z+12), dB=Math.hypot(pPos.x,pPos.z+14);
-  if(!S.readSign){key='s';lines=['入口の立て札を読んでみましょう、師匠！'];vids=['h2_sign'];}
+  if(!S.readSign&&(S.entryHints||0)<2){key='s';lines=['入口の立て札を読んでみましょう、師匠！','入口から少し進んだ右手の立て札に、風と狐の札のありかが書かれています！'];vids=['h2_sign','entry_h2_sign'];S.entryHints=(S.entryHints||0)+1;}
   else if(windFuda.visible||foxFuda.visible){key='p';lines=['お札が光ってます！拾いましょう！'];vids=['h2_pick'];}
   else if(S.wind&&S.fox&&S.wallDone){key='e';lines=['お札がそろいました！奥の祠にはめましょう！'];vids=['h2_end'];}
   else {
@@ -787,6 +789,7 @@ function finale(){
   });
 }
 function showDiary(secs){
+  GameProgress.complete(2);
   const m=Math.floor(secs/60), s=secs%60;
   let rank='見習い仙人', c='まだまだですね（でも大好きです）';
   if(S.hints<=1&&secs<480){rank='大仙人';c='師匠は霧の中でも迷わない天才です！';}
@@ -797,8 +800,8 @@ function showDiary(secs){
   音の石の旋律を鳴子でかなで、狐の足あとをたどって沼を渡り、竹の壁を低い順にスパッと斬りました。<br>
   かかった時間：${m}分${s}秒　ヒント：${S.hints}回<br>
   <div class="rank">称号「${rank}」</div>${c}<br>
-  <div style="text-align:center;margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="big" onclick="location.reload()">もう一度</button><button class="big" style="background:#2f6a8a" onclick="location.href='lv3.html'">次の試練へ Lv.3</button></div>`;
-  document.getElementById('diary').style.display='flex';
+  <div style="text-align:center;margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="big" onclick="location.reload()">もう一度</button></div>`;
+  GameProgress.renderClear(2);document.getElementById('diary').style.display='flex';
 }
 let camFocus=null;
 

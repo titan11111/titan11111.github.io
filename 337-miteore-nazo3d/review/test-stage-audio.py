@@ -23,6 +23,7 @@ async def main():
                 tail='three.module.min.js' if tail.startswith('build/') else tail.removeprefix('examples/jsm/')
                 await route.fulfill(path=str(ROOT/'337-miteore-nazo3d/vendor/three-r160'/tail),content_type='application/javascript')
             await page.route('https://cdn.jsdelivr.net/npm/three@0.160.0/**',cdn)
+            await page.add_init_script("localStorage.setItem('miteore-stage-progress-v1',JSON.stringify({version:1,completed:[1,2,3,4]}))")
             await page.goto(f'http://127.0.0.1:{server.server_port}/337-miteore-nazo3d/{name}',wait_until='networkidle')
             await page.locator('#startBtn').click()
             await page.wait_for_function('(n)=>window.StageMusic?.current?.stage===n',arg=stage)
@@ -32,14 +33,15 @@ async def main():
             pages.append({'page':name,**info,'page_errors':errors})
             await page.close()
         page=await browser.new_page()
+        await page.add_init_script("localStorage.setItem('miteore-stage-progress-v1',JSON.stringify({version:1,completed:[1,2,3,4]}))")
         await page.goto(f'http://127.0.0.1:{server.server_port}/337-miteore-nazo3d/lv5.html',wait_until='networkidle')
         sound=await page.evaluate('''async()=>{
           const report=[];
           for(let n=1;n<=5;n++){
-            const c=new OfflineAudioContext(2,48000,24000),song=StageMusic.start(c,c.destination,n);
+            const c=new OfflineAudioContext(2,Math.ceil(32*4*60/StageMusic.scores[n].bpm*16000),16000),song=StageMusic.start(c,c.destination,n);
             const b=await c.startRendering();song.stop();const a=b.getChannelData(0);let energy=0,peak=0,signature=0;
             for(let i=0;i<a.length;i++){energy+=a[i]*a[i];peak=Math.max(peak,Math.abs(a[i]));if(i%101===0)signature+=a[i]*(i%31);}
-            report.push({stage:n,rms:Math.sqrt(energy/a.length),peak,signature});
+            report.push({stage:n,rms:Math.sqrt(energy/a.length),peak,signature,seconds:b.duration,bars:song.bars,form:song.form});
           }
           return report;
         }''')

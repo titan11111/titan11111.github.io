@@ -1,12 +1,12 @@
-/* Original mystery scores for Miteore! Deshi yo. No external music assets. */
+/* Original Chinese adventure scores for Miteore! Deshi yo. No external music assets. */
 (function(root){
  'use strict';
  const SCORES={
-  1:{name:'小鐘に残る手掛かり',key:50,bpm:94,swing:0,piano:true,chords:[0,5,8,7,0,3,5,7],mel:[12,15,19,17,15,null,14,10,12,null,7,10,14,15,11,null]},
-  2:{name:'竹影に消えた足音',key:52,bpm:72,swing:0,air:true,chords:[0,8,5,7,0,3,8,7],mel:[19,null,15,14,null,11,12,null,7,null,8,11,12,null,19,null]},
-  3:{name:'水底の証言',key:45,bpm:86,swing:0,glass:true,chords:[0,5,3,7,8,5,0,7],mel:[12,19,15,22,19,15,14,19,12,15,17,20,19,14,11,14]},
-  4:{name:'妖怪市・午前零時',key:48,bpm:114,swing:.12,jazz:true,chords:[0,5,2,7,0,8,5,7],mel:[12,null,15,18,19,18,15,14,12,10,7,null,11,14,17,14]},
-  5:{name:'天響・最後の推理',key:50,bpm:90,swing:0,strings:true,chords:[0,8,5,7,0,3,8,7],mel:[12,19,17,15,14,null,11,7,12,15,19,22,20,19,14,11]}
+  1:{name:'小鐘の村・青空の拳',key:50,bpm:132,swing:0,theme:'village',chords:[0,5,7,0,9,5,7,0],a:[12,14,16,null,19,16,14,12,9,12,14,16,14,null,9,null,12,16,19,21,19,16,14,null,16,14,12,9,12,null,7,null],b:[21,19,16,19,14,16,12,null,16,19,21,24,21,null,19,null,21,19,16,14,12,14,16,19,16,14,12,9,12,null,null,null]},
+  2:{name:'竹林・風渡る修行道',key:55,bpm:108,swing:0,theme:'bamboo',air:true,chords:[0,9,5,7,0,5,2,7],a:[19,null,21,19,16,14,12,null,14,16,19,null,16,null,14,null,12,14,16,19,21,null,19,16,14,null,12,9,12,null,null,null],b:[24,null,21,19,21,19,16,null,19,21,24,26,24,null,21,null,19,16,14,16,19,null,14,null,16,14,12,9,12,null,null,null]},
+  3:{name:'飛瀑・龍門を駆けろ',key:45,bpm:144,swing:0,theme:'waterfall',minor:true,glass:true,chords:[0,5,7,0,10,5,7,0],a:[12,19,15,17,19,null,22,19,17,15,12,15,17,19,17,null,12,15,17,19,22,24,22,19,17,19,15,12,10,null,12,null],b:[24,22,19,22,24,27,24,null,22,19,17,15,17,19,22,null,24,22,19,17,19,22,19,15,17,15,12,10,12,null,null,null]},
+  4:{name:'妖怪市・化かしの大行進',key:48,bpm:126,swing:.10,theme:'market',minor:true,jazz:true,chords:[0,10,5,7,0,5,10,7],a:[12,null,15,19,17,15,12,10,7,10,12,null,15,12,10,null,12,15,17,null,19,17,15,12,10,12,15,17,15,null,12,null],b:[19,22,24,null,22,19,17,15,17,19,22,19,17,null,15,null,19,17,15,12,15,17,19,22,19,15,12,10,12,null,null,null]},
+  5:{name:'仙人山・天響の大団円',key:50,bpm:124,swing:0,theme:'summit',strings:true,chords:[0,5,9,7,0,5,7,0],a:[12,null,16,19,21,19,16,null,14,16,19,21,24,null,21,null,19,16,14,12,14,16,19,null,16,19,21,24,21,19,16,null],b:[24,21,19,16,19,21,24,26,28,null,26,24,21,24,19,null,24,21,19,16,14,16,19,21,19,16,14,12,14,16,12,null]}
  };
  const hz=m=>440*Math.pow(2,(m-69)/12);
  function start(ctx,out,level,options={}){
@@ -40,24 +40,33 @@
    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+(kind==='hat'?.045:.11));n.connect(f);f.connect(g);g.connect(dry);n.start(t);n.onended=()=>{n.disconnect();f.disconnect();g.disconnect();};
   }
   function schedule(t,i){
-   const bar=Math.floor(i/8),pos=i%8,degree=score.chords[bar%score.chords.length],rootNote=score.key+degree;
-   const major=[7,3,8].includes(degree),triad=[rootNote+12,rootNote+(major?16:15),rootNote+19];
-   const melody=score.mel[(i+Math.floor(bar/8)*4)%score.mel.length];
-   // Melody: original sparse motifs, with short spaces for the investigation.
-   if(melody!==null&&(bar%4!==3||pos<6)){
-    const octave=score.air?12:0;
-    note(score.key+melody+octave,t,score.air?beat*1.7:score.glass?beat*.85:beat*.65,score.air?.026:score.jazz?.037:.04,score.air?'air':'piano',-.12);
-    if(score.glass)note(score.key+melody+12,t+.012,beat*.65,.012,'sine',.3);
+   const bar=Math.floor(i/8)%32,pos=i%8,section=bar<4?'intro':bar<12?'A':bar<20?'B':bar<24?'bridge':'return';
+   const phraseBar=section==='intro'?bar:section==='A'?bar-4:section==='B'?bar-12:section==='bridge'?bar-20:bar-24;
+   const degree=score.chords[phraseBar%8],rootNote=score.key+degree;
+   const minor=score.minor?![7,10].includes(degree):[2,9].includes(degree),triad=[rootNote+12,rootNote+(minor?15:16),rootNote+19];
+   const phrase=section==='B'?score.b:score.a,index=(phraseBar*8+pos)%32,melody=phrase[index];
+   const bridge=section==='bridge',intro=section==='intro',leadType=score.air?'air':score.glass?'piano':'square';
+   // A 32-bar arrangement: intro, A, B, breakdown, varied return.
+   // Phrases have rests, held notes and question/answer contours, rather than a fixed ostinato lead.
+   if(melody!==null&&(!intro||bar>=2)&&( !bridge||pos%2===0)){
+    const duration=phrase[(index+1)%32]===null?beat*1.25:beat*.40;
+    note(score.key+melody+(score.air?12:bridge?-12:0),t,duration,score.air?.034:.028,leadType,-.14);
+    if(score.strings&&section==='B')note(score.key+melody-12,t+.01,duration,.018,'triangle',.16);
+    if(score.glass&&section!=='intro')note(score.key+melody+12,t+.018,beat*.3,.010,'sine',.35);
    }
-   // Low ostinato / walking bass.
-   if(pos%2===0){const walking=score.jazz?[0,7,10,11][pos/2]:[0,0,7,0][pos/2];note(rootNote-12+walking,t,beat*.83,.075,'triangle',0);}
-   // Distinct accompaniment for each scene.
-   if(score.glass){note(triad[pos%3]+(pos>3?12:0),t,beat*.55,.018,'sine',pos%2?.45:-.45);}
-   else if(score.air){if(pos===0||pos===4)triad.forEach((n,k)=>note(n,t+k*.015,beat*2,.014,'air',(k-1)*.4));}
-   else if(score.strings){if(pos===0)triad.forEach((n,k)=>note(n,t+k*.012,beat*3.8,.021,'strings',(k-1)*.4));if(pos===3||pos===6)note(rootNote+24,t,beat*.6,.025,'piano',.2);}
-   else if(pos===2||pos===6){triad.forEach((n,k)=>note(n,t+k*.008,beat*.65,.025,'piano',(k-1)*.3));}
-   if(!score.air){if(pos===0||pos===4)drum(t,'kick',score.strings?.065:.045);if(pos===2||pos===6)drum(t,'snare',score.jazz?.028:.013);drum(t,'hat',score.jazz?.015:.006);}
-   else if(pos===3||pos===7)drum(t,'hat',.008);
+   // Root/fifth bass changes to passing notes during the B section.
+   if(pos%2===0){const walk=section==='B'?[0,7,12,minor?10:11]:[0,7,0,7];note(rootNote-12+walk[pos/2],t,beat*.65,bridge?.036:.061,'triangle',-.06);}
+   // Plucked Chinese-lute-like arpeggios, flute answers and sustained summit harmony.
+   const arp=[0,2,1,2,0,1,2,1];
+   if(!bridge&&(pos%2===1||score.glass))note(triad[arp[pos]]+(section==='B'&&pos>3?12:0),t,beat*.35,score.air?.018:.023,'piano',pos%2?.42:-.42);
+   if(pos===0||pos===4){if(score.strings||score.air)triad.forEach((n,k)=>note(n,t+k*.012,beat*(score.strings?2:1.4),.013,score.strings?'strings':'air',(k-1)*.4));else if(!intro)triad.forEach((n,k)=>note(n,t+k*.009,beat*.45,.012,'piano',(k-1)*.3));}
+   if((section==='B'||section==='return')&&pos===6&&phraseBar%2===1)note(score.key+phrase[(index+2)%32],t+stepTime*.5,beat*.5,.016,'air',.4);
+   // Distinct drum grooves with bar-end fills; the bamboo stage leaves breathing room.
+   if(!bridge){if(pos===0||pos===(score.jazz?5:4))drum(t,'kick',score.air?.025:.045);
+    if(!score.air&&(pos===2||pos===6))drum(t,'snare',.022);
+    if(pos%2===1||score.jazz)drum(t,'hat',score.air?.006:.009);
+    if(phraseBar%4===3&&pos>=6){drum(t,'snare',.017);if(!score.air)drum(t+stepTime*.5,'snare',.013);}
+   }else if(pos===0)drum(t,'kick',.025);
   }
   function tick(){if(stopped)return;const now=ctx.currentTime,quiet=document.hidden||options.isMuted?.(),end=options.isEnding?.();
    mix.gain.setTargetAtTime(quiet||end?0:options.duck?.()?.34:.82,now,.07);
@@ -65,10 +74,10 @@
    if(next<now-.2)next=now+.04;
    while(next<now+.24){schedule(next+(step%2?score.swing*stepTime:0),step);step++;next+=stepTime;}
   }
-  timer=setInterval(tick,90);tick();
+  if(typeof ctx.startRendering==='function'){mix.gain.value=.82;for(let i=0,t=.06;t<ctx.length/ctx.sampleRate;i++,t+=stepTime)schedule(t+(i%2?score.swing*stepTime:0),i);}else{timer=setInterval(tick,90);tick();}
   function stop(){if(stopped)return;stopped=true;clearInterval(timer);mix.gain.setTargetAtTime(0,ctx.currentTime,.04);setTimeout(()=>{dry.disconnect();reverb.disconnect();wet.disconnect();mix.disconnect();},1200);}
   addEventListener('pagehide',stop,{once:true});
-  return {name:score.name,stage:level,stop};
+  return {name:score.name,stage:level,bars:32,form:['intro','A','B','bridge','return'],stop};
  }
  root.StageMusic={start,scores:SCORES};
 })(globalThis);

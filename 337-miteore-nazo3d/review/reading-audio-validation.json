@@ -1,0 +1,765 @@
+{
+  "result": "PASS",
+  "files": 151,
+  "lv5_entries": 107,
+  "overrides": 44,
+  "human_listening": "NOT_TESTED",
+  "checks": "all referenced files decode to non-silent PCM; this is not a human accent or pronunciation listening test",
+  "entries": [
+    {
+      "file": "voices/lv5/00f8ef3f8785e2-r1.mp3",
+      "seconds": 9.258666666666667,
+      "rms": 0.05234985531775551
+    },
+    {
+      "file": "voices/lv5/01c550fdaf4094-r1.mp3",
+      "seconds": 3.3813333333333335,
+      "rms": 0.03657724007439605
+    },
+    {
+      "file": "voices/lv5/026f16c4742af4-r1.mp3",
+      "seconds": 9.482666666666667,
+      "rms": 0.05336883855536992
+    },
+    {
+      "file": "voices/lv5/0df5632f0e5b02-r1.mp3",
+      "seconds": 5.0986666666666665,
+      "rms": 0.04332520385131212
+    },
+    {
+      "file": "voices/lv5/100e2a2511bfca-r1.mp3",
+      "seconds": 5.024,
+      "rms": 0.052306001450960794
+    },
+    {
+      "file": "voices/lv5/1394230ae8983d-r1.mp3",
+      "seconds": 9.482666666666667,
+      "rms": 0.05302845879063118
+    },
+    {
+      "file": "voices/lv5/15f3c3b9729588-r1.mp3",
+      "seconds": 13.152,
+      "rms": 0.05608553522060454
+    },
+    {
+      "file": "voices/lv5/19979b7328d438-r1.mp3",
+      "seconds": 6.026666666666666,
+      "rms": 0.050519514534220544
+    },
+    {
+      "file": "voices/lv5/1c2a08d15a50cd-r1.mp3",
+      "seconds": 13.397333333333334,
+      "rms": 0.07176432047214809
+    },
+    {
+      "file": "voices/lv5/1e0f6f84a5e91e-r1.mp3",
+      "seconds": 6.026666666666666,
+      "rms": 0.05639260850802692
+    },
+    {
+      "file": "voices/lv5/1e3fcb37382ee8-r1.mp3",
+      "seconds": 8.970666666666666,
+      "rms": 0.05190128734798432
+    },
+    {
+      "file": "voices/lv5/2646f85a6747c3-r1.mp3",
+      "seconds": 8.618666666666666,
+      "rms": 0.051504957935383545
+    },
+    {
+      "file": "voices/lv5/2a3ac064a9703a-r1.mp3",
+      "seconds": 19.829333333333334,
+      "rms": 0.04900187332707904
+    },
+    {
+      "file": "voices/lv5/2a60b5d422b3f6-r1.mp3",
+      "seconds": 14.56,
+      "rms": 0.060499836870208414
+    },
+    {
+      "file": "voices/lv5/2e3acff1719bc1-r1.mp3",
+      "seconds": 8.608,
+      "rms": 0.0523012155503562
+    },
+    {
+      "file": "voices/lv5/2f829b30b4a824-r1.mp3",
+      "seconds": 6.485333333333333,
+      "rms": 0.06114961492777511
+    },
+    {
+      "file": "voices/lv5/2fee31707ca608-r1.mp3",
+      "seconds": 6.218666666666667,
+      "rms": 0.05582965512177479
+    },
+    {
+      "file": "voices/lv5/31482c851ff079-r1.mp3",
+      "seconds": 6.0906666666666665,
+      "rms": 0.05308896673033067
+    },
+    {
+      "file": "voices/lv5/38edfca145af77-r2.mp3",
+      "seconds": 11.168,
+      "rms": 0.061444256036960535
+    },
+    {
+      "file": "voices/lv5/3c2e64ac4b8745-r1.mp3",
+      "seconds": 10.208,
+      "rms": 0.0649274121994982
+    },
+    {
+      "file": "voices/lv5/445c93a36a809b-r1.mp3",
+      "seconds": 4.405333333333333,
+      "rms": 0.060448621217403804
+    },
+    {
+      "file": "voices/lv5/4460544d6ea24d-r1.mp3",
+      "seconds": 20.064,
+      "rms": 0.04792914380344773
+    },
+    {
+      "file": "voices/lv5/45229b02d61b07-r1.mp3",
+      "seconds": 8.394666666666666,
+      "rms": 0.041782949550423054
+    },
+    {
+      "file": "voices/lv5/458eeb885d33a0-r1.mp3",
+      "seconds": 6.0906666666666665,
+      "rms": 0.03488691463567672
+    },
+    {
+      "file": "voices/lv5/49bb0e358057e1-r1.mp3",
+      "seconds": 19.562666666666665,
+      "rms": 0.047166903386810156
+    },
+    {
+      "file": "voices/lv5/4c747ca3ce1341-r1.mp3",
+      "seconds": 9.013333333333334,
+      "rms": 0.05205085461708367
+    },
+    {
+      "file": "voices/lv5/4d9541edaf5ed4-r1.mp3",
+      "seconds": 20.074666666666666,
+      "rms": 0.04903344983210723
+    },
+    {
+      "file": "voices/lv5/4dc37ad81b8590-r1.mp3",
+      "seconds": 8.789333333333333,
+      "rms": 0.05128929423554548
+    },
+    {
+      "file": "voices/lv5/4f0bfefeeda1cc-r1.mp3",
+      "seconds": 5.621333333333333,
+      "rms": 0.031939502944744534
+    },
+    {
+      "file": "voices/lv5/53dd27e78afed3-r1.mp3",
+      "seconds": 19.68,
+      "rms": 0.04804326954352084
+    },
+    {
+      "file": "voices/lv5/54423c7e74cc5e-r1.mp3",
+      "seconds": 8.448,
+      "rms": 0.050675239291953
+    },
+    {
+      "file": "voices/lv5/55444db0e0160e-r1.mp3",
+      "seconds": 9.152,
+      "rms": 0.05251301402673476
+    },
+    {
+      "file": "voices/lv5/55ba2a1d4d6072-r1.mp3",
+      "seconds": 8.554666666666666,
+      "rms": 0.05213396449487204
+    },
+    {
+      "file": "voices/lv5/5afe2185b0ba3d-r1.mp3",
+      "seconds": 3.7866666666666666,
+      "rms": 0.05049922427518999
+    },
+    {
+      "file": "voices/lv5/6109a8708a6937-r1.mp3",
+      "seconds": 19.957333333333334,
+      "rms": 0.04765418147298351
+    },
+    {
+      "file": "voices/lv5/640d161792ad25-r1.mp3",
+      "seconds": 8.8,
+      "rms": 0.051944531006384735
+    },
+    {
+      "file": "voices/lv5/65d19c52bfda27-r1.mp3",
+      "seconds": 20.010666666666665,
+      "rms": 0.0487497315343282
+    },
+    {
+      "file": "voices/lv5/67ea44da5dce2e-r1.mp3",
+      "seconds": 19.658666666666665,
+      "rms": 0.0486673039276127
+    },
+    {
+      "file": "voices/lv5/6cbcef9cae0dfb-r1.mp3",
+      "seconds": 4.352,
+      "rms": 0.05221376326066678
+    },
+    {
+      "file": "voices/lv5/6eae0dad36fbd0-r1.mp3",
+      "seconds": 19.690666666666665,
+      "rms": 0.04727770279986462
+    },
+    {
+      "file": "voices/lv5/71f54be8036fe3-r1.mp3",
+      "seconds": 8.821333333333333,
+      "rms": 0.051942538007667544
+    },
+    {
+      "file": "voices/lv5/724afa1ac1ce2a-r1.mp3",
+      "seconds": 19.936,
+      "rms": 0.04792095688114871
+    },
+    {
+      "file": "voices/lv5/7a5a7cef5c8cfe-r1.mp3",
+      "seconds": 5.376,
+      "rms": 0.05736029429577697
+    },
+    {
+      "file": "voices/lv5/7a691860f58cb2-r1.mp3",
+      "seconds": 9.013333333333334,
+      "rms": 0.05245771937145915
+    },
+    {
+      "file": "voices/lv5/7aa86e4c88dfc7-r1.mp3",
+      "seconds": 5.024,
+      "rms": 0.04689350092011636
+    },
+    {
+      "file": "voices/lv5/7e5c2155d8a2e7-r1.mp3",
+      "seconds": 8.810666666666666,
+      "rms": 0.05281137832309218
+    },
+    {
+      "file": "voices/lv5/7eea4197c9dbcb-r1.mp3",
+      "seconds": 9.056,
+      "rms": 0.05228857478309204
+    },
+    {
+      "file": "voices/lv5/7fef0aacc41be3-r1.mp3",
+      "seconds": 5.792,
+      "rms": 0.04174760815281824
+    },
+    {
+      "file": "voices/lv5/80cf7dbf18ba85-r1.mp3",
+      "seconds": 20.170666666666666,
+      "rms": 0.047604270424645156
+    },
+    {
+      "file": "voices/lv5/8163be60c4108c-r2.mp3",
+      "seconds": 12.234666666666667,
+      "rms": 0.06873194690072967
+    },
+    {
+      "file": "voices/lv5/838850f9da7dd2-r1.mp3",
+      "seconds": 8.746666666666666,
+      "rms": 0.05284068156004328
+    },
+    {
+      "file": "voices/lv5/8a44b854c52fb2-r1.mp3",
+      "seconds": 19.712,
+      "rms": 0.047362175641907686
+    },
+    {
+      "file": "voices/lv5/8b07ff6d81c776-r1.mp3",
+      "seconds": 12.437333333333333,
+      "rms": 0.061942759301239485
+    },
+    {
+      "file": "voices/lv5/8d856c01b701db-r1.mp3",
+      "seconds": 5.482666666666667,
+      "rms": 0.043731370925358906
+    },
+    {
+      "file": "voices/lv5/8fe24f629dea7c-r1.mp3",
+      "seconds": 20.394666666666666,
+      "rms": 0.04790095922057372
+    },
+    {
+      "file": "voices/lv5/912335acdb1ef5-r1.mp3",
+      "seconds": 7.242666666666667,
+      "rms": 0.07149524712707028
+    },
+    {
+      "file": "voices/lv5/9399a3fdee1535-r1.mp3",
+      "seconds": 3.029333333333333,
+      "rms": 0.09246879144680496
+    },
+    {
+      "file": "voices/lv5/94b12eb7e003c5-r1.mp3",
+      "seconds": 4.256,
+      "rms": 0.03856483531429351
+    },
+    {
+      "file": "voices/lv5/95d12ba95ac143-r1.mp3",
+      "seconds": 3.808,
+      "rms": 0.039974106896343335
+    },
+    {
+      "file": "voices/lv5/970d945077be90-r1.mp3",
+      "seconds": 8.917333333333334,
+      "rms": 0.051850971083887074
+    },
+    {
+      "file": "voices/lv5/985de9e6d56715-r1.mp3",
+      "seconds": 5.0986666666666665,
+      "rms": 0.0399086971338622
+    },
+    {
+      "file": "voices/lv5/993abe3a0218f8-r1.mp3",
+      "seconds": 4.64,
+      "rms": 0.042198752803623264
+    },
+    {
+      "file": "voices/lv5/9c76d24199ba01-r1.mp3",
+      "seconds": 6.165333333333334,
+      "rms": 0.04717195624174081
+    },
+    {
+      "file": "voices/lv5/9c93a51d54aa5b-r1.mp3",
+      "seconds": 20.202666666666666,
+      "rms": 0.048237166675684284
+    },
+    {
+      "file": "voices/lv5/a04af78cf02aff-r1.mp3",
+      "seconds": 6.304,
+      "rms": 0.041064082715302284
+    },
+    {
+      "file": "voices/lv5/a075db29735962-r1.mp3",
+      "seconds": 9.237333333333334,
+      "rms": 0.05313201773829384
+    },
+    {
+      "file": "voices/lv5/a31557e0d3f807-r1.mp3",
+      "seconds": 20.181333333333335,
+      "rms": 0.04905254036627559
+    },
+    {
+      "file": "voices/lv5/a362eb81ab562f-r1.mp3",
+      "seconds": 19.765333333333334,
+      "rms": 0.04828814309358773
+    },
+    {
+      "file": "voices/lv5/a3fc417768089d-r1.mp3",
+      "seconds": 8.949333333333334,
+      "rms": 0.051706468217937875
+    },
+    {
+      "file": "voices/lv5/a42aa55406aaf4-r1.mp3",
+      "seconds": 7.509333333333333,
+      "rms": 0.04011962047286879
+    },
+    {
+      "file": "voices/lv5/a48eb0ca91fd48-r1.mp3",
+      "seconds": 20.330666666666666,
+      "rms": 0.0482051823294423
+    },
+    {
+      "file": "voices/lv5/a50b1dc48bd387-r1.mp3",
+      "seconds": 19.989333333333335,
+      "rms": 0.04898535889335199
+    },
+    {
+      "file": "voices/lv5/a6073c2646bf12-r1.mp3",
+      "seconds": 5.824,
+      "rms": 0.06407090381803117
+    },
+    {
+      "file": "voices/lv5/ae5849815b5472-r1.mp3",
+      "seconds": 8.704,
+      "rms": 0.05051395375322816
+    },
+    {
+      "file": "voices/lv5/afb5cb956712eb-r1.mp3",
+      "seconds": 19.808,
+      "rms": 0.048000040347027595
+    },
+    {
+      "file": "voices/lv5/b22899f1de2bc4-r1.mp3",
+      "seconds": 23.381333333333334,
+      "rms": 0.04179242147555711
+    },
+    {
+      "file": "voices/lv5/b372b6700a4900-r1.mp3",
+      "seconds": 5.173333333333333,
+      "rms": 0.03714162103684587
+    },
+    {
+      "file": "voices/lv5/b51c3a141b4578-r1.mp3",
+      "seconds": 8.789333333333333,
+      "rms": 0.051208934329766496
+    },
+    {
+      "file": "voices/lv5/bb2708fbc473e8-r1.mp3",
+      "seconds": 5.568,
+      "rms": 0.04218883399821128
+    },
+    {
+      "file": "voices/lv5/c2274094f9d879-r1.mp3",
+      "seconds": 4.405333333333333,
+      "rms": 0.059748544260822614
+    },
+    {
+      "file": "voices/lv5/c502dc4c859adc-r1.mp3",
+      "seconds": 9.024,
+      "rms": 0.05443248692097986
+    },
+    {
+      "file": "voices/lv5/c88bcb19f722c4-r1.mp3",
+      "seconds": 20.074666666666666,
+      "rms": 0.04934612805046838
+    },
+    {
+      "file": "voices/lv5/cd019b067d2b01-r1.mp3",
+      "seconds": 20.064,
+      "rms": 0.04870779420413284
+    },
+    {
+      "file": "voices/lv5/cd55202c5dbc34-r1.mp3",
+      "seconds": 6.528,
+      "rms": 0.03038543490536084
+    },
+    {
+      "file": "voices/lv5/d04d4b5cddb250-r1.mp3",
+      "seconds": 6.453333333333333,
+      "rms": 0.05189979809555768
+    },
+    {
+      "file": "voices/lv5/d3fccf624d4341-r1.mp3",
+      "seconds": 4.96,
+      "rms": 0.05071085204680579
+    },
+    {
+      "file": "voices/lv5/d46ded8dd0ffc4-r1.mp3",
+      "seconds": 8.885333333333334,
+      "rms": 0.05234434676467613
+    },
+    {
+      "file": "voices/lv5/d8645d0efdcca2-r1.mp3",
+      "seconds": 7.936,
+      "rms": 0.06559022154655847
+    },
+    {
+      "file": "voices/lv5/da0996b8c17f12-r1.mp3",
+      "seconds": 7.36,
+      "rms": 0.07105959933223706
+    },
+    {
+      "file": "voices/lv5/dd88d6dc768c73-r1.mp3",
+      "seconds": 4.1386666666666665,
+      "rms": 0.03903473644363307
+    },
+    {
+      "file": "voices/lv5/ddb6e7a73388ba-r1.mp3",
+      "seconds": 5.664,
+      "rms": 0.05665627916953068
+    },
+    {
+      "file": "voices/lv5/de327f101109a9-r1.mp3",
+      "seconds": 9.162666666666667,
+      "rms": 0.053204718720692934
+    },
+    {
+      "file": "voices/lv5/dee0d5079c7867-r1.mp3",
+      "seconds": 20.128,
+      "rms": 0.0487923492482381
+    },
+    {
+      "file": "voices/lv5/e46e3899b67b96-r1.mp3",
+      "seconds": 20.309333333333335,
+      "rms": 0.04819285708991472
+    },
+    {
+      "file": "voices/lv5/e54adde0d6e754-r1.mp3",
+      "seconds": 20.0,
+      "rms": 0.04849144784344721
+    },
+    {
+      "file": "voices/lv5/e6976ac377473c-r1.mp3",
+      "seconds": 4.256,
+      "rms": 0.04081008023207297
+    },
+    {
+      "file": "voices/lv5/e8a47ee2ec1a61-r1.mp3",
+      "seconds": 6.826666666666667,
+      "rms": 0.027920862921471685
+    },
+    {
+      "file": "voices/lv5/e997427e6f02bc-r1.mp3",
+      "seconds": 8.373333333333333,
+      "rms": 0.05177988165125005
+    },
+    {
+      "file": "voices/lv5/eaabdd50f5d6ee-r1.mp3",
+      "seconds": 5.0986666666666665,
+      "rms": 0.05816518360867818
+    },
+    {
+      "file": "voices/lv5/ecb7860bc9d9ed-r1.mp3",
+      "seconds": 19.626666666666665,
+      "rms": 0.04724904882832694
+    },
+    {
+      "file": "voices/lv5/ed5e40d4838055-r2.mp3",
+      "seconds": 11.072,
+      "rms": 0.0647689962372091
+    },
+    {
+      "file": "voices/lv5/ee111f7e87e371-r1.mp3",
+      "seconds": 19.488,
+      "rms": 0.04853241468302499
+    },
+    {
+      "file": "voices/lv5/f05633d4df2ed5-r1.mp3",
+      "seconds": 3.7973333333333334,
+      "rms": 0.054129554812007596
+    },
+    {
+      "file": "voices/lv5/f0ac25845c646b-r1.mp3",
+      "seconds": 19.978666666666665,
+      "rms": 0.04860780342678922
+    },
+    {
+      "file": "voices/lv5/f45acd640b442a-r1.mp3",
+      "seconds": 7.498666666666667,
+      "rms": 0.05671000055886263
+    },
+    {
+      "file": "voices/lv5/fd6ebf46e4951d-r1.mp3",
+      "seconds": 9.248,
+      "rms": 0.05322322354071607
+    },
+    {
+      "file": "voices/mn_d_intro2.mp3",
+      "seconds": 2.570666666666667,
+      "rms": 0.033837341380761096
+    },
+    {
+      "file": "voices/readings/d2_intro1-r1.mp3",
+      "seconds": 6.346666666666667,
+      "rms": 0.039097753079120744
+    },
+    {
+      "file": "voices/readings/d2_melody-r1.mp3",
+      "seconds": 4.1066666666666665,
+      "rms": 0.043280929803895606
+    },
+    {
+      "file": "voices/readings/d2_wallok-r1.mp3",
+      "seconds": 4.48,
+      "rms": 0.04725516067834587
+    },
+    {
+      "file": "voices/readings/d3_mill-r1.mp3",
+      "seconds": 4.266666666666667,
+      "rms": 0.049076948066482225
+    },
+    {
+      "file": "voices/readings/d4_ebuda-r1.mp3",
+      "seconds": 3.4026666666666667,
+      "rms": 0.0435651572357937
+    },
+    {
+      "file": "voices/readings/d4_lantok-r1.mp3",
+      "seconds": 3.3173333333333335,
+      "rms": 0.040713412597387
+    },
+    {
+      "file": "voices/readings/d_intro1-r1.mp3",
+      "seconds": 6.997333333333334,
+      "rms": 0.039225903368603904
+    },
+    {
+      "file": "voices/readings/d_lantok-r1.mp3",
+      "seconds": 3.3066666666666666,
+      "rms": 0.04507148918784815
+    },
+    {
+      "file": "voices/readings/entry_h2_sign-r1.mp3",
+      "seconds": 6.368,
+      "rms": 0.04370675982092363
+    },
+    {
+      "file": "voices/readings/entry_h3_sign-r1.mp3",
+      "seconds": 5.365333333333333,
+      "rms": 0.04789233303180894
+    },
+    {
+      "file": "voices/readings/entry_h4s_sign-r1.mp3",
+      "seconds": 6.112,
+      "rms": 0.038396156989226375
+    },
+    {
+      "file": "voices/readings/entry_h_s-r1.mp3",
+      "seconds": 6.304,
+      "rms": 0.04997061893181919
+    },
+    {
+      "file": "voices/readings/g_intro-r1.mp3",
+      "seconds": 3.5946666666666665,
+      "rms": 0.054163692438058825
+    },
+    {
+      "file": "voices/readings/g_lose2-r1.mp3",
+      "seconds": 3.008,
+      "rms": 0.052186748597239666
+    },
+    {
+      "file": "voices/readings/g_rule-r1.mp3",
+      "seconds": 6.442666666666667,
+      "rms": 0.05560594389707358
+    },
+    {
+      "file": "voices/readings/h2_end-r1.mp3",
+      "seconds": 3.488,
+      "rms": 0.05286316891004432
+    },
+    {
+      "file": "voices/readings/h3_c1-r1.mp3",
+      "seconds": 3.530666666666667,
+      "rms": 0.037263985353702594
+    },
+    {
+      "file": "voices/readings/h3_c2-r1.mp3",
+      "seconds": 3.1573333333333333,
+      "rms": 0.03300231618182081
+    },
+    {
+      "file": "voices/readings/h3_k2-r1.mp3",
+      "seconds": 3.8613333333333335,
+      "rms": 0.03815724296437802
+    },
+    {
+      "file": "voices/readings/h3_m1-r1.mp3",
+      "seconds": 6.517333333333333,
+      "rms": 0.039049841077775045
+    },
+    {
+      "file": "voices/readings/h3_m2-r1.mp3",
+      "seconds": 10.208,
+      "rms": 0.044542773038891634
+    },
+    {
+      "file": "voices/readings/h4s_end-r1.mp3",
+      "seconds": 3.296,
+      "rms": 0.045740731783236725
+    },
+    {
+      "file": "voices/readings/h4s_l0-r1.mp3",
+      "seconds": 3.6266666666666665,
+      "rms": 0.03856818797658015
+    },
+    {
+      "file": "voices/readings/h4s_m0-r1.mp3",
+      "seconds": 4.618666666666667,
+      "rms": 0.05315355011271267
+    },
+    {
+      "file": "voices/readings/h4s_m2-r1.mp3",
+      "seconds": 4.309333333333333,
+      "rms": 0.029302640773369887
+    },
+    {
+      "file": "voices/readings/h_end-r1.mp3",
+      "seconds": 4.234666666666667,
+      "rms": 0.053890523669163144
+    },
+    {
+      "file": "voices/readings/h_ig-r1.mp3",
+      "seconds": 1.984,
+      "rms": 0.06368569952903101
+    },
+    {
+      "file": "voices/readings/h_s-r1.mp3",
+      "seconds": 5.632,
+      "rms": 0.044920002061125654
+    },
+    {
+      "file": "voices/readings/h_yg-r1.mp3",
+      "seconds": 3.232,
+      "rms": 0.043251347815384866
+    },
+    {
+      "file": "voices/readings/m3_empty-r1.mp3",
+      "seconds": 2.026666666666667,
+      "rms": 0.057397350071482174
+    },
+    {
+      "file": "voices/readings/m3_final-r1.mp3",
+      "seconds": 4.032,
+      "rms": 0.043517936906901096
+    },
+    {
+      "file": "voices/readings/m3_sign-r1.mp3",
+      "seconds": 5.1626666666666665,
+      "rms": 0.07797019600446953
+    },
+    {
+      "file": "voices/readings/m4_suzu-r1.mp3",
+      "seconds": 6.976,
+      "rms": 0.059808311703133665
+    },
+    {
+      "file": "voices/readings/m_brute-r1.mp3",
+      "seconds": 4.906666666666666,
+      "rms": 0.05533433147676418
+    },
+    {
+      "file": "voices/readings/m_lantok-r1.mp3",
+      "seconds": 7.018666666666666,
+      "rms": 0.06526095465891801
+    },
+    {
+      "file": "voices/readings/m_mirrorok-r1.mp3",
+      "seconds": 5.952,
+      "rms": 0.04632324268856978
+    },
+    {
+      "file": "voices/readings/m_seal-r1.mp3",
+      "seconds": 9.386666666666667,
+      "rms": 0.06192273913873566
+    },
+    {
+      "file": "voices/readings/m_seal2-r1.mp3",
+      "seconds": 5.728,
+      "rms": 0.07940885757262779
+    },
+    {
+      "file": "voices/readings/n2_nariko-r1.mp3",
+      "seconds": 7.818666666666667,
+      "rms": 0.04890865636133093
+    },
+    {
+      "file": "voices/readings/n2_sign-r1.mp3",
+      "seconds": 10.592,
+      "rms": 0.06918635864269813
+    },
+    {
+      "file": "voices/readings/n2_spirit-r1.mp3",
+      "seconds": 7.104,
+      "rms": 0.06968232577734806
+    },
+    {
+      "file": "voices/readings/n2_wall-r1.mp3",
+      "seconds": 7.68,
+      "rms": 0.05971819583890255
+    },
+    {
+      "file": "voices/readings/n3_mill-r1.mp3",
+      "seconds": 9.653333333333334,
+      "rms": 0.06803864315153978
+    },
+    {
+      "file": "voices/readings/n4_sign-r1.mp3",
+      "seconds": 8.096,
+      "rms": 0.05678281910392745
+    }
+  ]
+}

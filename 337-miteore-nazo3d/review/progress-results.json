@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "scope": "progress API, stage selection, direct URL lock, synthetic click lock, reload persistence; puzzle earning tested separately",
+  "clear_order": [
+    3,
+    1,
+    4,
+    2,
+    5
+  ],
+  "physical_iPhone": "NOT_TESTED"
+}

@@ -19,19 +19,19 @@
     "east-south-west awards seal",
     "three seals open gate",
     "bell choice reaches ending",
-    "all 106 dialogue buffers decode and contain audio",
+    "all 107 dialogue buffers decode and contain audio",
     "intro and final diary playback start",
     "no dialogue mapping gaps in tested flow"
   ],
   "voice_validation": {
-    "checked": 106,
-    "seconds": 1213.0120634920636,
+    "checked": 107,
+    "seconds": 1139.956054421769,
     "stats": {
-      "requested": 50,
-      "played": 50,
+      "requested": 47,
+      "played": 47,
       "missing": [],
       "errors": [],
-      "lastFile": "voices/lv5/b22899f1de2bc4.mp3"
+      "lastFile": "voices/lv5/b22899f1de2bc4-r1.mp3"
     }
   },
   "page_errors": [],

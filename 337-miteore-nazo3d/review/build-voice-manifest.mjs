@@ -10,13 +10,14 @@ const {parse}=require(process.env.ACORN_PATH||'acorn');
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const html=fs.readFileSync(path.join(root,'lv5.html'),'utf8');
 const code=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
+const previous=JSON.parse(fs.readFileSync(path.join(root,'voices','manifest-lv5.json'),'utf8'));
 const ast=parse(code,{ecmaVersion:'latest',sourceType:'module'}),entries=new Map();
 const roles=new Set(['師匠','弟子','剛腕','立て札','五行の石碑','星読みの石碑','三印の門']);
 function add(who,text,existing){
  const key=who+'\n'+text;if(entries.has(key))return;
  const id=crypto.createHash('sha256').update(key).digest('hex').slice(0,14);
  const style=who==='弟子'?3:who==='剛腕'?(text.includes('ぐぬぬ')?82:81):42;
- entries.set(key,{key,who,text,style,file:existing?'voices/mn_'+existing+'.mp3':'voices/lv5/'+id+'.mp3',reuse:!!existing});
+ entries.set(key,{key,who,text,style,file:previous.entries.find(e=>e.key===key)?.file||(existing?'voices/mn_'+existing+'.mp3':'voices/lv5/'+id+'-r1.mp3'),reuse:!!existing});
 }
 function walk(n,fn){if(!n||typeof n!=='object')return;fn(n);for(const v of Object.values(n))if(Array.isArray(v))v.forEach(x=>walk(x,fn));else if(v&&typeof v==='object')walk(v,fn);}
 walk(ast,n=>{if(n.type==='ArrayExpression'&&roles.has(n.elements[0]?.value)&&typeof n.elements[1]?.value==='string')add(n.elements[0].value,n.elements[1].value,n.elements[3]?.value);});
@@ -34,6 +35,6 @@ const corrections=[
  {who:'弟子',text:'師匠！ここが夜の妖怪市です…\nちょっとこわいけど、にぎやかですね！',style:3,file:'voices/mn_d4_intro1.mp3',correction:true},
  {who:'狸',text:'ポンポコ！百鬼の門が開いたぞ！\n妖怪市の夜明けじゃあ！',style:52,file:'voices/mn_t4_final.mp3',correction:true}
 ];
-const manifest={version:2,engine:'VOICEVOX CORE 0.17.1',pronunciations:{妖怪市:'ようかいいち',剛腕:'ごうわん',天響:'てんきょう',星辰:'せいしん',星盤:'せいばん',三印:'さんいん'},diary,entries:[...entries.values()],corrections};
+const manifest={version:2,engine:'VOICEVOX CORE 0.17.1',pronunciations:{...previous.pronunciations,妖怪市:'ようかいいち',剛腕:'ごうわん',天響:'てんきょう',星辰:'せいしん',星盤:'せいばん',三印:'さんいん'},diary,entries:[...entries.values()],corrections};
 fs.writeFileSync(path.join(root,'voices','manifest-lv5.json'),JSON.stringify(manifest,null,2));
 console.log(JSON.stringify({dialogueEntries:manifest.entries.length,reused:manifest.entries.filter(x=>x.reuse).length,corrections:2}));

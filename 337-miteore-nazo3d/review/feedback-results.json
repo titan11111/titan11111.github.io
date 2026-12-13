@@ -1,0 +1,212 @@
+{
+  "result": "PASS",
+  "layout": [
+    {
+      "stage": 1,
+      "size": [
+        844,
+        390
+      ],
+      "inside": true,
+      "textBelow": true,
+      "viewport": true,
+      "speaker": "弟子"
+    },
+    {
+      "stage": 1,
+      "size": [
+        390,
+        844
+      ],
+      "inside": true,
+      "textBelow": true,
+      "viewport": true,
+      "speaker": "弟子"
+    },
+    {
+      "stage": 1,
+      "size": [
+        1366,
+        768
+      ],
+      "inside": true,
+      "textBelow": true,
+      "viewport": true,
+      "speaker": "弟子"
+    },
+    {
+      "stage": 1,
+      "three_entry_hints": [
+        "小鐘にお札が貼ってあります！\n左下の鐘楼を調べてみましょう師匠！",
+        "鐘は村の左手前です。近づいて「しらべる」を押すと、必要な物が分かります！",
+        "石碑（入口の左）に灯籠の順番が書いてあるかも…？"
+      ]
+    },
+    {
+      "stage": 2,
+      "size": [
+        844,
+        390
+      ],
+      "inside": true,
+      "textBelow": true,
+      "viewport": true,
+      "speaker": "弟子"
+    },
+    {
+      "stage": 2,
+      "size": [
+        390,
+        844
+      ],
+      "inside": true,
+      "textBelow": true,
+      "viewport": true,
+      "speaker": "弟子"
+    },
+    {
+      "stage": 2,
+      "size": [
+        1366,
+        768
+      ],
+      "inside": true,
+      "textBelow": true,
+      "viewport": true,
+      "speaker": "弟子"
+    },
+    {
+      "stage": 2,
+      "three_entry_hints": [
+        "入口の立て札を読んでみましょう、師匠！",
+        "入口から少し進んだ右手の立て札に、風と狐の札のありかが書かれています！",
+        "西の広場の「音の石」を調べると、お手本の旋律が聞けますよ！"
+      ]
+    },
+    {
+      "stage": 3,
+      "size": [
+        844,
+        390
+      ],
+      "inside": true,
+      "textBelow": true,
+      "viewport": true,
+      "speaker": "弟子"
+    },
+    {
+      "stage": 3,
+      "size": [
+        390,
+        844
+      ],
+      "inside": true,
+      "textBelow": true,
+      "viewport": true,
+      "speaker": "弟子"
+    },
+    {
+      "stage": 3,
+      "size": [
+        1366,
+        768
+      ],
+      "inside": true,
+      "textBelow": true,
+      "viewport": true,
+      "speaker": "弟子"
+    },
+    {
+      "stage": 3,
+      "three_entry_hints": [
+        "入口の立て札を読んでみましょう、師匠！",
+        "入口の左手です。「水車を回して滝を細らせる」が手がかりですね！",
+        "水車のそばの立て札と、桶を調べてみましょう！"
+      ]
+    },
+    {
+      "stage": 4,
+      "size": [
+        844,
+        390
+      ],
+      "inside": true,
+      "textBelow": true,
+      "viewport": true,
+      "speaker": "弟子"
+    },
+    {
+      "stage": 4,
+      "size": [
+        390,
+        844
+      ],
+      "inside": true,
+      "textBelow": true,
+      "viewport": true,
+      "speaker": "弟子"
+    },
+    {
+      "stage": 4,
+      "size": [
+        1366,
+        768
+      ],
+      "inside": true,
+      "textBelow": true,
+      "viewport": true,
+      "speaker": "弟子"
+    },
+    {
+      "stage": 4,
+      "three_entry_hints": [
+        "入口の立て札を読んでみましょう、師匠！",
+        "入口の右手です。門を開くには「鈴・扇・面」が必要みたいです！",
+        "お面の値札は妖怪文字…どこかに早見表があるかも？"
+      ]
+    },
+    {
+      "stage": 5,
+      "size": [
+        844,
+        390
+      ],
+      "inside": true,
+      "textBelow": true,
+      "viewport": true,
+      "speaker": "弟子"
+    },
+    {
+      "stage": 5,
+      "size": [
+        390,
+        844
+      ],
+      "inside": true,
+      "textBelow": true,
+      "viewport": true,
+      "speaker": "弟子"
+    },
+    {
+      "stage": 5,
+      "size": [
+        1366,
+        768
+      ],
+      "inside": true,
+      "textBelow": true,
+      "viewport": true,
+      "speaker": "弟子"
+    },
+    {
+      "stage": 5,
+      "three_entry_hints": [
+        "入口のすぐ右、「旅の道しるべ」を読みましょう！",
+        "入口の右手です。西の五行、東の天秤、北西の星盤で、三つの印を集めるんですね！",
+        "西の祭壇は「木」から。近くの石碑に巡りの順が書いてあります！"
+      ]
+    }
+  ],
+  "merchant": "visible rig and unchanged hint interaction",
+  "physical_iPhone": "NOT_TESTED"
+}
