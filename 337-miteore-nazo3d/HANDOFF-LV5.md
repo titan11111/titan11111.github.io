@@ -1,3 +1,5 @@
+> 更新：リアル表現の現行実装と全5面の検証は [REALISM.md](REALISM.md) を参照。以下は音声版初回公開時の引継ぎ。現在のキャラは `models/realism/` のBlender製GLBで、全5ページが入力部品1.0.0を使用します。
+
 # Lv.5 雲の上の仙人山
 
 Entry: `lv5.html`. The title menus in Lv.1–4 and the Lv.4 diary link here.

@@ -1,0 +1,36 @@
+{
+  "stats": {
+    "version": "1.0.0",
+    "stage": 5,
+    "pbr": 220,
+    "normalMaps": 220,
+    "roughnessMaps": 220,
+    "aoReceivers": 220,
+    "hdr": true,
+    "softShadows": true,
+    "rigged": 3,
+    "ikChains": 12,
+    "spatialSounds": 3,
+    "bellPlays": 0,
+    "footsteps": 1,
+    "frames": 33
+  },
+  "animations": [
+    "Idle",
+    "Walk",
+    "PushBell"
+  ],
+  "skinBones": 22,
+  "ikError": 0.03704979564321388,
+  "standard": true,
+  "normal": true,
+  "roughness": true,
+  "environment": true,
+  "aoTexture": 512,
+  "fog": true,
+  "drawCalls": 115,
+  "result": "PASS",
+  "errors": [],
+  "physical_iPhone": "NOT_TESTED",
+  "scope": "all ten techniques: Blender geometry; PBR; microstructure maps; HDR IBL; PCF shadows; static contact AO; exported skeletal clips; foot/hand CCD IK; layered/distance haze; positional sound plus convolution reverb"
+}

@@ -1,0 +1,99 @@
+{
+  "result": "PASS",
+  "stages": [
+    {
+      "stage": 1,
+      "result": "PASS",
+      "diary": "弟子の日記",
+      "realism": {
+        "version": "1.0.0",
+        "stage": 1,
+        "pbr": 436,
+        "normalMaps": 436,
+        "roughnessMaps": 436,
+        "aoReceivers": 436,
+        "hdr": true,
+        "softShadows": true,
+        "rigged": 3,
+        "ikChains": 12,
+        "spatialSounds": 3,
+        "bellPlays": 2,
+        "footsteps": 0,
+        "frames": 72
+      },
+      "page_errors": [],
+      "shader_errors": []
+    },
+    {
+      "stage": 2,
+      "result": "PASS",
+      "diary": "弟子の日記　その二",
+      "realism": {
+        "version": "1.0.0",
+        "stage": 2,
+        "pbr": 147,
+        "normalMaps": 147,
+        "roughnessMaps": 147,
+        "aoReceivers": 147,
+        "hdr": true,
+        "softShadows": true,
+        "rigged": 2,
+        "ikChains": 8,
+        "spatialSounds": 3,
+        "bellPlays": 1,
+        "footsteps": 0,
+        "frames": 62
+      },
+      "page_errors": [],
+      "shader_errors": []
+    },
+    {
+      "stage": 3,
+      "result": "PASS",
+      "diary": "弟子の日記　その三",
+      "realism": {
+        "version": "1.0.0",
+        "stage": 3,
+        "pbr": 259,
+        "normalMaps": 259,
+        "roughnessMaps": 259,
+        "aoReceivers": 259,
+        "hdr": true,
+        "softShadows": true,
+        "rigged": 2,
+        "ikChains": 8,
+        "spatialSounds": 3,
+        "bellPlays": 1,
+        "footsteps": 0,
+        "frames": 92
+      },
+      "page_errors": [],
+      "shader_errors": []
+    },
+    {
+      "stage": 4,
+      "result": "PASS",
+      "diary": "弟子の日記　その四",
+      "realism": {
+        "version": "1.0.0",
+        "stage": 4,
+        "pbr": 372,
+        "normalMaps": 372,
+        "roughnessMaps": 372,
+        "aoReceivers": 372,
+        "hdr": true,
+        "softShadows": true,
+        "rigged": 2,
+        "ikChains": 8,
+        "spatialSounds": 3,
+        "bellPlays": 1,
+        "footsteps": 0,
+        "frames": 55
+      },
+      "page_errors": [],
+      "shader_errors": []
+    }
+  ],
+  "spatial_setup": "debug position only; answers/inventory/ending not forced",
+  "physical_iPhone": "NOT_TESTED"
+}

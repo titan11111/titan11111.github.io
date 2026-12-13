@@ -1,0 +1,27 @@
+{
+  "frames": [
+    1
+  ],
+  "fps": 24.0,
+  "step": 1,
+  "front": "-Y",
+  "bounds": [
+    [
+      -2.7199997901916504,
+      -0.8304189443588257,
+      -0.12747225165367126
+    ],
+    [
+      3.836319923400879,
+      1.0561621189117432,
+      3.10044527053833
+    ]
+  ],
+  "engine": "Workbench",
+  "textures_or_final_lighting_verified": false,
+  "files": [
+    "back/frame_000001.png",
+    "front/frame_000001.png",
+    "side/frame_000001.png"
+  ]
+}
