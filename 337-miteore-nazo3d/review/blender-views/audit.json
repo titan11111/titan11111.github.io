@@ -1,0 +1,244 @@
+{
+  "blender": "4.3.2",
+  "frame": 1,
+  "autoexec_blocked": false,
+  "autoexec_message": "",
+  "statistics": {
+    "bounds": [
+      [
+        -2.7199997901916504,
+        -0.8304189443588257,
+        -0.12747225165367126
+      ],
+      [
+        3.836319923400879,
+        1.0561621189117432,
+        3.10044527053833
+      ]
+    ],
+    "triangles": 34704,
+    "meshes": 3,
+    "armatures": 3,
+    "bones": {
+      "master_rig": [
+        "Root",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "LUpperArm",
+        "LForearm",
+        "LHand",
+        "RUpperArm",
+        "RForearm",
+        "RHand",
+        "LLeg",
+        "LShin",
+        "LFoot",
+        "RLeg",
+        "RShin",
+        "RFoot",
+        "LFootTarget",
+        "LHandTarget",
+        "RFootTarget",
+        "RHandTarget"
+      ],
+      "disciple_rig": [
+        "Root",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "LUpperArm",
+        "LForearm",
+        "LHand",
+        "RUpperArm",
+        "RForearm",
+        "RHand",
+        "LLeg",
+        "LShin",
+        "LFoot",
+        "RLeg",
+        "RShin",
+        "RFoot",
+        "LFootTarget",
+        "LHandTarget",
+        "RFootTarget",
+        "RHandTarget"
+      ],
+      "brute_rig": [
+        "Root",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "LUpperArm",
+        "LForearm",
+        "LHand",
+        "RUpperArm",
+        "RForearm",
+        "RHand",
+        "LLeg",
+        "LShin",
+        "LFoot",
+        "RLeg",
+        "RShin",
+        "RFoot",
+        "LFootTarget",
+        "LHandTarget",
+        "RFootTarget",
+        "RHandTarget"
+      ]
+    },
+    "actions_in_file": 9
+  },
+  "objects": [
+    {
+      "name": "master_rig",
+      "type": "ARMATURE",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "warnings": [],
+      "bones": 22,
+      "deform_bones": 22,
+      "roots": [
+        "Root"
+      ]
+    },
+    {
+      "name": "master_skinned",
+      "type": "MESH",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "warnings": [],
+      "vertices": 5954,
+      "polygons": 6000,
+      "uv_layers": 1,
+      "materials": [
+        "master_robe",
+        "master_boot",
+        "master_skin",
+        "master_belt",
+        "master_white",
+        "master_eye",
+        "master_hair"
+      ],
+      "armature_modifiers": [
+        {
+          "name": "Armature",
+          "target": "master_rig",
+          "vertex_groups": true,
+          "envelopes": false
+        }
+      ],
+      "vertices_without_deform_weights": 0
+    },
+    {
+      "name": "disciple_rig",
+      "type": "ARMATURE",
+      "scale": [
+        0.7799999713897705,
+        0.7799999713897705,
+        0.7799999713897705
+      ],
+      "warnings": [
+        "Non-unit scale; inspect rig before changing transforms"
+      ],
+      "bones": 22,
+      "deform_bones": 22,
+      "roots": [
+        "Root"
+      ]
+    },
+    {
+      "name": "disciple_skinned",
+      "type": "MESH",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "warnings": [],
+      "vertices": 5630,
+      "polygons": 5802,
+      "uv_layers": 1,
+      "materials": [
+        "disciple_robe",
+        "disciple_boot",
+        "disciple_skin",
+        "disciple_belt",
+        "disciple_white",
+        "disciple_eye",
+        "disciple_hair"
+      ],
+      "armature_modifiers": [
+        {
+          "name": "Armature",
+          "target": "disciple_rig",
+          "vertex_groups": true,
+          "envelopes": false
+        }
+      ],
+      "vertices_without_deform_weights": 0
+    },
+    {
+      "name": "brute_rig",
+      "type": "ARMATURE",
+      "scale": [
+        1.2799999713897705,
+        1.2799999713897705,
+        1.2799999713897705
+      ],
+      "warnings": [
+        "Non-unit scale; inspect rig before changing transforms"
+      ],
+      "bones": 22,
+      "deform_bones": 22,
+      "roots": [
+        "Root"
+      ]
+    },
+    {
+      "name": "brute_skinned",
+      "type": "MESH",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "warnings": [],
+      "vertices": 6186,
+      "polygons": 6418,
+      "uv_layers": 1,
+      "materials": [
+        "brute_robe",
+        "brute_boot",
+        "brute_skin",
+        "brute_belt",
+        "brute_white",
+        "brute_eye",
+        "brute_hair",
+        "brute_metal"
+      ],
+      "armature_modifiers": [
+        {
+          "name": "Armature",
+          "target": "brute_rig",
+          "vertex_groups": true,
+          "envelopes": false
+        }
+      ],
+      "vertices_without_deform_weights": 0
+    }
+  ],
+  "limitations": "Inspection candidates, not automatic diagnosis. No repairs applied."
+}

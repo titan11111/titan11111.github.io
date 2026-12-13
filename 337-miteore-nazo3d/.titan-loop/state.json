@@ -13,18 +13,25 @@
       "text": "Lv.5の調べる・ヒントは短いタップを描画フレーム間で失わないよう、共通コントローラーが生成するボタンのpointerdownから直接発火する。移動はread()を継続使用。押下中を返す共通部品のAPIは変更しない。iPhone実機は未確認。",
       "scope": "project",
       "status": "kept_local"
+    },
+    {
+      "id": "L-72dd6bf203d3",
+      "created_at": "2026-12-13T06:44:39.687590+00:00",
+      "text": "全5面でBlenderの詳細GLB・骨格クリップを使用。PBR/HDR/静的接地AO/足と手のIK/霧/定位音を共有のrealism.jsへ接続。ゲーム判定は維持。入力部品1.0.0のAPIは変更せず全ページに統一。iPhone実機は未検証。",
+      "scope": "project",
+      "status": "kept_local"
     }
   ],
   "verification": {
     "result": "PASS",
-    "checked_at": "2026-12-13T05:47:43.864445+00:00",
+    "checked_at": "2026-12-13T06:44:40.036850+00:00",
     "component_sha256": "72293b9c7bafd736eefb2c8a3b57628b92f9ee447be6466f0ac614f6b57d7431",
     "html": "lv5.html",
-    "html_sha256": "cd81bfc2c37582640fd54528ecfd6cd980736cf9144706fca5b86ebd0c7b4427",
-    "log": ".titan-loop/runs/20261213T054743-251a45dc.txt",
-    "log_sha256": "a29b65beef8fe1c63fb638c8b777eb2a65979174674ff5c6d1330693ee4054e8",
+    "html_sha256": "031cd628fdda15fd823e99725c4a5b4a8eaff23632167d3d95ce2afd3581880b",
+    "log": ".titan-loop/runs/20261213T064440-4266f61c.txt",
+    "log_sha256": "c1f280551f326336eea92a31b31d65cecbb85d891f69ab716fcec3474e76d4e2",
     "coverage": "controller-state-regression-and-exact-embedding",
     "device_check": "NOT_TESTED"
   },
-  "updated_at": "2026-12-13T05:47:43.864737+00:00"
+  "updated_at": "2026-12-13T06:44:40.037087+00:00"
 }

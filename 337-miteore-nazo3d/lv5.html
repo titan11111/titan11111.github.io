@@ -263,6 +263,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1b1a22;font-family:
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {createRealism,installCharacter} from './shared/realism.js';
 
 // ================= 基本セットアップ =================
 const canvas = document.getElementById('game');
@@ -508,16 +509,13 @@ function makeDisciple(){
 }
 const master=makeMaster(); scene.add(master.g);
 const deshi=makeDisciple(); scene.add(deshi.g);
-const GLB_SHISHO='models/shisho.glb';
-const GLB_DESHI='models/deshi.glb';
+const GLB_SHISHO='models/realism/master.glb';
+const GLB_DESHI='models/realism/disciple.glb';
 // ---- Blenderで作った3Dモデルに差し替え（読めなければ簡易モデルのまま） ----
 const rotX=(o,v)=>{o.rotation.x=(o.userData.base?o.userData.base.x:0)+v;};
 const rotZ=(o,v)=>{o.rotation.z=(o.userData.base?o.userData.base.z:0)+v;};
 function swapModel(ch,url,map){
-  new GLTFLoader().load(url,gl=>{ const m=gl.scene;
-    m.traverse(o=>{ if(o.isMesh){ const mt=o.material; o.material=new THREE.MeshLambertMaterial({color:mt.color,emissive:mt.emissive||new THREE.Color(0)}); o.castShadow=true; o.receiveShadow=true; }
-      o.userData.base=o.rotation.clone(); });
-    ch.g.children.forEach(c=>c.visible=false); ch.g.add(m); map(m); ch.glb=true; },undefined,()=>{});
+ new GLTFLoader().load(url,gl=>{installCharacter(ch,gl,ch===master?'master':'disciple');},undefined,e=>console.error('Character GLB failed',url,e));
 }
 swapModel(master,GLB_SHISHO,m=>{ master.armL=m.getObjectByName('ArmR'); master.armR=m.getObjectByName('ArmL'); const o=m.getObjectByName('Orb'); if(o)master.orb=o; });
 swapModel(deshi,GLB_DESHI,m=>{ deshi.armL=m.getObjectByName('DArmL'); deshi.armR=m.getObjectByName('DArmR'); deshi.legL=new THREE.Object3D(); deshi.legR=new THREE.Object3D(); deshi.cheerK=0.45; });
@@ -760,6 +758,10 @@ function levelTick(dt,t){
  if(ringTime>=0){ringTime+=dt;bellBody.rotation.z=Math.sin(ringTime*5)*.12*Math.exp(-ringTime*.18);striker.position.x=2.3-Math.sin(ringTime*5)*.4*Math.exp(-ringTime*.18);}
 }
 
+const realism=createRealism({scene,camera,renderer,sun,colliders,stage:5,actors:{master,deshi,brute:brute},state:()=>S,getAudio:()=>audio,bellObject:bell,striker:striker});
+sfx.bell=()=>realism.ringBell();
+new GLTFLoader().load('models/realism/brute.glb',gl=>installCharacter(brute,gl,'brute'),undefined,e=>console.error('Brute GLB failed',e));
+
 // ================= メインループ =================
 const clock=new THREE.Clock(); let walkT=0;
 const v3=new THREE.Vector3();
@@ -767,6 +769,7 @@ function project(obj3pos,el,yoff){v3.copy(obj3pos);v3.y+=yoff;v3.project(camera)
   if(v3.z>1){el.style.display='none';return;} el.style.left=((v3.x+1)/2*innerWidth)+'px'; el.style.top=((1-v3.y)/2*innerHeight)+'px';}
 function loop(){
   requestAnimationFrame(loop);
+  if(location.hash==='#debug'&&window.__reviewPause)return;
   const dt=Math.min(clock.getDelta(),0.05), t=clock.elapsedTime;
   // Common controller provides normalized keyboard and independent multitouch input.
   const control=input.read(); const ix=control.x, iy=control.y;
@@ -815,11 +818,12 @@ function loop(){
   if(bubs.S.style.display==='block')project(master.g.position,bubs.S,2.7);
   if(bubs.D.style.display==='block')project(deshi.g.position,bubs.D,2.0);
   if(bubs.G.style.display==='block')project(brute.g.position,bubs.G,3.8);
+  realism.tick(dt,t,moving,dm);
   renderer.render(scene,camera);
 }
 clearTimeout(loadWatch); document.getElementById('loadError').hidden=true;
 loop();
-if(location.hash==='#debug')window.__d={S,pPos,dPos,pressA,pressHint,nextLine,findNearest,input,collide,interactables,master,deshi,altars,bell,get dlgOpen(){return dlgOpen},get nearest(){return nearest},get camYaw(){return camYaw},renderer,scene,audio,get voiceStats(){return audio.dialogue?.stats}};
+if(location.hash==='#debug')window.__d={S,pPos,dPos,pressA,pressHint,nextLine,findNearest,interactables,master,deshi,altars,bell,striker,input,get dlgOpen(){return dlgOpen},renderer,scene,realism,collide,audio,get voiceStats(){return audio.dialogue?.stats}};
 </script>
 </body>
 </html>

@@ -1,0 +1,20 @@
+Component regression tests exit: 0
+Exact inline asset present: True
+Physical iOS device: NOT_TESTED
+Browser/game behavior: requires separate task-specific check
+
+✔ release returns the movement axis to zero (1.230937ms)
+✔ diagonal movement is normalized (0.222476ms)
+✔ movement and jump can use different fingers (0.164619ms)
+✔ one finger release does not cancel another finger on the same action (0.128834ms)
+✔ touch release does not cancel held keyboard input (0.120992ms)
+✔ focus loss reset clears all sources (4.270454ms)
+✔ deadzone and invalid values are handled (0.358521ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 208.162129

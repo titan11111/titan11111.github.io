@@ -39,7 +39,7 @@ async def main():
             for _ in range(30):
                 if not await page.evaluate('__d.dlgOpen'):return
                 if await page.locator('#choices button').count():return
-                await page.locator('#dlg').tap()
+                await page.locator('#dtxt').tap()
             raise AssertionError('Dialogue did not close')
 
         async def approach(x,z):
@@ -52,12 +52,15 @@ async def main():
             found=await page.evaluate('__d.findNearest()?.name')
             assert name in str(found),(name,found,x,z)
             await page.locator('[data-titan-action="act"]').tap()
+            await page.wait_for_timeout(220)
 
         async def choice(prefix):
             for _ in range(3):
                 if await page.locator('#choices button').count():break
-                await page.locator('#dlg').tap()
+                await page.locator('#dtxt').tap()
             await page.locator('#choices button').filter(has_text=prefix).tap()
+            await page.wait_for_timeout(100)
+            if prefix in ['外輪','中輪','内輪']:print(prefix,await page.evaluate('__d.S.stars'),flush=True)
 
         await drain()
         # Gate blocks traversal before the three seals have been earned.
@@ -69,7 +72,7 @@ async def main():
         await page.screenshot(path=str(HERE/'lv5-entry-mobile.png'))
         # Movement and focus loss, through the actual common controller wiring.
         before=await page.evaluate('__d.pPos.x')
-        await page.keyboard.down('ArrowRight');await page.wait_for_timeout(350);await page.keyboard.up('ArrowRight')
+        await page.keyboard.down('ArrowRight');await page.wait_for_function('(x)=>__d.pPos.x>x+.1',arg=before);await page.keyboard.up('ArrowRight')
         assert await page.evaluate('__d.pPos.x')>before+.1
         await page.keyboard.down('ArrowRight');await page.evaluate("window.dispatchEvent(new Event('blur'))")
         assert await page.evaluate('__d.input.read().x')==0
