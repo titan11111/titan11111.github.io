@@ -1,0 +1,757 @@
+{
+  "engine": "VOICEVOX CORE 0.17.1",
+  "generated": 107,
+  "entries": [
+    {
+      "file": "voices/lv5/1c2a08d15a50cd.mp3",
+      "style": 42,
+      "seconds": 13.2,
+      "bytes": 79436,
+      "pronunciation": "最終試練・仙人山。。西のごぎょう、東の天秤、北西のせいばん。。三つの印を集め、北の門の先で大鐘を鳴らせ。"
+    },
+    {
+      "file": "voices/lv5/993abe3a0218f8.mp3",
+      "style": 3,
+      "seconds": 4.704,
+      "bytes": 28460,
+      "pronunciation": "今までの試練で覚えたこと、。全部使えばきっとできますね！"
+    },
+    {
+      "file": "voices/lv5/38770d4ab1920e.mp3",
+      "style": 42,
+      "seconds": 7.44,
+      "bytes": 44876,
+      "pronunciation": "よいか。急ぐことはない。。「弟・ヒント」で、おぬしの知恵も借りよう。"
+    },
+    {
+      "file": "voices/lv5/15f3c3b9729588.mp3",
+      "style": 42,
+      "seconds": 13.2,
+      "bytes": 79436,
+      "pronunciation": "木は燃えて火となり、火は灰を残して土へ。。土から金が生まれ、金の表面に水が宿る。。水が木を育て、巡りは再び始まる。"
+    },
+    {
+      "file": "voices/lv5/3c2e64ac4b8745.mp3",
+      "style": 42,
+      "seconds": 11.424,
+      "bytes": 68780,
+      "pronunciation": "まず「木」から。一つずつ祭壇を調べ、。この巡りの順に灯せばよいのじゃ。。間違えても最初からやり直せる。"
+    },
+    {
+      "file": "voices/lv5/1e0f6f84a5e91e.mp3",
+      "style": 3,
+      "seconds": 6.864,
+      "bytes": 41420,
+      "pronunciation": "巡りが途切れました。木からやり直せます！。近くの「ごぎょうのことわり」を読みましょう。"
+    },
+    {
+      "file": "voices/lv5/cd55202c5dbc34.mp3",
+      "style": 3,
+      "seconds": 6.576,
+      "bytes": 39692,
+      "pronunciation": "もく、か、ど、きん、すい！。五つの力がつながりました！"
+    },
+    {
+      "file": "voices/lv5/da0996b8c17f12.mp3",
+      "style": 42,
+      "seconds": 7.416,
+      "bytes": 44732,
+      "pronunciation": "ひとつの力も、巡れば大きな力となる。。わしとおぬしも、同じことよ。"
+    },
+    {
+      "file": "voices/lv5/2fee31707ca608.mp3",
+      "style": 82,
+      "seconds": 6.168,
+      "bytes": 37244,
+      "pronunciation": "ぐぬぬ、やはり知恵ではかなわんな！。大鐘を鳴らすときは、わしも手を貸すぞ。"
+    },
+    {
+      "file": "voices/lv5/eaabdd50f5d6ee.mp3",
+      "style": 81,
+      "seconds": 5.136,
+      "bytes": 31052,
+      "pronunciation": "おお、あの村のジジイと弟子か！。あのなぞなぞ勝負、忘れておらんぞ。"
+    },
+    {
+      "file": "voices/lv5/e6976ac377473c.mp3",
+      "style": 3,
+      "seconds": 4.32,
+      "bytes": 26156,
+      "pronunciation": "あっ、ごうわんさん！。今度も通してくれないんですか？"
+    },
+    {
+      "file": "voices/lv5/445c93a36a809b.mp3",
+      "style": 81,
+      "seconds": 4.464,
+      "bytes": 27020,
+      "pronunciation": "今日は止めに来たんじゃねえ。。この天秤が解けなくて困っていたんだ！"
+    },
+    {
+      "file": "voices/lv5/ddb6e7a73388ba.mp3",
+      "style": 42,
+      "seconds": 5.712,
+      "bytes": 34508,
+      "pronunciation": "フォッフォッ。力で持ち上げるのはなしじゃ。。みておれ！弟子よ。"
+    },
+    {
+      "file": "voices/lv5/f45acd640b442a.mp3",
+      "style": 81,
+      "seconds": 7.56,
+      "bytes": 45596,
+      "pronunciation": "1と9を左、3を右。左が7重い！。軽いおもりも、置き場所しだいってことか。"
+    },
+    {
+      "file": "voices/lv5/b51c3a141b4578.mp3",
+      "style": 81,
+      "seconds": 8.856,
+      "bytes": 53372,
+      "pronunciation": "1と9を左、3を右で、10ひく3 は 7！。ガハハ！押すより引くことも大事なんだな。"
+    },
+    {
+      "file": "voices/lv5/0df5632f0e5b02.mp3",
+      "style": 3,
+      "seconds": 5.184,
+      "bytes": 31340,
+      "pronunciation": "師匠の知恵と、ごうわんさんの力！。ふたりなら何でもできそうです！"
+    },
+    {
+      "file": "voices/lv5/7a5a7cef5c8cfe.mp3",
+      "style": 81,
+      "seconds": 5.28,
+      "bytes": 31916,
+      "pronunciation": "よし、大鐘の撞木は任せろ！。門が開いたら、わしも駆けつける。"
+    },
+    {
+      "file": "voices/lv5/2a60b5d422b3f6.mp3",
+      "style": 42,
+      "seconds": 15.552,
+      "bytes": 93548,
+      "pronunciation": "この山では、太陽の道がせいばんの鍵。。朝日は東、真昼の太陽は南、夕日は西。。外の輪＝朝、真ん中＝昼、内の輪＝夕。"
+    },
+    {
+      "file": "voices/lv5/d04d4b5cddb250.mp3",
+      "style": 3,
+      "seconds": 6.504,
+      "bytes": 39260,
+      "pronunciation": "せいばんは北を上に書いてありますね。。三つの針を、太陽の方角に合わせましょう！"
+    },
+    {
+      "file": "voices/lv5/8b07ff6d81c776.mp3",
+      "style": 42,
+      "seconds": 12.504,
+      "bytes": 75260,
+      "pronunciation": "外の輪は朝、真ん中は昼、内の輪は夕。。三つの針を合わせるのじゃ。。方角は北、東、南、西の順で回る。"
+    },
+    {
+      "file": "voices/lv5/19979b7328d438.mp3",
+      "style": 3,
+      "seconds": 6.864,
+      "bytes": 41420,
+      "pronunciation": "まだ太陽の道と違うようです。。近くの「星読みの石碑」に手がかりがありました！"
+    },
+    {
+      "file": "voices/lv5/458eeb885d33a0.mp3",
+      "style": 3,
+      "seconds": 6.144,
+      "bytes": 37100,
+      "pronunciation": "朝は東、昼は南、夕は西、。村で見たお日さまと同じですね！"
+    },
+    {
+      "file": "voices/lv5/912335acdb1ef5.mp3",
+      "style": 42,
+      "seconds": 7.296,
+      "bytes": 44012,
+      "pronunciation": "山に登っても、初めの学びを忘れるでない。。さあ、北の門へ向かおう。"
+    },
+    {
+      "file": "voices/lv5/01c550fdaf4094.mp3",
+      "style": 3,
+      "seconds": 3.432,
+      "bytes": 20828,
+      "pronunciation": "三つの印が光って、門が開きました！"
+    },
+    {
+      "file": "voices/lv5/100e2a2511bfca.mp3",
+      "style": 81,
+      "seconds": 4.896,
+      "bytes": 29612,
+      "pronunciation": "ガハハ、わしも行くぞ！。あの大鐘は、一人じゃ鳴らせねえからな。"
+    },
+    {
+      "file": "voices/lv5/9c76d24199ba01.mp3",
+      "style": 3,
+      "seconds": 6.624,
+      "bytes": 39980,
+      "pronunciation": "師匠、とうとう、ここまで来ましたね。。最後も「みておれ！」って言ってくれますか？"
+    },
+    {
+      "file": "voices/lv5/d8645d0efdcca2.mp3",
+      "style": 42,
+      "seconds": 7.992,
+      "bytes": 48188,
+      "pronunciation": "ここまで来られたのは、わし一人の力ではない。。おぬしとごうわん、皆のおかげじゃ。"
+    },
+    {
+      "file": "voices/lv5/c2274094f9d879.mp3",
+      "style": 81,
+      "seconds": 4.464,
+      "bytes": 27020,
+      "pronunciation": "撞木はわしが支える。。仙人、おまえが音頭を取れ！"
+    },
+    {
+      "file": "voices/lv5/9399a3fdee1535.mp3",
+      "style": 42,
+      "seconds": 3.096,
+      "bytes": 18812,
+      "pronunciation": "さあ、この旅の最後の鐘を。"
+    },
+    {
+      "file": "voices/lv5/6cbcef9cae0dfb.mp3",
+      "style": 81,
+      "seconds": 4.416,
+      "bytes": 26732,
+      "pronunciation": "せーのっ！、ガハハ！。山の向こうまで響いてやがる！"
+    },
+    {
+      "file": "voices/lv5/a42aa55406aaf4.mp3",
+      "style": 3,
+      "seconds": 7.608,
+      "bytes": 45884,
+      "pronunciation": "師匠！村も、竹林も、滝も、ようかいいちも、。みんな、この音を聞いてる気がします！"
+    },
+    {
+      "file": "voices/lv5/2f829b30b4a824.mp3",
+      "style": 42,
+      "seconds": 6.552,
+      "bytes": 39548,
+      "pronunciation": "よい旅じゃったな。。次は、おぬしが誰かの師匠になる番かもしれん。"
+    },
+    {
+      "file": "voices/lv5/dd88d6dc768c73.mp3",
+      "style": 3,
+      "seconds": 4.2,
+      "bytes": 25436,
+      "pronunciation": "そのときは言います！。「みておれ！弟子よ！」って！"
+    },
+    {
+      "file": "voices/lv5/5afe2185b0ba3d.mp3",
+      "style": 42,
+      "seconds": 3.84,
+      "bytes": 23276,
+      "pronunciation": "フォッフォッ。まだ、わしの弟子でいておくれ。"
+    },
+    {
+      "file": "voices/lv5/a04af78cf02aff.mp3",
+      "style": 3,
+      "seconds": 6.12,
+      "bytes": 36956,
+      "pronunciation": "師匠！雲が足の下にあります！。あの大鐘が、旅の最後の試練ですね！"
+    },
+    {
+      "file": "voices/lv5/a6073c2646bf12.mp3",
+      "style": 42,
+      "seconds": 5.88,
+      "bytes": 35516,
+      "pronunciation": "フォッフォッ。ここまで来たか。。まずは、そこの道しるべを読もう。"
+    },
+    {
+      "file": "voices/lv5/95d12ba95ac143.mp3",
+      "style": 3,
+      "seconds": 4.32,
+      "bytes": 26156,
+      "pronunciation": "入口のすぐ右、「旅の道しるべ」を読みましょう！"
+    },
+    {
+      "file": "voices/lv5/7aa86e4c88dfc7.mp3",
+      "style": 3,
+      "seconds": 4.824,
+      "bytes": 29180,
+      "pronunciation": "開いた門の先で大鐘を調べましょう。ごうわんさんも待ってます！"
+    },
+    {
+      "file": "voices/lv5/94b12eb7e003c5.mp3",
+      "style": 3,
+      "seconds": 5.232,
+      "bytes": 31628,
+      "pronunciation": "三つの印がそろいました！北の「さんいんの門」でエーです！"
+    },
+    {
+      "file": "voices/lv5/d3fccf624d4341.mp3",
+      "style": 3,
+      "seconds": 6.144,
+      "bytes": 37100,
+      "pronunciation": "西の祭壇は「木」から。近くの石碑に巡りの順が書いてあります！"
+    },
+    {
+      "file": "voices/lv5/8d856c01b701db.mp3",
+      "style": 3,
+      "seconds": 5.544,
+      "bytes": 33500,
+      "pronunciation": "木が燃えて火に。火のあとに残る灰は土。その先は石碑を見ましょう！"
+    },
+    {
+      "file": "voices/lv5/e8a47ee2ec1a61.mp3",
+      "style": 3,
+      "seconds": 7.296,
+      "bytes": 44012,
+      "pronunciation": "順番は「もく、か、ど、きん、すい」。一つずつ近づいてエーです！"
+    },
+    {
+      "file": "voices/lv5/bb2708fbc473e8.mp3",
+      "style": 3,
+      "seconds": 5.616,
+      "bytes": 33932,
+      "pronunciation": "東にごうわんさんがいます！天秤のおもりは左にも右にも置けますよ。"
+    },
+    {
+      "file": "voices/lv5/7fef0aacc41be3.mp3",
+      "style": 3,
+      "seconds": 5.856,
+      "bytes": 35372,
+      "pronunciation": "9だけだと、7より2重いですね。1と3で差を2減らせませんか？"
+    },
+    {
+      "file": "voices/lv5/b372b6700a4900.mp3",
+      "style": 3,
+      "seconds": 5.64,
+      "bytes": 34076,
+      "pronunciation": "左に1と9、右に3。「10ひく3は7」で確かめましょう！"
+    },
+    {
+      "file": "voices/lv5/f05633d4df2ed5.mp3",
+      "style": 3,
+      "seconds": 4.752,
+      "bytes": 28748,
+      "pronunciation": "北西のせいばんの近くに「星読みの石碑」があります！"
+    },
+    {
+      "file": "voices/lv5/4f0bfefeeda1cc.mp3",
+      "style": 3,
+      "seconds": 5.688,
+      "bytes": 34364,
+      "pronunciation": "朝日・真昼・夕日が見える方角を、外の輪から合わせるんです！"
+    },
+    {
+      "file": "voices/lv5/985de9e6d56715.mp3",
+      "style": 3,
+      "seconds": 7.152,
+      "bytes": 43148,
+      "pronunciation": "外＝東、中＝南、内＝西にして「確かめる」です！"
+    },
+    {
+      "file": "voices/lv5/49bb0e358057e1.mp3",
+      "style": 81,
+      "seconds": 22.32,
+      "bytes": 134156,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 0 、 右 0 、 左ひく右 は 0。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/4dc37ad81b8590.mp3",
+      "style": 81,
+      "seconds": 8.856,
+      "bytes": 53372,
+      "pronunciation": "いまは 0ひく0 は 0 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/c88bcb19f722c4.mp3",
+      "style": 81,
+      "seconds": 22.824,
+      "bytes": 137180,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 9 、 右 0 、 左ひく右 は 9。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/7a691860f58cb2.mp3",
+      "style": 81,
+      "seconds": 9.072,
+      "bytes": 54668,
+      "pronunciation": "いまは 9ひく0 は 9 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/a50b1dc48bd387.mp3",
+      "style": 81,
+      "seconds": 22.728,
+      "bytes": 136604,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 0 、 右 9 、 左ひく右 は マイナス9。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/a075db29735962.mp3",
+      "style": 81,
+      "seconds": 9.288,
+      "bytes": 55964,
+      "pronunciation": "いまは 0ひく9 は マイナス9 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/6eae0dad36fbd0.mp3",
+      "style": 81,
+      "seconds": 22.44,
+      "bytes": 134876,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 3 、 右 0 、 左ひく右 は 3。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/54423c7e74cc5e.mp3",
+      "style": 81,
+      "seconds": 8.496,
+      "bytes": 51212,
+      "pronunciation": "いまは 3ひく0 は 3 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/ee111f7e87e371.mp3",
+      "style": 81,
+      "seconds": 22.248,
+      "bytes": 133724,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 12 、 右 0 、 左ひく右 は 12。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/838850f9da7dd2.mp3",
+      "style": 81,
+      "seconds": 8.808,
+      "bytes": 53084,
+      "pronunciation": "いまは 12ひく0 は 12 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/dee0d5079c7867.mp3",
+      "style": 81,
+      "seconds": 22.872,
+      "bytes": 137468,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 3 、 右 9 、 左ひく右 は マイナス6。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/d46ded8dd0ffc4.mp3",
+      "style": 81,
+      "seconds": 8.952,
+      "bytes": 53948,
+      "pronunciation": "いまは 3ひく9 は マイナス6 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/6109a8708a6937.mp3",
+      "style": 81,
+      "seconds": 22.704,
+      "bytes": 136460,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 0 、 右 3 、 左ひく右 は マイナス3。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/4c747ca3ce1341.mp3",
+      "style": 81,
+      "seconds": 9.072,
+      "bytes": 54668,
+      "pronunciation": "いまは 0ひく3 は マイナス3 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/cd019b067d2b01.mp3",
+      "style": 81,
+      "seconds": 22.8,
+      "bytes": 137036,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 9 、 右 3 、 左ひく右 は 6。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/71f54be8036fe3.mp3",
+      "style": 81,
+      "seconds": 8.88,
+      "bytes": 53516,
+      "pronunciation": "いまは 9ひく3 は 6 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/2a3ac064a9703a.mp3",
+      "style": 81,
+      "seconds": 22.584,
+      "bytes": 135740,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 0 、 右 12 、 左ひく右 は マイナス12。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/c502dc4c859adc.mp3",
+      "style": 81,
+      "seconds": 9.072,
+      "bytes": 54668,
+      "pronunciation": "いまは 0ひく12 は マイナス12 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/8a44b854c52fb2.mp3",
+      "style": 81,
+      "seconds": 22.464,
+      "bytes": 135020,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 1 、 右 0 、 左ひく右 は 1。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/ae5849815b5472.mp3",
+      "style": 81,
+      "seconds": 8.76,
+      "bytes": 52796,
+      "pronunciation": "いまは 1ひく0 は 1 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/8fe24f629dea7c.mp3",
+      "style": 81,
+      "seconds": 23.136,
+      "bytes": 139052,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 10 、 右 0 、 左ひく右 は 10。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/7eea4197c9dbcb.mp3",
+      "style": 81,
+      "seconds": 9.12,
+      "bytes": 54956,
+      "pronunciation": "いまは 10ひく0 は 10 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/65d19c52bfda27.mp3",
+      "style": 81,
+      "seconds": 22.752,
+      "bytes": 136748,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 1 、 右 9 、 左ひく右 は マイナス8。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/1e3fcb37382ee8.mp3",
+      "style": 81,
+      "seconds": 9.024,
+      "bytes": 54380,
+      "pronunciation": "いまは 1ひく9 は マイナス8 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/80cf7dbf18ba85.mp3",
+      "style": 81,
+      "seconds": 22.92,
+      "bytes": 137756,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 4 、 右 0 、 左ひく右 は 4。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/640d161792ad25.mp3",
+      "style": 81,
+      "seconds": 8.856,
+      "bytes": 53372,
+      "pronunciation": "いまは 4ひく0 は 4 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/53dd27e78afed3.mp3",
+      "style": 81,
+      "seconds": 22.44,
+      "bytes": 134876,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 13 、 右 0 、 左ひく右 は 13。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/a3fc417768089d.mp3",
+      "style": 81,
+      "seconds": 9.0,
+      "bytes": 54236,
+      "pronunciation": "いまは 13ひく0 は 13 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/a31557e0d3f807.mp3",
+      "style": 81,
+      "seconds": 22.944,
+      "bytes": 137900,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 4 、 右 9 、 左ひく右 は マイナス5。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/7e5c2155d8a2e7.mp3",
+      "style": 81,
+      "seconds": 8.88,
+      "bytes": 53516,
+      "pronunciation": "いまは 4ひく9 は マイナス5 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/afb5cb956712eb.mp3",
+      "style": 81,
+      "seconds": 22.56,
+      "bytes": 135596,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 1 、 右 3 、 左ひく右 は マイナス2。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/2646f85a6747c3.mp3",
+      "style": 81,
+      "seconds": 8.688,
+      "bytes": 52364,
+      "pronunciation": "いまは 1ひく3 は マイナス2 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/4460544d6ea24d.mp3",
+      "style": 81,
+      "seconds": 22.8,
+      "bytes": 137036,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 10 、 右 3 、 左ひく右 は 7。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/4d9541edaf5ed4.mp3",
+      "style": 81,
+      "seconds": 22.824,
+      "bytes": 137180,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 1 、 右 12 、 左ひく右 は マイナス11。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/fd6ebf46e4951d.mp3",
+      "style": 81,
+      "seconds": 9.312,
+      "bytes": 56108,
+      "pronunciation": "いまは 1ひく12 は マイナス11 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/724afa1ac1ce2a.mp3",
+      "style": 81,
+      "seconds": 22.68,
+      "bytes": 136316,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 0 、 右 1 、 左ひく右 は マイナス1。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/55444db0e0160e.mp3",
+      "style": 81,
+      "seconds": 9.216,
+      "bytes": 55532,
+      "pronunciation": "いまは 0ひく1 は マイナス1 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/67ea44da5dce2e.mp3",
+      "style": 81,
+      "seconds": 22.416,
+      "bytes": 134732,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 9 、 右 1 、 左ひく右 は 8。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/55ba2a1d4d6072.mp3",
+      "style": 81,
+      "seconds": 8.616,
+      "bytes": 51932,
+      "pronunciation": "いまは 9ひく1 は 8 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/9c93a51d54aa5b.mp3",
+      "style": 81,
+      "seconds": 22.944,
+      "bytes": 137900,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 0 、 右 10 、 左ひく右 は マイナス10。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/de327f101109a9.mp3",
+      "style": 81,
+      "seconds": 9.216,
+      "bytes": 55532,
+      "pronunciation": "いまは 0ひく10 は マイナス10 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/ecb7860bc9d9ed.mp3",
+      "style": 81,
+      "seconds": 22.392,
+      "bytes": 134588,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 3 、 右 1 、 左ひく右 は 2。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/e997427e6f02bc.mp3",
+      "style": 81,
+      "seconds": 8.424,
+      "bytes": 50780,
+      "pronunciation": "いまは 3ひく1 は 2 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/a362eb81ab562f.mp3",
+      "style": 81,
+      "seconds": 22.512,
+      "bytes": 135308,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 12 、 右 1 、 左ひく右 は 11。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/00f8ef3f8785e2.mp3",
+      "style": 81,
+      "seconds": 9.312,
+      "bytes": 56108,
+      "pronunciation": "いまは 12ひく1 は 11 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/e46e3899b67b96.mp3",
+      "style": 81,
+      "seconds": 23.064,
+      "bytes": 138620,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 3 、 右 10 、 左ひく右 は マイナス7。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/2e3acff1719bc1.mp3",
+      "style": 81,
+      "seconds": 8.664,
+      "bytes": 52220,
+      "pronunciation": "いまは 3ひく10 は マイナス7 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/a48eb0ca91fd48.mp3",
+      "style": 81,
+      "seconds": 23.088,
+      "bytes": 138764,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 0 、 右 4 、 左ひく右 は マイナス4。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/026f16c4742af4.mp3",
+      "style": 81,
+      "seconds": 9.552,
+      "bytes": 57548,
+      "pronunciation": "いまは 0ひく4 は マイナス4 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/f0ac25845c646b.mp3",
+      "style": 81,
+      "seconds": 22.752,
+      "bytes": 136748,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 9 、 右 4 、 左ひく右 は 5。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/970d945077be90.mp3",
+      "style": 81,
+      "seconds": 8.976,
+      "bytes": 54092,
+      "pronunciation": "いまは 9ひく4 は 5 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/e54adde0d6e754.mp3",
+      "style": 81,
+      "seconds": 22.752,
+      "bytes": 136748,
+      "pronunciation": "左の皿を、右より「7」だけ重くせよ！。1・3・9のおもりは一つずつ。使わなくてもよい。。左 0 、 右 13 、 左ひく右 は マイナス13。ボタンで「台、左、右、台」と動くぞ。"
+    },
+    {
+      "file": "voices/lv5/1394230ae8983d.mp3",
+      "style": 81,
+      "seconds": 9.552,
+      "bytes": 57548,
+      "pronunciation": "いまは 0ひく13 は マイナス13 だ！。左を7重くするんだ。配置はそのまま残してあるぞ。"
+    },
+    {
+      "file": "voices/lv5/8163be60c4108c.mp3",
+      "style": 42,
+      "seconds": 10.512,
+      "bytes": 63308,
+      "pronunciation": "ごぎょう・ごうわん・せいしんのさんいんが必要。。いま 0 / 3。まだ解いていない試練を探そう。"
+    },
+    {
+      "file": "voices/lv5/ed5e40d4838055.mp3",
+      "style": 42,
+      "seconds": 10.344,
+      "bytes": 62300,
+      "pronunciation": "ごぎょう・ごうわん・せいしんのさんいんが必要。。いま 1 / 3。まだ解いていない試練を探そう。"
+    },
+    {
+      "file": "voices/lv5/38edfca145af77.mp3",
+      "style": 42,
+      "seconds": 10.032,
+      "bytes": 60428,
+      "pronunciation": "ごぎょう・ごうわん・せいしんのさんいんが必要。。いま 2 / 3。まだ解いていない試練を探そう。"
+    },
+    {
+      "file": "voices/lv5/b22899f1de2bc4.mp3",
+      "style": 3,
+      "seconds": 23.496,
+      "bytes": 141212,
+      "pronunciation": "弟子の日記、最終章。雲の上の仙人山にて。村で出会った大男のごうわんさんが、今度は力を貸してくれました。師匠の知恵も、ごうわんさんの力も、ひとりではできないことにつながりました。三人で鳴らした鐘の音を、ぼくは忘れません。みておれ、弟子よ。第一の旅、完。"
+    },
+    {
+      "file": "voices/mn_d4_intro1.mp3",
+      "style": 3,
+      "seconds": 5.76,
+      "bytes": 34796,
+      "pronunciation": "師匠！ここが夜のようかいいちです、。ちょっとこわいけど、にぎやかですね！"
+    },
+    {
+      "file": "voices/mn_t4_final.mp3",
+      "style": 52,
+      "seconds": 4.416,
+      "bytes": 26732,
+      "pronunciation": "ポンポコ！百鬼の門が開いたぞ！。ようかいいちの夜明けじゃあ！"
+    }
+  ],
+  "total_bytes": 7385668,
+  "pronunciation_override": "妖怪市=ようかいいち"
+}

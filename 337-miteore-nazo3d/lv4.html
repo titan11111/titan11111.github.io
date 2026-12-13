@@ -92,15 +92,16 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1b1a22;font-family:
 
 <div class="screen" id="title">
   <h1>みておれ！<br>弟子よ</h1>
-  <h2>Lv.4 〜 夜の妖怪市 〜</h2>
+  <h2>Lv.4 〜 夜の<ruby>妖怪市<rt>ようかいいち</rt></ruby> 〜</h2>
   <div class="sub">3D謎解き　キラキラ弟子の期待に応えよ</div>
   <button class="big" id="startBtn">はじめる</button>
-  <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a href="index.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.1</a><a href="lv2.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.2</a><a href="lv3.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.3</a><a href="lv4.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#fff;color:#3b2a1a">Lv.4</a><span style="padding:6px 10px;font-size:13px;opacity:.6">Lv.5 準備中</span></div>
-  <div class="how">左パッド：あるく　Ａ：しらべる<br>弟：弟子にヒントをきく　⟲⟳：カメラ回転<br>（PC：WASD / Space / H / Q・E）</div>
+  <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a href="index.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.1</a><a href="lv2.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.2</a><a href="lv3.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.3</a><a href="lv4.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#fff;color:#3b2a1a">Lv.4</a><a href="lv5.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#254c70;color:#fff;border:1px solid #ffdf95">Lv.5</a></div>
+  <div style="font-size:10px;margin-top:8px">音声：VOICEVOX:ずんだもん／雀松朱司ほか</div><div class="how">左パッド：あるく　Ａ：しらべる<br>弟：弟子にヒントをきく　⟲⟳：カメラ回転<br>（PC：WASD / Space / H / Q・E）</div>
 </div>
 
 <div class="screen" id="diary"><div class="page" id="diaryPage"></div></div>
 
+<script src="shared/stage-music.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -430,12 +431,12 @@ canvas.addEventListener('touchmove',e=>{for(const t of e.changedTouches)if(t.ide
 function tapBtn(id,fn){const el=document.getElementById(id);el.addEventListener('touchstart',e=>{e.preventDefault();fn();},{passive:false});el.addEventListener('mousedown',e=>{e.preventDefault();fn();});}
 tapBtn('btnA',()=>pressA()); tapBtn('btnH',()=>pressHint());
 tapBtn('btnL',()=>camYawT+=Math.PI/4); tapBtn('btnR',()=>camYawT-=Math.PI/4);
-tapBtn('btnSnd',()=>{audio.muted=!audio.muted;document.getElementById('btnSnd').style.opacity=audio.muted?.4:1;});
+tapBtn('btnSnd',()=>{audio.muted=!audio.muted;if(audio.master)audio.master.gain.value=audio.muted?0:.5;document.getElementById('btnSnd').style.opacity=audio.muted?.4:1;});
 tapBtn('btnGfx',()=>{pixelMode=!pixelMode;resize();toast(pixelMode?'ドット表示':'高精細表示');});
 
 // ================= サウンド =================
 const audio={ctx:null,muted:false,master:null};
-function initAudio(){ if(audio.ctx)return; const C=window.AudioContext||window.webkitAudioContext; audio.ctx=new C(); audio.master=audio.ctx.createGain(); audio.master.gain.value=0.5; audio.master.connect(audio.ctx.destination); startBGM(); loadVoices(); }
+function initAudio(){ if(audio.ctx){if(audio.ctx.state==='suspended')audio.ctx.resume();return;} const C=window.AudioContext||window.webkitAudioContext; audio.ctx=new C(); audio.master=audio.ctx.createGain(); audio.master.gain.value=0.5; audio.master.connect(audio.ctx.destination); audio.ctx.resume(); startBGM(); loadVoices(); }
 function tone(f,dur=0.2,type='triangle',vol=0.2,when=0,slide=0){ if(!audio.ctx||audio.muted)return; const c=audio.ctx,t=c.currentTime+when;
   const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,t+dur);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.01);g.gain.exponentialRampToValueAtTime(0.001,t+dur);o.connect(g);g.connect(audio.master);o.start(t);o.stop(t+dur+0.05);}
@@ -452,18 +453,11 @@ const sfx={
 // ---- VOICEVOX ボイス ----
 const VOICES='o4_aka o4_ao o4_ki2 d4_again d4_cheat d4_ebuda d4_final d4_gourd d4_heard d4_intro1 d4_lantok d_intro2 h4_irassyai h4_maido h4_ok h4_ooi h4_tarinai h4s_end h4s_l0 h4s_l1 h4s_l2 h4s_m0 h4s_m1 h4s_m2 h4s_o0 h4s_o1 h4s_o2 h4s_pick h4s_sign m4_ebuda m4_final m4_final2 m4_gate m4_gourd m4_intro m4_lantok m4_men m4_more m4_price m4_suzu m_fumu n4_cheat n4_sign o4_bare o4_sorry o4_yaru t4_final t4_first t4_give t4_rule t4_thanks t4_wrong'.split(' ');
 const vbuf={}; let vSrc=null, voiceOn=true;
-function loadVoices(){ for(const id of VOICES){ fetch('voices/mn_'+id+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(a=>a&&audio.ctx.decodeAudioData(a,b=>vbuf[id]=b,()=>{})).catch(()=>{}); } }
+function loadVoices(){ for(const id of VOICES){ fetch('voices/mn_'+id+'.mp3?v=yokaiichi-1').then(r=>r.ok?r.arrayBuffer():null).then(a=>a&&audio.ctx.decodeAudioData(a,b=>vbuf[id]=b,()=>{})).catch(()=>{}); } }
 function voice(id){ if(!id||!audio.ctx||audio.muted||!voiceOn||!vbuf[id])return; if(vSrc){try{vSrc.stop();}catch(e){}}
   const s=audio.ctx.createBufferSource(); s.buffer=vbuf[id]; const g=audio.ctx.createGain(); g.gain.value=1.6; s.connect(g); g.connect(audio.master); s.start(); vSrc=s; }
-function startBGM(){ // 五音音階のゆるい曲
-  const scale=[293.7,329.6,392,440,493.9,587.3,659.3,784];
-  const pat=[0,2,4,3,2,4,5,4, 3,2,0,1,2,-1,2,-1, 4,5,7,5,4,3,2,3, 2,1,0,2,1,-1,0,-1];
-  let step=0;
-  setInterval(()=>{ if(!audio.ctx||audio.muted||S.ending&&step%2)return; const n=pat[step%pat.length];
-    if(n>=0)tone(scale[n],0.45,'triangle',0.06);
-    if(step%8===0)tone(scale[0]/2,1.6,'sine',0.07);
-    if(step%8===4)tone(scale[3]/2,1.2,'sine',0.05);
-    step++; },300);
+function startBGM(){
+ audio.music=StageMusic.start(audio.ctx,audio.master,4,{isMuted:()=>audio.muted,isEnding:()=>S.ending,duck:()=>dlgOpen});
 }
 
 // ================= UI =================
@@ -632,7 +626,7 @@ function showDiary(secs){
   かかった時間：${m}分${s}秒　ヒント：${S.hints}回<br>
   <div class="rank">称号「${rank}」</div>${c}<br>
   <div style="text-align:center;margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="big" onclick="location.reload()">もう一度</button><button class="big" style="background:#7c4e2d" onclick="location.href='lv3.html'">Lv.3へ</button></div>
-  <div style="text-align:center;font-size:13px;margin-top:8px">Lv.5「雲の上の仙人山」は準備中…</div>`;
+  <div style="text-align:center;font-size:13px;margin-top:8px"><a href="lv5.html" style="color:#8c3827;font-size:18px;font-weight:bold">次の試練へ → Lv.5 雲の上の仙人山</a></div>`;
   document.getElementById('diary').style.display='flex';
 }
 let camFocus=null;

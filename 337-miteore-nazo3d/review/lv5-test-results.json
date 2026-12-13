@@ -1,0 +1,42 @@
+{
+  "result": "PASS",
+  "mobile_viewport": "390x844",
+  "landscape_viewport": "844x390",
+  "checks": [
+    "GLB characters load",
+    "title links",
+    "closed gate collision",
+    "keyboard movement",
+    "focus-loss reset",
+    "independent two-finger input and cancellation",
+    "readable entrance sign",
+    "wrong element resets",
+    "five elements solved through interactions",
+    "Lv.1 brute dialogue and portrait",
+    "wrong balance retry",
+    "1+9-3=7 awards seal",
+    "wrong star retry",
+    "east-south-west awards seal",
+    "three seals open gate",
+    "bell choice reaches ending",
+    "all 106 dialogue buffers decode and contain audio",
+    "intro and final diary playback start",
+    "no dialogue mapping gaps in tested flow"
+  ],
+  "voice_validation": {
+    "checked": 106,
+    "seconds": 1213.0120634920636,
+    "stats": {
+      "requested": 50,
+      "played": 50,
+      "missing": [],
+      "errors": [],
+      "lastFile": "voices/lv5/b22899f1de2bc4.mp3"
+    }
+  },
+  "page_errors": [],
+  "failed_http_responses": [],
+  "physical_iPhone": "NOT_TESTED",
+  "new_dialogue_voice": "RECORDED_AND_BROWSER_DECODED",
+  "human_listening": "NOT_TESTED"
+}
