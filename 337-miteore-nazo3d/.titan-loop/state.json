@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-13T00:35:08.843115+00:00",
+  "component": {
+    "version": "1.0.0",
+    "sha256": "72293b9c7bafd736eefb2c8a3b57628b92f9ee447be6466f0ac614f6b57d7431",
+    "local_override": false
+  },
+  "lessons": [
+    {
+      "id": "L-f74702a2dc54",
+      "created_at": "2026-12-13T00:50:33.096636+00:00",
+      "text": "Lv.5の調べる・ヒントは短いタップを描画フレーム間で失わないよう、共通コントローラーが生成するボタンのpointerdownから直接発火する。移動はread()を継続使用。押下中を返す共通部品のAPIは変更しない。iPhone実機は未確認。",
+      "scope": "project",
+      "status": "kept_local"
+    }
+  ],
+  "verification": {
+    "result": "PASS",
+    "checked_at": "2026-12-13T00:50:33.405520+00:00",
+    "component_sha256": "72293b9c7bafd736eefb2c8a3b57628b92f9ee447be6466f0ac614f6b57d7431",
+    "html": "lv5.html",
+    "html_sha256": "81c1876e1153efd526371a5bdc2554af9e2add6d47973bf267f07de589c0dc10",
+    "log": ".titan-loop/runs/20261213T005033-bc9ff49a.txt",
+    "log_sha256": "b7bf97f3b6bd0ac7d658ec7f0fd33cb7179bf50e472eea9dd394ec65840ae4c8",
+    "coverage": "controller-state-regression-and-exact-embedding",
+    "device_check": "NOT_TESTED"
+  },
+  "updated_at": "2026-12-13T00:50:33.405752+00:00"
+}

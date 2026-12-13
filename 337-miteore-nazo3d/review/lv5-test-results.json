@@ -1,0 +1,27 @@
+{
+  "result": "PASS",
+  "mobile_viewport": "390x844",
+  "landscape_viewport": "844x390",
+  "checks": [
+    "GLB characters load",
+    "title links",
+    "closed gate collision",
+    "keyboard movement",
+    "focus-loss reset",
+    "independent two-finger input and cancellation",
+    "readable entrance sign",
+    "wrong element resets",
+    "five elements solved through interactions",
+    "Lv.1 brute dialogue and portrait",
+    "wrong balance retry",
+    "1+9-3=7 awards seal",
+    "wrong star retry",
+    "east-south-west awards seal",
+    "three seals open gate",
+    "bell choice reaches ending"
+  ],
+  "page_errors": [],
+  "failed_http_responses": [],
+  "physical_iPhone": "NOT_TESTED",
+  "new_dialogue_voice": "NOT_RECORDED"
+}

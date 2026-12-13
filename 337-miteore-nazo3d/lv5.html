@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>みておれ！弟子よ Lv.5 〜雲の上の仙人山〜 3D謎解き</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#1b1a22;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;color:#fff;touch-action:manipulation}
+#game{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+#hud{position:fixed;left:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 10px 0 10px;display:flex;gap:8px;align-items:center;pointer-events:none;z-index:5}
+#portrait{width:64px;height:64px;border-radius:50%;border:3px solid #e5a93c;background:#f6efdf;overflow:hidden;box-shadow:0 2px 6px #0008}
+#portrait img{width:100%;height:100%;object-fit:cover;display:block}
+#portrait.pop{animation:pop .25s}@keyframes pop{0%{transform:scale(.8)}100%{transform:scale(1)}}
+#stat{background:#141826cc;border:2px solid #e5a93c88;border-radius:10px;padding:5px 10px}
+#stat .nm{font-size:14px;color:#f3e3c0;letter-spacing:1px}
+.bar{width:150px;height:14px;background:#000;border:2px solid #e5a93c;border-radius:6px;overflow:hidden;margin-top:3px;position:relative}
+.bar i{display:block;height:100%;background:linear-gradient(#e04848,#a01e1e);transition:width .3s}
+.bar span{position:absolute;inset:0;font-size:10px;text-align:center;line-height:10px;font-weight:bold}
+#items{font-size:12px;margin-top:3px;color:#ffe9a8}
+#topbtns{position:fixed;right:10px;top:calc(env(safe-area-inset-top) + 8px);display:flex;gap:6px;z-index:6}
+.tb{width:44px;height:44px;border-radius:10px;background:#141826dd;border:2px solid #e5a93c;color:#f3e3c0;font-size:18px;display:flex;align-items:center;justify-content:center}
+#banner{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 80px);transform:translateX(-50%);background:#141826cc;padding:6px 18px;border-radius:6px;text-align:center;pointer-events:none;z-index:4;transition:opacity .6s;white-space:nowrap}
+#banner b{display:block;font-size:22px;color:#f0cf7a;font-family:serif;letter-spacing:3px}
+#banner small{font-size:13px;color:#eee}
+#prompt{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 190px);transform:translateX(-50%);background:#f6efd9;color:#3b2a1a;border:2px solid #7c4e2d;border-radius:20px;padding:5px 16px;font-size:15px;font-weight:bold;display:none;z-index:6;pointer-events:none}
+#joy{position:fixed;left:18px;bottom:calc(env(safe-area-inset-bottom) + 18px);width:150px;height:150px;border-radius:50%;border:3px solid #ffffff66;background:#ffffff14;z-index:6}
+#knob{position:absolute;left:45px;top:45px;width:60px;height:60px;border-radius:50%;background:#ffffff55;border:2px solid #fff9}
+.rb{position:fixed;border-radius:50%;border:4px solid #e5a93c;display:flex;align-items:center;justify-content:center;flex-direction:column;font-weight:bold;color:#fff;z-index:6;box-shadow:0 3px 8px #0009}
+.rb small{font-size:11px;margin-top:2px}
+#btnA{right:20px;bottom:calc(env(safe-area-inset-bottom) + 30px);width:92px;height:92px;background:radial-gradient(#3b6fb0,#1d355c);font-size:26px}
+#btnH{right:122px;bottom:calc(env(safe-area-inset-bottom) + 22px);width:68px;height:68px;background:radial-gradient(#3b7bc2,#173a66);font-size:22px}
+#btnL,#btnR{bottom:calc(env(safe-area-inset-bottom) + 108px);width:46px;height:46px;background:#141826cc;font-size:18px;border-width:2px}
+#btnL{right:136px}#btnR{right:84px}
+.rb:active{transform:scale(.93)}
+#dlg{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 175px);transform:translateX(-50%);width:min(92vw,560px);background:#fbf6e6;color:#2e2117;border:3px solid #7c4e2d;border-radius:14px;padding:12px 16px 14px;display:none;z-index:20;box-shadow:0 6px 18px #000a}
+#dlg .who{position:absolute;top:-16px;left:14px;background:#7c4e2d;color:#fff;font-size:13px;padding:3px 12px;border-radius:10px}
+#dlg .txt{font-size:16px;line-height:1.6;min-height:50px;white-space:pre-wrap}
+#dlg .nxt{position:absolute;right:12px;bottom:4px;font-size:12px;color:#7c4e2d;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+#choices{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+#choices.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#choices.grid button{font-size:14px;padding:8px 4px}
+#choices button{font-size:16px;padding:10px;border-radius:10px;border:2px solid #7c4e2d;background:#fff;color:#2e2117;font-weight:bold}
+#choices button:active{background:#f0cf7a}
+.bub{position:fixed;transform:translate(-50%,-100%);background:#fff;color:#1e2235;border:2px solid #1e2235;border-radius:12px;padding:5px 10px;font-size:13px;font-weight:bold;white-space:nowrap;pointer-events:none;z-index:8;display:none}
+.bub:after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:8px solid transparent;border-top-color:#1e2235;border-bottom:0}
+.bub.doya{background:none;border:none;color:#c0392b;font-size:18px;font-family:serif;text-shadow:2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff}
+.bub.doya:after{display:none}
+.screen{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#title{background:linear-gradient(#14102a,#5a2a4a 60%,#120c1e);}
+#title h1{font-family:serif;font-size:min(13vw,64px);color:#ffe9a0;text-shadow:3px 3px 0 #5a2a14,0 0 20px #ffcf6a;line-height:1.15}
+#title h2{font-size:min(5vw,22px);color:#fff;margin:6px 0 4px;text-shadow:2px 2px 0 #5a2a14}
+#title .sub{font-size:14px;color:#ffe;opacity:.9;margin-bottom:24px}
+.big{font-size:20px;padding:14px 46px;border-radius:30px;border:3px solid #fff;background:#d93829;color:#fff;font-weight:bold;box-shadow:0 4px 0 #7a1a10}
+.big:active{transform:translateY(3px);box-shadow:none}
+#title .how{margin-top:22px;font-size:13px;line-height:1.8;background:#0004;padding:10px 16px;border-radius:10px}
+#diary{background:#00000099;display:none}
+#diary .page{background:#f7f0dc url() ;color:#3b2a1a;width:min(90vw,460px);border-radius:8px;padding:22px 24px;border-left:14px solid #8c3827;box-shadow:0 8px 30px #000;text-align:left;font-size:15px;line-height:1.9;background-image:repeating-linear-gradient(#f7f0dc 0 29px,#d9c9a4 29px 30px)}
+#diary h3{font-family:serif;font-size:22px;color:#8c3827;margin-bottom:6px}
+#diary .rank{font-size:26px;font-family:serif;color:#c0392b;text-align:center;margin:8px 0}
+#toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-size:24px;font-weight:bold;color:#ffe9a0;text-shadow:0 0 10px #f90,2px 2px 0 #5a2a14;z-index:25;pointer-events:none;opacity:0;transition:opacity .4s;text-align:center;white-space:nowrap}
+/* Final chapter: warm gold, blue haze, readable compact controls. */
+#game{image-rendering:auto;touch-action:none}
+#title{background:radial-gradient(ellipse at 50% 20%,#f6dfaa33,transparent 55%),linear-gradient(160deg,#163346e8,#345c75ef 60%,#d4b680f5);padding:16px;overflow:auto}
+#title h1{font-size:clamp(36px,11vw,64px);text-shadow:0 4px 0 #142d3a,0 0 35px #fce6ab55}
+#title h2{color:#ffdf99;font-family:serif;letter-spacing:.1em}
+#title .sub{margin-bottom:18px;font-size:12px;line-height:1.8}
+#title .how{margin-top:14px;line-height:1.65}
+.levels{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.levels a{min-width:48px;padding:10px 12px;color:#fff;text-decoration:none;border:1px solid #f2db9c88;border-radius:12px;background:#142e4266;font-weight:bold;font-size:14px}
+.levels [aria-current]{background:#ffdda0;color:#243a47}
+.big{background:#a73d2c;box-shadow:0 4px 0 #592820}
+#portrait{width:54px;height:54px}
+#stat{padding:5px 8px;border:1px solid #e9d19599;background:#142d40e8}
+#stat .nm{font-size:12px}.bar{height:10px;width:128px}.bar span{font-size:8px;line-height:7px}
+#items{font-size:11px}#topbtns{gap:4px}.tb{width:38px;height:38px;font-size:17px;border-width:1px}
+#banner{max-width:94vw;white-space:normal;top:calc(env(safe-area-inset-top) + 76px);width:max-content;background:#16374be8;border:1px solid #ffdf9c55}
+#banner b{font-size:18px;letter-spacing:2px}#banner small{font-size:12px;line-height:1.8}
+#prompt{bottom:calc(env(safe-area-inset-bottom) + 150px);max-width:90vw;width:max-content;font-size:13px;white-space:normal;text-align:center}
+#dlg{bottom:calc(env(safe-area-inset-bottom) + 145px);max-height:calc(100dvh - 230px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:18px 14px 22px;border-color:#ae8548;z-index:50}
+#dlg .who{position:static;display:inline-block;margin-bottom:6px;background:#795125}
+#dlg .txt{font-size:14px;line-height:1.7;min-height:40px}
+#choices button{min-height:44px;font-size:14px;padding:8px;touch-action:manipulation}
+#choices.grid{grid-template-columns:1fr 1fr}
+#diary{overflow:auto;padding:12px;touch-action:pan-y}
+#diary .page{max-height:92dvh;overflow:auto;touch-action:pan-y;font-size:14px;padding:18px;line-height:1.8}
+#diary .big{font-size:15px;padding:10px 20px}
+#btnL,#btnR{bottom:calc(env(safe-area-inset-bottom) + 108px);width:38px;height:38px}
+#btnL{right:112px}#btnR{right:66px}
+[data-titan-controls]{z-index:10!important}
+[data-titan-action]{font-size:15px!important;min-width:68px!important;min-height:68px!important;background:#204864ee!important;border-color:#eac88d!important;box-shadow:0 4px 14px #061d2b66}
+[data-titan-pad]{background:#193f5799!important;border-color:#f1d9a899!important}
+[data-titan-pad]>div{background:#e9d8b9!important}
+#loadError{position:fixed;z-index:100;inset:25% 10%;padding:24px;background:#1b3447;color:#fff;border:1px solid #edcc88;border-radius:12px}
+#loadError[hidden]{display:none}#loadError button{display:block;padding:12px;margin-top:20px}
+@media(max-height:500px){#title h1{font-size:30px}#title h2{font-size:17px}#title .sub{margin-bottom:8px}.big{padding:9px 30px;font-size:17px}.levels{margin-top:10px}.levels a{padding:7px 12px}#title .how{font-size:11px;margin-top:8px}#banner{top:10px;max-width:40vw;padding:5px 12px}#banner b{font-size:15px}#banner small{font-size:10px}#dlg{bottom:12px;max-height:calc(100dvh - 95px);width:min(54vw,530px)}#prompt{bottom:150px}#hud{padding-top:8px}}
+@media(max-width:365px){#portrait{width:42px;height:42px}#stat{padding:4px}#topbtns{right:5px}.tb{width:32px;height:32px}#hud{gap:4px;padding-left:5px}#items{font-size:10px}.bar{width:115px}}
+
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="雲の上の仙人山、3D探索画面"></canvas><div id="loadError" role="alert" hidden>読み込みに時間がかかっています。通信を確認して再読み込みしてください。<button onclick="location.reload()">再読み込み</button></div>
+
+<div id="hud">
+  <div id="portrait"><img id="faceImg" src="assets/portrait-1.jpg" alt="師匠"></div>
+  <div id="stat">
+    <div class="nm" id="nmTxt">師匠　Lv.5</div>
+    <div class="bar"><i id="hpbar" style="width:100%"></i><span id="hptxt">100 / 100</span></div>
+    <div id="items">五行 ○ 剛腕 ○ 星辰 ○</div>
+  </div>
+</div>
+<div id="topbtns"><div class="tb" id="btnSnd">♪</div><div class="tb" id="btnGfx">▦</div></div>
+<div id="banner"><b>みておれ！弟子よ</b><small id="goal">雲の上の仙人山・最終試練</small></div>
+<div id="prompt">Ａ：しらべる</div>
+
+
+
+
+<div class="rb" id="btnL">⟲</div>
+<div class="rb" id="btnR">⟳</div>
+
+<div id="dlg"><div class="who" id="dwho"></div><div class="txt" id="dtxt"></div><div id="choices"></div><div class="nxt" id="dnxt">▼ タップ</div></div>
+<div class="bub" id="bubS"></div>
+<div class="bub" id="bubD"></div>
+<div class="bub" id="bubG"></div>
+<div id="toast"></div>
+
+<div class="screen" id="title">
+  <h1>みておれ！<br>弟子よ</h1>
+  <h2>最終章 〜 雲の上の仙人山 〜</h2>
+  <div class="sub">五行・天秤・星辰の試練。その先で、ふたりの鐘を。</div>
+  <button class="big" id="startBtn">雲の上へ</button>
+  <nav class="levels" aria-label="レベル選択"><a href="index.html">Lv.1</a><a href="lv2.html">Lv.2</a><a href="lv3.html">Lv.3</a><a href="lv4.html">Lv.4</a><a href="lv5.html" aria-current="page">Lv.5</a></nav>
+  <div class="how">左パッド：あるく　Ａ：しらべる<br>弟：弟子にヒントをきく　⟲⟳：カメラ回転<br>（PC：WASD・矢印 / Space・Enter / H / Q・R）</div>
+</div>
+
+<div class="screen" id="diary"><div class="page" id="diaryPage"></div></div>
+
+<script>window.__lv5LoadWatch=setTimeout(()=>{document.getElementById("loadError").hidden=false;},15000);</script>
+<script type="importmap">{"imports":{"three":"./vendor/three-r160/three.module.min.js","three/addons/":"./vendor/three-r160/"}}</script>
+<!-- TITAN_CONTROLLER_BEGIN -->
+<script data-titan-controller="1">
+/* Titan Controller API 1 — browser + Node, no dependencies. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.TitanController = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  class InputState {
+    constructor({ deadzone = 0.12 } = {}) {
+      if (!Number.isFinite(deadzone) || deadzone < 0 || deadzone >= 1) throw new Error('deadzone must be 0 <= n < 1');
+      this.deadzone = deadzone;
+      this.keys = new Set();
+      this.pointers = new Map();
+    }
+    key(code, pressed) { pressed ? this.keys.add(code) : this.keys.delete(code); }
+    axis(id, x, y) {
+      if (!Number.isFinite(x) || !Number.isFinite(y)) throw new Error('axis must be finite');
+      const magnitude = Math.hypot(x, y);
+      if (magnitude <= this.deadzone) { x = 0; y = 0; }
+      else { const scale = Math.min(1, (magnitude - this.deadzone) / (1 - this.deadzone)) / magnitude; x *= scale; y *= scale; }
+      this.pointers.set(id, { x, y });
+    }
+    action(id, name) { this.pointers.set(id, { action: name }); }
+    release(id) { this.pointers.delete(id); }
+    reset() { this.keys.clear(); this.pointers.clear(); }
+    read() {
+      const k = this.keys;
+      let x = Number(k.has('ArrowRight') || k.has('KeyD')) - Number(k.has('ArrowLeft') || k.has('KeyA'));
+      let y = Number(k.has('ArrowDown') || k.has('KeyS')) - Number(k.has('ArrowUp') || k.has('KeyW'));
+      const actions = Object.create(null);
+      if (k.has('Space')) actions.jump = true;
+      if (k.has('KeyE')) actions.act = true;
+      for (const p of this.pointers.values()) {
+        if (p.action) actions[p.action] = true;
+        else { x += p.x; y += p.y; }
+      }
+      const magnitude = Math.hypot(x, y);
+      if (magnitude > 1) { x /= magnitude; y /= magnitude; }
+      return { x, y, actions };
+    }
+  }
+  function mount({ container, actions = { jump: 'ジャンプ', act: 'アクション' }, deadzone = 0.12 } = {}) {
+    const doc = container ? container.ownerDocument : document;
+    const win = doc.defaultView;
+    container = container || doc.body;
+    const state = new InputState({ deadzone });
+    const cleanup = [];
+    function listen(target, event, handler, options) {
+      target.addEventListener(event, handler, options);
+      cleanup.push(() => target.removeEventListener(event, handler, options));
+    }
+    const host = doc.createElement('div');
+    host.dataset.titanControls = '1';
+    host.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:1000;user-select:none;-webkit-user-select:none;';
+    const pad = doc.createElement('div');
+    pad.setAttribute('role', 'group');
+    pad.setAttribute('aria-label', '移動コントローラー。キーボードの矢印・WASDにも対応');
+    pad.dataset.titanPad = '1';
+    pad.style.cssText = 'position:absolute;left:max(20px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));width:116px;height:116px;border-radius:50%;background:#142530bb;border:2px solid #adc7d8aa;pointer-events:auto;touch-action:none;';
+    const knob = doc.createElement('div');
+    knob.style.cssText = 'position:absolute;width:44px;height:44px;left:34px;top:34px;border-radius:50%;background:#c5e9d9;pointer-events:none;';
+    pad.appendChild(knob);
+    host.appendChild(pad);
+    const buttons = doc.createElement('div');
+    buttons.style.cssText = 'position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));display:flex;gap:12px;';
+    host.appendChild(buttons);
+    container.appendChild(host);
+    let joystickPointer = null;
+    const center = () => { knob.style.transform = ''; };
+    function move(e) {
+      const r = pad.getBoundingClientRect();
+      const radius = r.width / 2;
+      const x = (e.clientX - r.left - radius) / radius;
+      const y = (e.clientY - r.top - radius) / radius;
+      state.axis(e.pointerId, x, y);
+      const scale = 34 / Math.max(1, Math.hypot(x, y));
+      knob.style.transform = `translate(${x * scale}px,${y * scale}px)`;
+    }
+    listen(pad, 'pointerdown', e => {
+      if (joystickPointer !== null || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      e.preventDefault(); joystickPointer = e.pointerId;
+      if (pad.setPointerCapture) pad.setPointerCapture(e.pointerId);
+      move(e);
+    });
+    listen(pad, 'pointermove', e => { if (e.pointerId === joystickPointer) { e.preventDefault(); move(e); } });
+    for (const [name, label] of Object.entries(actions)) {
+      const button = doc.createElement('button');
+      button.type = 'button'; button.textContent = label; button.dataset.titanAction = name;
+      button.style.cssText = 'min-width:70px;min-height:70px;padding:12px;border-radius:50%;border:2px solid #d4dfec;background:#193850e8;color:white;font:bold 13px sans-serif;pointer-events:auto;touch-action:none;';
+      listen(button, 'pointerdown', e => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.preventDefault(); state.action(e.pointerId, name);
+        if (button.setPointerCapture) button.setPointerCapture(e.pointerId);
+      });
+      buttons.appendChild(button);
+    }
+    function release(e) {
+      state.release(e.pointerId);
+      if (e.pointerId === joystickPointer) { joystickPointer = null; center(); }
+    }
+    for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) listen(win, event, release, true);
+    const codes = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'KeyE']);
+    const editable = target => target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+    listen(win, 'keydown', e => { if (codes.has(e.code) && !editable(e.target) && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); state.key(e.code, true); } });
+    listen(win, 'keyup', e => { if (codes.has(e.code)) state.key(e.code, false); });
+    function reset() { state.reset(); joystickPointer = null; center(); }
+    listen(win, 'blur', reset);
+    listen(doc, 'visibilitychange', () => { if (doc.hidden) reset(); });
+    return { state, read: () => state.read(), reset, destroy() { cleanup.forEach(fn => fn()); reset(); host.remove(); } };
+  }
+  return { API_VERSION: 1, InputState, mount };
+});
+
+</script>
+<!-- TITAN_CONTROLLER_END -->
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+// ================= 基本セットアップ =================
+const canvas = document.getElementById('game');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+const loadWatch=window.__lv5LoadWatch;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+let pixelMode = false;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xb9c9c4);
+scene.fog = new THREE.Fog(0xb9c9c4, 60, 120);
+const camera = new THREE.PerspectiveCamera(22, 1, 1, 260);
+
+function resize(){
+  const w = innerWidth, h = innerHeight;
+  const target = pixelMode ? 420 : h*Math.min(devicePixelRatio,1.5);
+  const scale = target / h;
+  renderer.setPixelRatio(1);
+  renderer.setSize(Math.round(w*scale), Math.round(h*scale), false);
+  canvas.style.width = w+'px'; canvas.style.height = h+'px';
+  camera.aspect = w/h; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+scene.add(new THREE.HemisphereLight(0xfff2dc, 0x4a5a3a, 0.9));
+const sun = new THREE.DirectionalLight(0xffe2b8, 1.6);
+sun.position.set(-18, 30, 14);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40,near:1,far:90});
+sun.shadow.bias = -0.0015;
+scene.add(sun);
+
+// ================= ヘルパー =================
+const M = c => new THREE.MeshLambertMaterial({color:c});
+const ME = (c,e) => new THREE.MeshLambertMaterial({color:c, emissive:e});
+function box(w,h,d,c,x=0,y=0,z=0,parent=scene,cast=true){
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), typeof c==='number'?M(c):c);
+  m.position.set(x,y,z); m.castShadow=cast; m.receiveShadow=true; parent.add(m); return m;
+}
+function cyl(rt,rb,h,c,x=0,y=0,z=0,parent=scene,seg=8){
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg), typeof c==='number'?M(c):c);
+  m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; parent.add(m); return m;
+}
+function sph(r,c,x=0,y=0,z=0,parent=scene,seg=8){
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r,seg,Math.max(4,seg-2)), typeof c==='number'?M(c):c);
+  m.position.set(x,y,z); m.castShadow=true; parent.add(m); return m;
+}
+function textSprite(txt,color='#fff',bg='rgba(20,24,38,.85)',fs=48,scale=1){
+  const c = document.createElement('canvas'); const g = c.getContext('2d');
+  g.font = `bold ${fs}px serif`; const w = Math.ceil(g.measureText(txt).width)+fs*0.8;
+  c.width = w; c.height = fs*1.5;
+  if(bg){g.fillStyle=bg; g.beginPath(); g.roundRect(0,0,c.width,c.height,fs*0.3); g.fill();}
+  g.font = `bold ${fs}px serif`; g.fillStyle=color; g.textAlign='center'; g.textBaseline='middle';
+  g.fillText(txt,c.width/2,c.height/2+2);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthWrite:false}));
+  s.scale.set(scale*c.width/c.height, scale, 1); return s;
+}
+const rand = (a,b)=>a+Math.random()*(b-a);
+// くっきり漢字（高解像度＋白フチ）
+function kanjiSprite(t,color='#b0221a',scale=1,paper=true){
+  const S2=256,c=document.createElement('canvas');c.width=c.height=S2;const g=c.getContext('2d');
+  if(paper){g.fillStyle='#f6efd9';g.fillRect(28,8,200,240);g.strokeStyle='#c8a050';g.lineWidth=6;g.strokeRect(34,14,188,228);}
+  g.font='900 190px "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif';g.textAlign='center';g.textBaseline='middle';
+  g.lineJoin='round';g.lineWidth=18;g.strokeStyle='#ffffff';g.strokeText(t,128,136);g.fillStyle=color;g.fillText(t,128,136);
+  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthWrite:false}));sp.scale.set(scale,scale,1);return sp;}
+
+// ================= 衝突 =================
+const colliders = []; // {x,z,r} or {minx,maxx,minz,maxz}
+const addCircle = (x,z,r,tag)=>{const c={x,z,r,tag}; colliders.push(c); return c;};
+const addBox = (minx,maxx,minz,maxz,tag)=>{const c={minx,maxx,minz,maxz,tag}; colliders.push(c); return c;};
+const BOUNDS = {minx:-19,maxx:19,minz:-28,maxz:19.5};
+function collide(p, r){
+  for(const c of colliders){
+    if(c.off) continue;
+    if(c.r!==undefined){
+      const dx=p.x-c.x, dz=p.z-c.z, d=Math.hypot(dx,dz), m=r+c.r;
+      if(d<m && d>0.0001){p.x=c.x+dx/d*m; p.z=c.z+dz/d*m;}
+    } else {
+      const cx=Math.max(c.minx,Math.min(p.x,c.maxx)), cz=Math.max(c.minz,Math.min(p.z,c.maxz));
+      const dx=p.x-cx, dz=p.z-cz, d=Math.hypot(dx,dz);
+      if(d<r){
+        if(d>0.0001){p.x=cx+dx/d*r; p.z=cz+dz/d*r;}
+        else { // 中に入った
+          const l=p.x-c.minx, rr=c.maxx-p.x, t=p.z-c.minz, b=c.maxz-p.z, mn=Math.min(l,rr,t,b);
+          if(mn===l)p.x=c.minx-r; else if(mn===rr)p.x=c.maxx+r; else if(mn===t)p.z=c.minz-r; else p.z=c.maxz+r;
+        }
+      }
+    }
+  }
+  p.x=Math.max(BOUNDS.minx,Math.min(BOUNDS.maxx,p.x));
+  p.z=Math.max(BOUNDS.minz,Math.min(BOUNDS.maxz,p.z));
+}
+
+// ================= 地形（Lv.5 雲の上の仙人山） =================
+scene.background=new THREE.Color(0x83b6d2); scene.fog.color.setHex(0xadcddc);
+sun.color.setHex(0xffedc4); sun.intensity=1.8;
+scene.children.forEach(o=>{if(o.isHemisphereLight){o.color.setHex(0xe5f5ff);o.groundColor.setHex(0x526b70);o.intensity=1.15;}});
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+const cloudGroups=[];
+const cloudMat=new THREE.MeshLambertMaterial({color:0xf4f6ed,transparent:true,opacity:.76,depthWrite:false});
+const cloudGeo=new THREE.SphereGeometry(1,8,6);
+for(let i=0;i<24;i++){
+ const a=i/24*Math.PI*2,rad=28+(i%3)*7;
+ const g=new THREE.Group();g.position.set(Math.cos(a)*rad,-3-(i%4)*.55,Math.sin(a)*rad-3);scene.add(g);
+ for(let j=0;j<4;j++){const c=new THREE.Mesh(cloudGeo,cloudMat);c.position.set((j-1.5)*2.8,Math.sin(j+i)*.4,Math.cos(j+i));c.scale.set(4.2,1.15+(j%2)*.4,3.1);g.add(c);}
+ cloudGroups.push({g,x:g.position.x,z:g.position.z,ph:i*.7});
+}
+// Distant peaks sit beneath the cloud sea; the walkable island remains a safe terrace.
+for(let i=0;i<14;i++){
+ const a=i/14*Math.PI*2,rad=53+(i%3)*8;
+ const peak=new THREE.Mesh(new THREE.ConeGeometry(6+(i%3),16+(i%4)*5,5),M(i%2?0x7897a6:0x607f94));
+ peak.position.set(Math.cos(a)*rad,-8,Math.sin(a)*rad-8);scene.add(peak);
+}
+const sunrise=sph(6,new THREE.MeshBasicMaterial({color:0xffe8b2}),-42,27,-90,scene,20);sunrise.castShadow=false;
+// Cliff body and bright stone cap.
+box(41,1.2,51,0xd8d6bd,0,-.65,-4);
+box(38,3,48,0x758f85,0,-2.7,-4);
+box(33,5,43,0x526d68,0,-6.5,-4);
+const cliffGeo=new THREE.ConeGeometry(2.8,9,5);
+for(let k=0;k<20;k++){const a=k/20*Math.PI*2;const r=new THREE.Mesh(cliffGeo,M(k%2?0x68817a:0x80988a));r.rotation.z=Math.PI;r.position.set(Math.cos(a)*18,-5,Math.sin(a)*23-4);scene.add(r);}
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,50),M(0xd0d5c0));ground.rotation.x=-Math.PI/2;ground.position.set(0,.001,-4);ground.receiveShadow=true;scene.add(ground);
+function path(x,z,w,d,col=0xb4bba5){box(w,.035,d,col,x,.022,z,scene,false);}
+path(0,-3,5,44);path(-7,4,18,4);path(7,3,18,4);path(-5,-13,16,4);path(0,-23,11,9,0xe4ddba);
+for(let z=16;z>-23;z-=2.1){box(3.2,.045,1.7,0xe7e1c9,0,.055,z,scene,false);}
+// Edge rails define the safe play area without hiding the scenery.
+function rail(x,z,w,d){box(w,.12,d,0xbba675,x,1.1,z);box(w,.08,d,0xbba675,x,.55,z);}
+rail(-19.8,-4,.12,50);rail(19.8,-4,.12,50);rail(0,20.4,40,.12);rail(0,-28.6,40,.12);
+for(let z=-28;z<=20;z+=4){for(const x of [-19.8,19.8])cyl(.12,.17,1.5,0xe4d8b0,x,.75,z,scene,6);}
+function pine(x,z,sz=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(sz);scene.add(g);
+ cyl(.14,.23,3.4,0x685540,0,1.7,0,g);for(let j=0;j<3;j++){const a=j*2.4;const c=sph(1,0x42766a,Math.cos(a)*.8,2.7+j*.35,Math.sin(a)*.55,g,8);c.scale.set(1.5,.38,1.1);}addCircle(x,z,.5*sz);}
+for(const [x,z,sz] of [[-17,14,1.3],[16,15,1],[-17,-8,1.2],[17,-10,1.4],[-15,-24,.9],[14,-24,1.1]])pine(x,z,sz);
+function signBoard(x,z,label){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ cyl(.09,.13,1.9,0x806044,0,.95,0,g);box(1.8,1,.12,0xeee1bd,0,1.9,0,g);
+ const sp=textSprite(label,'#273d47','rgba(255,242,206,.98)',44,.6);sp.position.set(0,2.8,0);g.add(sp);addCircle(x,z,.45);return g;}
+const entSign=signBoard(2.8,16,'旅の道しるべ');
+const woodSign=signBoard(-5.5,8,'五行のことわり');
+const starSign=signBoard(-5,-10,'星読みの石碑');
+// Five visible pedestals; each has both a name and a color.
+const ELEMENTS=[{n:'木',c:0x52a67d,x:-13,z:4},{n:'火',c:0xe18b5a,x:-10,z:1},{n:'土',c:0xc5a36b,x:-6.5,z:3},{n:'金',c:0xdbca74,x:-7,z:7},{n:'水',c:0x619fc9,x:-11.5,z:8.5}];
+const altars=ELEMENTS.map((e,i)=>{
+ const g=new THREE.Group();g.position.set(e.x,0,e.z);scene.add(g);cyl(.65,.85,.55,0x8d9b91,0,.275,0,g,8);
+ const mat=new THREE.MeshLambertMaterial({color:e.c,emissive:e.c,emissiveIntensity:.12});const orb=sph(.36,mat,0,1.08,0,g,12);
+ const sp=kanjiSprite(e.n,'#28404c',.65);sp.position.set(0,1.92,0);g.add(sp);addCircle(e.x,e.z,.65);return {...e,g,orb,mat,i};
+});
+const elementRing=new THREE.Mesh(new THREE.TorusGeometry(4.5,.04,4,60),ME(0xb5b771,0x48421b));elementRing.rotation.x=-Math.PI/2;elementRing.position.set(-9.7,.1,4.8);scene.add(elementRing);
+// The Lv.1 brute returns with the exact same geometry and colors.
+function makeBrute(){
+  const g=new THREE.Group(); g.scale.setScalar(1.35);
+  const skin=M(0xe29e4d), vest=M(0x78271c), fur=M(0x9e6436), iron=M(0x5a5c5e), hair=M(0x2e2623), pants=M(0x2b2a26);
+  box(0.36,0.7,0.4,pants,0.25,0.35,0,g);box(0.36,0.7,0.4,pants,-0.25,0.35,0,g);
+  const belly=sph(0.62,skin,0,1.15,0.05,g,10);belly.scale.set(1.05,1,0.85);
+  box(1.0,0.55,0.75,skin,0,1.6,0,g);
+  box(0.35,0.75,0.8,vest,0.42,1.4,0,g);box(0.35,0.75,0.8,vest,-0.42,1.4,0,g);
+  box(1.15,0.14,0.9,fur,0,0.8,0,g);
+  sph(0.3,iron,-0.62,1.85,0,g,6);
+  sph(0.36,skin,0,2.15,0,g,10); const b=sph(0.3,hair,0,1.98,0.12,g,8);b.scale.set(1,1.1,0.7);
+  const hr=sph(0.38,hair,0,2.28,-0.08,g,8);hr.scale.set(1,0.8,1);
+  box(0.8,0.08,0.06,0xd93829,0,2.32,0.3,g);
+  for(const sx of [-1,1])box(0.1,0.06,0.03,0x111111,sx*0.13,2.2,0.33,g);
+  const arm=new THREE.Group();arm.position.set(0.68,1.75,0);g.add(arm);box(0.32,0.85,0.32,skin,0,-0.35,0,arm);
+  const club=new THREE.Group();club.position.set(0,-0.75,0.1);arm.add(club);
+  cyl(0.08,0.08,0.6,0x7c4e2d,0,0,0,club,6); const hd=cyl(0.2,0.14,1.1,iron,0,0.8,0,club,8);
+  for(let k=0;k<6;k++){const sp=new THREE.Mesh(new THREE.ConeGeometry(0.06,0.2,4),iron);const a=k/6*Math.PI*2;sp.position.set(Math.cos(a)*0.2,0.6+(k%3)*0.25,Math.sin(a)*0.2);sp.rotation.z=-Math.cos(a)*1.5;sp.rotation.x=Math.sin(a)*1.5;club.add(sp);}
+  club.rotation.x=-0.6;
+  const arm2=new THREE.Group();arm2.position.set(-0.68,1.75,0);g.add(arm2);box(0.32,0.85,0.32,skin,0,-0.35,0,arm2);
+  return {g,arm,arm2};
+}
+
+const brute=makeBrute();brute.g.position.set(12.5,0,7);brute.g.rotation.y=-.55;scene.add(brute.g);const bruteCollider=addCircle(12.5,7,1);
+const bruteLabel=textSprite('剛腕・再び！','#ffedbc','rgba(94,43,26,.9)',40,.6);bruteLabel.position.set(12.5,3.9,7);scene.add(bruteLabel);
+const balance=new THREE.Group();balance.position.set(10,0,1);scene.add(balance);
+cyl(.7,.95,.5,0x8d9b91,0,.25,0,balance);cyl(.12,.24,2.7,0xa7874a,0,1.6,0,balance);
+const beam=new THREE.Group();beam.position.y=2.8;balance.add(beam);box(5.4,.12,.18,0xd7be70,0,0,0,beam);
+const pans=[];
+for(const x of [-2.2,2.2]){const pan=new THREE.Group();pan.position.set(x,0,0);beam.add(pan);for(const dx of [-.35,.35])cyl(.018,.018,1.3,0xcec2a4,dx,-.65,0,pan,4);cyl(.65,.5,.12,0xc2a85d,0,-1.32,0,pan,12);pans.push(pan);}
+const weightModels=[1,3,9].map((v,i)=>{const g=new THREE.Group();g.position.set(8+i*1.6,.1,3.6);scene.add(g);cyl(.25+i*.08,.32+i*.08,.4+i*.14,0x415b6b,0,.2,0,g,8);const sp=textSprite(String(v),'#fff','rgba(24,48,64,.92)',44,.5);sp.position.set(0,1.2,0);g.add(sp);return g;});
+const balanceLabel=textSprite('剛腕の天秤','#263e4b','rgba(255,242,206,.95)',40,.6);balanceLabel.position.set(10,4,1);scene.add(balanceLabel);addBox(6.9,13.1,.3,1.7);
+// Sky compass with three rotating rings.
+const starBase=new THREE.Group();starBase.position.set(-9,0,-14);scene.add(starBase);
+cyl(3.1,3.35,.25,0x869b9d,0,.15,0,starBase,40);
+const starRings=[2.55,1.9,1.25].map((r,i)=>{const g=new THREE.Group();starBase.add(g);const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.07,6,48),ME(0xd9c285,0x3e3216));ring.rotation.x=-Math.PI/2;ring.position.y=.4+i*.08;g.add(ring);
+ const p=new THREE.Mesh(new THREE.ConeGeometry(.18,.7,3),ME(0xffe2a0,0x6a4b17));p.rotation.x=-Math.PI/2;p.position.set(0,.5+i*.08,-r);g.add(p);return g;});
+const DIRECTIONS=['北','東','南','西'];
+DIRECTIONS.forEach((k,i)=>{const a=i*Math.PI/2,sp=textSprite(k,'#263d50','rgba(250,238,209,.97)',52,.55);sp.position.set(Math.sin(a)*3.65,1,-Math.cos(a)*3.65);starBase.add(sp);});
+const starLabel=textSprite('朝・昼・夕の星盤','#263d50','rgba(255,242,206,.98)',42,.6);starLabel.position.set(-9,2.2,-14);scene.add(starLabel);
+// A gate is opened explicitly after collecting the seals; no missing altar.
+const gate=new THREE.Group();gate.position.set(0,0,-20);scene.add(gate);
+for(const x of [-4,4]){cyl(.3,.38,4.2,0xb35843,x,2.1,0,gate);box(1,.15,1,0xefe0b4,x,4.2,0,gate);}
+box(9.7,.35,.6,0x9e4a38,0,3.9,0,gate);box(10.2,.18,.8,0x4f625e,0,4.25,0,gate);
+const barrier=new THREE.Mesh(new THREE.PlaneGeometry(7.3,3.5),new THREE.MeshBasicMaterial({color:0x9ee6e0,transparent:true,opacity:.45,side:THREE.DoubleSide,depthWrite:false}));barrier.position.y=1.8;gate.add(barrier);
+const gateWall=addBox(-3.8,3.8,-20.3,-19.7);
+// Side walls mean the gate cannot be bypassed, while the bell always remains visible.
+for(const x of [-12,12]){box(16,.8,.6,0xa2aa93,x,.4,-20);addBox(x-8,x+8,-20.3,-19.7);}
+const gateLabel=textSprite('三印の門','#ffecbd','rgba(30,59,72,.92)',42,.65);gateLabel.position.set(0,4.9,0);gate.add(gateLabel);
+const bell=new THREE.Group();bell.position.set(0,0,-26);scene.add(bell);
+for(const x of [-2.5,2.5])box(.35,5,.4,0x795844,x,2.5,0,bell);box(6.4,.5,1,0x566b64,0,5.1,0,bell);
+const bellBody=new THREE.Group();bellBody.position.y=3.35;bell.add(bellBody);
+cyl(1,1.4,2.4,ME(0x819681,0x18271b),0,0,0,bellBody,24);cyl(1.47,1.47,.18,0xb4a86d,0,-1.22,0,bellBody,24);
+for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(1.1+i*.1,.045,5,28),M(0xb6ab76));ring.rotation.x=Math.PI/2;ring.position.y=.65-i*.6;bellBody.add(ring);}
+const striker=cyl(.17,.2,3.5,0x77513b,2.3,2.5,1.2,bell,12);striker.rotation.z=Math.PI/2;
+const bellLabel=textSprite('天響の大鐘','#ffedb7','rgba(30,59,72,.94)',46,.8);bellLabel.position.set(0,6.3,0);bell.add(bellLabel);
+addCircle(0,-26,1.5);
+const motes=[];const moteMat=new THREE.SpriteMaterial({color:0xffedbc,transparent:true,opacity:.7,depthWrite:false});
+for(let i=0;i<30;i++){const sp=new THREE.Sprite(moteMat);sp.position.set(rand(-17,17),rand(.6,4),rand(-26,18));sp.scale.setScalar(.08);scene.add(sp);motes.push({s:sp,y:sp.position.y,ph:rand(0,7)});}
+
+// ================= キャラクター =================
+function makeMaster(){
+  const g=new THREE.Group();
+  const robe=M(0xfaf8f0), sash=M(0x8c3827), skin=M(0xf0c9a0), hair=M(0xf4f4f2);
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(0.38,0.6,1.3,8),robe);body.position.y=0.95;body.castShadow=true;g.add(body);
+  box(0.95,0.14,0.75,sash,0,1.05,0,g);
+  box(1.0,0.1,0.8,sash,0,0.32,0,g).scale.set(1.05,1,1.05);
+  const head=sph(0.33,skin,0,1.85,0,g,10);
+  const hr=sph(0.35,hair,0,1.92,-0.06,g,10); hr.scale.set(1,0.95,1);
+  sph(0.17,hair,0,2.28,-0.05,g,8); // まげ
+  const beard=new THREE.Mesh(new THREE.ConeGeometry(0.26,0.85,6),hair);beard.rotation.x=Math.PI;beard.position.set(0,1.45,0.22);g.add(beard);
+  for(const sx of [-1,1]){box(0.09,0.04,0.02,0x333333,sx*0.12,1.9,0.31,g);box(0.13,0.05,0.04,hair,sx*0.13,1.99,0.3,g);}
+  const armL=new THREE.Group();armL.position.set(0.45,1.45,0);g.add(armL);box(0.24,0.65,0.24,robe,0,-0.28,0,armL);sph(0.11,skin,0,-0.63,0.02,armL,6);
+  const armR=new THREE.Group();armR.position.set(-0.45,1.45,0);g.add(armR);box(0.24,0.65,0.24,robe,0,-0.28,0,armR);sph(0.11,skin,0,-0.63,0.02,armR,6);
+  const staff=new THREE.Group();staff.position.set(0,-0.62,0.12);armL.add(staff);
+  cyl(0.05,0.06,2.3,0x7c4e2d,0,0.45,0,staff,6);
+  const orb=sph(0.18,ME(0xe5a93c,0x5a3a00),0,1.65,0,staff,10);
+  sph(0.14,0xd4b880,-0.42,0.85,-0.1,g,6); // ひょうたん
+  return {g,armL,armR,orb,body};
+}
+function makeDisciple(){
+  const g=new THREE.Group();
+  const blue=M(0x3b7bc2), yel=M(0xf2d23c), dark=M(0x1f2229), skin=M(0xf5cba7), black=M(0x16161a);
+  const legL=box(0.16,0.4,0.16,dark,0.12,0.2,0,g), legR=box(0.16,0.4,0.16,dark,-0.12,0.2,0,g);
+  box(0.55,0.55,0.38,blue,0,0.65,0,g);
+  box(0.58,0.1,0.41,yel,0,0.62,0,g);
+  sph(0.32,skin,0,1.2,0,g,10);
+  const h=sph(0.33,black,0,1.3,-0.04,g,10);h.scale.set(1,0.8,1);
+  sph(0.16,black,0,1.6,-0.05,g,8); box(0.2,0.05,0.2,0xd93829,0,1.5,-0.05,g);
+  for(const sx of [-1,1]){const e=sph(0.07,new THREE.MeshBasicMaterial({color:0x2a2a6a}),sx*0.11,1.2,0.28,g,6);sph(0.025,new THREE.MeshBasicMaterial({color:0xffffff}),sx*0.11+0.02,1.23,0.34,g,4);}
+  const armL=new THREE.Group();armL.position.set(0.33,0.85,0);g.add(armL);box(0.14,0.38,0.14,blue,0,-0.16,0,armL);
+  const armR=new THREE.Group();armR.position.set(-0.33,0.85,0);g.add(armR);box(0.14,0.38,0.14,blue,0,-0.16,0,armR);
+  return {g,armL,armR,legL,legR};
+}
+const master=makeMaster(); scene.add(master.g);
+const deshi=makeDisciple(); scene.add(deshi.g);
+const GLB_SHISHO='models/shisho.glb';
+const GLB_DESHI='models/deshi.glb';
+// ---- Blenderで作った3Dモデルに差し替え（読めなければ簡易モデルのまま） ----
+const rotX=(o,v)=>{o.rotation.x=(o.userData.base?o.userData.base.x:0)+v;};
+const rotZ=(o,v)=>{o.rotation.z=(o.userData.base?o.userData.base.z:0)+v;};
+function swapModel(ch,url,map){
+  new GLTFLoader().load(url,gl=>{ const m=gl.scene;
+    m.traverse(o=>{ if(o.isMesh){ const mt=o.material; o.material=new THREE.MeshLambertMaterial({color:mt.color,emissive:mt.emissive||new THREE.Color(0)}); o.castShadow=true; o.receiveShadow=true; }
+      o.userData.base=o.rotation.clone(); });
+    ch.g.children.forEach(c=>c.visible=false); ch.g.add(m); map(m); ch.glb=true; },undefined,()=>{});
+}
+swapModel(master,GLB_SHISHO,m=>{ master.armL=m.getObjectByName('ArmR'); master.armR=m.getObjectByName('ArmL'); const o=m.getObjectByName('Orb'); if(o)master.orb=o; });
+swapModel(deshi,GLB_DESHI,m=>{ deshi.armL=m.getObjectByName('DArmL'); deshi.armR=m.getObjectByName('DArmR'); deshi.legL=new THREE.Object3D(); deshi.legR=new THREE.Object3D(); deshi.cheerK=0.45; });
+// パーティクル（キラキラ）
+const sparks=[];
+const sparkTex=(()=>{const c=document.createElement('canvas');c.width=c.height=16;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(7,0,2,16);g.fillRect(0,7,16,2);g.fillRect(5,5,6,6);const t=new THREE.CanvasTexture(c);t.magFilter=THREE.NearestFilter;return t;})();
+function burst(pos,color=0xffe070,n=18,spd=3){
+  for(let k=0;k<n;k++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:sparkTex,color,transparent:true,depthWrite:false}));
+    s.position.copy(pos);s.scale.setScalar(rand(.25,.45));scene.add(s);
+    sparks.push({s,v:new THREE.Vector3(rand(-1,1),rand(.5,1.5),rand(-1,1)).multiplyScalar(spd),life:rand(.7,1.3)});}
+}
+// ================= ゲーム状態 =================
+const S = {
+ started:false, readSign:false, ending:false, hp:100, hints:0, t0:0, hintLv:{},
+ elements:0, seals:{wood:false,balance:false,stars:false}, weights:[0,0,0], stars:[0,0,0], gateOpen:false, won:false
+};
+const pPos=new THREE.Vector3(0,0,17); let pYaw=Math.PI; const dPos=new THREE.Vector3(1.5,0,17.5);
+master.g.position.copy(pPos); deshi.g.position.copy(dPos);
+let camYaw=0, camYawT=0;
+
+// ================= 入力 =================
+const input=TitanController.mount({actions:{hint:'弟・ヒント',act:'Ａ・しらべる'},deadzone:.12});
+// Discrete interactions fire on pointerdown, so short taps survive a slow frame.
+document.querySelector('[data-titan-action="act"]').addEventListener('pointerdown',()=>pressA());
+document.querySelector('[data-titan-action="hint"]').addEventListener('pointerdown',()=>pressHint());
+addEventListener('keydown',e=>{
+ if(e.repeat)return;
+ if(e.target.closest&&e.target.closest('#choices'))return;
+ if(['Enter','Space','KeyZ','KeyE'].includes(e.code)){e.preventDefault();pressA();}
+ if(e.code==='KeyH')pressHint();
+ if(e.code==='KeyQ')camYawT+=Math.PI/4;
+ if(e.code==='KeyR')camYawT-=Math.PI/4;
+});
+function tapBtn(id,fn){const el=document.getElementById(id);el.setAttribute('role','button');el.tabIndex=0;
+ el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.code==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();fn();}});}
+tapBtn('btnL',()=>camYawT+=Math.PI/4);tapBtn('btnR',()=>camYawT-=Math.PI/4);
+tapBtn('btnSnd',()=>{initAudio();audio.muted=!audio.muted;if(audio.master)audio.master.gain.value=audio.muted?0:.5;document.getElementById('btnSnd').style.opacity=audio.muted?.4:1;});
+tapBtn('btnGfx',()=>{pixelMode=!pixelMode;resize();toast(pixelMode?'ドット表示':'高精細表示');});
+let swipeId=null,swipeX=0;
+canvas.addEventListener('pointerdown',e=>{swipeId=e.pointerId;swipeX=e.clientX;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(e.pointerId===swipeId){camYawT-=(e.clientX-swipeX)*.008;swipeX=e.clientX;}});
+for(const e of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(e,()=>swipeId=null);
+addEventListener('blur',()=>{swipeId=null;});
+
+// ================= サウンド =================
+const audio={ctx:null,muted:false,master:null};
+function initAudio(){ if(audio.ctx){if(audio.ctx.state==='suspended')audio.ctx.resume();return;} const C=window.AudioContext||window.webkitAudioContext; audio.ctx=new C(); audio.master=audio.ctx.createGain(); audio.master.gain.value=0.5; audio.master.connect(audio.ctx.destination); audio.ctx.resume(); startBGM(); loadVoices(); }
+function tone(f,dur=0.2,type='triangle',vol=0.2,when=0,slide=0){ if(!audio.ctx||audio.muted)return; const c=audio.ctx,t=c.currentTime+when;
+  const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.01);g.gain.exponentialRampToValueAtTime(0.001,t+dur);o.connect(g);g.connect(audio.master);o.start(t);o.stop(t+dur+0.05);}
+const sfx={
+  tick:()=>tone(880,0.06,'square',0.06),
+  ok:()=>{tone(660,0.12,'triangle',0.2);tone(990,0.2,'triangle',0.2,0.1);},
+  ng:()=>{tone(220,0.25,'sawtooth',0.12,0,0.6);},
+  get:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,0.25,'triangle',0.2,i*0.09));},
+  fire:()=>{tone(300,0.3,'sawtooth',0.08,0,2.5);},
+  nen:()=>{tone(500,0.35,'sine',0.15,0,1.8);tone(750,0.35,'sine',0.1,0.05,1.8);},
+  bell:()=>{ if(!audio.ctx||audio.muted)return; [196,392.5,523,784,1175].forEach((f,i)=>tone(f,4-i*0.5,'sine',0.3/(i+1)));},
+  gaha:()=>{[180,160,140].forEach((f,i)=>tone(f,0.15,'square',0.1,i*0.15));}
+};
+// ---- VOICEVOX ボイス ----
+const VOICES='d_intro2 m_fumu'.split(' ');
+const vbuf={}; let vSrc=null, voiceOn=true;
+function loadVoices(){ for(const id of VOICES){ fetch('voices/mn_'+id+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(a=>a&&audio.ctx.decodeAudioData(a,b=>vbuf[id]=b,()=>{})).catch(()=>{}); } }
+function voice(id){ if(!id||!audio.ctx||audio.muted||!voiceOn||!vbuf[id])return; if(vSrc){try{vSrc.stop();}catch(e){}}
+  const s=audio.ctx.createBufferSource(); s.buffer=vbuf[id]; const g=audio.ctx.createGain(); g.gain.value=1.6; s.connect(g); g.connect(audio.master); s.start(); vSrc=s; }
+function startBGM(){ // 五音音階のゆるい曲
+  const scale=[293.7,329.6,392,440,493.9,587.3,659.3,784];
+  const pat=[0,2,4,3,2,4,5,4, 3,2,0,1,2,-1,2,-1, 4,5,7,5,4,3,2,3, 2,1,0,2,1,-1,0,-1];
+  let step=0;
+  setInterval(()=>{ if(!audio.ctx||audio.muted||document.hidden||S.ending)return; const n=pat[step%pat.length];
+    if(n>=0)tone(scale[n],0.45,'triangle',0.06);
+    if(step%8===0)tone(scale[0]/2,1.6,'sine',0.07);
+    if(step%8===4)tone(scale[3]/2,1.2,'sine',0.05);
+    step++; },300);
+}
+
+// ================= UI =================
+const dlg=document.getElementById('dlg'),dwho=document.getElementById('dwho'),dtxt=document.getElementById('dtxt'),dch=document.getElementById('choices'),dnxt=document.getElementById('dnxt');
+let queue=[], dlgOpen=false, dlgDone=null, typing=null, curLine=null;
+function say(lines,done){ queue=lines.slice(); dlgDone=done||null; dlgOpen=true; dlg.style.display='block'; nextLine(); }
+function nextLine(){
+  if(typing){clearInterval(typing);typing=null;dtxt.textContent=dtxt.dataset.full;if(curLine&&curLine[2])showChoices(curLine[2]);return;}
+  if(!queue.length){dlg.style.display='none';dlgOpen=false;setFace('師匠');const f=dlgDone;dlgDone=null;f&&f();return;}
+  if(vSrc){try{vSrc.stop();}catch(e){}}
+  const L=queue.shift(); curLine=L; dwho.textContent=L[0]; clearTimeout(faceT); setFace(L[0]); const full=L[1]; dtxt.dataset.full=full; dtxt.textContent=''; dch.innerHTML='';
+  dnxt.style.display=L[2]?'none':'block'; voice(L[3]);
+  if(L[0]==='弟子')showBub('D','✨',1200); if(L[0]==='師匠')showBub('S','ドヤァ',1000,true);
+  let k=0; typing=setInterval(()=>{dtxt.textContent=full.slice(0,++k); if(k%2)sfx.tick(); if(k>=full.length){clearInterval(typing);typing=null; if(L[2])showChoices(L[2]);}},28);
+}
+function showChoices(ch){ dch.innerHTML=''; dch.classList.toggle('grid',ch.length>4); ch.forEach(c=>{const b=document.createElement('button');b.textContent=c.t;
+  const go=e=>{e.preventDefault();e.stopPropagation();dch.innerHTML='';dlg.style.display='none';dlgOpen=false;queue=[];setFace('師匠');c.f();};
+  b.addEventListener('click',go);dch.appendChild(b);}); }
+dlg.addEventListener('click',e=>{if(!dch.children.length)nextLine();});
+
+// 話している人の顔に切り替え
+const faceImg=document.getElementById('faceImg'), nmTxt=document.getElementById('nmTxt');
+const FACES={'師匠':faceImg.src,'弟子':'assets/portrait-2.jpg','剛腕':'assets/portrait-3.jpg'};
+const MASTER_NM=nmTxt.textContent; let curFace='師匠', faceT=null;
+function setFace(who){ if(!FACES[who])who='師匠'; if(who===curFace)return; curFace=who; faceImg.src=FACES[who];
+  nmTxt.textContent=who==='師匠'?MASTER_NM:who; const p=document.getElementById('portrait'); p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop');
+  p.style.borderColor=who==='弟子'?'#3b7bc2':who==='剛腕'?'#b03020':'#e5a93c'; }
+const bubs={S:document.getElementById('bubS'),D:document.getElementById('bubD'),G:document.getElementById('bubG')};
+const bubT={S:0,D:0,G:0};
+function showBub(k,txt,ms=2000,doya=false,vid){if(!dlgOpen&&k==='D'&&txt!=='✨'){setFace('弟子');clearTimeout(faceT);faceT=setTimeout(()=>{if(!dlgOpen)setFace('師匠');},ms);}if(vid&&!dlgOpen)voice(vid);const b=bubs[k];b.textContent=txt;b.className='bub'+(doya?' doya':'');b.style.display='block';bubT[k]=performance.now()+ms;}
+function toast(t,ms=1600){const el=document.getElementById('toast');el.textContent=t;el.style.opacity=1;clearTimeout(el._t);el._t=setTimeout(()=>el.style.opacity=0,ms);}
+function setGoal(t){document.getElementById('goal').textContent=t;}
+// ================= 最終章の進行 =================
+let nearest=null,camFocus=null,ringTime=-1,lastWeightConfig="";
+const WEIGHTS=[1,3,9];
+function interactables(){
+ return [
+  {p:entSign.position,r:2.3,name:'道しるべ',f:actEntSign},
+  {p:woodSign.position,r:2,name:'五行のことわり',f:actWoodSign},
+  ...altars.map(a=>({p:a.g.position,r:1.85,name:a.n+'の祭壇',f:()=>actElement(a)})),
+  {p:brute.g.position,r:3,name:'剛腕',f:actBrute},
+  {p:new THREE.Vector3(10,0,3),r:2.5,name:'天秤',f:openBalance},
+  {p:starSign.position,r:2,name:'星読みの石碑',f:actStarSign},
+  {p:starBase.position,r:3.5,name:'星盤',f:openStars},
+  {p:new THREE.Vector3(0,0,-18),r:2.5,name:'三印の門',f:actGate},
+  {p:new THREE.Vector3(0,0,-24),r:2.2,name:'天響の大鐘',f:actBell}
+ ];
+}
+function findNearest(){let best=null,bd=Infinity;for(const it of interactables()){const d=Math.hypot(it.p.x-pPos.x,it.p.z-pPos.z);if(d<it.r&&d<bd){bd=d;best=it;}}return best;}
+function pressA(){if(!S.started)return;initAudio();if(dlgOpen){if(!dch.children.length)nextLine();return;}if(S.ending)return;const it=findNearest();if(it)it.f();else showBub('S','ふむ…',800,false,'m_fumu');}
+function actEntSign(){S.readSign=true;say([
+ ['立て札','最終試練・仙人山。\n西の五行、東の天秤、北西の星盤。\n三つの印を集め、北の門の先で大鐘を鳴らせ。'],
+ ['弟子','今までの試練で覚えたこと、\n全部使えばきっとできますね！'],
+ ['師匠','よいか。急ぐことはない。\n「弟・ヒント」で、おぬしの知恵も借りよう。']
+],updGoal);}
+function actWoodSign(){say([
+ ['五行の石碑','木は燃えて火となり、火は灰を残して土へ。\n土から金が生まれ、金の表面に水が宿る。\n水が木を育て、巡りは再び始まる。'],
+ ['師匠','まず「木」から。一つずつ祭壇を調べ、\nこの巡りの順に灯せばよいのじゃ。\n間違えても最初からやり直せる。']
+]);}
+function actElement(a){
+ if(S.seals.wood){toast('五行の巡りはつながっている');return;}
+ if(a.i!==S.elements){S.elements=0;altars.forEach(x=>x.mat.emissiveIntensity=.12);sfx.ng();say([['弟子','巡りが途切れました。木からやり直せます！\n近くの「五行のことわり」を読みましょう。']]);updHUD();return;}
+ S.elements++;a.mat.emissiveIntensity=1.15;burst(a.g.position.clone().add(new THREE.Vector3(0,1,0)),a.c,16,2);sfx.ok();updHUD();
+ if(S.elements===5)awardSeal('wood','五行の印',[
+ ['弟子','木・火・土・金・水！\n五つの力がつながりました！'],
+ ['師匠','ひとつの力も、巡れば大きな力となる。\nわしとおぬしも、同じことよ。']]);
+ else toast(`五行 ${S.elements} / 5`,1000);
+}
+function actBrute(){
+ if(S.seals.balance){say([['剛腕','ぐぬぬ…やはり知恵ではかなわんな！\n大鐘を鳴らすときは、わしも手を貸すぞ。']]);return;}
+ if(S.bruteMet){openBalance();return;}
+ S.bruteMet=true;
+ say([
+ ['剛腕','おお、あの村のジジイと弟子か！\nあのなぞなぞ勝負、忘れておらんぞ。'],
+ ['弟子','あっ、剛腕さん！\n今度も通してくれないんですか？'],
+ ['剛腕','今日は止めに来たんじゃねえ。\nこの天秤が解けなくて困っていたんだ！'],
+ ['師匠','フォッフォッ。力で持ち上げるのはなしじゃ。\nみておれ！弟子よ。']
+ ],openBalance);
+}
+function balanceSums(){let l=0,r=0;S.weights.forEach((v,i)=>{if(v===1)l+=WEIGHTS[i];if(v===2)r+=WEIGHTS[i];});return {l,r};}
+function openBalance(){
+ if(S.seals.balance){say([['剛腕','1と9を左、3を右。左が7重い！\n軽いおもりも、置き場所しだいってことか。']]);return;}
+ const {l,r}=balanceSums();
+ const choices=WEIGHTS.map((w,i)=>({t:`${w}のおもり：${['台','左皿','右皿'][S.weights[i]]} → ${['左皿','右皿','台'][S.weights[i]]}`,f:()=>{S.weights[i]=(S.weights[i]+1)%3;sfx.tick();openBalance();}}));
+ choices.push({t:'この配置で確かめる',f:checkBalance},{t:'全部、台に戻す',f:()=>{S.weights=[0,0,0];openBalance();}},{t:'あとで考える',f:()=>{}});
+ say([['剛腕',`左の皿を、右より「7」だけ重くせよ！\n1・3・9のおもりは一つずつ。使わなくてもよい。\n左 ${l} ／ 右 ${r} → 左−右 = ${l-r}\nボタンで「台→左→右→台」と動くぞ。`,choices]]);
+}
+function checkBalance(){const {l,r}=balanceSums();if(l-r!==7){sfx.ng();say([['剛腕',`いまは ${l}−${r} = ${l-r} だ！\n左を7重くするんだ。配置はそのまま残してあるぞ。`]],openBalance);return;}
+ awardSeal('balance','剛腕の印',[
+ ['剛腕','1と9を左、3を右で…10−3 = 7！\nガハハ！押すより引くことも大事なんだな。'],
+ ['弟子','師匠の知恵と、剛腕さんの力！\nふたりなら何でもできそうです！'],
+ ['剛腕','よし、大鐘の撞木は任せろ！\n門が開いたら、わしも駆けつける。']]);
+}
+function actStarSign(){say([
+ ['星読みの石碑','この山では、太陽の道が星盤の鍵。\n朝日は東、真昼の太陽は南、夕日は西。\n外の輪＝朝、真ん中＝昼、内の輪＝夕。'],
+ ['弟子','星盤は北を上に書いてありますね。\n三つの針を、太陽の方角に合わせましょう！']
+]);}
+function openStars(){if(S.seals.stars){toast('三つの針が、太陽の道を指している');return;}
+ const names=['外輪・朝','中輪・昼','内輪・夕'];
+ const ch=names.map((n,i)=>({t:`${n}：${DIRECTIONS[S.stars[i]]} → 回す`,f:()=>{S.stars[i]=(S.stars[i]+1)%4;sfx.tick();openStars();}}));
+ ch.push({t:'この方角で確かめる',f:checkStars},{t:'あとで考える',f:()=>{}});
+ say([['師匠','外の輪は朝、真ん中は昼、内の輪は夕。\n三つの針を合わせるのじゃ。\n方角は北→東→南→西の順で回る。',ch]]);
+}
+function checkStars(){if(!S.stars.every((v,i)=>v===[1,2,3][i])){sfx.ng();say([['弟子','まだ太陽の道と違うようです。\n近くの「星読みの石碑」に手がかりがありました！']],openStars);return;}
+ awardSeal('stars','星辰の印',[
+ ['弟子','朝は東、昼は南、夕は西…\n村で見たお日さまと同じですね！'],
+ ['師匠','山に登っても、初めの学びを忘れるでない。\nさあ、北の門へ向かおう。']]);
+}
+function awardSeal(key,name,lines){S.seals[key]=true;sfx.get();burst(master.g.position,0xffe4a0,30,3);toast('「'+name+'」を手に入れた！',2200);updHUD();updGoal();say(lines,updGoal);}
+function actGate(){const n=Object.values(S.seals).filter(Boolean).length;
+ if(n<3){say([['三印の門',`五行・剛腕・星辰の三印が必要。\nいま ${n} / 3。まだ解いていない試練を探そう。`]]);return;}
+ if(S.gateOpen){toast('門は開いている。北の大鐘へ');return;}
+ S.gateOpen=true;gateWall.off=true;sfx.get();burst(new THREE.Vector3(0,2,-20),0xffedaa,40,4);updGoal();
+ say([['弟子','三つの印が光って…門が開きました！'],['剛腕','ガハハ、わしも行くぞ！\nあの大鐘は、一人じゃ鳴らせねえからな。']]);
+}
+function actBell(){if(!S.gateOpen)return;
+ say([
+ ['弟子','師匠…とうとう、ここまで来ましたね。\n最後も「みておれ！」って言ってくれますか？'],
+ ['師匠','ここまで来られたのは、わし一人の力ではない。\nおぬしと剛腕、皆のおかげじゃ。'],
+ ['剛腕','撞木はわしが支える。\n仙人、おまえが音頭を取れ！'],
+ ['師匠','さあ、この旅の最後の鐘を。',[{t:'弟子と剛腕と、一緒に鳴らす',f:finale},{t:'もう少し景色を眺める',f:()=>{}}]]
+ ]);
+}
+function updHUD(){document.getElementById('hpbar').style.width='100%';document.getElementById('hptxt').textContent='最終試練';
+ document.getElementById('items').textContent=`五行 ${S.seals.wood?'●':'○'} 剛腕 ${S.seals.balance?'●':'○'} 星辰 ${S.seals.stars?'●':'○'} ｜ヒント ${S.hints}`;}
+function updGoal(){if(!S.readSign)return setGoal('入口右手の「旅の道しるべ」を読もう');
+ if(S.gateOpen)return setGoal('北の門の先で、天響の大鐘を調べよう');
+ const rem=[];if(!S.seals.wood)rem.push('西：五行');if(!S.seals.balance)rem.push('東：剛腕の天秤');if(!S.seals.stars)rem.push('北西：星盤');
+ setGoal(rem.length?rem.join(' ／ '):'三印がそろった！北の門を調べよう');}
+function pressHint(){if(!S.started||S.ending||dlgOpen)return;initAudio();let k,lines;
+ if(!S.readSign){k='sign';lines=['入口のすぐ右、「旅の道しるべ」を読みましょう！'];}
+ else if(S.gateOpen){k='bell';lines=['開いた門の先で大鐘を調べましょう。剛腕さんも待ってます！'];}
+ else if(Object.values(S.seals).every(Boolean)){k='gate';lines=['三つの印がそろいました！北の「三印の門」でＡです！'];}
+ else{const q=[['wood',-9,5],['balance',11,5],['stars',-9,-14]].filter(x=>!S.seals[x[0]]).sort((a,b)=>Math.hypot(pPos.x-a[1],pPos.z-a[2])-Math.hypot(pPos.x-b[1],pPos.z-b[2]));k=q[0][0];
+ const h={wood:['西の祭壇は「木」から。近くの石碑に巡りの順が書いてあります！','木が燃えて火に。火のあとに残る灰は土。その先は石碑を見ましょう！','順番は「木→火→土→金→水」。一つずつ近づいてＡです！'],
+ balance:['東に剛腕さんがいます！天秤のおもりは左にも右にも置けますよ。','9だけだと、7より2重いですね。1と3で差を2減らせませんか？','左に1と9、右に3。「10−3=7」で確かめましょう！'],
+ stars:['北西の星盤の近くに「星読みの石碑」があります！','朝日・真昼・夕日が見える方角を、外の輪から合わせるんです！','外＝東、中＝南、内＝西にして「確かめる」です！']};lines=h[k];}
+ const i=Math.min(S.hintLv[k]||0,lines.length-1);S.hintLv[k]=i+1;S.hints++;updHUD();say([['弟子',lines[i]]]);}
+function finale(){S.ending=true;S.won=true;ringTime=0;input.reset();camFocus={x:0,z:-25};sfx.bell();
+ for(let i=0;i<3;i++)setTimeout(()=>burst(new THREE.Vector3(0,4,-26),[0xffedaa,0xb4ebf1,0xffcda5][i],35,5),i*600);
+ setTimeout(()=>say([
+ ['剛腕','せーのっ！…ガハハ！\n山の向こうまで響いてやがる！'],
+ ['弟子','師匠！村も、竹林も、滝も、妖怪市も…\nみんな、この音を聞いてる気がします！'],
+ ['師匠','よい旅じゃったな。\n次は、おぬしが誰かの師匠になる番かもしれん。'],
+ ['弟子','そのときは言います！\n「みておれ！弟子よ！」って！'],
+ ['師匠','フォッフォッ。まだ、わしの弟子でいておくれ。']
+ ],showDiary),2400);
+}
+function showDiary(){const secs=Math.round((performance.now()-S.t0)/1000),m=Math.floor(secs/60),s=secs%60;
+ const rank=S.hints===0?'天響の大仙人':S.hints<=4?'雲上の仙人':'絆の仙人';
+ document.getElementById('diaryPage').innerHTML=`<h3>弟子の日記・最終章</h3>雲の上の仙人山にて<br>村で出会った大男の剛腕さんが、今度は力を貸してくれました。師匠の知恵も、剛腕さんの力も、ひとりではできないことにつながりました。<br>三人で鳴らした鐘の音を、ぼくは忘れません。<br><div class="rank">称号「${rank}」</div>三つの試練、すべて達成<br>時間 ${m}分${s}秒 ／ ヒント ${S.hints}回<br><strong>「みておれ！弟子よ」 第一の旅・完</strong><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="big" onclick="location.reload()">もう一度</button><a class="big" style="text-decoration:none;background:#365968" href="index.html">Lv.1へ</a></div>`;
+ document.getElementById('diary').style.display='flex';
+}
+document.getElementById('startBtn').addEventListener('click',()=>{initAudio();document.getElementById('title').style.display='none';S.started=true;S.t0=performance.now();updHUD();updGoal();
+ setTimeout(()=>say([
+ ['弟子','師匠！雲が足の下にあります！\nあの大鐘が、旅の最後の試練ですね！'],
+ ['弟子','師匠ならできますよね！✨',null,'d_intro2'],
+ ['師匠','フォッフォッ。ここまで来たか。\nまずは、そこの道しるべを読もう。']
+ ]),250);
+});
+function levelTick(dt,t){
+ for(const c of cloudGroups){c.g.position.x=c.x+Math.sin(t*.06+c.ph)*2;c.g.position.z=c.z+Math.cos(t*.05+c.ph)*1.2;}
+ for(const m of motes)m.s.position.y=m.y+Math.sin(t*.8+m.ph)*.4;
+ altars.forEach((a,i)=>{a.orb.position.y=1.08+Math.sin(t*2+i)*.08;});
+ const sums=balanceSums(),tilt=Math.max(-.3,Math.min(.3,(sums.l-sums.r)*.025));beam.rotation.z+=(tilt-beam.rotation.z)*Math.min(1,dt*5);
+ pans.forEach(p=>p.rotation.z=-beam.rotation.z);
+ const weightConfig=S.weights.join(); if(lastWeightConfig!==weightConfig){lastWeightConfig=weightConfig;S.weights.forEach((v,i)=>{const g=weightModels[i];if(v===0){scene.attach(g);g.position.set(8+i*1.6,.1,3.6);}else{pans[v-1].attach(g);g.position.set((i-1)*.35,-1.1,.05);}g.rotation.set(0,0,0);});}
+ S.stars.forEach((n,i)=>{const target=-n*Math.PI/2;starRings[i].rotation.y+=(target-starRings[i].rotation.y)*Math.min(1,dt*5);});
+ if(S.gateOpen){bruteCollider.off=true;barrier.material.opacity=Math.max(0,barrier.material.opacity-dt*.35);if(brute.g.position.z>-24){brute.g.position.lerp(new THREE.Vector3(3.1,0,-24.5),dt*.55);bruteLabel.position.set(brute.g.position.x,3.9,brute.g.position.z);brute.g.rotation.y=-1.2;}}
+ brute.arm.rotation.x=S.ending?Math.sin(t*3)*.5:Math.sin(t*1.3)*.04;brute.arm2.rotation.x=S.ending?-1.1:0;
+ if(ringTime>=0){ringTime+=dt;bellBody.rotation.z=Math.sin(ringTime*5)*.12*Math.exp(-ringTime*.18);striker.position.x=2.3-Math.sin(ringTime*5)*.4*Math.exp(-ringTime*.18);}
+}
+
+// ================= メインループ =================
+const clock=new THREE.Clock(); let walkT=0;
+const v3=new THREE.Vector3();
+function project(obj3pos,el,yoff){v3.copy(obj3pos);v3.y+=yoff;v3.project(camera);
+  if(v3.z>1){el.style.display='none';return;} el.style.left=((v3.x+1)/2*innerWidth)+'px'; el.style.top=((1-v3.y)/2*innerHeight)+'px';}
+function loop(){
+  requestAnimationFrame(loop);
+  const dt=Math.min(clock.getDelta(),0.05), t=clock.elapsedTime;
+  // Common controller provides normalized keyboard and independent multitouch input.
+  const control=input.read(); const ix=control.x, iy=control.y;
+
+  const mag=Math.min(1,Math.hypot(ix,iy));
+  let moving=false;
+  if(S.started&&!dlgOpen&&!S.ending&&mag>0.15){
+    const fx=-Math.sin(camYaw), fz=-Math.cos(camYaw), rx=Math.cos(camYaw), rz=-Math.sin(camYaw);
+    let mx=rx*ix+fx*(-iy), mz=rz*ix+fz*(-iy); const l=Math.hypot(mx,mz); mx/=l; mz/=l;
+    const sp=5.2*mag; pPos.x+=mx*sp*dt; pPos.z+=mz*sp*dt; collide(pPos,0.5);
+    const ty=Math.atan2(mx,mz); let d=ty-pYaw; d=Math.atan2(Math.sin(d),Math.cos(d)); pYaw+=d*Math.min(1,dt*12); moving=true;
+  }
+  master.g.position.lerp(pPos,0.6); master.g.rotation.y=pYaw;
+  walkT+=moving?dt*9:0;
+  master.g.position.y=moving?Math.abs(Math.sin(walkT))*0.08:0;
+  rotX(master.armR,moving?Math.sin(walkT)*0.5:0);
+  rotX(master.armL,master.nen>0?-1.2:(moving?-Math.sin(walkT)*0.3:0));
+  if(master.nen>0){master.nen-=dt;master.orb.material.emissive.setHex(0xffd060);} else master.orb.material.emissive.setHex(0x5a3a00);
+  // 弟子がついてくる
+  const behind=new THREE.Vector3(pPos.x-Math.sin(pYaw)*0.5+Math.cos(pYaw)*1.3,0,pPos.z-Math.cos(pYaw)*0.5-Math.sin(pYaw)*1.3);
+  const dd=behind.distanceTo(dPos); let dm=false;
+  if(dd>0.4){dPos.lerp(behind,Math.min(1,dt*(dd>3?5:3)));collide(dPos,0.35);dm=true;}
+  deshi.g.position.set(dPos.x,0,dPos.z);
+  const look=Math.atan2(pPos.x-dPos.x,pPos.z-dPos.z); deshi.g.rotation.y=look;
+  const cheer=Math.sin(t*6);
+  deshi.g.position.y=dm?Math.abs(Math.sin(t*12))*0.1:Math.max(0,cheer)*0.05;
+  {const k=deshi.cheerK||1; rotZ(deshi.armL,dm?0.2*k:(2.6+cheer*0.2)*k); rotZ(deshi.armR,dm?-0.2*k:(-2.6-cheer*0.2)*k);}
+  deshi.legL.position.z=dm?Math.sin(t*12)*0.1:0; deshi.legR.position.z=dm?-Math.sin(t*12)*0.1:0;
+  levelTick(dt,t);
+  // パーティクル
+  for(let k=sparks.length-1;k>=0;k--){const p=sparks[k];p.life-=dt;if(!p.ng)p.v.y-=dt*3;p.s.position.addScaledVector(p.v,dt);p.s.material.opacity=Math.max(0,p.life);
+    if(p.life<=0){scene.remove(p.s);p.s.material.dispose();sparks.splice(k,1);}}
+  // カメラ
+  camYaw+=(camYawT-camYaw)*Math.min(1,dt*6);
+  const fc=camFocus?new THREE.Vector3(camFocus.x,0,camFocus.z):master.g.position;
+  const portrait=camera.aspect<0.8; const span=(portrait?28:18)*(camFocus?0.75:1); const dist=span/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))), pitch=0.8; scene.fog.near=dist+8; scene.fog.far=dist+60;
+  const cx=fc.x+Math.sin(camYaw)*dist*Math.cos(pitch), cz=fc.z+Math.cos(camYaw)*dist*Math.cos(pitch), cy=dist*Math.sin(pitch);
+  camera.position.lerp(new THREE.Vector3(cx,cy,cz),Math.min(1,dt*5)); camera.lookAt(fc.x,0.8,fc.z);
+  // 調べるプロンプト
+  nearest=(S.started&&!dlgOpen&&!S.ending)?findNearest():null;
+  const pr=document.getElementById('prompt');
+  if(nearest){pr.style.display='block';pr.textContent='Ａ：'+nearest.name+'をしらべる';} else pr.style.display='none';
+  // 吹き出し
+  const now=performance.now();
+  for(const k of ['S','D','G']){ if(bubT[k]<now){bubs[k].style.display='none';continue;} }
+  if(bubs.S.style.display==='block')project(master.g.position,bubs.S,2.7);
+  if(bubs.D.style.display==='block')project(deshi.g.position,bubs.D,2.0);
+  if(bubs.G.style.display==='block')project(brute.g.position,bubs.G,3.8);
+  renderer.render(scene,camera);
+}
+clearTimeout(loadWatch); document.getElementById('loadError').hidden=true;
+loop();
+if(location.hash==='#debug')window.__d={S,pPos,dPos,pressA,pressHint,nextLine,findNearest,input,collide,interactables,master,deshi,altars,bell,get dlgOpen(){return dlgOpen},get nearest(){return nearest},get camYaw(){return camYaw},renderer,scene};
+</script>
+</body>
+</html>

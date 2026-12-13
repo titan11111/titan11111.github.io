@@ -95,7 +95,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1b1a22;font-family:
   <h2>Lv.4 〜 夜の妖怪市 〜</h2>
   <div class="sub">3D謎解き　キラキラ弟子の期待に応えよ</div>
   <button class="big" id="startBtn">はじめる</button>
-  <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a href="index.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.1</a><a href="lv2.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.2</a><a href="lv3.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.3</a><a href="lv4.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#fff;color:#3b2a1a">Lv.4</a><span style="padding:6px 10px;font-size:13px;opacity:.6">Lv.5 準備中</span></div>
+  <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a href="index.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.1</a><a href="lv2.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.2</a><a href="lv3.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.3</a><a href="lv4.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#fff;color:#3b2a1a">Lv.4</a><a href="lv5.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#254c70;color:#fff;border:1px solid #ffdf95">Lv.5</a></div>
   <div class="how">左パッド：あるく　Ａ：しらべる<br>弟：弟子にヒントをきく　⟲⟳：カメラ回転<br>（PC：WASD / Space / H / Q・E）</div>
 </div>
 
@@ -632,7 +632,7 @@ function showDiary(secs){
   かかった時間：${m}分${s}秒　ヒント：${S.hints}回<br>
   <div class="rank">称号「${rank}」</div>${c}<br>
   <div style="text-align:center;margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="big" onclick="location.reload()">もう一度</button><button class="big" style="background:#7c4e2d" onclick="location.href='lv3.html'">Lv.3へ</button></div>
-  <div style="text-align:center;font-size:13px;margin-top:8px">Lv.5「雲の上の仙人山」は準備中…</div>`;
+  <div style="text-align:center;font-size:13px;margin-top:8px"><a href="lv5.html" style="color:#8c3827;font-size:18px;font-weight:bold">次の試練へ → Lv.5 雲の上の仙人山</a></div>`;
   document.getElementById('diary').style.display='flex';
 }
 let camFocus=null;
