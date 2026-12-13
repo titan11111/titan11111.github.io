@@ -524,7 +524,7 @@ function actEntSign(){ S.readSign=true;
 function actOni(o){
   if(S.suzuDone){ say([[o.k+'鬼',o.k==='黄'?'うう…ごめんよ、仙人さま。':'ケケケ、やるなあ仙人！',null,o.k==='黄'?'o4_sorry':'o4_yaru']]); return; }
   o.heard=true; o.arm.rotation.x=-0.6; setTimeout(()=>o.arm.rotation.x=0,600);
-  say([[o.k+'鬼',o.say,null,'o4_'+({赤:'aka',青:'ao',黄:'ki'})[o.k]]],()=>{ updHUD();
+  say([[o.k+'鬼',o.say,null,'o4_'+({赤:'aka',青:'ao',黄:'ki2'})[o.k]]],()=>{ updHUD();
     if(onis.every(x=>x.heard)&&!S.heardAll){ S.heardAll=true; say([['弟子','三匹とも、言ってることがバラバラです…\n番屋の狸の親分に知らせましょう！',null,'d4_heard']],updGoal); } });
 }
 function actTanuki(){
