@@ -27,6 +27,7 @@ async def main():
         errors=[];missing=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('response',lambda r:missing.append(r.url) if r.status>=400 else None)
+        await page.add_init_script("localStorage.setItem('miteore-stage-progress-v1',JSON.stringify({version:1,completed:[1,2,3,4]}))")
         await page.goto(f'http://127.0.0.1:{server.server_port}/337-miteore-nazo3d/lv5.html#debug',wait_until='networkidle')
         await page.wait_for_function('window.__d && __d.master.glb && __d.deshi.glb',timeout=45000)
         await page.screenshot(path=str(HERE/'lv5-title-mobile.png'))
@@ -130,7 +131,7 @@ async def main():
           for(const e of m.entries){const b=await __d.audio.dialogue.buffer(e.file),data=b.getChannelData(0);let energy=0;for(let i=0;i<data.length;i+=100)energy+=data[i]*data[i];if(energy<.0001)throw Error('Silent voice '+e.file);checked++;seconds+=b.duration;}
           return {checked,seconds,stats:__d.voiceStats};
         }''')
-        assert voiceCheck['checked']==106
+        assert voiceCheck['checked']==107
         assert not voiceCheck['stats']['missing'],voiceCheck
         assert not voiceCheck['stats']['errors'],voiceCheck
         # Title and controls remain inside a short landscape viewport.
@@ -139,7 +140,7 @@ async def main():
         await page.wait_for_function('window.__d')
         await page.screenshot(path=str(HERE/'lv5-title-landscape.png'))
         assert await page.evaluate("document.getElementById('startBtn').getBoundingClientRect().bottom<=innerHeight")
-        report={'result':'PASS','mobile_viewport':'390x844','landscape_viewport':'844x390','checks':['GLB characters load','title links','closed gate collision','keyboard movement','focus-loss reset','independent two-finger input and cancellation','readable entrance sign','wrong element resets','five elements solved through interactions','Lv.1 brute dialogue and portrait','wrong balance retry','1+9-3=7 awards seal','wrong star retry','east-south-west awards seal','three seals open gate','bell choice reaches ending','all 106 dialogue buffers decode and contain audio','intro and final diary playback start','no dialogue mapping gaps in tested flow'],'voice_validation':voiceCheck,'page_errors':errors,'failed_http_responses':missing,'physical_iPhone':'NOT_TESTED','new_dialogue_voice':'RECORDED_AND_BROWSER_DECODED','human_listening':'NOT_TESTED'}
+        report={'result':'PASS','mobile_viewport':'390x844','landscape_viewport':'844x390','checks':['GLB characters load','title links','closed gate collision','keyboard movement','focus-loss reset','independent two-finger input and cancellation','readable entrance sign','wrong element resets','five elements solved through interactions','Lv.1 brute dialogue and portrait','wrong balance retry','1+9-3=7 awards seal','wrong star retry','east-south-west awards seal','three seals open gate','bell choice reaches ending','all 107 dialogue buffers decode and contain audio','intro and final diary playback start','no dialogue mapping gaps in tested flow'],'voice_validation':voiceCheck,'page_errors':errors,'failed_http_responses':missing,'physical_iPhone':'NOT_TESTED','new_dialogue_voice':'RECORDED_AND_BROWSER_DECODED','human_listening':'NOT_TESTED'}
         assert not errors,errors
         assert not missing,missing
         (HERE/'lv5-test-results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))

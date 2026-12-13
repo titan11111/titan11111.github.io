@@ -1,0 +1,100 @@
+[
+  {
+    "id": "h_s",
+    "who": "弟子",
+    "text": "小鐘にお札が貼ってあります！\n左下の鐘楼を調べてみましょう師匠！",
+    "style": 3,
+    "file": "voices/readings/h_s-r1.mp3"
+  },
+  {
+    "id": "h_end",
+    "who": "弟子",
+    "text": "勾玉がそろいました！\n小鐘の台座にはめましょう！",
+    "style": 3,
+    "file": "voices/readings/h_end-r1.mp3"
+  },
+  {
+    "id": "h_yg",
+    "who": "弟子",
+    "text": "八卦の陣の真ん中に勾玉がありますよ！",
+    "style": 3,
+    "file": "voices/readings/h_yg-r1.mp3"
+  },
+  {
+    "id": "h_ig",
+    "who": "弟子",
+    "text": "祭壇の上に勾玉が！",
+    "style": 3,
+    "file": "voices/readings/h_ig-r1.mp3"
+  },
+  {
+    "id": "h2_end",
+    "who": "弟子",
+    "text": "お札がそろいました！奥の祠にはめましょう！",
+    "style": 3,
+    "file": "voices/readings/h2_end-r1.mp3"
+  },
+  {
+    "id": "h3_m1",
+    "who": "弟子",
+    "text": "まず五升桶をいっぱいにして、三升桶に移すと…五升桶には二升残りますね！",
+    "style": 3,
+    "file": "voices/readings/h3_m1-r1.mp3"
+  },
+  {
+    "id": "h3_m2",
+    "who": "弟子",
+    "text": "五升に汲む→三升に移す→三升を空ける→三升に移す→五升に汲む→三升に移す→升へ注ぐ、です！",
+    "style": 3,
+    "file": "voices/readings/h3_m2-r1.mp3"
+  },
+  {
+    "id": "h3_k2",
+    "who": "弟子",
+    "text": "額の札は「氵」「竜」「木」…どれかがニセ札です！",
+    "style": 3,
+    "file": "voices/readings/h3_k2-r1.mp3"
+  },
+  {
+    "id": "h3_c1",
+    "who": "弟子",
+    "text": "左に「氵（さんずい）」、右に…水を得た竜！",
+    "style": 3,
+    "file": "voices/readings/h3_c1-r1.mp3"
+  },
+  {
+    "id": "h3_c2",
+    "who": "弟子",
+    "text": "左に「氵」、右に「竜」で「滝」です！",
+    "style": 3,
+    "file": "voices/readings/h3_c2-r1.mp3"
+  },
+  {
+    "id": "h4s_end",
+    "who": "弟子",
+    "text": "三品そろいました！奥の百鬼の門へ！",
+    "style": 3,
+    "file": "voices/readings/h4s_end-r1.mp3"
+  },
+  {
+    "id": "h4s_l0",
+    "who": "弟子",
+    "text": "東の絵札を読んで、提灯の色を変えましょう！",
+    "style": 3,
+    "file": "voices/readings/h4s_l0-r1.mp3"
+  },
+  {
+    "id": "h4s_m0",
+    "who": "弟子",
+    "text": "お面の値札は妖怪文字…どこかに早見表があるかも？",
+    "style": 3,
+    "file": "voices/readings/h4s_m0-r1.mp3"
+  },
+  {
+    "id": "h4s_m2",
+    "who": "弟子",
+    "text": "◎は2、△は7、□は5…275文です！",
+    "style": 3,
+    "file": "voices/readings/h4s_m2-r1.mp3"
+  }
+]

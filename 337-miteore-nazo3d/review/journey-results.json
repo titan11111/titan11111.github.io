@@ -2,62 +2,16 @@
   "result": "PASS",
   "stages": [
     {
-      "stage": 1,
-      "result": "PASS",
-      "diary": "弟子の日記",
-      "realism": {
-        "version": "1.0.0",
-        "stage": 1,
-        "pbr": 436,
-        "normalMaps": 436,
-        "roughnessMaps": 436,
-        "aoReceivers": 436,
-        "hdr": true,
-        "softShadows": true,
-        "rigged": 3,
-        "ikChains": 12,
-        "spatialSounds": 3,
-        "bellPlays": 2,
-        "footsteps": 0,
-        "frames": 72
-      },
-      "page_errors": [],
-      "shader_errors": []
-    },
-    {
-      "stage": 2,
-      "result": "PASS",
-      "diary": "弟子の日記　その二",
-      "realism": {
-        "version": "1.0.0",
-        "stage": 2,
-        "pbr": 147,
-        "normalMaps": 147,
-        "roughnessMaps": 147,
-        "aoReceivers": 147,
-        "hdr": true,
-        "softShadows": true,
-        "rigged": 2,
-        "ikChains": 8,
-        "spatialSounds": 3,
-        "bellPlays": 1,
-        "footsteps": 0,
-        "frames": 62
-      },
-      "page_errors": [],
-      "shader_errors": []
-    },
-    {
       "stage": 3,
       "result": "PASS",
       "diary": "弟子の日記　その三",
       "realism": {
         "version": "1.0.0",
         "stage": 3,
-        "pbr": 259,
-        "normalMaps": 259,
-        "roughnessMaps": 259,
-        "aoReceivers": 259,
+        "pbr": 261,
+        "normalMaps": 261,
+        "roughnessMaps": 261,
+        "aoReceivers": 261,
         "hdr": true,
         "softShadows": true,
         "rigged": 2,
@@ -65,7 +19,30 @@
         "spatialSounds": 3,
         "bellPlays": 1,
         "footsteps": 0,
-        "frames": 92
+        "frames": 86
+      },
+      "page_errors": [],
+      "shader_errors": []
+    },
+    {
+      "stage": 1,
+      "result": "PASS",
+      "diary": "弟子の日記",
+      "realism": {
+        "version": "1.0.0",
+        "stage": 1,
+        "pbr": 445,
+        "normalMaps": 445,
+        "roughnessMaps": 445,
+        "aoReceivers": 445,
+        "hdr": true,
+        "softShadows": true,
+        "rigged": 4,
+        "ikChains": 16,
+        "spatialSounds": 3,
+        "bellPlays": 2,
+        "footsteps": 0,
+        "frames": 72
       },
       "page_errors": [],
       "shader_errors": []
@@ -77,10 +54,10 @@
       "realism": {
         "version": "1.0.0",
         "stage": 4,
-        "pbr": 372,
-        "normalMaps": 372,
-        "roughnessMaps": 372,
-        "aoReceivers": 372,
+        "pbr": 374,
+        "normalMaps": 374,
+        "roughnessMaps": 374,
+        "aoReceivers": 374,
         "hdr": true,
         "softShadows": true,
         "rigged": 2,
@@ -88,12 +65,42 @@
         "spatialSounds": 3,
         "bellPlays": 1,
         "footsteps": 0,
-        "frames": 55
+        "frames": 67
+      },
+      "page_errors": [],
+      "shader_errors": []
+    },
+    {
+      "stage": 2,
+      "result": "PASS",
+      "diary": "弟子の日記　その二",
+      "realism": {
+        "version": "1.0.0",
+        "stage": 2,
+        "pbr": 149,
+        "normalMaps": 149,
+        "roughnessMaps": 149,
+        "aoReceivers": 149,
+        "hdr": true,
+        "softShadows": true,
+        "rigged": 2,
+        "ikChains": 8,
+        "spatialSounds": 3,
+        "bellPlays": 1,
+        "footsteps": 0,
+        "frames": 65
       },
       "page_errors": [],
       "shader_errors": []
     }
   ],
   "spatial_setup": "debug position only; answers/inventory/ending not forced",
+  "order": [
+    3,
+    1,
+    4,
+    2
+  ],
+  "unlock_after_four": true,
   "physical_iPhone": "NOT_TESTED"
 }

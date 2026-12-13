@@ -1,0 +1,17 @@
+/* Speaker badges belong inside the scroll viewport, not above its clipped edge. */
+#dlg .who {
+  position: static;
+  display: inline-block;
+  top: auto;
+  left: auto;
+  max-width: 100%;
+  margin: 0 0 6px;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+#dlg {
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}

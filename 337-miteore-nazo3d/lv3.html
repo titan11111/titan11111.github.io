@@ -62,6 +62,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1b1a22;font-family:
 #diary .rank{font-size:26px;font-family:serif;color:#c0392b;text-align:center;margin:8px 0}
 #toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-size:24px;font-weight:bold;color:#ffe9a0;text-shadow:0 0 10px #f90,2px 2px 0 #5a2a14;z-index:25;pointer-events:none;opacity:0;transition:opacity .4s;text-align:center;white-space:nowrap}
 [data-titan-controls]{z-index:10!important}[data-titan-action]{background:#204864ee!important;border-color:#eac88d!important;font-size:14px!important}#game{touch-action:none}#dlg{max-height:calc(100dvh - 220px);overflow-y:auto;touch-action:pan-y}html,body{touch-action:manipulation}</style>
+<link rel="stylesheet" href="shared/dialogue-layout.css?v=speaker-1">
+<script src="shared/stage-progress.js?v=progress-1" defer></script>
 </head>
 <body>
 <canvas id="game"></canvas>
@@ -96,12 +98,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1b1a22;font-family:
   <div class="sub">3D謎解き　キラキラ弟子の期待に応えよ</div>
   <button class="big" id="startBtn">はじめる</button>
   <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a href="index.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.1</a><a href="lv2.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.2</a><a href="lv3.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#fff;color:#3b2a1a">Lv.3</a><a href="lv4.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#0005;color:#fff;border:1px solid #fff8">Lv.4</a><a href="lv5.html" style="padding:6px 14px;border-radius:14px;font-size:14px;font-weight:bold;text-decoration:none;background:#254c70;color:#fff;border:1px solid #ffdf95">Lv.5</a></div>
-  <div class="how">左パッド：あるく　Ａ：しらべる<br>弟：弟子にヒントをきく　⟲⟳：カメラ回転<br>（PC：WASD / Space / H / Q・R）</div>
+  <details style="font-size:10px;margin-top:6px"><summary>音声クレジット</summary>VOICEVOX:ちび式じい／ずんだもん／青山龍星（再生成分）</details><div class="how">左パッド：あるく　Ａ：しらべる<br>弟子：ヒントをきく　⟲⟳：カメラ回転<br>（PC：WASD / Space / H / Q・R）</div>
 </div>
 
 <div class="screen" id="diary"><div class="page" id="diaryPage"></div></div>
 
-<script src="shared/stage-music.js"></script>
+<script src="shared/stage-music.js?v=adventure-2"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three-r160/three.module.min.js","three/addons/":"./vendor/three-r160/"}}</script>
 <!-- TITAN_CONTROLLER_BEGIN -->
 <script data-titan-controller="1">
@@ -223,7 +225,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1b1a22;font-family:
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {createRealism,installCharacter} from './shared/realism.js';
+import {createRealism,installCharacter} from './shared/realism.js?v=reference-2';
 
 // ================= 基本セットアップ =================
 const canvas = document.getElementById('game');
@@ -512,8 +514,8 @@ function makeDisciple(){
 }
 const master=makeMaster(); scene.add(master.g);
 const deshi=makeDisciple(); scene.add(deshi.g);
-const GLB_SHISHO='models/realism/master.glb';
-const GLB_DESHI='models/realism/disciple.glb';
+const GLB_SHISHO='models/realism/master.glb?v=reference-2';
+const GLB_DESHI='models/realism/disciple.glb?v=reference-2';
 // ---- Blenderで作った3Dモデルに差し替え（読めなければ簡易モデルのまま） ----
 const rotX=(o,v)=>{o.rotation.x=(o.userData.base?o.userData.base.x:0)+v;};
 const rotZ=(o,v)=>{o.rotation.z=(o.userData.base?o.userData.base.z:0)+v;};
@@ -540,7 +542,7 @@ master.g.position.copy(pPos); deshi.g.position.copy(dPos);
 let camYaw=0, camYawT=0;
 
 // ================= 入力 =================
-const input=TitanController.mount({actions:{hint:'弟・ヒント',act:'Ａ・しらべる'},deadzone:.12});
+const input=TitanController.mount({actions:{hint:'弟子',act:'Ａ・しらべる'},deadzone:.12});
 // Discrete interactions fire on pointerdown, so short taps survive a slow frame.
 document.querySelector('[data-titan-action="act"]').addEventListener('pointerdown',()=>pressA());
 document.querySelector('[data-titan-action="hint"]').addEventListener('pointerdown',()=>pressHint());
@@ -580,9 +582,9 @@ const sfx={
   gaha:()=>{[180,160,140].forEach((f,i)=>tone(f,0.15,'square',0.1,i*0.15));}
 };
 // ---- VOICEVOX ボイス ----
-const VOICES='m3_altar0 d3_sealok m3_sealok d3_air d3_all d3_final d3_intro1 d3_kyon d3_mill d3_millok d3_over d3_sign d3_under d_intro2 h3_c0 h3_c1 h3_c2 h3_k0 h3_k1 h3_k2 h3_m0 h3_m1 h3_m2 h3_sign m3_cave m3_empty m3_fall m3_final m3_final2 m3_gyaku m3_intro m3_millok m3_moku m3_nai m3_seal0 m3_sign m3_soko m_fumu n3_cave n3_dragon n3_kyon n3_mill n3_sign'.split(' ');
+const VOICES='entry_h3_sign m3_altar0 d3_sealok m3_sealok d3_air d3_all d3_final d3_intro1 d3_kyon d3_mill d3_millok d3_over d3_sign d3_under d_intro2 h3_c0 h3_c1 h3_c2 h3_k0 h3_k1 h3_k2 h3_m0 h3_m1 h3_m2 h3_sign m3_cave m3_empty m3_fall m3_final m3_final2 m3_gyaku m3_intro m3_millok m3_moku m3_nai m3_seal0 m3_sign m3_soko m_fumu n3_cave n3_dragon n3_kyon n3_mill n3_sign'.split(' ');
 const vbuf={}; let vSrc=null, voiceOn=true;
-function loadVoices(){ for(const id of VOICES){ fetch('voices/mn_'+id+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(a=>a&&audio.ctx.decodeAudioData(a,b=>vbuf[id]=b,()=>{})).catch(()=>{}); } }
+async function loadVoices(){ const overrides=await fetch('voices/reading-overrides.json?v=readings-1').then(r=>{if(!r.ok)throw Error('Reading overrides '+r.status);return r.json();}); for(const id of VOICES){ fetch(overrides[id]||'voices/mn_'+id+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(a=>a&&audio.ctx.decodeAudioData(a,b=>vbuf[id]=b,()=>{})).catch(()=>{}); } }
 function voice(id){ if(!id||!audio.ctx||audio.muted||!voiceOn||!vbuf[id])return; if(vSrc){try{vSrc.stop();}catch(e){}}
   const s=audio.ctx.createBufferSource(); s.buffer=vbuf[id]; const g=audio.ctx.createGain(); g.gain.value=1.6; s.connect(g); g.connect(audio.master); s.start(); vSrc=s; }
 function startBGM(){
@@ -596,7 +598,7 @@ function say(lines,done){ queue=lines.slice(); dlgDone=done||null; dlgOpen=true;
 function nextLine(){
   if(typing){clearInterval(typing);typing=null;dtxt.textContent=dtxt.dataset.full;if(curLine&&curLine[2])showChoices(curLine[2]);return;}
   if(!queue.length){dlg.style.display='none';dlgOpen=false;setFace('師匠');const f=dlgDone;dlgDone=null;f&&f();return;}
-  const L=queue.shift(); curLine=L; dwho.textContent=L[0]; clearTimeout(faceT); setFace(L[0]); const full=L[1]; dtxt.dataset.full=full; dtxt.textContent=''; dch.innerHTML='';
+  const L=queue.shift(); dlg.scrollTop=0; curLine=L; dwho.textContent=L[0]; clearTimeout(faceT); setFace(L[0]); const full=L[1]; dtxt.dataset.full=full; dtxt.textContent=''; dch.innerHTML='';
   dnxt.style.display=L[2]?'none':'block'; voice(L[3]);
   if(L[0]==='弟子')showBub('D','✨',1200); if(L[0]==='師匠')showBub('S','ドヤァ',1000,true);
   let k=0; typing=setInterval(()=>{dtxt.textContent=full.slice(0,++k); if(k%2)sfx.tick(); if(k>=full.length){clearInterval(typing);typing=null; if(L[2])showChoices(L[2]);}},28);
@@ -733,7 +735,7 @@ function updHUD(){
 function pressHint(){
   if(!S.started||S.ending||dlgOpen)return; initAudio();
   let key,lines,vids;
-  if(!S.readSign){key='s';lines=['入口の立て札を読んでみましょう、師匠！'];vids=['h3_sign'];}
+  if(!S.readSign&&(S.entryHints||0)<2){key='s';lines=['入口の立て札を読んでみましょう、師匠！','入口の左手です。「水車を回して滝を細らせる」が手がかりですね！'];vids=['h3_sign','entry_h3_sign'];S.entryHints=(S.entryHints||0)+1;}
   else if(!S.millDone){key='m';lines=['水車のそばの立て札と、桶を調べてみましょう！','まず五升桶をいっぱいにして、三升桶に移すと…五升桶には二升残りますね！','五升に汲む→三升に移す→三升を空ける→三升に移す→五升に汲む→三升に移す→升へ注ぐ、です！'];vids=['h3_m0','h3_m1','h3_m2'];}
   else if(S.parts.length<2){key='k';lines=['西の谷のキョンシーを捕まえましょう！立て札も見てくださいね！','キョンシーが着地した瞬間に、Aボタンです！','額の札は「氵」「竜」「木」…どれかがニセ札です！'];vids=['h3_k0','h3_k1','h3_k2'];}
   else {key='c';lines=['滝つぼの手前の石碑を読んで、となりの「札合わせの台」へ！','左に「氵（さんずい）」、右に…水を得た竜！','左に「氵」、右に「竜」で「滝」です！'];vids=['h3_c0','h3_c1','h3_c2'];}
@@ -750,6 +752,7 @@ function finale(){
   });
 }
 function showDiary(secs){
+  GameProgress.complete(3);
   const m=Math.floor(secs/60), s=secs%60;
   let rank='見習い仙人', c='まだまだですね（でも大好きです）';
   if(S.hints<=1&&secs<540){rank='大仙人';c='師匠は水も竜もあやつる天才です！';}
@@ -760,8 +763,8 @@ function showDiary(secs){
   五升と三升の桶でぴったり四升をはかって水車を回し、キョンシーの額の札を奪い、「氵」と「竜」で「滝」の字をつくって岩戸をひらきました。<br>
   かかった時間：${m}分${s}秒　ヒント：${S.hints}回<br>
   <div class="rank">称号「${rank}」</div>${c}<br>
-  <div style="text-align:center;margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="big" onclick="location.reload()">もう一度</button><button class="big" style="background:#5a2a4a" onclick="location.href='lv4.html'">次の試練へ Lv.4</button></div>`;
-  document.getElementById('diary').style.display='flex';
+  <div style="text-align:center;margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="big" onclick="location.reload()">もう一度</button></div>`;
+  GameProgress.renderClear(3);document.getElementById('diary').style.display='flex';
 }
 let camFocus=null;
 

@@ -8,10 +8,10 @@ source=ROOT/'art/characters-realism.blend';before=hashlib.sha256(source.read_byt
 def measure(mesh):
  dg=bpy.context.evaluated_depsgraph_get();obj=mesh.evaluated_get(dg);m=obj.to_mesh();v=[obj.matrix_world@p.co for p in m.vertices];tri=sum(len(p.vertices)-2 for p in m.polygons);bounds=[[min(p[i] for p in v) for i in range(3)],[max(p[i] for p in v) for i in range(3)]];obj.to_mesh_clear();return {'triangles':tri,'bounds':bounds}
 expected={}
-for kind in ['master','disciple','brute']:
+for kind in ['master','disciple','brute','merchant']:
  arm=bpy.data.objects[kind+'_rig'];arm.location.x=0;arm.data.pose_position='REST';bpy.context.view_layer.update();expected[kind]=measure(bpy.data.objects[kind+'_skinned'])
 reports=[]
-for kind in ['master','disciple','brute']:
+for kind in ['master','disciple','brute','merchant']:
  bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(ROOT/'models/realism'/f'{kind}.glb'))
  for obj in bpy.data.objects:
   if obj.type=='ARMATURE':obj.data.pose_position='REST'

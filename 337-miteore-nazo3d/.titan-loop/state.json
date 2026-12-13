@@ -20,18 +20,32 @@
       "text": "全5面でBlenderの詳細GLB・骨格クリップを使用。PBR/HDR/静的接地AO/足と手のIK/霧/定位音を共有のrealism.jsへ接続。ゲーム判定は維持。入力部品1.0.0のAPIは変更せず全ページに統一。iPhone実機は未検証。",
       "scope": "project",
       "status": "kept_local"
+    },
+    {
+      "id": "L-baba8d71c871",
+      "created_at": "2026-12-13T07:03:37.828794+00:00",
+      "text": "全5面の話者名見切れを修正し、ヒントボタンを弟子へ統一。音声は表示文と分けて通る・妖怪市・単位・記号の読みを指定。旗は実際の行き先を表示し商人を可視化。Blender衣装と持ち物を参照画に合わせる。",
+      "scope": "project",
+      "status": "kept_local"
+    },
+    {
+      "id": "L-d09b6fe10b99",
+      "created_at": "2026-12-13T07:20:22.886892+00:00",
+      "text": "Lv1〜4は任意順、実クリア4件でLv5解放、Lv5だけが最終エンディング。段階ヒントは入口案内2回後に謎の手がかりへ進める。全5面BGMを32小節A/B/間奏付きの異なる中華冒険曲へ変更。",
+      "scope": "project",
+      "status": "kept_local"
     }
   ],
   "verification": {
     "result": "PASS",
-    "checked_at": "2026-12-13T06:44:40.036850+00:00",
+    "checked_at": "2026-12-13T07:20:23.086889+00:00",
     "component_sha256": "72293b9c7bafd736eefb2c8a3b57628b92f9ee447be6466f0ac614f6b57d7431",
-    "html": "lv5.html",
-    "html_sha256": "031cd628fdda15fd823e99725c4a5b4a8eaff23632167d3d95ce2afd3581880b",
-    "log": ".titan-loop/runs/20261213T064440-4266f61c.txt",
-    "log_sha256": "c1f280551f326336eea92a31b31d65cecbb85d891f69ab716fcec3474e76d4e2",
+    "html": "index.html",
+    "html_sha256": "c909bbfbb70e975a52bde18f05b40f09fab178f3f393ec95c4fc1e6254c9923b",
+    "log": ".titan-loop/runs/20261213T072023-f34b03b0.txt",
+    "log_sha256": "801592f34d380277108a261617629516023ebc0e93363913b36275ba042c9037",
     "coverage": "controller-state-regression-and-exact-embedding",
     "device_check": "NOT_TESTED"
   },
-  "updated_at": "2026-12-13T06:44:40.037087+00:00"
+  "updated_at": "2026-12-13T07:20:23.087230+00:00"
 }

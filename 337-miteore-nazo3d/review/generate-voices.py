@@ -12,12 +12,7 @@ ROOT=Path(__file__).resolve().parent.parent
 ENGINE=Path(os.environ['VOICEVOX_HOME'])
 manifest=json.loads((ROOT/'voices/manifest-lv5.json').read_text())
 
-def spoken(text):
-    for old,new in manifest['pronunciations'].items():text=text.replace(old,new)
-    text=text.replace('木→火→土→金→水','もく、か、ど、きん、すい').replace('木・火・土・金・水','もく、か、ど、きん、すい')
-    text=text.replace('五行','ごぎょう').replace('Ａ','エー').replace('✨','').replace('／','、').replace('→','、').replace('−','ひく').replace('=','は')
-    text=re.sub(r'(?<!\d)-(\d+)',r'マイナス\1',text)
-    return text.replace('\n','。').replace('…','、')
+from pronunciation import spoken
 
 def main():
     ort=next(ENGINE.glob('voicevox_onnxruntime-*/lib/libvoicevox_onnxruntime.so.*'))

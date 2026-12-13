@@ -12,8 +12,9 @@ async def main():
  reports=[]
  async with async_playwright() as p:
   browser=await p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox','--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
-  for stage,file in enumerate(['index.html','lv2.html','lv3.html','lv4.html'],1):
-   page=await browser.new_page(viewport={'width':900,'height':700});errors=[];shader=[]
+  context=await browser.new_context(viewport={'width':900,'height':700})
+  for stage,file in [(3,'lv3.html'),(1,'index.html'),(4,'lv4.html'),(2,'lv2.html')]:
+   page=await context.new_page();errors=[];shader=[]
    page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda m:shader.append(m.text) if m.type=='error' else None)
    await page.goto(f'http://127.0.0.1:{server.server_port}/337-miteore-nazo3d/{file}#debug',wait_until='networkidle')
    await page.wait_for_function('__d.master.realActor && __d.deshi.realActor')
@@ -96,11 +97,14 @@ async def main():
     if await page.locator('#diary').is_visible():break
     await page.wait_for_timeout(700)
    assert await page.locator('#diary').is_visible(),(stage,await page.evaluate('JSON.stringify(__d.S)'))
+   cleared=await page.evaluate('GameProgress.read()');assert stage in cleared
+   assert await page.evaluate('GameProgress.canPlay(5)')==(len(reports)==3)
    stats=await page.evaluate('JSON.parse(JSON.stringify(__d.realism.stats))');assert stats['hdr'] and stats['pbr']>0 and stats['rigged']>=2 and stats['ikChains']>=8
    assert not errors,errors;assert not shader,shader
    await page.screenshot(path=str(HERE/f'realism-lv{stage}-ending.png'))
    reports.append({'stage':stage,'result':'PASS','diary':await page.locator('#diaryPage h3').inner_text(),'realism':stats,'page_errors':errors,'shader_errors':shader})
    print(json.dumps(reports[-1],ensure_ascii=False),flush=True);await page.close()
+  page=await context.new_page();await page.goto(f'http://127.0.0.1:{server.server_port}/337-miteore-nazo3d/lv5.html',wait_until='domcontentloaded');await page.wait_for_function('window.GameProgress?.canPlay(5)');assert await page.locator('#startBtn').is_enabled();await page.close()
   await browser.close()
- server.shutdown();(HERE/'journey-results.json').write_text(json.dumps({'result':'PASS','stages':reports,'spatial_setup':'debug position only; answers/inventory/ending not forced','physical_iPhone':'NOT_TESTED'},ensure_ascii=False,indent=2))
+ server.shutdown();(HERE/'journey-results.json').write_text(json.dumps({'result':'PASS','stages':reports,'spatial_setup':'debug position only; answers/inventory/ending not forced','order':[3,1,4,2],'unlock_after_four':True,'physical_iPhone':'NOT_TESTED'},ensure_ascii=False,indent=2))
 if __name__=='__main__':asyncio.run(main())

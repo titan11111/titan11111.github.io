@@ -100,6 +100,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1b1a22;font-family:
 @media(max-width:365px){#portrait{width:42px;height:42px}#stat{padding:4px}#topbtns{right:5px}.tb{width:32px;height:32px}#hud{gap:4px;padding-left:5px}#items{font-size:10px}.bar{width:115px}}
 
 </style>
+<link rel="stylesheet" href="shared/dialogue-layout.css?v=speaker-1">
+<script src="shared/stage-progress.js?v=progress-1" defer></script>
 </head>
 <body>
 <canvas id="game" aria-label="雲の上の仙人山、3D探索画面"></canvas><div id="loadError" role="alert" hidden>読み込みに時間がかかっています。通信を確認して再読み込みしてください。<button onclick="location.reload()">再読み込み</button></div>
@@ -134,14 +136,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1b1a22;font-family:
   <div class="sub">五行・天秤・星辰の試練。その先で、ふたりの鐘を。</div>
   <button class="big" id="startBtn">雲の上へ</button>
   <nav class="levels" aria-label="レベル選択"><a href="index.html">Lv.1</a><a href="lv2.html">Lv.2</a><a href="lv3.html">Lv.3</a><a href="lv4.html">Lv.4</a><a href="lv5.html" aria-current="page">Lv.5</a></nav><details class="credits"><summary>音声・音楽</summary><p>VOICEVOX:ちび式じい／ずんだもん／青山龍星<br>オリジナルBGM：各ステージ専用スコア</p></details>
-  <div class="how">左パッド：あるく　Ａ：しらべる<br>弟：弟子にヒントをきく　⟲⟳：カメラ回転<br>（PC：WASD・矢印 / Space・Enter / H / Q・R）</div>
+  <div class="how">左パッド：あるく　Ａ：しらべる<br>弟子：ヒントをきく　⟲⟳：カメラ回転<br>（PC：WASD・矢印 / Space・Enter / H / Q・R）</div>
 </div>
 
 <div class="screen" id="diary"><div class="page" id="diaryPage"></div></div>
 
 <script>window.__lv5LoadWatch=setTimeout(()=>{document.getElementById("loadError").hidden=false;},15000);</script>
-<script src="shared/stage-music.js"></script>
-<script src="shared/dialogue-voice.js"></script>
+<script src="shared/stage-music.js?v=adventure-2"></script>
+<script src="shared/dialogue-voice.js?v=readings-1"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three-r160/three.module.min.js","three/addons/":"./vendor/three-r160/"}}</script>
 <!-- TITAN_CONTROLLER_BEGIN -->
 <script data-titan-controller="1">
@@ -263,7 +265,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1b1a22;font-family:
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {createRealism,installCharacter} from './shared/realism.js';
+import {createRealism,installCharacter} from './shared/realism.js?v=reference-2';
 
 // ================= 基本セットアップ =================
 const canvas = document.getElementById('game');
@@ -509,8 +511,8 @@ function makeDisciple(){
 }
 const master=makeMaster(); scene.add(master.g);
 const deshi=makeDisciple(); scene.add(deshi.g);
-const GLB_SHISHO='models/realism/master.glb';
-const GLB_DESHI='models/realism/disciple.glb';
+const GLB_SHISHO='models/realism/master.glb?v=reference-2';
+const GLB_DESHI='models/realism/disciple.glb?v=reference-2';
 // ---- Blenderで作った3Dモデルに差し替え（読めなければ簡易モデルのまま） ----
 const rotX=(o,v)=>{o.rotation.x=(o.userData.base?o.userData.base.x:0)+v;};
 const rotZ=(o,v)=>{o.rotation.z=(o.userData.base?o.userData.base.z:0)+v;};
@@ -537,7 +539,7 @@ master.g.position.copy(pPos); deshi.g.position.copy(dPos);
 let camYaw=0, camYawT=0;
 
 // ================= 入力 =================
-const input=TitanController.mount({actions:{hint:'弟・ヒント',act:'Ａ・しらべる'},deadzone:.12});
+const input=TitanController.mount({actions:{hint:'弟子',act:'Ａ・しらべる'},deadzone:.12});
 // Discrete interactions fire on pointerdown, so short taps survive a slow frame.
 document.querySelector('[data-titan-action="act"]').addEventListener('pointerdown',()=>pressA());
 document.querySelector('[data-titan-action="hint"]').addEventListener('pointerdown',()=>pressHint());
@@ -594,7 +596,7 @@ function nextLine(){
   if(typing){clearInterval(typing);typing=null;dtxt.textContent=dtxt.dataset.full;if(curLine&&curLine[2])showChoices(curLine[2]);return;}
   if(!queue.length){audio.dialogue?.stop();dlg.style.display='none';dlgOpen=false;setFace('師匠');const f=dlgDone;dlgDone=null;f&&f();return;}
   if(vSrc){try{vSrc.stop();}catch(e){}}
-  const L=queue.shift(); curLine=L; dwho.textContent=L[0]; clearTimeout(faceT); setFace(L[0]); const full=L[1]; dtxt.dataset.full=full; dtxt.textContent=''; dch.innerHTML='';
+  const L=queue.shift(); dlg.scrollTop=0; curLine=L; dwho.textContent=L[0]; clearTimeout(faceT); setFace(L[0]); const full=L[1]; dtxt.dataset.full=full; dtxt.textContent=''; dch.innerHTML='';
   dnxt.style.display=L[2]?'none':'block'; audio.dialogue?.play(L[0],full);
   if(L[0]==='弟子')showBub('D','✨',1200); if(L[0]==='師匠')showBub('S','ドヤァ',1000,true);
   let k=0; typing=setInterval(()=>{dtxt.textContent=full.slice(0,++k);  if(k>=full.length){clearInterval(typing);typing=null; if(L[2])showChoices(L[2]);}},28);
@@ -637,7 +639,7 @@ function pressA(){if(!S.started)return;initAudio();if(dlgOpen){if(!dch.children.
 function actEntSign(){S.readSign=true;say([
  ['立て札','最終試練・仙人山。\n西の五行、東の天秤、北西の星盤。\n三つの印を集め、北の門の先で大鐘を鳴らせ。'],
  ['弟子','今までの試練で覚えたこと、\n全部使えばきっとできますね！'],
- ['師匠','よいか。急ぐことはない。\n「弟・ヒント」で、おぬしの知恵も借りよう。']
+ ['師匠','よいか。急ぐことはない。\n「弟子」ボタンで、おぬしの知恵も借りよう。']
 ],updGoal);}
 function actWoodSign(){say([
  ['五行の石碑','木は燃えて火となり、火は灰を残して土へ。\n土から金が生まれ、金の表面に水が宿る。\n水が木を育て、巡りは再び始まる。'],
@@ -714,7 +716,7 @@ function updGoal(){if(!S.readSign)return setGoal('入口右手の「旅の道し
  const rem=[];if(!S.seals.wood)rem.push('西：五行');if(!S.seals.balance)rem.push('東：剛腕の天秤');if(!S.seals.stars)rem.push('北西：星盤');
  setGoal(rem.length?rem.join(' ／ '):'三印がそろった！北の門を調べよう');}
 function pressHint(){if(!S.started||S.ending||dlgOpen)return;initAudio();let k,lines;
- if(!S.readSign){k='sign';lines=['入口のすぐ右、「旅の道しるべ」を読みましょう！'];}
+ if(!S.readSign&&(S.entryHints||0)<2){k='sign';lines=['入口のすぐ右、「旅の道しるべ」を読みましょう！','入口の右手です。西の五行、東の天秤、北西の星盤で、三つの印を集めるんですね！'];S.entryHints=(S.entryHints||0)+1;}
  else if(S.gateOpen){k='bell';lines=['開いた門の先で大鐘を調べましょう。剛腕さんも待ってます！'];}
  else if(Object.values(S.seals).every(Boolean)){k='gate';lines=['三つの印がそろいました！北の「三印の門」でＡです！'];}
  else{const q=[['wood',-9,5],['balance',11,5],['stars',-9,-14]].filter(x=>!S.seals[x[0]]).sort((a,b)=>Math.hypot(pPos.x-a[1],pPos.z-a[2])-Math.hypot(pPos.x-b[1],pPos.z-b[2]));k=q[0][0];
@@ -732,10 +734,10 @@ function finale(){S.ending=true;S.won=true;ringTime=0;input.reset();camFocus={x:
  ['師匠','フォッフォッ。まだ、わしの弟子でいておくれ。']
  ],showDiary),2400);
 }
-function showDiary(){const secs=Math.round((performance.now()-S.t0)/1000),m=Math.floor(secs/60),s=secs%60;
+function showDiary(){GameProgress.complete(5);const secs=Math.round((performance.now()-S.t0)/1000),m=Math.floor(secs/60),s=secs%60;
  const rank=S.hints===0?'天響の大仙人':S.hints<=4?'雲上の仙人':'絆の仙人';
  document.getElementById('diaryPage').innerHTML=`<h3>弟子の日記・最終章</h3>雲の上の仙人山にて<br>村で出会った大男の剛腕さんが、今度は力を貸してくれました。師匠の知恵も、剛腕さんの力も、ひとりではできないことにつながりました。<br>三人で鳴らした鐘の音を、ぼくは忘れません。<br><div class="rank">称号「${rank}」</div>三つの試練、すべて達成<br>時間 ${m}分${s}秒 ／ ヒント ${S.hints}回<br><strong>「みておれ！弟子よ」 第一の旅・完</strong><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="big" onclick="location.reload()">もう一度</button><a class="big" style="text-decoration:none;background:#365968" href="index.html">Lv.1へ</a></div>`;
- document.getElementById('diary').style.display='flex';
+ GameProgress.renderClear(5);document.getElementById('diary').style.display='flex';
  audio.dialogue?.ready.then(m=>audio.dialogue.play('弟子',m.diary));
 }
 document.getElementById('startBtn').addEventListener('click',()=>{initAudio();document.getElementById('title').style.display='none';S.started=true;S.t0=performance.now();updHUD();updGoal();
@@ -760,7 +762,7 @@ function levelTick(dt,t){
 
 const realism=createRealism({scene,camera,renderer,sun,colliders,stage:5,actors:{master,deshi,brute:brute},state:()=>S,getAudio:()=>audio,bellObject:bell,striker:striker});
 sfx.bell=()=>realism.ringBell();
-new GLTFLoader().load('models/realism/brute.glb',gl=>installCharacter(brute,gl,'brute'),undefined,e=>console.error('Brute GLB failed',e));
+new GLTFLoader().load('models/realism/brute.glb?v=reference-2',gl=>installCharacter(brute,gl,'brute'),undefined,e=>console.error('Brute GLB failed',e));
 
 // ================= メインループ =================
 const clock=new THREE.Clock(); let walkT=0;
