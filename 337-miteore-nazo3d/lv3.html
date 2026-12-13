@@ -165,6 +165,14 @@ function textSprite(txt,color='#fff',bg='rgba(20,24,38,.85)',fs=48,scale=1){
   s.scale.set(scale*c.width/c.height, scale, 1); return s;
 }
 const rand = (a,b)=>a+Math.random()*(b-a);
+// くっきり漢字（高解像度＋白フチ）
+function kanjiSprite(t,color='#b0221a',scale=1,paper=true){
+  const S2=256,c=document.createElement('canvas');c.width=c.height=S2;const g=c.getContext('2d');
+  if(paper){g.fillStyle='#f6efd9';g.fillRect(28,8,200,240);g.strokeStyle='#c8a050';g.lineWidth=6;g.strokeRect(34,14,188,228);}
+  g.font='900 190px "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif';g.textAlign='center';g.textBaseline='middle';
+  g.lineJoin='round';g.lineWidth=18;g.strokeStyle='#ffffff';g.strokeText(t,128,136);g.fillStyle=color;g.fillText(t,128,136);
+  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthWrite:false}));sp.scale.set(scale,scale,1);return sp;}
 
 // ================= 衝突 =================
 const colliders = []; // {x,z,r} or {minx,maxx,minz,maxz}
@@ -213,21 +221,54 @@ dirt(0,8,5,24); dirt(-8,-4,18,5); dirt(1,-15,6,10); dirt(-10,-8,13,13,true); dir
 
 // 崖（谷の壁）
 const ROCK=0x7d7a72;
-function cliff(x,z,w,d,h){ const m=box(w,h,d,ROCK,x,h/2,z); m.material=new THREE.MeshLambertMaterial({color:ROCK}); addBox(x-w/2,x+w/2,z-d/2,z+d/2); return m; }
+const rockTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
+  g.fillStyle='#7d7a72';g.fillRect(0,0,128,128);
+  for(let i=0;i<500;i++){const v=90+Math.random()*60|0;g.fillStyle=`rgb(${v},${v-3},${v-10})`;g.fillRect(Math.random()*128|0,Math.random()*128|0,2+Math.random()*4|0,2+Math.random()*3|0);}
+  g.strokeStyle='rgba(40,38,34,.55)';g.lineWidth=1.5;for(let i=0;i<14;i++){g.beginPath();let x=Math.random()*128,y=Math.random()*128;g.moveTo(x,y);for(let k=0;k<4;k++){x+=rand(-16,16);y+=rand(6,22);g.lineTo(x,y);}g.stroke();}
+  g.fillStyle='rgba(70,100,50,.35)';for(let i=0;i<30;i++){g.beginPath();g.arc(Math.random()*128,Math.random()*128,2+Math.random()*5,0,7);g.fill();}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t;})();
+function cliff(x,z,w,d,h){ const m=box(w,h,d,ROCK,x,h/2,z); const tx=rockTex.clone(); tx.needsUpdate=true; tx.repeat.set(Math.max(w,d)/5,h/5); m.material=new THREE.MeshLambertMaterial({map:tx}); addBox(x-w/2,x+w/2,z-d/2,z+d/2); return m; }
 cliff(0,-30.5,46,5,9); cliff(-23,-8,4,46,7); cliff(23,-8,4,46,7);
-for(let i=0;i<22;i++){ const x=rand(-21,21), z=-27.6+rand(-0.4,0.6); const r=sph(rand(1,2.2),0x8a867c,x,rand(1,6),z,scene,5); r.scale.set(1,rand(.7,1.2),0.6); }
+for(let i=0;i<22;i++){ const x=(Math.random()<.5?-1:1)*rand(4.2,21), z=-27.6+rand(-0.4,0.6); const r=sph(rand(1,2.2),0x8a867c,x,rand(1,6),z,scene,5); r.scale.set(1,rand(.7,1.2),0.6); }
 // 滝つぼと川
-const waterMat=new THREE.MeshLambertMaterial({color:0x4f9cc0,emissive:0x0c2a3a,transparent:true,opacity:0.92});
+const waterTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
+  g.fillStyle='#4f9cc0';g.fillRect(0,0,128,128);
+  for(let i=0;i<90;i++){g.strokeStyle=`rgba(220,245,255,${0.15+Math.random()*0.35})`;g.lineWidth=1+Math.random()*1.5;const x=Math.random()*128,y=Math.random()*128,l=8+Math.random()*24;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+rand(-3,3),y+l/2,x+rand(-2,2),y+l);g.stroke();}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t;})();
+const waterMat=new THREE.MeshLambertMaterial({map:waterTex,emissive:0x0c2a3a,transparent:true,opacity:0.92});
+const riverTex=waterTex.clone(); riverTex.needsUpdate=true; riverTex.repeat.set(1,9);
+const riverMat=new THREE.MeshLambertMaterial({map:riverTex,emissive:0x0c2a3a,transparent:true,opacity:0.92});
 const pool=new THREE.Mesh(new THREE.CircleGeometry(4.6,28),waterMat); pool.rotation.x=-Math.PI/2; pool.position.set(0,0.06,-23.2); scene.add(pool);
-const river=new THREE.Mesh(new THREE.PlaneGeometry(4.2,44),waterMat); river.rotation.x=-Math.PI/2; river.position.set(6.6,0.05,-2); scene.add(river);
+const river=new THREE.Mesh(new THREE.PlaneGeometry(4.2,44),riverMat); river.rotation.x=-Math.PI/2; river.position.set(6.6,0.05,-2); scene.add(river);
 const channel=new THREE.Mesh(new THREE.PlaneGeometry(7,3),waterMat); channel.rotation.x=-Math.PI/2; channel.position.set(3.8,0.055,-22.6); scene.add(channel);
 for(let i=0;i<30;i++){ const z=rand(-22,19); sph(rand(.3,.6),0x8a8983,(Math.random()<.5?4.3:8.9)+rand(-.2,.2),0.15,z,scene,5).scale.y=0.6; }
 const poolCol=addCircle(0,-23.2,4.4,'pool');
 addBox(4.5,8.7,-24,20); addBox(2.5,6.5,-24.5,-21);
 // 滝
-const fallMat=new THREE.MeshLambertMaterial({color:0xdff3fb,emissive:0x4a7a90,transparent:true,opacity:0.88,side:THREE.DoubleSide});
-const fall=new THREE.Mesh(new THREE.PlaneGeometry(4.4,9,1,8),fallMat); fall.position.set(0,4.5,-27.9); scene.add(fall);
-const foam=[]; for(let i=0;i<18;i++){const s=sph(rand(.35,.7),new THREE.MeshLambertMaterial({color:0xf4fbff,transparent:true,opacity:.8}),rand(-2,2),0.3,-26.4+rand(-.6,.6),scene,6);foam.push(s);}
+const fallTex=(()=>{const c=document.createElement('canvas');c.width=128;c.height=512;const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,128,0);gr.addColorStop(0,'#7fb4c8');gr.addColorStop(0.5,'#bfe3f2');gr.addColorStop(1,'#7fb4c8');g.fillStyle=gr;g.fillRect(0,0,128,512);
+  for(let i=0;i<260;i++){const x=Math.random()*128,w=1+Math.random()*4,y=Math.random()*512,h=40+Math.random()*180;
+    g.fillStyle=`rgba(255,255,255,${0.25+Math.random()*0.65})`;g.fillRect(x,y,w,h); if(y+h>512) g.fillRect(x,y-512,w,h);}
+  for(let i=0;i<70;i++){g.fillStyle=`rgba(40,95,125,${0.2+Math.random()*0.3})`;const x=Math.random()*128,y=Math.random()*512,h=30+Math.random()*90;g.fillRect(x,y,2,h);if(y+h>512)g.fillRect(x,y-512,2,h);}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t;})();
+function fallGeo(w,h){const g=new THREE.PlaneGeometry(w,h,8,28);const p=g.attributes.position;
+  for(let i=0;i<p.count;i++){const y=p.getY(i), x=p.getX(i); const t=(y+h/2)/h; p.setZ(i, Math.pow(t,4)*1.1 + Math.sin(x*2.3+y)*0.06); p.setX(i, x*(0.92+0.08*(1-t)));}
+  g.computeVertexNormals(); return g;}
+const fallMat=new THREE.MeshLambertMaterial({map:fallTex,emissive:0x3a6a80,transparent:true,opacity:0.94,side:THREE.DoubleSide,depthWrite:false});
+const fallTex2=fallTex.clone(); fallTex2.needsUpdate=true; fallTex2.repeat.set(1.4,0.8);
+const fallMat2=new THREE.MeshLambertMaterial({map:fallTex2,emissive:0x5a8aa0,transparent:true,opacity:0.5,side:THREE.DoubleSide,depthWrite:false});
+const fall=new THREE.Group(); fall.position.set(0,4.5,-27.75); scene.add(fall);
+{const fa=new THREE.Mesh(fallGeo(4.4,9),fallMat); fa.renderOrder=10; fall.add(fa);}
+const fallB=new THREE.Mesh(fallGeo(5.0,9.1),fallMat2); fallB.position.z=0.15; fallB.renderOrder=11; fall.add(fallB);
+// 滝口の岩と苔
+for(let i=0;i<9;i++){ const r=sph(rand(.5,.9),new THREE.MeshLambertMaterial({map:rockTex}),rand(-3,3),9+rand(-.1,.2),-28.4+rand(-.2,.2),scene,6); r.scale.set(1.3,0.6,1); }
+for(const sx of [-1,1]) for(let k=0;k<5;k++){ const r=sph(rand(.35,.6),new THREE.MeshLambertMaterial({map:rockTex}),sx*rand(2.6,3.2),rand(0.3,8.5),-27.9,scene,6); r.scale.set(0.9,1.2,0.6); }
+// 水煙（しぶき）
+const mistTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
+  const gr=g.createRadialGradient(32,32,2,32,32,32);gr.addColorStop(0,'rgba(255,255,255,0.9)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
+const mists=[]; for(let i=0;i<22;i++){ const m=new THREE.Sprite(new THREE.SpriteMaterial({map:mistTex,transparent:true,opacity:0,depthWrite:false})); scene.add(m); mists.push({m,t:Math.random(),x:rand(-2.2,2.2)}); }
+const ripples=[]; for(let i=0;i<4;i++){ const r=new THREE.Mesh(new THREE.TorusGeometry(1,0.05,4,32),new THREE.MeshBasicMaterial({color:0xeaf8ff,transparent:true,opacity:0.5})); r.rotation.x=Math.PI/2; r.position.set(0,0.1,-26.4); scene.add(r); ripples.push({r,t:i/4}); }
+const foam=[]; for(let i=0;i<18;i++){const s=sph(rand(.35,.7),new THREE.MeshLambertMaterial({color:0xffffff,emissive:0xb8d4e0,transparent:true,opacity:.75}),rand(-2,2),0.3,-26.4+rand(-.6,.6),scene,6);foam.push(s);}
 // 滝の裏の洞窟（最初は滝に隠れている）
 const cave=(()=>{const g=new THREE.Group();g.position.set(0,0,-28.0);scene.add(g);
   const hole=box(2.4,3,0.2,new THREE.MeshBasicMaterial({color:0x14110e}),0,1.5,0.05,g);
@@ -250,8 +291,8 @@ const caveSign=signBoard(-4.2,-18.6,'石碑');
 // 札合わせの台（いつでも見える場所）
 const altar=(()=>{const g=new THREE.Group();g.position.set(-1.6,0,-16.6);scene.add(g);
   box(1.6,0.8,1.0,0x77756f,0,0.4,0,g); box(1.8,0.12,1.2,0x5a5852,0,0.86,0,g);
-  const L=box(0.36,0.56,0.04,new THREE.MeshBasicMaterial({color:0xf6efd9}),-0.3,1.25,0,g), R=box(0.36,0.56,0.04,new THREE.MeshBasicMaterial({color:0xf6efd9}),0.3,1.25,0,g);
-  const s=textSprite('📜札合わせの台','#3b2a1a','rgba(255,233,160,.95)',38,0.6);s.position.set(0,2.2,0);g.add(s);
+  for(const sx of [-1,1]){ box(0.08,1.0,0.08,0x6b4428,sx*0.45,1.3,-0.05,g); box(0.75,0.08,0.06,0x6b4428,sx*0.45,2.2,-0.05,g);} const L=null,R=null;
+  const s=textSprite('📜札合わせの台','#3b2a1a','rgba(255,233,160,.95)',38,0.6);s.position.set(0,2.75,0);g.add(s);
   addBox(-2.5,-0.7,-17.2,-16.0); return {g,L,R};})();
 
 // ---------- 謎①：水車と二つの桶 ----------
@@ -291,7 +332,7 @@ function makeKyonshi(part){
   box(0.5,0.22,0.5,dark,0,1.72,0,g); sph(0.06,red,0,1.86,0,g,6);
   for(const sx of [-1,1]) box(0.07,0.03,0.02,0x222222,sx*0.1,1.47,0.29,g);
   const fuda=box(0.22,0.4,0.02,new THREE.MeshBasicMaterial({color:0xf2d23c}),0,1.4,0.31,g);
-  const ch=textSprite(part,'#c0392b','rgba(242,210,60,.95)',64,0.55); ch.position.set(0,2.35,0); g.add(ch);
+  const ch=kanjiSprite(part,'#b0221a',0.8); ch.position.set(0,2.5,0); g.add(ch);
   const zz=textSprite('Zzz','#5a7aa0',null,48,0.5); zz.position.set(0.4,2.4,0); zz.visible=false; g.add(zz);
   return {g,part,ch,zz,fuda};
 }
@@ -563,10 +604,10 @@ function tryCombo(L,R){
   const msg = res==='沐' ? '「沐」…髪を洗う字じゃな。\n岩戸はびくともせん。' : res==='（左右が逆）' ? '…字が左右さかさまのようじゃ。\n岩戸はびくともせん。' : '…そんな字はないのう。\n岩戸はびくともせん。';
   say([['師匠',msg,null,res==='沐'?'m3_moku':res==='（左右が逆）'?'m3_gyaku':'m3_nai']]);
 }
-function altarShow(L,R){ [['L',L],['R',R]].forEach(([k,t])=>{ const old=altar[k+'s']; if(old){altar.g.remove(old);} if(!t)return; const sp=textSprite(t,'#c0392b',null,72,0.5); sp.position.set(k==='L'?-0.3:0.3,1.25,0.05); altar.g.add(sp); altar[k+'s']=sp; }); }
+function altarShow(L,R){ [['L',L],['R',R]].forEach(([k,t])=>{ const old=altar[k+'s']; if(old){altar.g.remove(old);} if(!t)return; const sp=kanjiSprite(t,'#b0221a',0.85); sp.position.set(k==='L'?-0.45:0.45,1.75,0.1); altar.g.add(sp); altar[k+'s']=sp; }); }
 function sealOpen(){
   sfx.bell(); cave.opening=0; burst(cave.pos.clone().setY(2),0x9fe0ff,50,5);
-  const sp=textSprite('滝','#c0392b','rgba(246,239,217,.95)',80,1.0); sp.position.set(0,2.0,-27.3); scene.add(sp); cave.kanji=sp;
+  const sp=kanjiSprite('滝','#b0221a',1.6); sp.position.set(0,2.2,-27.0); scene.add(sp); cave.kanji=sp;
   setTimeout(finale,1600);
 }
 function updGoal(){
@@ -629,11 +670,15 @@ document.getElementById('startBtn').addEventListener('click',()=>{
 function levelTick(dt,t){
   // 水車・滝
   if(S.millDone){ mill.spin=Math.min(1,mill.spin+dt*0.4);
-    fallMat.opacity+=(0.22-fallMat.opacity)*dt*0.8; fall.scale.x+=(0.35-fall.scale.x)*dt*0.8;
+    fallMat.opacity+=(0.25-fallMat.opacity)*dt*0.8; fallMat2.opacity+=(0.08-fallMat2.opacity)*dt*0.8; fall.scale.x+=(0.35-fall.scale.x)*dt*0.8;
     pool.position.y+=(-0.12-pool.position.y)*dt; steps.forEach(s=>s.position.y+=(0.12-s.position.y)*dt*1.5);
     if(fallMat.opacity<0.4) poolCol.off=true; }
   mill.wheel.rotation.x-=dt*2.2*mill.spin;
-  fall.material.emissive.setHSL(0.55,0.4,0.25+Math.sin(t*8)*0.03);
+  fallTex.offset.y+=dt*1.7; fallTex2.offset.y+=dt*2.6; fallTex2.offset.x=Math.sin(t*0.7)*0.05;
+  waterTex.offset.y-=dt*0.08; riverTex.offset.y+=dt*0.35;
+  const fk=S.millDone?0.35:1;
+  for(const m of mists){ m.t+=dt*0.35; if(m.t>1){m.t=0;m.x=rand(-2.2,2.2)*fall.scale.x;} m.m.position.set(m.x*(1+m.t*0.6),0.4+m.t*3.2,-26.8+m.t*1.6); m.m.scale.setScalar(1.2+m.t*3); m.m.material.opacity=Math.sin(m.t*Math.PI)*0.45*fk; }
+  for(const r of ripples){ r.t+=dt*0.45; if(r.t>1)r.t=0; const sc=0.6+r.t*3.2*Math.max(fk,0.5); r.r.scale.set(sc,sc,sc); r.r.material.opacity=(1-r.t)*0.5*fk; }
   foam.forEach((f,i)=>{ f.position.y=0.25+Math.abs(Math.sin(t*4+i))*0.25*(S.millDone?0.3:1); });
   for(const d of drops){ d.t+=dt*(0.8+Math.random()*0.4); if(d.t>1){d.t=0; d.x0=rand(-2,2)*fall.scale.x;} const k=d.t; d.d.position.set((d.x0||0)*(1+k), 0.3+Math.sin(k*Math.PI)*1.2, -26.6+k*1.4); d.d.material.opacity=(1-k)*0.7*(S.millDone?0.4:1); }
   river.material.emissive.setHSL(0.55,0.5,0.05+Math.sin(t*2)*0.02);
