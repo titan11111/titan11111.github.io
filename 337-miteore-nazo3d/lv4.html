@@ -450,7 +450,7 @@ const sfx={
   gaha:()=>{[180,160,140].forEach((f,i)=>tone(f,0.15,'square',0.1,i*0.15));}
 };
 // ---- VOICEVOX ボイス ----
-const VOICES='d4_again d4_cheat d4_ebuda d4_final d4_gourd d4_heard d4_intro1 d4_lantok d_intro2 h4_irassyai h4_maido h4_ok h4_ooi h4_tarinai h4s_end h4s_l0 h4s_l1 h4s_l2 h4s_m0 h4s_m1 h4s_m2 h4s_o0 h4s_o1 h4s_o2 h4s_pick h4s_sign m4_ebuda m4_final m4_final2 m4_gate m4_gourd m4_intro m4_lantok m4_men m4_more m4_price m4_suzu m_fumu n4_cheat n4_sign o4_bare o4_sorry o4_yaru t4_final t4_first t4_give t4_rule t4_thanks t4_wrong'.split(' ');
+const VOICES='o4_aka o4_ao o4_ki2 d4_again d4_cheat d4_ebuda d4_final d4_gourd d4_heard d4_intro1 d4_lantok d_intro2 h4_irassyai h4_maido h4_ok h4_ooi h4_tarinai h4s_end h4s_l0 h4s_l1 h4s_l2 h4s_m0 h4s_m1 h4s_m2 h4s_o0 h4s_o1 h4s_o2 h4s_pick h4s_sign m4_ebuda m4_final m4_final2 m4_gate m4_gourd m4_intro m4_lantok m4_men m4_more m4_price m4_suzu m_fumu n4_cheat n4_sign o4_bare o4_sorry o4_yaru t4_final t4_first t4_give t4_rule t4_thanks t4_wrong'.split(' ');
 const vbuf={}; let vSrc=null, voiceOn=true;
 function loadVoices(){ for(const id of VOICES){ fetch('voices/mn_'+id+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(a=>a&&audio.ctx.decodeAudioData(a,b=>vbuf[id]=b,()=>{})).catch(()=>{}); } }
 function voice(id){ if(!id||!audio.ctx||audio.muted||!voiceOn||!vbuf[id])return; if(vSrc){try{vSrc.stop();}catch(e){}}
