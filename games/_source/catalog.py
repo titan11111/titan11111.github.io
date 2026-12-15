@@ -33,7 +33,7 @@ def candidates(repos, folders, seeds):
         if f['type']=='dir' and re.match(r'^\d{3}[-_]',f['name']):
             add(f['name'],BASE+urllib.parse.quote(f['name'])+'/',source='まとめ内フォルダ候補')
     return sorted(rows.values(),key=lambda x:(x['created'],x['name']),reverse=True)
-def probe(row):
+def _probe_once(row):
     item=dict(row)
     try:
         req=urllib.request.Request(item['url'],headers={'User-Agent':'Titan-Catalog-Verification'})
@@ -48,6 +48,11 @@ def probe(row):
     except Exception as e:
         item.update(status='unconfirmed',http=getattr(e,'code',None))
     item['checked_at']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+    return item
+def probe(row):
+    item=_probe_once(row)
+    if item['status']!='reachable' and (item.get('http') is None or item.get('http',0)>=500):
+        item=_probe_once(row)
     return item
 def build(rows, output):
     output.mkdir(exist_ok=True)
@@ -86,6 +91,15 @@ if __name__=='__main__':
     if checked:
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex: checked=list(ex.map(probe,checked))
     rows=checked+[dict(x,status='unchecked') for x in rows[n:]]
+    previous_items={x['url']:x for x in (previous or {}).get('items',[])}
+    for item in rows:
+        prior=previous_items.get(item['url'])
+        temporary=item['status']=='unconfirmed' and (item.get('http') is None or item.get('http',0)>=500)
+        if temporary and prior and prior.get('status')=='reachable':
+            for key in ('status','http','checked_at'):
+                if key in prior: item[key]=prior[key]
+            if item['title']==item['name']: item['title']=prior['title']
+            item['stale']=True
     if a.verify<0:
         reachable=sum(x['status']=='reachable' for x in rows)
         if not reachable or reachable<len(rows)*0.5:

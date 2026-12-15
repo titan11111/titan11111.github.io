@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T12:47:17.642343+00:00",
+  "generated_at": "2026-12-15T12:49:31.676544+00:00",
   "items": [
     {
       "name": "355-neon-riichi",
@@ -8,9 +8,9 @@
       "created": "2026-12-14T13:13:18Z",
       "updated": "2026-12-15T12:26:26Z",
       "source": "個別リポジトリ候補",
-      "status": "unconfirmed",
-      "http": null,
-      "checked_at": "2026-12-15T12:42:16.582472+00:00"
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-15T12:48:54.767724+00:00"
     },
     {
       "name": "337-miteore-deshiyo",
@@ -19,9 +19,9 @@
       "created": "2026-12-11",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
-      "status": "unconfirmed",
-      "http": null,
-      "checked_at": "2026-12-15T12:42:16.578991+00:00"
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-15T12:48:54.618533+00:00"
     },
     {
       "name": "123-slimevania-ii-unity",
@@ -30,9 +30,9 @@
       "created": "2026-12-06T12:59:17Z",
       "updated": "2026-12-08T23:30:47Z",
       "source": "個別リポジトリ候補",
-      "status": "unconfirmed",
-      "http": null,
-      "checked_at": "2026-12-15T12:42:16.580736+00:00"
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-15T12:48:54.695415+00:00"
     },
     {
       "name": "123-hikari-no-shizuku-ii",
@@ -41,9 +41,9 @@
       "created": "2026-12-06T12:06:24Z",
       "updated": "2026-12-07T12:33:49Z",
       "source": "個別リポジトリ候補",
-      "status": "unconfirmed",
-      "http": null,
-      "checked_at": "2026-12-15T12:42:16.573626+00:00"
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-15T12:48:54.828797+00:00"
     },
     {
       "name": "unity-day122-eto-keshi3",
@@ -52,86 +52,86 @@
       "created": "2026-11-28T12:19:47Z",
       "updated": "2026-11-29T22:02:14Z",
       "source": "個別リポジトリ候補",
-      "status": "unconfirmed",
-      "http": null,
-      "checked_at": "2026-12-15T12:42:16.580948+00:00"
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-15T12:49:00.285469+00:00"
     },
     {
       "name": "unity-day117-haison-hihou",
       "url": "https://titan11111.github.io/unity-day117-haison-hihou/",
-      "title": "unity-day117-haison-hihou",
+      "title": "Unity Web Player | 廃村の蒼き秘宝",
       "created": "2026-11-23T10:20:17Z",
       "updated": "2026-11-25T12:41:08Z",
       "source": "個別リポジトリ候補",
-      "status": "unconfirmed",
-      "http": null,
-      "checked_at": "2026-12-15T12:42:16.581300+00:00"
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-15T12:49:00.227357+00:00"
     },
     {
       "name": "117-HP",
       "url": "https://titan11111.github.io/117-HP/",
-      "title": "117-HP",
+      "title": "余白と実験室。｜好奇心に、居場所を。",
       "created": "2026-11-23T00:21:27Z",
       "updated": "2026-11-23T01:08:42Z",
       "source": "個別リポジトリ候補",
-      "status": "unconfirmed",
-      "http": null,
-      "checked_at": "2026-12-15T12:42:16.581918+00:00"
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-15T12:49:00.282632+00:00"
     },
     {
       "name": "unity-day115-jetstream-attack",
       "url": "https://titan11111.github.io/unity-day115-jetstream-attack/",
-      "title": "unity-day115-jetstream-attack",
+      "title": "JETSTREAM ATTACK｜ホノルル→羽田",
       "created": "2026-11-18T10:37:46Z",
       "updated": "2026-11-18T10:41:51Z",
       "source": "個別リポジトリ候補",
-      "status": "unconfirmed",
-      "http": null,
-      "checked_at": "2026-12-15T12:42:16.580027+00:00"
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-15T12:49:00.205508+00:00"
     },
     {
       "name": "unity-day113-iromaze-gahaku",
       "url": "https://titan11111.github.io/unity-day113-iromaze-gahaku/",
-      "title": "unity-day113-iromaze-gahaku",
+      "title": "113 いろまぜ画伯",
       "created": "2026-11-17T12:19:31Z",
       "updated": "2026-11-17T12:34:03Z",
       "source": "個別リポジトリ候補",
-      "status": "unconfirmed",
-      "http": null,
-      "checked_at": "2026-12-15T12:42:16.579416+00:00"
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-15T12:49:06.543390+00:00"
     },
     {
       "name": "unity-day111-drone-express",
       "url": "https://titan11111.github.io/unity-day111-drone-express/",
-      "title": "unity-day111-drone-express",
+      "title": "Unity Web Player | 111ドローン",
       "created": "2026-11-11T09:36:49Z",
       "updated": "2026-11-11T10:13:13Z",
       "source": "個別リポジトリ候補",
-      "status": "unconfirmed",
-      "http": null,
-      "checked_at": "2026-12-15T12:42:16.579636+00:00"
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-15T12:49:06.710410+00:00"
     },
     {
       "name": "unity-day108-kakashi-zukuri",
       "url": "https://titan11111.github.io/unity-day108-kakashi-zukuri/",
-      "title": "unity-day108-kakashi-zukuri",
+      "title": "カカシ作りゲーム | Day108",
       "created": "2026-11-07T08:23:11Z",
       "updated": "2026-11-07T13:35:59Z",
       "source": "個別リポジトリ候補",
-      "status": "unconfirmed",
-      "http": null,
-      "checked_at": "2026-12-15T12:42:16.574410+00:00"
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-15T12:49:06.425907+00:00"
     },
     {
       "name": "unity-day107-tonbi-kyukouka",
       "url": "https://titan11111.github.io/unity-day107-tonbi-kyukouka/",
-      "title": "unity-day107-tonbi-kyukouka",
+      "title": "Unity Web Player | トンビ急降下",
       "created": "2026-11-03T07:18:10Z",
       "updated": "2026-11-03T12:27:42Z",
       "source": "個別リポジトリ候補",
-      "status": "unconfirmed",
-      "http": null,
-      "checked_at": "2026-12-15T12:42:16.580453+00:00"
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-15T12:49:06.507387+00:00"
     },
     {
       "name": "unity-day106-dare-no-monogatari",
@@ -3436,13 +3436,13 @@
     {
       "name": "229-cosmowalking",
       "url": "https://titan11111.github.io/229-cosmowalking/",
-      "title": "229-cosmowalking",
+      "title": "コスモさんぽ DX",
       "created": "2026-02-11T11:11:06Z",
       "updated": "2026-05-03T06:24:11Z",
       "source": "個別リポジトリ候補",
-      "status": "unconfirmed",
-      "http": 503,
-      "checked_at": "2026-12-15T12:44:51.231498+00:00"
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-15T12:49:12.785786+00:00"
     },
     {
       "name": "108-bearfait",
@@ -4375,9 +4375,9 @@
       "created": "2025-08-25",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
-      "status": "unconfirmed",
-      "http": 503,
-      "checked_at": "2026-12-15T12:45:38.059546+00:00"
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-15T12:49:12.801698+00:00"
     },
     {
       "name": "217-rpg3",
