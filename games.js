@@ -1,5 +1,12 @@
 window.HUB_GAMES = [
   {
+    "repo": "372-soyokaze-jima",
+    "title": "そよかぜ島 ひかりのかけら",
+    "one": "島を歩き・泳ぎ・グライダーで飛んで、8つの光のかけらを集める3Dオープンワールド",
+    "created": "2026-12-16",
+    "url": "https://titan11111.github.io/372-soyokaze-jima/"
+  },
+  {
     "repo": "337-miteore-deshiyo",
     "title": "みておれ！弟子よ",
     "one": "仙人がキラキラ弟子の期待に応えて、ランダム8つの試練に挑む",
