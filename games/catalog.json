@@ -1,6 +1,18 @@
 {
-  "generated_at": "2026-12-15T12:49:31.676544+00:00",
+  "generated_at": "2026-12-16T00:00:19.421525+00:00",
   "items": [
+    {
+      "name": "372-soyokaze-jima",
+      "url": "https://titan11111.github.io/372-soyokaze-jima/",
+      "title": "そよかぜ島 ひかりのかけら",
+      "created": "2026-12-16",
+      "updated": "",
+      "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "2026-12-15T23:54:14.534402+00:00",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-15T23:54:19.876112+00:00"
+    },
     {
       "name": "355-neon-riichi",
       "url": "https://titan11111.github.io/355-neon-riichi/",
@@ -8,9 +20,10 @@
       "created": "2026-12-14T13:13:18Z",
       "updated": "2026-12-15T12:26:26Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:48:54.767724+00:00"
+      "checked_at": "2026-12-15T23:54:19.945224+00:00"
     },
     {
       "name": "337-miteore-deshiyo",
@@ -19,9 +32,10 @@
       "created": "2026-12-11",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:48:54.618533+00:00"
+      "checked_at": "2026-12-15T23:54:19.859201+00:00"
     },
     {
       "name": "123-slimevania-ii-unity",
@@ -30,9 +44,10 @@
       "created": "2026-12-06T12:59:17Z",
       "updated": "2026-12-08T23:30:47Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:48:54.695415+00:00"
+      "checked_at": "2026-12-15T23:54:19.978103+00:00"
     },
     {
       "name": "123-hikari-no-shizuku-ii",
@@ -41,9 +56,10 @@
       "created": "2026-12-06T12:06:24Z",
       "updated": "2026-12-07T12:33:49Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:48:54.828797+00:00"
+      "checked_at": "2026-12-15T23:54:19.901940+00:00"
     },
     {
       "name": "unity-day122-eto-keshi3",
@@ -52,9 +68,10 @@
       "created": "2026-11-28T12:19:47Z",
       "updated": "2026-11-29T22:02:14Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:49:00.285469+00:00"
+      "checked_at": "2026-12-15T23:54:19.879130+00:00"
     },
     {
       "name": "unity-day117-haison-hihou",
@@ -63,9 +80,10 @@
       "created": "2026-11-23T10:20:17Z",
       "updated": "2026-11-25T12:41:08Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:49:00.227357+00:00"
+      "checked_at": "2026-12-15T23:54:19.923749+00:00"
     },
     {
       "name": "117-HP",
@@ -74,9 +92,10 @@
       "created": "2026-11-23T00:21:27Z",
       "updated": "2026-11-23T01:08:42Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:49:00.282632+00:00"
+      "checked_at": "2026-12-15T23:54:19.986391+00:00"
     },
     {
       "name": "unity-day115-jetstream-attack",
@@ -85,9 +104,10 @@
       "created": "2026-11-18T10:37:46Z",
       "updated": "2026-11-18T10:41:51Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:49:00.205508+00:00"
+      "checked_at": "2026-12-15T23:54:25.281690+00:00"
     },
     {
       "name": "unity-day113-iromaze-gahaku",
@@ -96,9 +116,10 @@
       "created": "2026-11-17T12:19:31Z",
       "updated": "2026-11-17T12:34:03Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:49:06.543390+00:00"
+      "checked_at": "2026-12-15T23:54:25.330336+00:00"
     },
     {
       "name": "unity-day111-drone-express",
@@ -107,9 +128,10 @@
       "created": "2026-11-11T09:36:49Z",
       "updated": "2026-11-11T10:13:13Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:49:06.710410+00:00"
+      "checked_at": "2026-12-15T23:54:25.241163+00:00"
     },
     {
       "name": "unity-day108-kakashi-zukuri",
@@ -118,9 +140,10 @@
       "created": "2026-11-07T08:23:11Z",
       "updated": "2026-11-07T13:35:59Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:49:06.425907+00:00"
+      "checked_at": "2026-12-15T23:54:25.223645+00:00"
     },
     {
       "name": "unity-day107-tonbi-kyukouka",
@@ -129,9 +152,10 @@
       "created": "2026-11-03T07:18:10Z",
       "updated": "2026-11-03T12:27:42Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:49:06.507387+00:00"
+      "checked_at": "2026-12-15T23:54:25.424051+00:00"
     },
     {
       "name": "unity-day106-dare-no-monogatari",
@@ -140,9 +164,10 @@
       "created": "2026-11-02T21:57:16Z",
       "updated": "2026-11-07T11:23:49Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:21.780253+00:00"
+      "checked_at": "2026-12-15T23:54:25.238889+00:00"
     },
     {
       "name": "371-mesh-blade",
@@ -151,9 +176,10 @@
       "created": "2026-10-31T22:36:20Z",
       "updated": "2026-10-31T22:38:38Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:21.791539+00:00"
+      "checked_at": "2026-12-15T23:54:25.468045+00:00"
     },
     {
       "name": "370-shuden-dewanai",
@@ -162,9 +188,10 @@
       "created": "2026-10-31T22:34:13Z",
       "updated": "2026-10-31T22:38:36Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:22.183144+00:00"
+      "checked_at": "2026-12-15T23:54:25.748899+00:00"
     },
     {
       "name": "369-sinrei",
@@ -173,9 +200,10 @@
       "created": "2026-10-31T22:31:52Z",
       "updated": "2026-10-31T22:38:34Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:21.779778+00:00"
+      "checked_at": "2026-12-15T23:54:30.695866+00:00"
     },
     {
       "name": "363-odaiko-datsuryoku",
@@ -184,9 +212,10 @@
       "created": "2026-10-31T10:46:42Z",
       "updated": "2026-10-31T10:46:48Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:21.763611+00:00"
+      "checked_at": "2026-12-15T23:54:30.589846+00:00"
     },
     {
       "name": "361-sky-charter",
@@ -195,9 +224,10 @@
       "created": "2026-10-31T10:45:01Z",
       "updated": "2026-10-31T10:45:07Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:21.900589+00:00"
+      "checked_at": "2026-12-15T23:54:30.600227+00:00"
     },
     {
       "name": "358-ro-guraiku",
@@ -206,9 +236,10 @@
       "created": "2026-10-31T10:43:21Z",
       "updated": "2026-10-31T10:43:26Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:21.827324+00:00"
+      "checked_at": "2026-12-15T23:54:30.628536+00:00"
     },
     {
       "name": "357-narawashi-quest",
@@ -217,9 +248,10 @@
       "created": "2026-10-31T10:41:41Z",
       "updated": "2026-10-31T10:41:47Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:21.726232+00:00"
+      "checked_at": "2026-12-15T23:54:30.720533+00:00"
     },
     {
       "name": "356-star-shooter",
@@ -228,9 +260,10 @@
       "created": "2026-10-31T10:40:00Z",
       "updated": "2026-10-31T10:40:06Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:21.760617+00:00"
+      "checked_at": "2026-12-15T23:54:30.680027+00:00"
     },
     {
       "name": "355-sushi-catch",
@@ -239,9 +272,10 @@
       "created": "2026-10-31T10:38:20Z",
       "updated": "2026-10-31T10:38:25Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:21.759836+00:00"
+      "checked_at": "2026-12-15T23:54:30.719950+00:00"
     },
     {
       "name": "354-taiko-beat",
@@ -250,9 +284,10 @@
       "created": "2026-10-31T10:06:32Z",
       "updated": "2026-10-31T10:06:39Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:21.947797+00:00"
+      "checked_at": "2026-12-15T23:54:30.759897+00:00"
     },
     {
       "name": "353-tower-stack",
@@ -261,9 +296,10 @@
       "created": "2026-10-31T10:04:52Z",
       "updated": "2026-10-31T10:04:58Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:21.767387+00:00"
+      "checked_at": "2026-12-15T23:54:35.931622+00:00"
     },
     {
       "name": "352-bubble-pop",
@@ -272,9 +308,10 @@
       "created": "2026-10-31T10:03:11Z",
       "updated": "2026-10-31T10:03:17Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:29.767232+00:00"
+      "checked_at": "2026-12-15T23:54:35.935608+00:00"
     },
     {
       "name": "351-iai-flash",
@@ -283,9 +320,10 @@
       "created": "2026-10-31T10:01:30Z",
       "updated": "2026-10-31T10:01:36Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:29.747260+00:00"
+      "checked_at": "2026-12-15T23:54:35.928163+00:00"
     },
     {
       "name": "350-gravity-flip",
@@ -294,9 +332,10 @@
       "created": "2026-10-31T09:59:49Z",
       "updated": "2026-10-31T09:59:55Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:29.795511+00:00"
+      "checked_at": "2026-12-15T23:54:35.891645+00:00"
     },
     {
       "name": "349-ninja-rope",
@@ -305,9 +344,10 @@
       "created": "2026-10-31T09:58:08Z",
       "updated": "2026-10-31T09:58:14Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:29.796141+00:00"
+      "checked_at": "2026-12-15T23:54:35.924900+00:00"
     },
     {
       "name": "348-block-fever",
@@ -316,9 +356,10 @@
       "created": "2026-10-31T09:56:27Z",
       "updated": "2026-10-31T09:56:33Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:29.731203+00:00"
+      "checked_at": "2026-12-15T23:54:35.927911+00:00"
     },
     {
       "name": "347-mossroot",
@@ -327,9 +368,10 @@
       "created": "2026-10-31T09:54:47Z",
       "updated": "2026-10-31T09:54:52Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:29.732126+00:00"
+      "checked_at": "2026-12-15T23:54:35.923948+00:00"
     },
     {
       "name": "346-yusha-no-shiren",
@@ -338,9 +380,10 @@
       "created": "2026-10-31T09:53:07Z",
       "updated": "2026-10-31T09:53:12Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:29.815302+00:00"
+      "checked_at": "2026-12-15T23:54:35.899789+00:00"
     },
     {
       "name": "345-dragon-habit-quest",
@@ -349,9 +392,10 @@
       "created": "2026-10-31T09:51:27Z",
       "updated": "2026-10-31T09:51:33Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:29.783627+00:00"
+      "checked_at": "2026-12-15T23:54:41.376014+00:00"
     },
     {
       "name": "344-takibi-master",
@@ -360,9 +404,10 @@
       "created": "2026-10-31T09:19:39Z",
       "updated": "2026-10-31T09:19:45Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:29.727597+00:00"
+      "checked_at": "2026-12-15T23:54:41.303748+00:00"
     },
     {
       "name": "343-takibi-night",
@@ -371,9 +416,10 @@
       "created": "2026-10-31T09:17:58Z",
       "updated": "2026-10-31T09:18:04Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:29.762542+00:00"
+      "checked_at": "2026-12-15T23:54:41.274895+00:00"
     },
     {
       "name": "333-kanjima-shokanroku",
@@ -382,9 +428,10 @@
       "created": "2026-10-31T09:16:18Z",
       "updated": "2026-10-31T09:16:24Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:29.729419+00:00"
+      "checked_at": "2026-12-15T23:54:41.290349+00:00"
     },
     {
       "name": "332-hashima-hyochaku",
@@ -393,9 +440,10 @@
       "created": "2026-10-31T09:14:36Z",
       "updated": "2026-10-31T09:14:43Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:29.773235+00:00"
+      "checked_at": "2026-12-15T23:54:41.281889+00:00"
     },
     {
       "name": "328-usotsuki-torishirabe",
@@ -404,9 +452,10 @@
       "created": "2026-10-31T09:12:54Z",
       "updated": "2026-10-31T09:13:00Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:35.911485+00:00"
+      "checked_at": "2026-12-15T23:54:41.266152+00:00"
     },
     {
       "name": "320-cactus-oasis",
@@ -415,9 +464,10 @@
       "created": "2026-10-31T09:11:13Z",
       "updated": "2026-10-31T09:11:19Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:35.807355+00:00"
+      "checked_at": "2026-12-15T23:54:41.246635+00:00"
     },
     {
       "name": "319-night-chase",
@@ -426,9 +476,10 @@
       "created": "2026-10-31T09:09:29Z",
       "updated": "2026-10-31T09:09:38Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:35.762012+00:00"
+      "checked_at": "2026-12-15T23:54:41.250069+00:00"
     },
     {
       "name": "318-day049",
@@ -437,9 +488,10 @@
       "created": "2026-10-31T09:07:48Z",
       "updated": "2026-10-31T09:07:54Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:35.793577+00:00"
+      "checked_at": "2026-12-15T23:54:46.683889+00:00"
     },
     {
       "name": "317-sky-falcon-dive",
@@ -448,9 +500,10 @@
       "created": "2026-10-31T09:06:08Z",
       "updated": "2026-10-31T09:06:14Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:35.755635+00:00"
+      "checked_at": "2026-12-15T23:54:46.692479+00:00"
     },
     {
       "name": "316-dangomushi-bridge",
@@ -459,9 +512,10 @@
       "created": "2026-10-31T09:03:03Z",
       "updated": "2026-10-31T09:03:09Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:35.756312+00:00"
+      "checked_at": "2026-12-15T23:54:46.692736+00:00"
     },
     {
       "name": "315-bakusoku-chinese-restaurant",
@@ -470,9 +524,10 @@
       "created": "2026-10-31T08:31:16Z",
       "updated": "2026-10-31T08:31:21Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:35.879443+00:00"
+      "checked_at": "2026-12-15T23:54:46.691633+00:00"
     },
     {
       "name": "307-mars-bio",
@@ -481,9 +536,10 @@
       "created": "2026-10-31T08:29:35Z",
       "updated": "2026-10-31T08:29:41Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:35.885849+00:00"
+      "checked_at": "2026-12-15T23:54:46.703922+00:00"
     },
     {
       "name": "305-bird-feeding",
@@ -492,9 +548,10 @@
       "created": "2026-10-31T08:27:55Z",
       "updated": "2026-10-31T08:28:00Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:35.855574+00:00"
+      "checked_at": "2026-12-15T23:54:46.704484+00:00"
     },
     {
       "name": "304-mario-fc",
@@ -503,9 +560,10 @@
       "created": "2026-10-31T08:26:14Z",
       "updated": "2026-10-31T08:26:20Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:35.835293+00:00"
+      "checked_at": "2026-12-15T23:54:46.679914+00:00"
     },
     {
       "name": "303-crystal-quest",
@@ -514,9 +572,10 @@
       "created": "2026-10-31T08:24:34Z",
       "updated": "2026-10-31T08:24:39Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:35.880136+00:00"
+      "checked_at": "2026-12-15T23:54:46.687920+00:00"
     },
     {
       "name": "301-druaga",
@@ -525,9 +584,10 @@
       "created": "2026-10-31T08:22:53Z",
       "updated": "2026-10-31T08:22:59Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:35.859236+00:00"
+      "checked_at": "2026-12-15T23:54:51.987578+00:00"
     },
     {
       "name": "300-hand-drawn-animal",
@@ -536,9 +596,10 @@
       "created": "2026-10-31T08:21:14Z",
       "updated": "2026-10-31T08:21:19Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:42.835329+00:00"
+      "checked_at": "2026-12-15T23:54:51.975525+00:00"
     },
     {
       "name": "298-pipe-runner-fc",
@@ -547,9 +608,10 @@
       "created": "2026-10-31T08:19:34Z",
       "updated": "2026-10-31T08:19:40Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:42.899930+00:00"
+      "checked_at": "2026-12-15T23:54:52.011807+00:00"
     },
     {
       "name": "296-space-invaders",
@@ -558,9 +620,10 @@
       "created": "2026-10-31T08:17:52Z",
       "updated": "2026-10-31T08:17:59Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:42.828356+00:00"
+      "checked_at": "2026-12-15T23:54:51.865187+00:00"
     },
     {
       "name": "295-frostline-penguin",
@@ -569,9 +632,10 @@
       "created": "2026-10-31T08:16:13Z",
       "updated": "2026-10-31T08:16:18Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:42.822427+00:00"
+      "checked_at": "2026-12-15T23:54:51.981103+00:00"
     },
     {
       "name": "291-eirianshooting",
@@ -580,9 +644,10 @@
       "created": "2026-10-31T07:44:26Z",
       "updated": "2026-10-31T07:44:32Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:42.766617+00:00"
+      "checked_at": "2026-12-15T23:54:51.912054+00:00"
     },
     {
       "name": "290-crow-run",
@@ -591,9 +656,10 @@
       "created": "2026-10-31T07:42:46Z",
       "updated": "2026-10-31T07:42:51Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:42.872008+00:00"
+      "checked_at": "2026-12-15T23:54:51.955639+00:00"
     },
     {
       "name": "281-twin",
@@ -602,9 +668,10 @@
       "created": "2026-10-31T07:41:04Z",
       "updated": "2026-10-31T07:41:12Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:42.867748+00:00"
+      "checked_at": "2026-12-15T23:54:51.923583+00:00"
     },
     {
       "name": "278-spartanx",
@@ -613,9 +680,10 @@
       "created": "2026-10-31T07:39:24Z",
       "updated": "2026-10-31T07:39:29Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:42.867378+00:00"
+      "checked_at": "2026-12-15T23:54:56.411644+00:00"
     },
     {
       "name": "275-3d-town-create",
@@ -624,9 +692,10 @@
       "created": "2026-10-31T07:37:43Z",
       "updated": "2026-10-31T07:37:50Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:42.864935+00:00"
+      "checked_at": "2026-12-15T23:54:56.310765+00:00"
     },
     {
       "name": "273-quest",
@@ -635,9 +704,10 @@
       "created": "2026-10-31T07:36:03Z",
       "updated": "2026-10-31T07:36:09Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:42.924755+00:00"
+      "checked_at": "2026-12-15T23:54:56.371975+00:00"
     },
     {
       "name": "272-shooting4",
@@ -646,9 +716,10 @@
       "created": "2026-10-31T07:34:22Z",
       "updated": "2026-10-31T07:34:28Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:42.807933+00:00"
+      "checked_at": "2026-12-15T23:54:56.398036+00:00"
     },
     {
       "name": "270-english-game",
@@ -657,9 +728,10 @@
       "created": "2026-10-31T07:32:41Z",
       "updated": "2026-10-31T07:32:47Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:42.871320+00:00"
+      "checked_at": "2026-12-15T23:54:56.407573+00:00"
     },
     {
       "name": "268-3d-delivery-rush-comparison",
@@ -668,9 +740,10 @@
       "created": "2026-10-31T07:31:00Z",
       "updated": "2026-10-31T07:31:06Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:48.215435+00:00"
+      "checked_at": "2026-12-15T23:54:56.391752+00:00"
     },
     {
       "name": "266-action-megamix",
@@ -679,9 +752,10 @@
       "created": "2026-10-31T07:29:20Z",
       "updated": "2026-10-31T07:29:25Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:48.173491+00:00"
+      "checked_at": "2026-12-15T23:54:56.370430+00:00"
     },
     {
       "name": "265-horrafumi",
@@ -690,9 +764,10 @@
       "created": "2026-10-31T06:06:30Z",
       "updated": "2026-10-31T06:06:38Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:48.147861+00:00"
+      "checked_at": "2026-12-15T23:54:56.373475+00:00"
     },
     {
       "name": "253-sekai-isshu",
@@ -701,9 +776,10 @@
       "created": "2026-10-31T06:06:21Z",
       "updated": "2026-10-31T06:06:27Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:48.239522+00:00"
+      "checked_at": "2026-12-15T23:55:01.595736+00:00"
     },
     {
       "name": "244-chemical-sandbox",
@@ -712,9 +788,10 @@
       "created": "2026-10-31T06:06:11Z",
       "updated": "2026-10-31T06:06:17Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:48.263228+00:00"
+      "checked_at": "2026-12-15T23:55:01.615586+00:00"
     },
     {
       "name": "231-crows-revenge",
@@ -723,9 +800,10 @@
       "created": "2026-10-31T06:04:54Z",
       "updated": "2026-10-31T06:06:08Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:48.143366+00:00"
+      "checked_at": "2026-12-15T23:55:01.567834+00:00"
     },
     {
       "name": "206-mushi2",
@@ -734,9 +812,10 @@
       "created": "2026-10-31T06:04:46Z",
       "updated": "2026-10-31T06:04:51Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:48.118955+00:00"
+      "checked_at": "2026-12-15T23:55:01.545649+00:00"
     },
     {
       "name": "368-potfall-catch",
@@ -745,9 +824,10 @@
       "created": "2026-10-31T06:04:32Z",
       "updated": "2026-10-31T06:04:43Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:48.155266+00:00"
+      "checked_at": "2026-12-15T23:55:01.553620+00:00"
     },
     {
       "name": "367-sky-sweeper",
@@ -756,9 +836,10 @@
       "created": "2026-10-31T06:04:17Z",
       "updated": "2026-10-31T06:04:29Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:48.288794+00:00"
+      "checked_at": "2026-12-15T23:55:01.539613+00:00"
     },
     {
       "name": "068-otasuke-kyoshin-mamoru-g",
@@ -767,9 +848,10 @@
       "created": "2026-10-31T06:04:06Z",
       "updated": "2026-10-31T06:04:14Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:48.119884+00:00"
+      "checked_at": "2026-12-15T23:55:01.599589+00:00"
     },
     {
       "name": "055-wild-panic-drive",
@@ -778,9 +860,10 @@
       "created": "2026-10-31T06:03:57Z",
       "updated": "2026-10-31T06:04:03Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:48.163301+00:00"
+      "checked_at": "2026-12-15T23:55:01.543644+00:00"
     },
     {
       "name": "unity-day103-midnight-calico",
@@ -789,9 +872,10 @@
       "created": "2026-10-28T12:58:22Z",
       "updated": "2026-11-01T10:48:31Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:48.147274+00:00"
+      "checked_at": "2026-12-15T23:55:07.007654+00:00"
     },
     {
       "name": "338-angel-bounce",
@@ -800,9 +884,10 @@
       "created": "2026-10-28T12:17:59Z",
       "updated": "2026-10-28T13:20:45Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:54.179510+00:00"
+      "checked_at": "2026-12-15T23:55:07.215866+00:00"
     },
     {
       "name": "336-twin-bell-shooter",
@@ -811,9 +896,10 @@
       "created": "2026-10-27T13:32:18Z",
       "updated": "2026-10-27T13:39:16Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:54.088335+00:00"
+      "checked_at": "2026-12-15T23:55:06.999593+00:00"
     },
     {
       "name": "101-coin-garden",
@@ -822,9 +908,10 @@
       "created": "2026-10-26T09:58:02Z",
       "updated": "2026-10-26T10:45:14Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:54.106695+00:00"
+      "checked_at": "2026-12-15T23:55:07.131953+00:00"
     },
     {
       "name": "100-ryusen",
@@ -833,9 +920,10 @@
       "created": "2026-10-24T22:14:24Z",
       "updated": "2026-10-25T10:10:34Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:54.162556+00:00"
+      "checked_at": "2026-12-15T23:55:07.028051+00:00"
     },
     {
       "name": "099-return-vector",
@@ -844,9 +932,10 @@
       "created": "2026-10-24T08:14:52Z",
       "updated": "2026-10-24T08:15:52Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:54.151495+00:00"
+      "checked_at": "2026-12-15T23:55:06.926599+00:00"
     },
     {
       "name": "366-tomoshibi-dungeon",
@@ -855,9 +944,10 @@
       "created": "2026-10-24T06:25:25Z",
       "updated": "2026-10-24T08:11:48Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:54.144516+00:00"
+      "checked_at": "2026-12-15T23:55:06.971900+00:00"
     },
     {
       "name": "365-senmyaku-breaker",
@@ -866,9 +956,10 @@
       "created": "2026-10-24T06:25:25Z",
       "updated": "2026-10-24T08:11:46Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:54.256157+00:00"
+      "checked_at": "2026-12-15T23:55:07.138692+00:00"
     },
     {
       "name": "098-oyakudachi-sniper",
@@ -877,9 +968,10 @@
       "created": "2026-10-23T14:09:33Z",
       "updated": "2026-10-23T23:54:29Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:54.103438+00:00"
+      "checked_at": "2026-12-15T23:55:12.557370+00:00"
     },
     {
       "name": "364-spice-yuusha",
@@ -888,9 +980,10 @@
       "created": "2026-10-21T12:22:31Z",
       "updated": "2026-10-22T12:56:33Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:54.126806+00:00"
+      "checked_at": "2026-12-15T23:55:12.536626+00:00"
     },
     {
       "name": "097-stealth-orbit",
@@ -899,9 +992,10 @@
       "created": "2026-10-21T11:21:34Z",
       "updated": "2026-10-22T13:09:36Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:54.156622+00:00"
+      "checked_at": "2026-12-15T23:55:12.546647+00:00"
     },
     {
       "name": "362-raiko",
@@ -910,9 +1004,10 @@
       "created": "2026-10-21T11:11:29Z",
       "updated": "2026-10-21T11:11:40Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:54.187409+00:00"
+      "checked_at": "2026-12-15T23:55:12.547668+00:00"
     },
     {
       "name": "325-rakugaki-fighters",
@@ -921,9 +1016,10 @@
       "created": "2026-10-21T11:11:29Z",
       "updated": "2026-10-21T11:11:35Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:54.154230+00:00"
+      "checked_at": "2026-12-15T23:55:12.572078+00:00"
     },
     {
       "name": "096-seoi-rocket-gp",
@@ -932,9 +1028,10 @@
       "created": "2026-10-21T11:11:28Z",
       "updated": "2026-10-21T21:58:09Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:59.895236+00:00"
+      "checked_at": "2026-12-15T23:55:12.540156+00:00"
     },
     {
       "name": "078-yuusha-no-hinan-sakusen",
@@ -943,9 +1040,10 @@
       "created": "2026-10-20T13:01:38Z",
       "updated": "2026-10-20T13:01:48Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:00.082941+00:00"
+      "checked_at": "2026-12-15T23:55:12.733758+00:00"
     },
     {
       "name": "095-rakugaki-fighters",
@@ -954,9 +1052,10 @@
       "created": "2026-10-19T13:13:28Z",
       "updated": "2026-10-21T11:12:42Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:59.852490+00:00"
+      "checked_at": "2026-12-15T23:55:12.539506+00:00"
     },
     {
       "name": "091-hikari-no-shizuku",
@@ -965,9 +1064,10 @@
       "created": "2026-10-16T13:15:46Z",
       "updated": "2026-10-31T06:38:44Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:59.864846+00:00"
+      "checked_at": "2026-12-15T23:55:18.063758+00:00"
     },
     {
       "name": "090-midnight-lapis",
@@ -976,9 +1076,10 @@
       "created": "2026-10-15T11:11:32Z",
       "updated": "2026-10-15T13:05:30Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:59.976295+00:00"
+      "checked_at": "2026-12-15T23:55:18.107276+00:00"
     },
     {
       "name": "092-bokura-no-yuyake-machi",
@@ -987,9 +1088,10 @@
       "created": "2026-10-15T11:10:59Z",
       "updated": "2026-10-17T11:47:51Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:59.917325+00:00"
+      "checked_at": "2026-12-15T23:55:18.132446+00:00"
     },
     {
       "name": "089-karasu-kakidoro",
@@ -998,9 +1100,10 @@
       "created": "2026-10-13T22:42:03Z",
       "updated": "2026-10-13T22:42:36Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:59.857127+00:00"
+      "checked_at": "2026-12-15T23:55:18.137936+00:00"
     },
     {
       "name": "093-catch-the-phone",
@@ -1009,9 +1112,10 @@
       "created": "2026-10-13T22:40:21Z",
       "updated": "2026-10-18T09:11:17Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:59.870396+00:00"
+      "checked_at": "2026-12-15T23:55:18.091184+00:00"
     },
     {
       "name": "088-goken-no-majo",
@@ -1020,9 +1124,10 @@
       "created": "2026-10-11T03:43:16Z",
       "updated": "2026-10-12T10:49:26Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:59.922376+00:00"
+      "checked_at": "2026-12-15T23:55:18.086065+00:00"
     },
     {
       "name": "087-korogari-kyubin",
@@ -1031,9 +1136,10 @@
       "created": "2026-10-10T08:07:30Z",
       "updated": "2026-10-12T04:45:01Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:59.910550+00:00"
+      "checked_at": "2026-12-15T23:55:18.077234+00:00"
     },
     {
       "name": "085-neko-furu",
@@ -1042,9 +1148,10 @@
       "created": "2026-10-10T00:31:52Z",
       "updated": "2026-10-10T00:32:03Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:59.891345+00:00"
+      "checked_at": "2026-12-15T23:55:18.111631+00:00"
     },
     {
       "name": "086-nezou-no-kamisama",
@@ -1053,9 +1160,10 @@
       "created": "2026-10-10T00:31:07Z",
       "updated": "2026-10-10T05:12:44Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:42:59.955670+00:00"
+      "checked_at": "2026-12-15T23:55:23.610745+00:00"
     },
     {
       "name": "084-kyonin-kagemaru",
@@ -1064,9 +1172,10 @@
       "created": "2026-10-09T12:55:43Z",
       "updated": "2026-10-21T21:58:07Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:05.875587+00:00"
+      "checked_at": "2026-12-15T23:55:23.594002+00:00"
     },
     {
       "name": "082-animal-race-gp",
@@ -1075,9 +1184,10 @@
       "created": "2026-10-07T12:27:07Z",
       "updated": "2026-10-07T13:04:33Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:05.953595+00:00"
+      "checked_at": "2026-12-15T23:55:23.608520+00:00"
     },
     {
       "name": "083-titan-battle-gp",
@@ -1086,9 +1196,10 @@
       "created": "2026-10-07T12:26:47Z",
       "updated": "2026-10-07T13:04:23Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:05.945870+00:00"
+      "checked_at": "2026-12-15T23:55:23.563327+00:00"
     },
     {
       "name": "081-kyojin-no-ashiato",
@@ -1097,9 +1208,10 @@
       "created": "2026-10-06T12:13:50Z",
       "updated": "2026-10-06T12:27:20Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:05.957045+00:00"
+      "checked_at": "2026-12-15T23:55:23.565599+00:00"
     },
     {
       "name": "080-teikoku",
@@ -1108,9 +1220,10 @@
       "created": "2026-10-05T12:40:30Z",
       "updated": "2026-10-05T12:40:38Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:06.123764+00:00"
+      "checked_at": "2026-12-15T23:55:23.611616+00:00"
     },
     {
       "name": "079-neon-dash",
@@ -1119,9 +1232,10 @@
       "created": "2026-10-03T04:50:51Z",
       "updated": "2026-10-04T00:01:20Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:05.942737+00:00"
+      "checked_at": "2026-12-15T23:55:23.606307+00:00"
     },
     {
       "name": "077-eto-keshi2",
@@ -1130,9 +1244,10 @@
       "created": "2026-10-02T13:24:32Z",
       "updated": "2026-10-06T12:44:23Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:05.965879+00:00"
+      "checked_at": "2026-12-15T23:55:23.619368+00:00"
     },
     {
       "name": "360-yakushima-longarms",
@@ -1141,9 +1256,10 @@
       "created": "2026-10-02T13:22:39Z",
       "updated": "2026-10-18T11:29:27Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:06.040639+00:00"
+      "checked_at": "2026-12-15T23:55:29.045708+00:00"
     },
     {
       "name": "359-orbital-sweeper",
@@ -1152,9 +1268,10 @@
       "created": "2026-10-02T13:21:46Z",
       "updated": "2026-10-02T13:21:55Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:05.919252+00:00"
+      "checked_at": "2026-12-15T23:55:29.043544+00:00"
     },
     {
       "name": "094-butterfly-garden",
@@ -1163,9 +1280,10 @@
       "created": "2026-09-30T11:32:29Z",
       "updated": "2026-10-19T12:24:33Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:06.015507+00:00"
+      "checked_at": "2026-12-15T23:55:29.063563+00:00"
     },
     {
       "name": "076-deaigashira-crash",
@@ -1174,9 +1292,10 @@
       "created": "2026-09-30T11:31:46Z",
       "updated": "2026-10-01T11:58:34Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:05.931310+00:00"
+      "checked_at": "2026-12-15T23:55:29.040966+00:00"
     },
     {
       "name": "276-yoru-no-niwa",
@@ -1185,9 +1304,10 @@
       "created": "2026-09-28T12:13:18Z",
       "updated": "2026-09-28T12:13:28Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:06.011339+00:00"
+      "checked_at": "2026-12-15T23:55:29.092007+00:00"
     },
     {
       "name": "073-takegiri",
@@ -1196,9 +1316,10 @@
       "created": "2026-09-28T12:12:37Z",
       "updated": "2026-09-29T12:18:59Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:11.706782+00:00"
+      "checked_at": "2026-12-15T23:55:29.010542+00:00"
     },
     {
       "name": "075-takigyo-mousou",
@@ -1207,9 +1328,10 @@
       "created": "2026-09-28T12:11:55Z",
       "updated": "2026-09-30T12:23:48Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:11.736680+00:00"
+      "checked_at": "2026-12-15T23:55:28.969449+00:00"
     },
     {
       "name": "341-tsumeshogi-100ren",
@@ -1218,9 +1340,10 @@
       "created": "2026-09-28T12:10:05Z",
       "updated": "2026-10-02T23:15:12Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:11.751726+00:00"
+      "checked_at": "2026-12-15T23:55:28.974807+00:00"
     },
     {
       "name": "273-day097",
@@ -1229,9 +1352,10 @@
       "created": "2026-09-27T12:14:47Z",
       "updated": "2026-09-28T12:10:10Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:11.774970+00:00"
+      "checked_at": "2026-12-15T23:55:34.287217+00:00"
     },
     {
       "name": "340-getsuyo-tsukin-rpg",
@@ -1240,9 +1364,10 @@
       "created": "2026-09-27T10:49:53Z",
       "updated": "2026-09-27T10:50:02Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:11.746788+00:00"
+      "checked_at": "2026-12-15T23:55:34.323878+00:00"
     },
     {
       "name": "339-nihyaku-toka",
@@ -1251,9 +1376,10 @@
       "created": "2026-09-27T09:43:30Z",
       "updated": "2026-09-27T12:10:09Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:11.738960+00:00"
+      "checked_at": "2026-12-15T23:55:34.275592+00:00"
     },
     {
       "name": "270-sd-meka-senki",
@@ -1262,9 +1388,10 @@
       "created": "2026-09-27T09:42:40Z",
       "updated": "2026-09-27T09:42:48Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:11.684740+00:00"
+      "checked_at": "2026-12-15T23:55:34.280359+00:00"
     },
     {
       "name": "338-neon-dragon",
@@ -1273,9 +1400,10 @@
       "created": "2026-09-27T09:41:55Z",
       "updated": "2026-09-27T09:42:03Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:11.694724+00:00"
+      "checked_at": "2026-12-15T23:55:34.283560+00:00"
     },
     {
       "name": "337-final-brawl",
@@ -1284,9 +1412,10 @@
       "created": "2026-09-27T09:41:14Z",
       "updated": "2026-09-27T09:41:22Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:11.732200+00:00"
+      "checked_at": "2026-12-15T23:55:34.272752+00:00"
     },
     {
       "name": "336-ichiyajo",
@@ -1295,9 +1424,10 @@
       "created": "2026-09-27T09:40:41Z",
       "updated": "2026-09-27T09:40:48Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:11.807267+00:00"
+      "checked_at": "2026-12-15T23:55:34.339724+00:00"
     },
     {
       "name": "271-day095",
@@ -1306,9 +1436,10 @@
       "created": "2026-09-27T09:16:31Z",
       "updated": "2026-09-27T09:44:17Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:11.895152+00:00"
+      "checked_at": "2026-12-15T23:55:34.281966+00:00"
     },
     {
       "name": "335-halloween-mansion",
@@ -1317,9 +1448,10 @@
       "created": "2026-09-26T11:57:45Z",
       "updated": "2026-09-27T09:40:31Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:11.727219+00:00"
+      "checked_at": "2026-12-15T23:55:39.367378+00:00"
     },
     {
       "name": "074-nekotsumi",
@@ -1328,9 +1460,10 @@
       "created": "2026-09-26T11:57:45Z",
       "updated": "2026-09-27T09:40:35Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:16.844922+00:00"
+      "checked_at": "2026-12-15T23:55:39.383749+00:00"
     },
     {
       "name": "072-jutai-drive",
@@ -1339,9 +1472,10 @@
       "created": "2026-09-26T11:57:45Z",
       "updated": "2026-09-26T11:57:55Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:16.859455+00:00"
+      "checked_at": "2026-12-15T23:55:39.373191+00:00"
     },
     {
       "name": "334-tenken-no-mine",
@@ -1350,9 +1484,10 @@
       "created": "2026-09-26T11:56:56Z",
       "updated": "2026-10-21T21:58:05Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:16.837758+00:00"
+      "checked_at": "2026-12-15T23:55:39.472785+00:00"
     },
     {
       "name": "071-eto-keshi",
@@ -1361,9 +1496,10 @@
       "created": "2026-09-26T11:56:07Z",
       "updated": "2026-10-03T01:46:42Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:16.838932+00:00"
+      "checked_at": "2026-12-15T23:55:39.409339+00:00"
     },
     {
       "name": "070-hakureidake-tozan",
@@ -1372,9 +1508,10 @@
       "created": "2026-09-25T14:29:25Z",
       "updated": "2026-09-26T00:42:27Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:16.855116+00:00"
+      "checked_at": "2026-12-15T23:55:39.499963+00:00"
     },
     {
       "name": "331-hoshikake-ds",
@@ -1383,9 +1520,10 @@
       "created": "2026-09-23T06:35:27Z",
       "updated": "2026-09-23T06:35:35Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:16.904493+00:00"
+      "checked_at": "2026-12-15T23:55:39.427825+00:00"
     },
     {
       "name": "069-ippando-drive-3d",
@@ -1394,9 +1532,10 @@
       "created": "2026-09-23T06:35:27Z",
       "updated": "2026-09-23T06:35:35Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:16.903419+00:00"
+      "checked_at": "2026-12-15T23:55:39.455891+00:00"
     },
     {
       "name": "330-chiso-kanteidan",
@@ -1405,9 +1544,10 @@
       "created": "2026-09-23T06:34:36Z",
       "updated": "2026-09-23T06:34:44Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:16.927554+00:00"
+      "checked_at": "2026-12-15T23:55:44.887654+00:00"
     },
     {
       "name": "329-torishirabeshitsu-2352",
@@ -1416,9 +1556,10 @@
       "created": "2026-09-23T06:34:36Z",
       "updated": "2026-09-23T06:34:43Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:16.883381+00:00"
+      "checked_at": "2026-12-15T23:55:44.883773+00:00"
     },
     {
       "name": "253-madobe-punk-parade",
@@ -1427,9 +1568,10 @@
       "created": "2026-09-23T06:34:36Z",
       "updated": "2026-09-23T06:34:44Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:16.847295+00:00"
+      "checked_at": "2026-12-15T23:55:44.845427+00:00"
     },
     {
       "name": "066-sushi-kanji-shobu",
@@ -1438,9 +1580,10 @@
       "created": "2026-09-22T10:34:33Z",
       "updated": "2026-09-22T10:34:41Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:16.886087+00:00"
+      "checked_at": "2026-12-15T23:55:44.840363+00:00"
     },
     {
       "name": "067-hoshimeguri-kokai-nisshi",
@@ -1449,9 +1592,10 @@
       "created": "2026-09-20T05:38:34Z",
       "updated": "2026-09-23T12:53:18Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:16.808510+00:00"
+      "checked_at": "2026-12-15T23:55:44.859966+00:00"
     },
     {
       "name": "323-shiosai-no-yoru",
@@ -1460,9 +1604,10 @@
       "created": "2026-09-19T09:36:16Z",
       "updated": "2026-09-19T09:37:56Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:23.823748+00:00"
+      "checked_at": "2026-12-15T23:55:44.835752+00:00"
     },
     {
       "name": "327-shiomi-no-yakata",
@@ -1471,9 +1616,10 @@
       "created": "2026-09-19T09:30:24Z",
       "updated": "2026-10-21T21:58:03Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:23.855782+00:00"
+      "checked_at": "2026-12-15T23:55:44.839662+00:00"
     },
     {
       "name": "063-shiomiso",
@@ -1482,9 +1628,10 @@
       "created": "2026-09-19T07:16:20Z",
       "updated": "2026-09-19T12:42:13Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:23.871585+00:00"
+      "checked_at": "2026-12-15T23:55:44.843599+00:00"
     },
     {
       "name": "326-gesshoku-no-keiyakusha",
@@ -1493,9 +1640,10 @@
       "created": "2026-09-19T07:16:11Z",
       "updated": "2026-09-20T23:40:32Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:23.908290+00:00"
+      "checked_at": "2026-12-15T23:55:50.007791+00:00"
     },
     {
       "name": "325-raiken-hikari",
@@ -1504,9 +1652,10 @@
       "created": "2026-09-19T07:16:01Z",
       "updated": "2026-09-20T13:14:44Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:23.817056+00:00"
+      "checked_at": "2026-12-15T23:55:50.033821+00:00"
     },
     {
       "name": "324-hajimari-no-shima",
@@ -1515,9 +1664,10 @@
       "created": "2026-09-19T07:15:51Z",
       "updated": "2026-09-19T23:09:56Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:23.891505+00:00"
+      "checked_at": "2026-12-15T23:55:50.051752+00:00"
     },
     {
       "name": "065-konta-factory",
@@ -1526,9 +1676,10 @@
       "created": "2026-09-19T07:13:06Z",
       "updated": "2026-09-21T09:50:04Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:23.824565+00:00"
+      "checked_at": "2026-12-15T23:55:50.063746+00:00"
     },
     {
       "name": "322-bear-studio",
@@ -1537,9 +1688,10 @@
       "created": "2026-09-16T10:12:24Z",
       "updated": "2026-09-19T10:35:34Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:23.891739+00:00"
+      "checked_at": "2026-12-15T23:55:50.095742+00:00"
     },
     {
       "name": "064-shichirin-sanma",
@@ -1548,9 +1700,10 @@
       "created": "2026-09-16T10:03:00Z",
       "updated": "2026-09-19T12:56:17Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:23.831738+00:00"
+      "checked_at": "2026-12-15T23:55:50.005158+00:00"
     },
     {
       "name": "321-meeting-shift",
@@ -1559,9 +1712,10 @@
       "created": "2026-09-16T10:00:31Z",
       "updated": "2026-09-16T10:00:40Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:23.855409+00:00"
+      "checked_at": "2026-12-15T23:55:50.047810+00:00"
     },
     {
       "name": "241-shichirin-sanma",
@@ -1570,9 +1724,10 @@
       "created": "2026-09-16",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:23.809100+00:00"
+      "checked_at": "2026-12-15T23:55:49.947617+00:00"
     },
     {
       "name": "240-bear-studio",
@@ -1581,9 +1736,10 @@
       "created": "2026-09-16",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:23.849788+00:00"
+      "checked_at": "2026-12-15T23:55:55.305387+00:00"
     },
     {
       "name": "239-meeting-shift",
@@ -1592,9 +1748,10 @@
       "created": "2026-09-16",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:29.329583+00:00"
+      "checked_at": "2026-12-15T23:55:55.232303+00:00"
     },
     {
       "name": "061-iai-samurai",
@@ -1603,9 +1760,10 @@
       "created": "2026-09-14T12:03:29Z",
       "updated": "2026-09-19T10:35:32Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:29.453715+00:00"
+      "checked_at": "2026-12-15T23:55:55.340158+00:00"
     },
     {
       "name": "237-iai-samurai",
@@ -1614,9 +1772,10 @@
       "created": "2026-09-14",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:29.452559+00:00"
+      "checked_at": "2026-12-15T23:55:55.304520+00:00"
     },
     {
       "name": "060-life-sugoroku",
@@ -1625,9 +1784,10 @@
       "created": "2026-09-13T10:41:13Z",
       "updated": "2026-09-16T10:37:05Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:29.312576+00:00"
+      "checked_at": "2026-12-15T23:55:55.279810+00:00"
     },
     {
       "name": "062-kitaku-onigokko",
@@ -1636,9 +1796,10 @@
       "created": "2026-09-13T10:41:06Z",
       "updated": "2026-09-18T11:41:38Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:29.415768+00:00"
+      "checked_at": "2026-12-15T23:55:55.157846+00:00"
     },
     {
       "name": "057-carorydas",
@@ -1647,9 +1808,10 @@
       "created": "2026-09-13T10:33:43Z",
       "updated": "2026-09-13T10:33:48Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:29.376776+00:00"
+      "checked_at": "2026-12-15T23:55:55.231953+00:00"
     },
     {
       "name": "059-sky-reign",
@@ -1658,9 +1820,10 @@
       "created": "2026-09-13T10:33:11Z",
       "updated": "2026-09-19T10:35:46Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:29.454354+00:00"
+      "checked_at": "2026-12-15T23:55:55.231439+00:00"
     },
     {
       "name": "236-life-sugoroku",
@@ -1669,9 +1832,10 @@
       "created": "2026-09-13",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:29.322866+00:00"
+      "checked_at": "2026-12-15T23:56:00.654468+00:00"
     },
     {
       "name": "234-kitaku-onigokko",
@@ -1680,9 +1844,10 @@
       "created": "2026-09-13",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:29.452077+00:00"
+      "checked_at": "2026-12-15T23:56:00.674014+00:00"
     },
     {
       "name": "232-carorydas",
@@ -1691,9 +1856,10 @@
       "created": "2026-09-13",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:29.451288+00:00"
+      "checked_at": "2026-12-15T23:56:00.677083+00:00"
     },
     {
       "name": "231-sky-reign",
@@ -1702,9 +1868,10 @@
       "created": "2026-09-13",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:29.426303+00:00"
+      "checked_at": "2026-12-15T23:56:00.653221+00:00"
     },
     {
       "name": "058-sand-king-saga",
@@ -1713,9 +1880,10 @@
       "created": "2026-09-12T09:28:30Z",
       "updated": "2026-09-14T12:00:58Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:29.495480+00:00"
+      "checked_at": "2026-12-15T23:56:00.680837+00:00"
     },
     {
       "name": "056-gyoretsu-sabaki-shotengai",
@@ -1724,9 +1892,10 @@
       "created": "2026-09-12T09:11:13Z",
       "updated": "2026-09-12T09:25:57Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:36.017919+00:00"
+      "checked_at": "2026-12-15T23:56:00.692558+00:00"
     },
     {
       "name": "235-sand-king-saga",
@@ -1735,9 +1904,10 @@
       "created": "2026-09-12",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:36.001325+00:00"
+      "checked_at": "2026-12-15T23:56:00.663798+00:00"
     },
     {
       "name": "233-gyoretsu-sabaki-shotengai",
@@ -1746,9 +1916,10 @@
       "created": "2026-09-12",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:35.996350+00:00"
+      "checked_at": "2026-12-15T23:56:00.727706+00:00"
     },
     {
       "name": "231-day055",
@@ -1757,9 +1928,10 @@
       "created": "2026-09-11T12:58:00Z",
       "updated": "2026-09-13T10:33:20Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:36.019698+00:00"
+      "checked_at": "2026-12-15T23:56:06.051629+00:00"
     },
     {
       "name": "054-dead-range",
@@ -1768,9 +1940,10 @@
       "created": "2026-09-09T10:09:47Z",
       "updated": "2026-09-10T12:20:32Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:36.619372+00:00"
+      "checked_at": "2026-12-15T23:56:06.028966+00:00"
     },
     {
       "name": "229-dead-range",
@@ -1779,9 +1952,10 @@
       "created": "2026-09-09",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:35.985011+00:00"
+      "checked_at": "2026-12-15T23:56:05.963708+00:00"
     },
     {
       "name": "053-mokkin-neko",
@@ -1790,9 +1964,10 @@
       "created": "2026-09-08T14:18:42Z",
       "updated": "2026-09-09T09:53:41Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:36.067358+00:00"
+      "checked_at": "2026-12-15T23:56:06.015873+00:00"
     },
     {
       "name": "052-shinobi-nyanko",
@@ -1801,9 +1976,10 @@
       "created": "2026-09-08T11:57:11Z",
       "updated": "2026-09-08T11:57:19Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:36.013758+00:00"
+      "checked_at": "2026-12-15T23:56:06.063679+00:00"
     },
     {
       "name": "228-mokkin-neko",
@@ -1812,9 +1988,10 @@
       "created": "2026-09-08",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:36.019478+00:00"
+      "checked_at": "2026-12-15T23:56:06.003796+00:00"
     },
     {
       "name": "227-shinobi-nyanko",
@@ -1823,9 +2000,10 @@
       "created": "2026-09-08",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:35.991224+00:00"
+      "checked_at": "2026-12-15T23:56:06.053095+00:00"
     },
     {
       "name": "051-platform-wizard",
@@ -1834,9 +2012,10 @@
       "created": "2026-09-07T12:05:03Z",
       "updated": "2026-09-07T12:05:10Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:36.015632+00:00"
+      "checked_at": "2026-12-15T23:56:06.075618+00:00"
     },
     {
       "name": "222-platform-wizard",
@@ -1845,9 +2024,10 @@
       "created": "2026-09-07",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:35.995298+00:00"
+      "checked_at": "2026-12-15T23:56:11.317734+00:00"
     },
     {
       "name": "050-kitten-pole-rescue",
@@ -1856,9 +2036,10 @@
       "created": "2026-09-05T09:48:34Z",
       "updated": "2026-09-05T09:49:08Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:41.385020+00:00"
+      "checked_at": "2026-12-15T23:56:11.271628+00:00"
     },
     {
       "name": "049-sennin-bandits",
@@ -1867,9 +2048,10 @@
       "created": "2026-09-05T01:14:30Z",
       "updated": "2026-09-05T01:14:41Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:41.426846+00:00"
+      "checked_at": "2026-12-15T23:56:11.315500+00:00"
     },
     {
       "name": "285-kitten-pole-rescue",
@@ -1878,9 +2060,10 @@
       "created": "2026-09-05",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:41.460881+00:00"
+      "checked_at": "2026-12-15T23:56:11.301685+00:00"
     },
     {
       "name": "284-sennin-bandits",
@@ -1889,9 +2072,10 @@
       "created": "2026-09-05",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:41.392221+00:00"
+      "checked_at": "2026-12-15T23:56:11.307102+00:00"
     },
     {
       "name": "048-haisen-dash",
@@ -1900,9 +2084,10 @@
       "created": "2026-09-03T12:33:15Z",
       "updated": "2026-09-04T14:01:56Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:41.439377+00:00"
+      "checked_at": "2026-12-15T23:56:11.403810+00:00"
     },
     {
       "name": "342-mushitori-adventure",
@@ -1911,9 +2096,10 @@
       "created": "2026-09-03T12:20:12Z",
       "updated": "2026-09-28T12:13:53Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:41.443268+00:00"
+      "checked_at": "2026-12-15T23:56:11.355713+00:00"
     },
     {
       "name": "047-elevator-chanbara",
@@ -1922,9 +2108,10 @@
       "created": "2026-09-03T11:58:12Z",
       "updated": "2026-09-03T11:58:18Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:41.427479+00:00"
+      "checked_at": "2026-12-15T23:56:11.311853+00:00"
     },
     {
       "name": "279-haisen-dash",
@@ -1933,9 +2120,10 @@
       "created": "2026-09-03",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:41.414450+00:00"
+      "checked_at": "2026-12-15T23:56:16.377354+00:00"
     },
     {
       "name": "278-elevator-chanbara",
@@ -1944,9 +2132,10 @@
       "created": "2026-09-03",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:41.419875+00:00"
+      "checked_at": "2026-12-15T23:56:16.380392+00:00"
     },
     {
       "name": "277-mushitori-adventure",
@@ -1955,9 +2144,10 @@
       "created": "2026-09-03",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:41.458468+00:00"
+      "checked_at": "2026-12-15T23:56:16.382964+00:00"
     },
     {
       "name": "046-babeltower",
@@ -1966,9 +2156,10 @@
       "created": "2026-09-02",
       "updated": "2026-09-02T12:38:03Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:41.471241+00:00"
+      "checked_at": "2026-12-15T23:56:16.427783+00:00"
     },
     {
       "name": "045-relax-sanctuary",
@@ -1977,9 +2168,10 @@
       "created": "2026-09-01",
       "updated": "2026-09-01T11:05:39Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:41.547496+00:00"
+      "checked_at": "2026-12-15T23:56:16.435512+00:00"
     },
     {
       "name": "043-konigokkogame",
@@ -1988,9 +2180,10 @@
       "created": "2026-08-30T00:29:26Z",
       "updated": "2026-08-30T09:59:16Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:46.615429+00:00"
+      "checked_at": "2026-12-15T23:56:16.431629+00:00"
     },
     {
       "name": "120-konigokkogame",
@@ -1999,9 +2192,10 @@
       "created": "2026-08-30",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:46.495359+00:00"
+      "checked_at": "2026-12-15T23:56:16.374846+00:00"
     },
     {
       "name": "288-shooting",
@@ -2010,9 +2204,10 @@
       "created": "2026-08-28T23:43:06Z",
       "updated": "2026-08-28T23:43:14Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:46.515540+00:00"
+      "checked_at": "2026-12-15T23:56:16.395713+00:00"
     },
     {
       "name": "276-sekigahara",
@@ -2021,9 +2216,10 @@
       "created": "2026-08-28T23:42:57Z",
       "updated": "2026-08-28T23:43:04Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:46.731689+00:00"
+      "checked_at": "2026-12-15T23:56:21.747732+00:00"
     },
     {
       "name": "280-ffclone",
@@ -2032,9 +2228,10 @@
       "created": "2026-08-28T23:42:47Z",
       "updated": "2026-08-28T23:42:55Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:46.495895+00:00"
+      "checked_at": "2026-12-15T23:56:21.780519+00:00"
     },
     {
       "name": "205-mushi",
@@ -2043,9 +2240,10 @@
       "created": "2026-08-28T23:42:35Z",
       "updated": "2026-08-28T23:42:45Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:46.502869+00:00"
+      "checked_at": "2026-12-15T23:56:21.741601+00:00"
     },
     {
       "name": "313-house",
@@ -2054,9 +2252,10 @@
       "created": "2026-08-28T12:57:14Z",
       "updated": "2026-08-29T09:23:38Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:46.579368+00:00"
+      "checked_at": "2026-12-15T23:56:21.807736+00:00"
     },
     {
       "name": "217-house",
@@ -2065,9 +2264,10 @@
       "created": "2026-08-28",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:46.490033+00:00"
+      "checked_at": "2026-12-15T23:56:21.721568+00:00"
     },
     {
       "name": "179-shooting",
@@ -2076,9 +2276,10 @@
       "created": "2026-08-28",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:46.479128+00:00"
+      "checked_at": "2026-12-15T23:56:21.704113+00:00"
     },
     {
       "name": "170-FFClone",
@@ -2087,9 +2288,10 @@
       "created": "2026-08-28",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:46.451655+00:00"
+      "checked_at": "2026-12-15T23:56:21.748359+00:00"
     },
     {
       "name": "166-sekigahara",
@@ -2098,9 +2300,10 @@
       "created": "2026-08-28",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:46.531080+00:00"
+      "checked_at": "2026-12-15T23:56:21.736599+00:00"
     },
     {
       "name": "042-deai",
@@ -2109,9 +2312,10 @@
       "created": "2026-08-28",
       "updated": "2026-08-28T23:42:33Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:46.515339+00:00"
+      "checked_at": "2026-12-15T23:56:26.311756+00:00"
     },
     {
       "name": "041-mushi",
@@ -2120,9 +2324,10 @@
       "created": "2026-08-28",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:51.499519+00:00"
+      "checked_at": "2026-12-15T23:56:26.272848+00:00"
     },
     {
       "name": "041-sound-novel-creator",
@@ -2131,9 +2336,10 @@
       "created": "2026-08-27T12:25:22Z",
       "updated": "2026-08-27T12:25:32Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:51.666346+00:00"
+      "checked_at": "2026-12-15T23:56:26.341588+00:00"
     },
     {
       "name": "040-bowling",
@@ -2142,9 +2348,10 @@
       "created": "2026-08-27T12:13:29Z",
       "updated": "2026-08-27T12:13:37Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:51.567733+00:00"
+      "checked_at": "2026-12-15T23:56:26.302045+00:00"
     },
     {
       "name": "216-bowling",
@@ -2153,9 +2360,10 @@
       "created": "2026-08-27",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:51.457771+00:00"
+      "checked_at": "2026-12-15T23:56:26.258148+00:00"
     },
     {
       "name": "039-koiking",
@@ -2164,9 +2372,10 @@
       "created": "2026-08-26",
       "updated": "2026-08-26T11:48:24Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:51.507242+00:00"
+      "checked_at": "2026-12-15T23:56:26.286980+00:00"
     },
     {
       "name": "038-today-exe",
@@ -2175,9 +2384,10 @@
       "created": "2026-08-25",
       "updated": "2026-08-25T13:12:05Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:51.583445+00:00"
+      "checked_at": "2026-12-15T23:56:26.323699+00:00"
     },
     {
       "name": "037-stickman-jump",
@@ -2186,9 +2396,10 @@
       "created": "2026-08-24",
       "updated": "2026-08-24T12:38:07Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:51.555368+00:00"
+      "checked_at": "2026-12-15T23:56:26.279672+00:00"
     },
     {
       "name": "032-pinball",
@@ -2197,9 +2408,10 @@
       "created": "2026-08-17T11:20:40Z",
       "updated": "2026-08-19T09:16:27Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:51.563304+00:00"
+      "checked_at": "2026-12-15T23:56:31.731665+00:00"
     },
     {
       "name": "199-pinball",
@@ -2208,9 +2420,10 @@
       "created": "2026-08-17",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:51.497733+00:00"
+      "checked_at": "2026-12-15T23:56:31.597412+00:00"
     },
     {
       "name": "029-school-fight",
@@ -2219,9 +2432,10 @@
       "created": "2026-08-15T00:45:32Z",
       "updated": "2026-08-16T02:50:11Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:51.576845+00:00"
+      "checked_at": "2026-12-15T23:56:31.525456+00:00"
     },
     {
       "name": "203-school-fight",
@@ -2230,9 +2444,10 @@
       "created": "2026-08-15",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:51.501638+00:00"
+      "checked_at": "2026-12-15T23:56:31.639615+00:00"
     },
     {
       "name": "025-barcode-scanner",
@@ -2241,9 +2456,10 @@
       "created": "2026-08-11T01:11:30Z",
       "updated": "2026-08-11T01:50:09Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:43:51.523256+00:00"
+      "checked_at": "2026-12-15T23:56:31.553360+00:00"
     },
     {
       "name": "025-kamigonn",
@@ -2252,9 +2468,10 @@
       "created": "2026-08-11",
       "updated": "2026-08-11T04:56:13Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:00.199795+00:00"
+      "checked_at": "2026-12-15T23:56:31.599795+00:00"
     },
     {
       "name": "024-kotori",
@@ -2263,9 +2480,10 @@
       "created": "2026-08-10",
       "updated": "2026-08-10T11:50:38Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:00.391762+00:00"
+      "checked_at": "2026-12-15T23:56:31.591786+00:00"
     },
     {
       "name": "022-spacefantasy",
@@ -2274,9 +2492,10 @@
       "created": "2026-08-08T10:10:30Z",
       "updated": "2026-08-08T11:58:23Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:00.187240+00:00"
+      "checked_at": "2026-12-15T23:56:31.599618+00:00"
     },
     {
       "name": "215-spacefantasy",
@@ -2285,9 +2504,10 @@
       "created": "2026-08-08",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:00.220752+00:00"
+      "checked_at": "2026-12-15T23:56:36.824522+00:00"
     },
     {
       "name": "023-demae",
@@ -2296,9 +2516,10 @@
       "created": "2026-08-08",
       "updated": "2026-08-09T11:24:07Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:00.095430+00:00"
+      "checked_at": "2026-12-15T23:56:36.924600+00:00"
     },
     {
       "name": "019-skyresku",
@@ -2307,9 +2528,10 @@
       "created": "2026-08-05",
       "updated": "2026-08-05T09:48:24Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:00.143337+00:00"
+      "checked_at": "2026-12-15T23:56:36.868426+00:00"
     },
     {
       "name": "018-shooting-gallery",
@@ -2318,9 +2540,10 @@
       "created": "2026-08-04",
       "updated": "2026-08-04T11:52:14Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:00.147838+00:00"
+      "checked_at": "2026-12-15T23:56:36.841740+00:00"
     },
     {
       "name": "015-kobun-novel",
@@ -2329,9 +2552,10 @@
       "created": "2026-08-01",
       "updated": "2026-08-01T09:27:41Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:00.179529+00:00"
+      "checked_at": "2026-12-15T23:56:36.867669+00:00"
     },
     {
       "name": "012-rocket",
@@ -2340,9 +2564,10 @@
       "created": "2026-07-30",
       "updated": "2026-07-30T01:11:25Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:00.199592+00:00"
+      "checked_at": "2026-12-15T23:56:36.899501+00:00"
     },
     {
       "name": "299-titan-land",
@@ -2351,9 +2576,10 @@
       "created": "2026-07-15T13:11:50Z",
       "updated": "2026-07-15T13:13:22Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:00.239274+00:00"
+      "checked_at": "2026-12-15T23:56:36.939591+00:00"
     },
     {
       "name": "193-titan-land",
@@ -2362,9 +2588,10 @@
       "created": "2026-07-15",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:00.127550+00:00"
+      "checked_at": "2026-12-15T23:56:36.814954+00:00"
     },
     {
       "name": "297-dawn-quest-iii",
@@ -2373,9 +2600,10 @@
       "created": "2026-07-12T11:22:17Z",
       "updated": "2026-07-12T11:22:23Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:00.183208+00:00"
+      "checked_at": "2026-12-15T23:56:42.111646+00:00"
     },
     {
       "name": "294-seikimatsu-fist",
@@ -2384,9 +2612,10 @@
       "created": "2026-07-12T00:02:40Z",
       "updated": "2026-07-12T00:05:30Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:05.503449+00:00"
+      "checked_at": "2026-12-15T23:56:42.159821+00:00"
     },
     {
       "name": "190-dawn-quest-iii",
@@ -2395,9 +2624,10 @@
       "created": "2026-07-12",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:05.433655+00:00"
+      "checked_at": "2026-12-15T23:56:42.090492+00:00"
     },
     {
       "name": "186-seikimatsu-fist",
@@ -2406,9 +2636,10 @@
       "created": "2026-07-12",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:05.390030+00:00"
+      "checked_at": "2026-12-15T23:56:42.193482+00:00"
     },
     {
       "name": "293-pinball",
@@ -2417,9 +2648,10 @@
       "created": "2026-07-10T13:16:25Z",
       "updated": "2026-07-10T13:28:08Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:05.523346+00:00"
+      "checked_at": "2026-12-15T23:56:42.147646+00:00"
     },
     {
       "name": "184-pinball",
@@ -2428,9 +2660,10 @@
       "created": "2026-07-10",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:05.442729+00:00"
+      "checked_at": "2026-12-15T23:56:42.096662+00:00"
     },
     {
       "name": "292-morning-quest",
@@ -2439,9 +2672,10 @@
       "created": "2026-07-06T11:20:41Z",
       "updated": "2026-07-06T11:20:47Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:05.555451+00:00"
+      "checked_at": "2026-12-15T23:56:42.160279+00:00"
     },
     {
       "name": "183-morning-quest",
@@ -2450,9 +2684,10 @@
       "created": "2026-07-06",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:05.422689+00:00"
+      "checked_at": "2026-12-15T23:56:42.117466+00:00"
     },
     {
       "name": "171-TWIN",
@@ -2461,9 +2696,10 @@
       "created": "2026-07-05T12:42:25Z",
       "updated": "2026-07-05T12:42:33Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "unconfirmed",
       "http": 404,
-      "checked_at": "2026-12-15T12:44:05.475428+00:00"
+      "checked_at": "2026-12-15T23:56:53.535790+00:00"
     },
     {
       "name": "289-action-z",
@@ -2472,9 +2708,10 @@
       "created": "2026-07-01T12:50:24Z",
       "updated": "2026-07-04T00:15:07Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:05.400433+00:00"
+      "checked_at": "2026-12-15T23:56:53.710628+00:00"
     },
     {
       "name": "180-action-z",
@@ -2483,9 +2720,10 @@
       "created": "2026-07-01",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:11.187839+00:00"
+      "checked_at": "2026-12-15T23:56:53.517502+00:00"
     },
     {
       "name": "302-dragon-quest1",
@@ -2494,9 +2732,10 @@
       "created": "2026-06-28T00:25:35Z",
       "updated": "2026-07-22T12:46:07Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:11.291871+00:00"
+      "checked_at": "2026-12-15T23:56:53.593024+00:00"
     },
     {
       "name": "198-dragon-quest1",
@@ -2505,9 +2744,10 @@
       "created": "2026-06-28",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:11.243546+00:00"
+      "checked_at": "2026-12-15T23:56:53.499746+00:00"
     },
     {
       "name": "178-excitebike",
@@ -2516,9 +2756,10 @@
       "created": "2026-06-27T23:31:46Z",
       "updated": "2026-06-27T23:32:34Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:11.279677+00:00"
+      "checked_at": "2026-12-15T23:56:53.563772+00:00"
     },
     {
       "name": "287-excite-bike",
@@ -2527,9 +2768,10 @@
       "created": "2026-06-27T23:21:34Z",
       "updated": "2026-06-28T00:34:48Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:11.291699+00:00"
+      "checked_at": "2026-12-15T23:56:53.591846+00:00"
     },
     {
       "name": "286-copilot-quest",
@@ -2538,9 +2780,10 @@
       "created": "2026-06-27T08:18:06Z",
       "updated": "2026-06-27T08:18:12Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:11.283229+00:00"
+      "checked_at": "2026-12-15T23:56:53.615595+00:00"
     },
     {
       "name": "285-kaerimichi2",
@@ -2549,9 +2792,10 @@
       "created": "2026-06-27T08:17:43Z",
       "updated": "2026-08-29T09:23:36Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:11.279353+00:00"
+      "checked_at": "2026-12-15T23:56:58.779580+00:00"
     },
     {
       "name": "178-excite-bike",
@@ -2560,9 +2804,10 @@
       "created": "2026-06-27",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:11.236188+00:00"
+      "checked_at": "2026-12-15T23:56:58.688103+00:00"
     },
     {
       "name": "177-copilot-quest",
@@ -2571,9 +2816,10 @@
       "created": "2026-06-27",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:11.268112+00:00"
+      "checked_at": "2026-12-15T23:56:58.728813+00:00"
     },
     {
       "name": "176-kaerimichi2",
@@ -2582,9 +2828,10 @@
       "created": "2026-06-27",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:11.188718+00:00"
+      "checked_at": "2026-12-15T23:56:58.735505+00:00"
     },
     {
       "name": "284-dragonball-fc",
@@ -2593,9 +2840,10 @@
       "created": "2026-06-24T13:10:31Z",
       "updated": "2026-06-24T13:18:35Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:11.287254+00:00"
+      "checked_at": "2026-12-15T23:56:58.791804+00:00"
     },
     {
       "name": "283-ninja-action",
@@ -2604,9 +2852,10 @@
       "created": "2026-06-24T12:30:37Z",
       "updated": "2026-06-24T12:30:50Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:11.303152+00:00"
+      "checked_at": "2026-12-15T23:56:58.747681+00:00"
     },
     {
       "name": "175-dragonball-fc",
@@ -2615,9 +2864,10 @@
       "created": "2026-06-24",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:16.555503+00:00"
+      "checked_at": "2026-12-15T23:56:58.810887+00:00"
     },
     {
       "name": "174-ninja-action",
@@ -2626,9 +2876,10 @@
       "created": "2026-06-24",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:16.553441+00:00"
+      "checked_at": "2026-12-15T23:56:58.750481+00:00"
     },
     {
       "name": "174-mario",
@@ -2637,9 +2888,10 @@
       "created": "2026-06-24",
       "updated": "2026-06-24T12:12:01Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:16.547548+00:00"
+      "checked_at": "2026-12-15T23:57:04.091939+00:00"
     },
     {
       "name": "282-hokuto-action",
@@ -2648,9 +2900,10 @@
       "created": "2026-06-21T00:24:37Z",
       "updated": "2026-06-21T00:24:43Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:16.587444+00:00"
+      "checked_at": "2026-12-15T23:57:04.096040+00:00"
     },
     {
       "name": "172-hokuto-action",
@@ -2659,9 +2912,10 @@
       "created": "2026-06-21",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:16.549478+00:00"
+      "checked_at": "2026-12-15T23:57:04.051197+00:00"
     },
     {
       "name": "279-simulation",
@@ -2670,9 +2924,10 @@
       "created": "2026-06-14T10:01:24Z",
       "updated": "2026-06-14T10:01:39Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:16.607153+00:00"
+      "checked_at": "2026-12-15T23:57:04.071781+00:00"
     },
     {
       "name": "169-simulation",
@@ -2681,9 +2936,10 @@
       "created": "2026-06-14",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:16.507275+00:00"
+      "checked_at": "2026-12-15T23:57:04.047570+00:00"
     },
     {
       "name": "277-bomb",
@@ -2692,9 +2948,10 @@
       "created": "2026-06-13T23:45:06Z",
       "updated": "2026-06-13T23:45:15Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:16.799646+00:00"
+      "checked_at": "2026-12-15T23:57:04.079687+00:00"
     },
     {
       "name": "167-bomb",
@@ -2703,9 +2960,10 @@
       "created": "2026-06-13",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:16.508065+00:00"
+      "checked_at": "2026-12-15T23:57:04.051749+00:00"
     },
     {
       "name": "001-neko-catch-game",
@@ -2714,9 +2972,10 @@
       "created": "2026-06-08T10:32:51Z",
       "updated": "2026-07-18T06:33:35Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:16.587720+00:00"
+      "checked_at": "2026-12-15T23:57:04.048680+00:00"
     },
     {
       "name": "001-neko_catch_game-main",
@@ -2725,9 +2984,10 @@
       "created": "2026-06-08",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:16.599154+00:00"
+      "checked_at": "2026-12-15T23:57:09.745594+00:00"
     },
     {
       "name": "274-haihai",
@@ -2736,9 +2996,10 @@
       "created": "2026-06-06T22:58:48Z",
       "updated": "2026-06-06T22:58:55Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:16.743458+00:00"
+      "checked_at": "2026-12-15T23:57:09.827771+00:00"
     },
     {
       "name": "164-haihai",
@@ -2747,9 +3008,10 @@
       "created": "2026-06-06",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:21.427617+00:00"
+      "checked_at": "2026-12-15T23:57:09.800439+00:00"
     },
     {
       "name": "271-island-defense",
@@ -2758,9 +3020,10 @@
       "created": "2026-05-24T10:09:07Z",
       "updated": "2026-05-31T11:34:17Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:21.531875+00:00"
+      "checked_at": "2026-12-15T23:57:09.800025+00:00"
     },
     {
       "name": "160-island-defense",
@@ -2769,9 +3032,10 @@
       "created": "2026-05-24",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:21.469103+00:00"
+      "checked_at": "2026-12-15T23:57:09.752607+00:00"
     },
     {
       "name": "monster-shopping",
@@ -2780,9 +3044,10 @@
       "created": "2026-05-18",
       "updated": "",
       "source": "既存目次",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:21.532183+00:00"
+      "checked_at": "2026-12-15T23:57:09.800673+00:00"
     },
     {
       "name": "249-oldman-run",
@@ -2791,9 +3056,10 @@
       "created": "2026-05-17T03:15:58Z",
       "updated": "2026-05-17T09:42:58Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:21.514610+00:00"
+      "checked_at": "2026-12-15T23:57:09.774519+00:00"
     },
     {
       "name": "131-oldman-run",
@@ -2802,9 +3068,10 @@
       "created": "2026-05-17",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:21.468703+00:00"
+      "checked_at": "2026-12-15T23:57:09.706317+00:00"
     },
     {
       "name": "125-koiking",
@@ -2813,9 +3080,10 @@
       "created": "2026-05-11",
       "updated": "2026-08-26T11:29:48Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:21.485927+00:00"
+      "checked_at": "2026-12-15T23:57:15.040241+00:00"
     },
     {
       "name": "248-sinkansen",
@@ -2824,9 +3092,10 @@
       "created": "2026-05-09T09:08:51Z",
       "updated": "2026-05-11T11:35:49Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:21.511602+00:00"
+      "checked_at": "2026-12-15T23:57:14.988427+00:00"
     },
     {
       "name": "130-sinkansen",
@@ -2835,9 +3104,10 @@
       "created": "2026-05-09",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:21.462216+00:00"
+      "checked_at": "2026-12-15T23:57:15.014096+00:00"
     },
     {
       "name": "132-rocket",
@@ -2846,9 +3116,10 @@
       "created": "2026-05-07",
       "updated": "2026-07-05T11:53:14Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:21.567298+00:00"
+      "checked_at": "2026-12-15T23:57:15.075964+00:00"
     },
     {
       "name": "269-cosmo-farm",
@@ -2857,9 +3128,10 @@
       "created": "2026-05-06T01:10:33Z",
       "updated": "2026-05-06T01:10:39Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:21.527392+00:00"
+      "checked_at": "2026-12-15T23:57:15.076370+00:00"
     },
     {
       "name": "153-cosmo-farm",
@@ -2868,9 +3140,10 @@
       "created": "2026-05-06",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:27.889527+00:00"
+      "checked_at": "2026-12-15T23:57:14.997816+00:00"
     },
     {
       "name": "267-racing3",
@@ -2879,9 +3152,10 @@
       "created": "2026-05-05T12:32:33Z",
       "updated": "2026-08-20T12:22:05Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:27.979784+00:00"
+      "checked_at": "2026-12-15T23:57:15.032818+00:00"
     },
     {
       "name": "151-racing3",
@@ -2890,9 +3164,10 @@
       "created": "2026-05-05",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:27.907763+00:00"
+      "checked_at": "2026-12-15T23:57:15.091622+00:00"
     },
     {
       "name": "261-coffee-master",
@@ -2901,9 +3176,10 @@
       "created": "2026-05-03T05:55:01Z",
       "updated": "2026-05-03T06:27:25Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:27.927204+00:00"
+      "checked_at": "2026-12-15T23:57:20.357687+00:00"
     },
     {
       "name": "259-cyber-blade",
@@ -2912,9 +3188,10 @@
       "created": "2026-05-03T05:54:46Z",
       "updated": "2026-05-03T06:27:19Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:27.963375+00:00"
+      "checked_at": "2026-12-15T23:57:20.363566+00:00"
     },
     {
       "name": "257-asteroid-heroes",
@@ -2923,9 +3200,10 @@
       "created": "2026-05-03T05:54:40Z",
       "updated": "2026-05-03T06:27:07Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:27.891545+00:00"
+      "checked_at": "2026-12-15T23:57:20.312626+00:00"
     },
     {
       "name": "256-bubble-ocean",
@@ -2934,9 +3212,10 @@
       "created": "2026-05-03T05:54:36Z",
       "updated": "2026-05-03T06:27:05Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:28.011439+00:00"
+      "checked_at": "2026-12-15T23:57:20.357080+00:00"
     },
     {
       "name": "255-punch",
@@ -2945,9 +3224,10 @@
       "created": "2026-05-03T05:54:32Z",
       "updated": "2026-05-03T06:26:58Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:27.919202+00:00"
+      "checked_at": "2026-12-15T23:57:20.447695+00:00"
     },
     {
       "name": "254-retro-action",
@@ -2956,9 +3236,10 @@
       "created": "2026-05-03T05:54:28Z",
       "updated": "2026-05-03T06:26:56Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:27.911219+00:00"
+      "checked_at": "2026-12-15T23:57:20.343702+00:00"
     },
     {
       "name": "252-god-simulator",
@@ -2967,9 +3248,10 @@
       "created": "2026-05-03T05:54:19Z",
       "updated": "2026-05-03T06:26:51Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:27.896383+00:00"
+      "checked_at": "2026-12-15T23:57:20.339535+00:00"
     },
     {
       "name": "246-horra2",
@@ -2978,9 +3260,10 @@
       "created": "2026-05-03T05:54:13Z",
       "updated": "2026-05-03T06:26:33Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:27.955284+00:00"
+      "checked_at": "2026-12-15T23:57:20.356065+00:00"
     },
     {
       "name": "245-dashutu",
@@ -2989,9 +3272,10 @@
       "created": "2026-05-03T05:54:02Z",
       "updated": "2026-05-03T06:26:30Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:33.727284+00:00"
+      "checked_at": "2026-12-15T23:57:25.601873+00:00"
     },
     {
       "name": "264-depamigo",
@@ -3000,9 +3284,10 @@
       "created": "2026-05-03T05:22:36Z",
       "updated": "2026-05-03T12:02:29Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:33.519116+00:00"
+      "checked_at": "2026-12-15T23:57:25.665895+00:00"
     },
     {
       "name": "148-depamigo",
@@ -3011,9 +3296,10 @@
       "created": "2026-05-03",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:33.546642+00:00"
+      "checked_at": "2026-12-15T23:57:25.627167+00:00"
     },
     {
       "name": "146-racing2",
@@ -3022,9 +3308,10 @@
       "created": "2026-05-03",
       "updated": "2026-05-05T11:51:00Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:33.523244+00:00"
+      "checked_at": "2026-12-15T23:57:25.671571+00:00"
     },
     {
       "name": "145-coffee-master",
@@ -3033,9 +3320,10 @@
       "created": "2026-05-03",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:33.505273+00:00"
+      "checked_at": "2026-12-15T23:57:25.621340+00:00"
     },
     {
       "name": "142-cyber-blade",
@@ -3044,9 +3332,10 @@
       "created": "2026-05-03",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:33.517473+00:00"
+      "checked_at": "2026-12-15T23:57:25.629429+00:00"
     },
     {
       "name": "140-asteroid-heroes",
@@ -3055,9 +3344,10 @@
       "created": "2026-05-03",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:33.500190+00:00"
+      "checked_at": "2026-12-15T23:57:25.623574+00:00"
     },
     {
       "name": "139-bubble-ocean",
@@ -3066,9 +3356,10 @@
       "created": "2026-05-03",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:33.506742+00:00"
+      "checked_at": "2026-12-15T23:57:25.613088+00:00"
     },
     {
       "name": "137-punch",
@@ -3077,9 +3368,10 @@
       "created": "2026-05-03",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:33.497551+00:00"
+      "checked_at": "2026-12-15T23:57:30.803838+00:00"
     },
     {
       "name": "136-retro-action",
@@ -3088,9 +3380,10 @@
       "created": "2026-05-03",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:33.516387+00:00"
+      "checked_at": "2026-12-15T23:57:30.796925+00:00"
     },
     {
       "name": "135--",
@@ -3099,9 +3392,10 @@
       "created": "2026-05-03",
       "updated": "2026-05-03T06:26:53Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:33.575252+00:00"
+      "checked_at": "2026-12-15T23:57:30.847762+00:00"
     },
     {
       "name": "134-god-simulator",
@@ -3110,9 +3404,10 @@
       "created": "2026-05-03",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:33.511142+00:00"
+      "checked_at": "2026-12-15T23:57:30.806279+00:00"
     },
     {
       "name": "128-horra2",
@@ -3121,9 +3416,10 @@
       "created": "2026-05-03",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:39.840033+00:00"
+      "checked_at": "2026-12-15T23:57:30.815582+00:00"
     },
     {
       "name": "127-dashutu",
@@ -3132,9 +3428,10 @@
       "created": "2026-05-03",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:39.835253+00:00"
+      "checked_at": "2026-12-15T23:57:30.797691+00:00"
     },
     {
       "name": "126-Chemical-Sandbox",
@@ -3143,9 +3440,10 @@
       "created": "2026-05-03",
       "updated": "2026-05-03T06:26:28Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:39.895282+00:00"
+      "checked_at": "2026-12-15T23:57:30.863668+00:00"
     },
     {
       "name": "263-rpg",
@@ -3154,9 +3452,10 @@
       "created": "2026-04-19T11:21:34Z",
       "updated": "2026-05-05T11:36:43Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:39.860306+00:00"
+      "checked_at": "2026-12-15T23:57:30.813340+00:00"
     },
     {
       "name": "147-RPG",
@@ -3165,9 +3464,10 @@
       "created": "2026-04-19",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:39.841582+00:00"
+      "checked_at": "2026-12-15T23:57:36.006546+00:00"
     },
     {
       "name": "260-candolhero",
@@ -3176,9 +3476,10 @@
       "created": "2026-04-11T10:52:17Z",
       "updated": "2026-08-29T09:23:18Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:39.924081+00:00"
+      "checked_at": "2026-12-15T23:57:36.074696+00:00"
     },
     {
       "name": "144-candolhero",
@@ -3187,9 +3488,10 @@
       "created": "2026-04-11",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:39.851584+00:00"
+      "checked_at": "2026-12-15T23:57:35.999714+00:00"
     },
     {
       "name": "258-morning-challenge",
@@ -3198,9 +3500,10 @@
       "created": "2026-04-05T09:20:16Z",
       "updated": "2026-05-05T12:28:49Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:39.907230+00:00"
+      "checked_at": "2026-12-15T23:57:36.099707+00:00"
     },
     {
       "name": "141-morning-challenge",
@@ -3209,9 +3512,10 @@
       "created": "2026-04-05",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:39.791133+00:00"
+      "checked_at": "2026-12-15T23:57:36.046942+00:00"
     },
     {
       "name": "247-racing",
@@ -3220,9 +3524,10 @@
       "created": "2026-03-28T00:54:12Z",
       "updated": "2026-05-03T06:26:38Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:39.859756+00:00"
+      "checked_at": "2026-12-15T23:57:36.059223+00:00"
     },
     {
       "name": "129-racing",
@@ -3231,9 +3536,10 @@
       "created": "2026-03-28",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:39.839520+00:00"
+      "checked_at": "2026-12-15T23:57:36.041353+00:00"
     },
     {
       "name": "251-tetris-bridge",
@@ -3242,9 +3548,10 @@
       "created": "2026-03-26T10:17:12Z",
       "updated": "2026-05-03T06:26:48Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:45.644549+00:00"
+      "checked_at": "2026-12-15T23:57:36.048746+00:00"
     },
     {
       "name": "133-tetris-bridge",
@@ -3253,9 +3560,10 @@
       "created": "2026-03-26",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:45.603656+00:00"
+      "checked_at": "2026-12-15T23:57:41.248964+00:00"
     },
     {
       "name": "234-schoolquest",
@@ -3264,9 +3572,10 @@
       "created": "2026-03-23T11:32:46Z",
       "updated": "2026-05-03T06:25:12Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:45.619444+00:00"
+      "checked_at": "2026-12-15T23:57:41.302553+00:00"
     },
     {
       "name": "125-bokifantagy",
@@ -3275,9 +3584,10 @@
       "created": "2026-03-23",
       "updated": "2026-05-03T06:26:25Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:45.616320+00:00"
+      "checked_at": "2026-12-15T23:57:41.351779+00:00"
     },
     {
       "name": "114-schoolquest",
@@ -3286,9 +3596,10 @@
       "created": "2026-03-23",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:45.619217+00:00"
+      "checked_at": "2026-12-15T23:57:41.308006+00:00"
     },
     {
       "name": "238-sleep-well-my-lord",
@@ -3297,9 +3608,10 @@
       "created": "2026-03-22T05:52:15Z",
       "updated": "2026-05-03T06:25:35Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:45.618585+00:00"
+      "checked_at": "2026-12-15T23:57:41.291639+00:00"
     },
     {
       "name": "233-sinnarpg",
@@ -3308,9 +3620,10 @@
       "created": "2026-03-22T04:40:53Z",
       "updated": "2026-05-03T06:25:06Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:45.617041+00:00"
+      "checked_at": "2026-12-15T23:57:41.303560+00:00"
     },
     {
       "name": "235-battle",
@@ -3319,9 +3632,10 @@
       "created": "2026-03-22T01:52:58Z",
       "updated": "2026-05-03T06:25:24Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:45.556876+00:00"
+      "checked_at": "2026-12-15T23:57:41.256279+00:00"
     },
     {
       "name": "122-RPGfumito",
@@ -3330,9 +3644,10 @@
       "created": "2026-03-22",
       "updated": "2026-05-03T06:25:53Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:45.611988+00:00"
+      "checked_at": "2026-12-15T23:57:41.302852+00:00"
     },
     {
       "name": "118-sleep-well-my-lord",
@@ -3341,9 +3656,10 @@
       "created": "2026-03-22",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:45.618076+00:00"
+      "checked_at": "2026-12-15T23:57:46.537869+00:00"
     },
     {
       "name": "115-battle",
@@ -3352,9 +3668,10 @@
       "created": "2026-03-22",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:45.569559+00:00"
+      "checked_at": "2026-12-15T23:57:46.533146+00:00"
     },
     {
       "name": "112-sinnarpg",
@@ -3363,9 +3680,10 @@
       "created": "2026-03-22",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:51.313675+00:00"
+      "checked_at": "2026-12-15T23:57:46.499983+00:00"
     },
     {
       "name": "232-actioncat",
@@ -3374,9 +3692,10 @@
       "created": "2026-03-15T00:35:14Z",
       "updated": "2026-05-03T06:25:03Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:51.307948+00:00"
+      "checked_at": "2026-12-15T23:57:46.557717+00:00"
     },
     {
       "name": "111-actioncat",
@@ -3385,9 +3704,10 @@
       "created": "2026-03-15",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:51.304774+00:00"
+      "checked_at": "2026-12-15T23:57:46.537369+00:00"
     },
     {
       "name": "130-factionleder",
@@ -3396,9 +3716,10 @@
       "created": "2026-03-10",
       "updated": "2026-05-09T09:08:54Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:51.319390+00:00"
+      "checked_at": "2026-12-15T23:57:46.603603+00:00"
     },
     {
       "name": "110-newcrow-s-destiny",
@@ -3407,9 +3728,10 @@
       "created": "2026-02-27",
       "updated": "2026-03-02T12:44:16Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:51.316752+00:00"
+      "checked_at": "2026-12-15T23:57:46.548408+00:00"
     },
     {
       "name": "109-110--",
@@ -3418,9 +3740,10 @@
       "created": "2026-02-22",
       "updated": "2026-05-03T06:24:55Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:51.355289+00:00"
+      "checked_at": "2026-12-15T23:57:46.560662+00:00"
     },
     {
       "name": "230-bearfait",
@@ -3429,9 +3752,10 @@
       "created": "2026-02-11T11:15:16Z",
       "updated": "2026-05-03T06:24:29Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:51.308398+00:00"
+      "checked_at": "2026-12-15T23:57:51.652216+00:00"
     },
     {
       "name": "229-cosmowalking",
@@ -3440,9 +3764,10 @@
       "created": "2026-02-11T11:11:06Z",
       "updated": "2026-05-03T06:24:11Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:49:12.785786+00:00"
+      "checked_at": "2026-12-15T23:57:51.687990+00:00"
     },
     {
       "name": "108-bearfait",
@@ -3451,9 +3776,10 @@
       "created": "2026-02-11",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:51.307205+00:00"
+      "checked_at": "2026-12-15T23:57:51.626344+00:00"
     },
     {
       "name": "107-cosmowalking",
@@ -3462,9 +3788,10 @@
       "created": "2026-02-11",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:51.305700+00:00"
+      "checked_at": "2026-12-15T23:57:51.664843+00:00"
     },
     {
       "name": "228-copingcafe",
@@ -3473,9 +3800,10 @@
       "created": "2026-02-10T13:14:10Z",
       "updated": "2026-05-03T06:24:07Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:51.259358+00:00"
+      "checked_at": "2026-12-15T23:57:51.689193+00:00"
     },
     {
       "name": "106-copingcafe",
@@ -3484,9 +3812,10 @@
       "created": "2026-02-10",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:57.421372+00:00"
+      "checked_at": "2026-12-15T23:57:51.666398+00:00"
     },
     {
       "name": "227-typpinggame",
@@ -3495,9 +3824,10 @@
       "created": "2026-02-09T09:31:19Z",
       "updated": "2026-05-03T06:24:03Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:57.647372+00:00"
+      "checked_at": "2026-12-15T23:57:51.719648+00:00"
     },
     {
       "name": "105-typpinggame",
@@ -3506,9 +3836,10 @@
       "created": "2026-02-09",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:57.415033+00:00"
+      "checked_at": "2026-12-15T23:57:51.627045+00:00"
     },
     {
       "name": "242-rpg-ver2",
@@ -3517,9 +3848,10 @@
       "created": "2026-01-27T22:29:42Z",
       "updated": "2026-05-03T06:26:15Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:57.475633+00:00"
+      "checked_at": "2026-12-15T23:57:56.787663+00:00"
     },
     {
       "name": "123-RPG-VER2",
@@ -3528,9 +3860,10 @@
       "created": "2026-01-27",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:57.360008+00:00"
+      "checked_at": "2026-12-15T23:57:56.749213+00:00"
     },
     {
       "name": "091-inveder-neko",
@@ -3539,9 +3872,10 @@
       "created": "2026-01-25",
       "updated": "2026-01-25T12:18:01Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:57.425918+00:00"
+      "checked_at": "2026-12-15T23:57:56.812975+00:00"
     },
     {
       "name": "224-rpg-type1",
@@ -3550,9 +3884,10 @@
       "created": "2026-01-24T00:29:22Z",
       "updated": "2026-05-03T06:23:34Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:57.540260+00:00"
+      "checked_at": "2026-12-15T23:57:56.852998+00:00"
     },
     {
       "name": "102-RPG-type1",
@@ -3561,9 +3896,10 @@
       "created": "2026-01-24",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:57.366409+00:00"
+      "checked_at": "2026-12-15T23:57:56.740811+00:00"
     },
     {
       "name": "241-coping100",
@@ -3572,9 +3908,10 @@
       "created": "2026-01-17T11:27:40Z",
       "updated": "2026-05-03T06:25:50Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:57.434684+00:00"
+      "checked_at": "2026-12-15T23:57:56.851650+00:00"
     },
     {
       "name": "121-coping100",
@@ -3583,9 +3920,10 @@
       "created": "2026-01-17",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:57.449120+00:00"
+      "checked_at": "2026-12-15T23:57:56.853602+00:00"
     },
     {
       "name": "239-osero",
@@ -3594,9 +3932,10 @@
       "created": "2026-01-15T12:10:15Z",
       "updated": "2026-05-03T06:25:39Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:57.519409+00:00"
+      "checked_at": "2026-12-15T23:57:56.811924+00:00"
     },
     {
       "name": "119-osero",
@@ -3605,9 +3944,10 @@
       "created": "2026-01-15",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:44:57.359549+00:00"
+      "checked_at": "2026-12-15T23:58:01.171334+00:00"
     },
     {
       "name": "236-cooking",
@@ -3616,9 +3956,10 @@
       "created": "2026-01-12T11:47:49Z",
       "updated": "2026-05-03T06:25:27Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:06.815498+00:00"
+      "checked_at": "2026-12-15T23:58:01.415923+00:00"
     },
     {
       "name": "237-bound",
@@ -3627,9 +3968,10 @@
       "created": "2026-01-12T11:46:28Z",
       "updated": "2026-05-03T06:25:31Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:06.643374+00:00"
+      "checked_at": "2026-12-15T23:58:01.259659+00:00"
     },
     {
       "name": "117-bound",
@@ -3638,9 +3980,10 @@
       "created": "2026-01-12",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:06.587041+00:00"
+      "checked_at": "2026-12-15T23:58:01.190940+00:00"
     },
     {
       "name": "116-cooking",
@@ -3649,9 +3992,10 @@
       "created": "2026-01-12",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:06.586376+00:00"
+      "checked_at": "2026-12-15T23:58:01.223482+00:00"
     },
     {
       "name": "226-parashoot",
@@ -3660,9 +4004,10 @@
       "created": "2026-01-11T04:30:39Z",
       "updated": "2026-05-03T06:23:57Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:06.703384+00:00"
+      "checked_at": "2026-12-15T23:58:01.251709+00:00"
     },
     {
       "name": "104-parashoot",
@@ -3671,9 +4016,10 @@
       "created": "2026-01-11",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:06.612040+00:00"
+      "checked_at": "2026-12-15T23:58:01.185692+00:00"
     },
     {
       "name": "240-fumifumi",
@@ -3682,9 +4028,10 @@
       "created": "2026-01-06T08:50:17Z",
       "updated": "2026-05-03T06:25:43Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:06.523428+00:00"
+      "checked_at": "2026-12-15T23:58:01.206535+00:00"
     },
     {
       "name": "120-fumifumi",
@@ -3693,9 +4040,10 @@
       "created": "2026-01-06",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:06.510858+00:00"
+      "checked_at": "2026-12-15T23:58:06.410899+00:00"
     },
     {
       "name": "225-actionjinnsei",
@@ -3704,9 +4052,10 @@
       "created": "2025-12-28T02:56:56Z",
       "updated": "2026-10-28T12:23:07Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:06.575949+00:00"
+      "checked_at": "2026-12-15T23:58:06.508031+00:00"
     },
     {
       "name": "103-actionjinnsei",
@@ -3715,9 +4064,10 @@
       "created": "2025-12-28",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:06.529610+00:00"
+      "checked_at": "2026-12-15T23:58:06.477458+00:00"
     },
     {
       "name": "016-nigeru",
@@ -3726,9 +4076,10 @@
       "created": "2025-12-02",
       "updated": "2026-08-02T03:58:08Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:11.665226+00:00"
+      "checked_at": "2026-12-15T23:58:06.504030+00:00"
     },
     {
       "name": "306-wakeup",
@@ -3737,9 +4088,10 @@
       "created": "2025-11-23T09:06:42Z",
       "updated": "2026-07-30T04:08:34Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:11.707652+00:00"
+      "checked_at": "2026-12-15T23:58:06.495704+00:00"
     },
     {
       "name": "204-wakeup",
@@ -3748,9 +4100,10 @@
       "created": "2025-11-23",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:11.632094+00:00"
+      "checked_at": "2026-12-15T23:58:06.463671+00:00"
     },
     {
       "name": "009-battle2-game",
@@ -3759,9 +4112,10 @@
       "created": "2025-11-03",
       "updated": "2026-07-25T09:20:30Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:11.747466+00:00"
+      "checked_at": "2026-12-15T23:58:06.547816+00:00"
     },
     {
       "name": "098-aaa",
@@ -3770,9 +4124,10 @@
       "created": "2025-10-25",
       "updated": "2025-10-25T03:35:35Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:11.631595+00:00"
+      "checked_at": "2026-12-15T23:58:06.507775+00:00"
     },
     {
       "name": "097-furikaeri",
@@ -3781,9 +4136,10 @@
       "created": "2025-10-25",
       "updated": "2025-10-25T03:36:56Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:11.659490+00:00"
+      "checked_at": "2026-12-15T23:58:12.031701+00:00"
     },
     {
       "name": "096-kitaku",
@@ -3792,9 +4148,10 @@
       "created": "2025-10-25",
       "updated": "2025-10-25T03:38:41Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:11.643276+00:00"
+      "checked_at": "2026-12-15T23:58:11.999898+00:00"
     },
     {
       "name": "095-cooking",
@@ -3803,9 +4160,10 @@
       "created": "2025-10-25",
       "updated": "2025-10-25T03:41:50Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:11.708257+00:00"
+      "checked_at": "2026-12-15T23:58:11.955844+00:00"
     },
     {
       "name": "094-salesman",
@@ -3814,9 +4172,10 @@
       "created": "2025-10-25",
       "updated": "2025-10-25T03:43:08Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:11.592623+00:00"
+      "checked_at": "2026-12-15T23:58:11.979867+00:00"
     },
     {
       "name": "100-DNA",
@@ -3825,9 +4184,10 @@
       "created": "2025-10-24",
       "updated": "2026-08-09T12:49:44Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:11.727581+00:00"
+      "checked_at": "2026-12-15T23:58:12.159972+00:00"
     },
     {
       "name": "099-tyouzou",
@@ -3836,9 +4196,10 @@
       "created": "2025-10-24",
       "updated": "2025-10-24T22:19:13Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:11.607347+00:00"
+      "checked_at": "2026-12-15T23:58:12.139743+00:00"
     },
     {
       "name": "093-creather",
@@ -3847,9 +4208,10 @@
       "created": "2025-10-17",
       "updated": "2025-10-17T09:34:16Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:11.639503+00:00"
+      "checked_at": "2026-12-15T23:58:12.067640+00:00"
     },
     {
       "name": "092-newyork",
@@ -3858,9 +4220,10 @@
       "created": "2025-10-17",
       "updated": "2025-12-21T12:29:56Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:17.587329+00:00"
+      "checked_at": "2026-12-15T23:58:12.011722+00:00"
     },
     {
       "name": "090-sugoroku",
@@ -3869,9 +4232,10 @@
       "created": "2025-10-17",
       "updated": "2025-10-17T09:37:57Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:17.559713+00:00"
+      "checked_at": "2026-12-15T23:58:17.296357+00:00"
     },
     {
       "name": "089-amida2",
@@ -3880,9 +4244,10 @@
       "created": "2025-10-17",
       "updated": "2025-10-17T09:45:21Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:17.568251+00:00"
+      "checked_at": "2026-12-15T23:58:17.245975+00:00"
     },
     {
       "name": "088-tea",
@@ -3891,9 +4256,10 @@
       "created": "2025-10-17",
       "updated": "2025-10-17T09:42:57Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:17.627153+00:00"
+      "checked_at": "2026-12-15T23:58:17.296015+00:00"
     },
     {
       "name": "087-matigai",
@@ -3902,9 +4268,10 @@
       "created": "2025-10-17",
       "updated": "2025-10-17T09:41:58Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:17.588381+00:00"
+      "checked_at": "2026-12-15T23:58:17.239199+00:00"
     },
     {
       "name": "086-kessannsyo",
@@ -3913,9 +4280,10 @@
       "created": "2025-10-17",
       "updated": "2025-10-17T09:40:37Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:17.619126+00:00"
+      "checked_at": "2026-12-15T23:58:17.283805+00:00"
     },
     {
       "name": "085-syoten",
@@ -3924,9 +4292,10 @@
       "created": "2025-10-09",
       "updated": "2025-10-09T22:06:57Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:17.560523+00:00"
+      "checked_at": "2026-12-15T23:58:17.239731+00:00"
     },
     {
       "name": "084-manegement",
@@ -3935,9 +4304,10 @@
       "created": "2025-10-07",
       "updated": "2025-10-07T10:43:49Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:17.608879+00:00"
+      "checked_at": "2026-12-15T23:58:17.232063+00:00"
     },
     {
       "name": "083-bungaku",
@@ -3946,9 +4316,10 @@
       "created": "2025-10-07",
       "updated": "2025-12-21T11:59:01Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:17.578626+00:00"
+      "checked_at": "2026-12-15T23:58:17.245294+00:00"
     },
     {
       "name": "082-tenchuuu",
@@ -3957,9 +4328,10 @@
       "created": "2025-10-05",
       "updated": "2025-12-21T11:39:16Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:17.607924+00:00"
+      "checked_at": "2026-12-15T23:58:22.588519+00:00"
     },
     {
       "name": "079-kitakudash",
@@ -3968,9 +4340,10 @@
       "created": "2025-10-04",
       "updated": "2025-10-04T00:01:16Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:17.608404+00:00"
+      "checked_at": "2026-12-15T23:58:22.571751+00:00"
     },
     {
       "name": "081-counter",
@@ -3979,9 +4352,10 @@
       "created": "2025-10-03",
       "updated": "2025-10-03T23:57:38Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:17.607677+00:00"
+      "checked_at": "2026-12-15T23:58:22.559052+00:00"
     },
     {
       "name": "080-coffeetalk",
@@ -3990,9 +4364,10 @@
       "created": "2025-10-03",
       "updated": "2025-10-03T23:59:34Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:26.692056+00:00"
+      "checked_at": "2026-12-15T23:58:22.556774+00:00"
     },
     {
       "name": "078-hakoniwa",
@@ -4001,9 +4376,10 @@
       "created": "2025-09-29",
       "updated": "2025-09-29T12:42:45Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:26.835585+00:00"
+      "checked_at": "2026-12-15T23:58:22.627685+00:00"
     },
     {
       "name": "077-eyecear",
@@ -4012,9 +4388,10 @@
       "created": "2025-09-29",
       "updated": "2025-09-29T12:44:17Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:26.751395+00:00"
+      "checked_at": "2026-12-15T23:58:22.588049+00:00"
     },
     {
       "name": "076-metalslot",
@@ -4023,9 +4400,10 @@
       "created": "2025-09-29",
       "updated": "2025-09-29T12:45:42Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:26.739273+00:00"
+      "checked_at": "2026-12-15T23:58:22.695948+00:00"
     },
     {
       "name": "201-city",
@@ -4034,9 +4412,10 @@
       "created": "2025-09-28T02:12:08Z",
       "updated": "2025-12-04T21:26:36Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:26.775779+00:00"
+      "checked_at": "2026-12-15T23:58:22.751723+00:00"
     },
     {
       "name": "022-city",
@@ -4045,9 +4424,10 @@
       "created": "2025-09-28",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:26.640497+00:00"
+      "checked_at": "2026-12-15T23:58:27.928902+00:00"
     },
     {
       "name": "075-englishquest",
@@ -4056,9 +4436,10 @@
       "created": "2025-09-24",
       "updated": "2025-09-28T01:36:09Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:26.787858+00:00"
+      "checked_at": "2026-12-15T23:58:27.975635+00:00"
     },
     {
       "name": "074-fishing",
@@ -4067,9 +4448,10 @@
       "created": "2025-09-24",
       "updated": "2025-09-27T10:16:21Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:26.663264+00:00"
+      "checked_at": "2026-12-15T23:58:28.047625+00:00"
     },
     {
       "name": "073-ehon",
@@ -4078,9 +4460,10 @@
       "created": "2025-09-22",
       "updated": "2025-09-22T12:24:04Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:26.767241+00:00"
+      "checked_at": "2026-12-15T23:58:27.963875+00:00"
     },
     {
       "name": "072-salaryman",
@@ -4089,9 +4472,10 @@
       "created": "2025-09-21",
       "updated": "2025-09-27T03:08:51Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:26.695292+00:00"
+      "checked_at": "2026-12-15T23:58:27.968264+00:00"
     },
     {
       "name": "071-meiro2",
@@ -4100,9 +4484,10 @@
       "created": "2025-09-20",
       "updated": "2025-09-28T01:43:27Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:26.699373+00:00"
+      "checked_at": "2026-12-15T23:58:27.967744+00:00"
     },
     {
       "name": "067-race",
@@ -4111,9 +4496,10 @@
       "created": "2025-09-18",
       "updated": "2025-12-21T10:19:02Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:26.630268+00:00"
+      "checked_at": "2026-12-15T23:58:27.888904+00:00"
     },
     {
       "name": "006-eigo-game",
@@ -4122,9 +4508,10 @@
       "created": "2025-09-17",
       "updated": "2026-10-21T21:57:57Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:31.944716+00:00"
+      "checked_at": "2026-12-15T23:58:28.038389+00:00"
     },
     {
       "name": "202-actionrpg2",
@@ -4133,9 +4520,10 @@
       "created": "2025-09-16T12:45:33Z",
       "updated": "2025-12-06T11:06:38Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:32.061503+00:00"
+      "checked_at": "2026-12-15T23:58:33.391843+00:00"
     },
     {
       "name": "029-actionrpg2",
@@ -4144,9 +4532,10 @@
       "created": "2025-09-16",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:31.935763+00:00"
+      "checked_at": "2026-12-15T23:58:33.274428+00:00"
     },
     {
       "name": "066-catquiz",
@@ -4155,9 +4544,10 @@
       "created": "2025-09-15",
       "updated": "2025-09-21T13:02:43Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:32.003292+00:00"
+      "checked_at": "2026-12-15T23:58:33.372322+00:00"
     },
     {
       "name": "064-pincman",
@@ -4166,9 +4556,10 @@
       "created": "2025-09-14",
       "updated": "2025-09-15T12:09:43Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:31.995865+00:00"
+      "checked_at": "2026-12-15T23:58:33.367651+00:00"
     },
     {
       "name": "070-ninja",
@@ -4177,9 +4568,10 @@
       "created": "2025-09-11",
       "updated": "2025-09-29T12:41:05Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:31.977268+00:00"
+      "checked_at": "2026-12-15T23:58:33.326884+00:00"
     },
     {
       "name": "065-RPG4",
@@ -4188,9 +4580,10 @@
       "created": "2025-09-09",
       "updated": "2025-09-21T13:01:56Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:31.932875+00:00"
+      "checked_at": "2026-12-15T23:58:33.371726+00:00"
     },
     {
       "name": "063-rizme2",
@@ -4199,9 +4592,10 @@
       "created": "2025-09-08",
       "updated": "2025-09-20T10:47:02Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:31.887430+00:00"
+      "checked_at": "2026-12-15T23:58:33.328788+00:00"
     },
     {
       "name": "208-actionrpg",
@@ -4210,9 +4604,10 @@
       "created": "2025-09-06T11:03:55Z",
       "updated": "2026-01-17T12:54:37Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:32.008635+00:00"
+      "checked_at": "2026-12-15T23:58:33.347566+00:00"
     },
     {
       "name": "044-actionRPG",
@@ -4221,9 +4616,10 @@
       "created": "2025-09-06",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:31.931369+00:00"
+      "checked_at": "2026-12-15T23:58:38.652756+00:00"
     },
     {
       "name": "215-bakusoku",
@@ -4232,9 +4628,10 @@
       "created": "2025-09-04T12:22:15Z",
       "updated": "2025-09-15T23:33:37Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:32.007786+00:00"
+      "checked_at": "2026-12-15T23:58:38.725047+00:00"
     },
     {
       "name": "062-roguelite",
@@ -4243,9 +4640,10 @@
       "created": "2025-09-04",
       "updated": "2025-12-21T11:54:57Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:32.065414+00:00"
+      "checked_at": "2026-12-15T23:58:38.657573+00:00"
     },
     {
       "name": "052-bakusoku",
@@ -4254,9 +4652,10 @@
       "created": "2025-09-04",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:38.123335+00:00"
+      "checked_at": "2026-12-15T23:58:38.644908+00:00"
     },
     {
       "name": "213-action-jamp",
@@ -4265,9 +4664,10 @@
       "created": "2025-09-03T12:21:29Z",
       "updated": "2025-09-10T12:42:39Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:38.159624+00:00"
+      "checked_at": "2026-12-15T23:58:38.700770+00:00"
     },
     {
       "name": "219-tetoris2",
@@ -4276,9 +4676,10 @@
       "created": "2025-09-03T08:43:42Z",
       "updated": "2025-09-28T01:53:03Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:38.134857+00:00"
+      "checked_at": "2026-12-15T23:58:38.689631+00:00"
     },
     {
       "name": "061-rizme",
@@ -4287,9 +4688,10 @@
       "created": "2025-09-03",
       "updated": "2025-09-21T13:01:09Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:38.159246+00:00"
+      "checked_at": "2026-12-15T23:58:38.699881+00:00"
     },
     {
       "name": "056-tetoris2",
@@ -4298,9 +4700,10 @@
       "created": "2025-09-03",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:38.119090+00:00"
+      "checked_at": "2026-12-15T23:58:38.690404+00:00"
     },
     {
       "name": "050-action-jamp",
@@ -4309,9 +4712,10 @@
       "created": "2025-09-03",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:38.107725+00:00"
+      "checked_at": "2026-12-15T23:58:43.779676+00:00"
     },
     {
       "name": "222-inveder-block",
@@ -4320,9 +4724,10 @@
       "created": "2025-09-02T09:51:49Z",
       "updated": "2025-09-04T22:37:07Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:38.179212+00:00"
+      "checked_at": "2026-12-15T23:58:43.888751+00:00"
     },
     {
       "name": "059-inveder-block",
@@ -4331,9 +4736,10 @@
       "created": "2025-09-02",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:38.064299+00:00"
+      "checked_at": "2026-12-15T23:58:43.818009+00:00"
     },
     {
       "name": "220-inveder",
@@ -4342,9 +4748,10 @@
       "created": "2025-08-28T12:29:24Z",
       "updated": "2025-12-13T22:22:18Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:38.175406+00:00"
+      "checked_at": "2026-12-15T23:58:43.860737+00:00"
     },
     {
       "name": "057-inveder",
@@ -4353,9 +4760,10 @@
       "created": "2025-08-28",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:38.126724+00:00"
+      "checked_at": "2026-12-15T23:58:43.824635+00:00"
     },
     {
       "name": "218-block",
@@ -4364,9 +4772,10 @@
       "created": "2025-08-25T12:17:04Z",
       "updated": "2025-12-21T10:46:30Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:38.175603+00:00"
+      "checked_at": "2026-12-15T23:58:43.836933+00:00"
     },
     {
       "name": "055-block",
@@ -4375,9 +4784,10 @@
       "created": "2025-08-25",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:49:12.801698+00:00"
+      "checked_at": "2026-12-15T23:58:43.778607+00:00"
     },
     {
       "name": "217-rpg3",
@@ -4386,9 +4796,10 @@
       "created": "2025-08-24T11:12:08Z",
       "updated": "2025-09-09T03:14:03Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:44.115148+00:00"
+      "checked_at": "2026-12-15T23:58:43.881287+00:00"
     },
     {
       "name": "054-RPG3",
@@ -4397,9 +4808,10 @@
       "created": "2025-08-24",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:44.052050+00:00"
+      "checked_at": "2026-12-15T23:58:49.373499+00:00"
     },
     {
       "name": "216-scan-fighters",
@@ -4408,9 +4820,10 @@
       "created": "2025-08-23T09:49:12Z",
       "updated": "2025-08-23T09:49:33Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:44.104160+00:00"
+      "checked_at": "2026-12-15T23:58:49.442406+00:00"
     },
     {
       "name": "053-SCAN-FIGHTERS",
@@ -4419,9 +4832,10 @@
       "created": "2025-08-23",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:44.369847+00:00"
+      "checked_at": "2026-12-15T23:58:49.296989+00:00"
     },
     {
       "name": "212-tetoris",
@@ -4430,9 +4844,10 @@
       "created": "2025-08-19T11:39:12Z",
       "updated": "2025-09-24T12:06:47Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:44.075471+00:00"
+      "checked_at": "2026-12-15T23:58:49.375442+00:00"
     },
     {
       "name": "214-rulet",
@@ -4441,9 +4856,10 @@
       "created": "2025-08-19T11:37:33Z",
       "updated": "2025-09-28T01:58:06Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:44.064951+00:00"
+      "checked_at": "2026-12-15T23:58:49.329592+00:00"
     },
     {
       "name": "051-rulet",
@@ -4452,9 +4868,10 @@
       "created": "2025-08-19",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:44.037884+00:00"
+      "checked_at": "2026-12-15T23:58:49.400274+00:00"
     },
     {
       "name": "049-tetoris",
@@ -4463,9 +4880,10 @@
       "created": "2025-08-19",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:44.121324+00:00"
+      "checked_at": "2026-12-15T23:58:49.374435+00:00"
     },
     {
       "name": "210-gotouti",
@@ -4474,9 +4892,10 @@
       "created": "2025-08-13T08:21:27Z",
       "updated": "2026-10-21T21:58:00Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:44.107322+00:00"
+      "checked_at": "2026-12-15T23:58:49.374646+00:00"
     },
     {
       "name": "211-rpg2",
@@ -4485,9 +4904,10 @@
       "created": "2025-08-13T08:17:55Z",
       "updated": "2025-09-16T13:07:34Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:44.223595+00:00"
+      "checked_at": "2026-12-15T23:58:54.804122+00:00"
     },
     {
       "name": "044-dennsya",
@@ -4496,9 +4916,10 @@
       "created": "2025-08-13T05:29:09Z",
       "updated": "2026-08-31T11:50:06Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:44.056764+00:00"
+      "checked_at": "2026-12-15T23:58:54.816327+00:00"
     },
     {
       "name": "060-dennsya2",
@@ -4507,9 +4928,10 @@
       "created": "2025-08-13",
       "updated": "2025-09-24T12:34:22Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:44.103608+00:00"
+      "checked_at": "2026-12-15T23:58:54.820305+00:00"
     },
     {
       "name": "048-RPG2",
@@ -4518,9 +4940,10 @@
       "created": "2025-08-13",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:50.083012+00:00"
+      "checked_at": "2026-12-15T23:58:54.765460+00:00"
     },
     {
       "name": "047-maikura",
@@ -4529,9 +4952,10 @@
       "created": "2025-08-13",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:50.048920+00:00"
+      "checked_at": "2026-12-15T23:58:54.747378+00:00"
     },
     {
       "name": "046-dennsya",
@@ -4540,9 +4964,10 @@
       "created": "2025-08-13",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:50.139425+00:00"
+      "checked_at": "2026-12-15T23:58:54.747911+00:00"
     },
     {
       "name": "209-mita",
@@ -4551,9 +4976,10 @@
       "created": "2025-08-10T10:36:08Z",
       "updated": "2025-12-15T03:25:00Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:50.098731+00:00"
+      "checked_at": "2026-12-15T23:58:54.711639+00:00"
     },
     {
       "name": "045-mita",
@@ -4562,9 +4988,10 @@
       "created": "2025-08-10",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:50.084597+00:00"
+      "checked_at": "2026-12-15T23:58:54.743497+00:00"
     },
     {
       "name": "221-dainas",
@@ -4573,9 +5000,10 @@
       "created": "2025-08-09T11:26:37Z",
       "updated": "2025-09-28T01:32:46Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:50.171437+00:00"
+      "checked_at": "2026-12-15T23:58:59.867704+00:00"
     },
     {
       "name": "207-kakuge2",
@@ -4584,9 +5012,10 @@
       "created": "2025-08-09T06:04:28Z",
       "updated": "2025-09-16T11:12:22Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:50.151414+00:00"
+      "checked_at": "2026-12-15T23:58:59.876404+00:00"
     },
     {
       "name": "314-3dshooting",
@@ -4595,9 +5024,10 @@
       "created": "2025-08-09T06:03:10Z",
       "updated": "2025-09-09T03:28:02Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:50.116553+00:00"
+      "checked_at": "2026-12-15T23:58:59.828854+00:00"
     },
     {
       "name": "312-mitorizu",
@@ -4606,9 +5036,10 @@
       "created": "2025-08-09T06:02:05Z",
       "updated": "2025-09-06T22:44:41Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:50.127251+00:00"
+      "checked_at": "2026-12-15T23:58:59.840605+00:00"
     },
     {
       "name": "219-3Dshooting",
@@ -4617,9 +5048,10 @@
       "created": "2025-08-09",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:50.089730+00:00"
+      "checked_at": "2026-12-15T23:58:59.883522+00:00"
     },
     {
       "name": "214-mitorizu",
@@ -4628,9 +5060,10 @@
       "created": "2025-08-09",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:50.049268+00:00"
+      "checked_at": "2026-12-15T23:58:59.777847+00:00"
     },
     {
       "name": "069-bomb",
@@ -4639,9 +5072,10 @@
       "created": "2025-08-09",
       "updated": "2025-09-23T13:41:27Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:50.234646+00:00"
+      "checked_at": "2026-12-15T23:58:59.821077+00:00"
     },
     {
       "name": "058-dainas",
@@ -4650,9 +5084,10 @@
       "created": "2025-08-09",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:59.557046+00:00"
+      "checked_at": "2026-12-15T23:58:59.818820+00:00"
     },
     {
       "name": "043-kakuge2",
@@ -4661,9 +5096,10 @@
       "created": "2025-08-09",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:59.341714+00:00"
+      "checked_at": "2026-12-15T23:59:05.125379+00:00"
     },
     {
       "name": "311-kakuge",
@@ -4672,9 +5108,10 @@
       "created": "2025-08-07T22:17:53Z",
       "updated": "2025-12-12T10:17:13Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:59.396789+00:00"
+      "checked_at": "2026-12-15T23:59:05.293798+00:00"
     },
     {
       "name": "035-horaa",
@@ -4683,9 +5120,10 @@
       "created": "2025-08-07T21:55:46Z",
       "updated": "2026-08-23T10:15:30Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:59.439661+00:00"
+      "checked_at": "2026-12-15T23:59:05.312089+00:00"
     },
     {
       "name": "213-kakuge",
@@ -4694,9 +5132,10 @@
       "created": "2025-08-07",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:59.375318+00:00"
+      "checked_at": "2026-12-15T23:59:05.132743+00:00"
     },
     {
       "name": "212-horaa",
@@ -4705,9 +5144,10 @@
       "created": "2025-08-07",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:59.391148+00:00"
+      "checked_at": "2026-12-15T23:59:05.088343+00:00"
     },
     {
       "name": "309-codebraker",
@@ -4716,9 +5156,10 @@
       "created": "2025-08-05T12:51:03Z",
       "updated": "2025-12-10T12:51:55Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:59.440484+00:00"
+      "checked_at": "2026-12-15T23:59:05.144425+00:00"
     },
     {
       "name": "207-codebraker",
@@ -4727,9 +5168,10 @@
       "created": "2025-08-05",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:59.514564+00:00"
+      "checked_at": "2026-12-15T23:59:05.127077+00:00"
     },
     {
       "name": "308-rpg",
@@ -4738,9 +5180,10 @@
       "created": "2025-08-04T03:41:39Z",
       "updated": "2026-08-16T10:19:36Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:59.399314+00:00"
+      "checked_at": "2026-12-15T23:59:05.184748+00:00"
     },
     {
       "name": "206-RPG",
@@ -4749,9 +5192,10 @@
       "created": "2025-08-04",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:59.389003+00:00"
+      "checked_at": "2026-12-15T23:59:10.474305+00:00"
     },
     {
       "name": "034-demon-castle",
@@ -4760,9 +5204,10 @@
       "created": "2025-08-02T12:33:17Z",
       "updated": "2026-08-20T10:44:10Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:59.472574+00:00"
+      "checked_at": "2026-12-15T23:59:10.487128+00:00"
     },
     {
       "name": "204-gakuen",
@@ -4771,9 +5216,10 @@
       "created": "2025-08-02T09:13:16Z",
       "updated": "2026-08-14T01:52:01Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:45:59.345023+00:00"
+      "checked_at": "2026-12-15T23:59:10.551794+00:00"
     },
     {
       "name": "036-quiz4",
@@ -4782,9 +5228,10 @@
       "created": "2025-08-02",
       "updated": "2025-12-07T08:47:24Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:05.633549+00:00"
+      "checked_at": "2026-12-15T23:59:10.439288+00:00"
     },
     {
       "name": "035-gakuen",
@@ -4793,9 +5240,10 @@
       "created": "2025-08-02",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:05.605254+00:00"
+      "checked_at": "2026-12-15T23:59:10.477468+00:00"
     },
     {
       "name": "034-demon_castle",
@@ -4804,9 +5252,10 @@
       "created": "2025-08-02",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:05.618708+00:00"
+      "checked_at": "2026-12-15T23:59:10.524812+00:00"
     },
     {
       "name": "033-nekubi",
@@ -4815,9 +5264,10 @@
       "created": "2025-08-01",
       "updated": "2026-08-20T11:58:55Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:05.626198+00:00"
+      "checked_at": "2026-12-15T23:59:10.507829+00:00"
     },
     {
       "name": "203-shoot2",
@@ -4826,9 +5276,10 @@
       "created": "2025-07-30T12:33:25Z",
       "updated": "2026-08-14T01:51:40Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:05.687588+00:00"
+      "checked_at": "2026-12-15T23:59:10.575874+00:00"
     },
     {
       "name": "032-shoot2",
@@ -4837,9 +5288,10 @@
       "created": "2025-07-30",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:05.610954+00:00"
+      "checked_at": "2026-12-15T23:59:15.960910+00:00"
     },
     {
       "name": "031-shoot",
@@ -4848,9 +5300,10 @@
       "created": "2025-07-30",
       "updated": "2026-08-17T10:13:11Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:05.659637+00:00"
+      "checked_at": "2026-12-15T23:59:16.015577+00:00"
     },
     {
       "name": "030-yugudora",
@@ -4859,9 +5312,10 @@
       "created": "2025-07-29",
       "updated": "2026-08-17T10:18:32Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:05.660331+00:00"
+      "checked_at": "2026-12-15T23:59:16.227924+00:00"
     },
     {
       "name": "262-heiwa",
@@ -4870,9 +5324,10 @@
       "created": "2025-07-25T11:56:00Z",
       "updated": "2025-12-03T12:21:03Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:05.671389+00:00"
+      "checked_at": "2026-12-15T23:59:15.984581+00:00"
     },
     {
       "name": "250-nekonekoneko",
@@ -4881,9 +5336,10 @@
       "created": "2025-07-25T11:50:12Z",
       "updated": "2025-12-07T00:35:08Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:05.619483+00:00"
+      "checked_at": "2026-12-15T23:59:16.011725+00:00"
     },
     {
       "name": "146-heiwa",
@@ -4892,9 +5348,10 @@
       "created": "2025-07-25",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:05.604592+00:00"
+      "checked_at": "2026-12-15T23:59:15.958358+00:00"
     },
     {
       "name": "132-nekonekoneko",
@@ -4903,9 +5360,10 @@
       "created": "2025-07-25",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:05.599941+00:00"
+      "checked_at": "2026-12-15T23:59:15.989335+00:00"
     },
     {
       "name": "028-quiz-hunter",
@@ -4914,9 +5372,10 @@
       "created": "2025-07-25",
       "updated": "2026-08-13T11:50:35Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:12.359493+00:00"
+      "checked_at": "2026-12-15T23:59:15.987595+00:00"
     },
     {
       "name": "027-mayoimori",
@@ -4925,9 +5384,10 @@
       "created": "2025-07-25",
       "updated": "2026-08-13T10:58:15Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:12.180949+00:00"
+      "checked_at": "2026-12-15T23:59:21.397568+00:00"
     },
     {
       "name": "026-bouzu",
@@ -4936,9 +5396,10 @@
       "created": "2025-07-25",
       "updated": "2026-08-12T00:09:57Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:12.270536+00:00"
+      "checked_at": "2026-12-15T23:59:21.425997+00:00"
     },
     {
       "name": "020-taisyou",
@@ -4947,9 +5408,10 @@
       "created": "2025-07-21",
       "updated": "2026-08-05T10:30:38Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:12.336260+00:00"
+      "checked_at": "2026-12-15T23:59:21.455521+00:00"
     },
     {
       "name": "019-rakka",
@@ -4958,9 +5420,10 @@
       "created": "2025-07-21",
       "updated": "2026-08-05T02:50:27Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:12.251430+00:00"
+      "checked_at": "2026-12-15T23:59:21.379874+00:00"
     },
     {
       "name": "005-meiro-game",
@@ -4969,9 +5432,10 @@
       "created": "2025-07-20T00:16:58Z",
       "updated": "2026-07-22T11:02:10Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:12.311553+00:00"
+      "checked_at": "2026-12-15T23:59:21.419641+00:00"
     },
     {
       "name": "005-meiro_game",
@@ -4980,9 +5444,10 @@
       "created": "2025-07-20",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:12.135615+00:00"
+      "checked_at": "2026-12-15T23:59:21.385296+00:00"
     },
     {
       "name": "003-amida-game",
@@ -4991,9 +5456,10 @@
       "created": "2025-07-19",
       "updated": "2026-07-19T23:03:09Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:12.149239+00:00"
+      "checked_at": "2026-12-15T23:59:21.401273+00:00"
     },
     {
       "name": "243-kyuusyoku",
@@ -5002,9 +5468,10 @@
       "created": "2025-07-10T12:01:35Z",
       "updated": "2025-12-01T03:58:23Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:12.259431+00:00"
+      "checked_at": "2026-12-15T23:59:21.383691+00:00"
     },
     {
       "name": "125-kyuusyoku",
@@ -5013,9 +5480,10 @@
       "created": "2025-07-10",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:12.181622+00:00"
+      "checked_at": "2026-12-15T23:59:26.129342+00:00"
     },
     {
       "name": "021-sanpo",
@@ -5024,9 +5492,10 @@
       "created": "2025-07-09",
       "updated": "2026-08-07T13:01:19Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:12.186042+00:00"
+      "checked_at": "2026-12-15T23:59:25.986644+00:00"
     },
     {
       "name": "068-rivers",
@@ -5035,9 +5504,10 @@
       "created": "2025-07-04",
       "updated": "2025-09-23T13:48:18Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:12.208108+00:00"
+      "checked_at": "2026-12-15T23:59:26.192637+00:00"
     },
     {
       "name": "017-action",
@@ -5046,9 +5516,10 @@
       "created": "2025-06-30",
       "updated": "2026-08-02T23:01:25Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:18.297101+00:00"
+      "checked_at": "2026-12-15T23:59:26.239825+00:00"
     },
     {
       "name": "011-kaimono-game",
@@ -5057,9 +5528,10 @@
       "created": "2025-06-21T00:18:41Z",
       "updated": "2026-07-26T08:36:09Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:18.331250+00:00"
+      "checked_at": "2026-12-15T23:59:26.040972+00:00"
     },
     {
       "name": "013-histry",
@@ -5068,9 +5540,10 @@
       "created": "2025-06-21",
       "updated": "2026-07-30T07:27:21Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:18.320196+00:00"
+      "checked_at": "2026-12-15T23:59:26.040138+00:00"
     },
     {
       "name": "011-kaimono_game",
@@ -5079,9 +5552,10 @@
       "created": "2025-06-21",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:18.280514+00:00"
+      "checked_at": "2026-12-15T23:59:26.192390+00:00"
     },
     {
       "name": "008-sannaru-game",
@@ -5090,9 +5564,10 @@
       "created": "2025-06-19T11:45:19Z",
       "updated": "2026-07-25T07:44:12Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:18.293322+00:00"
+      "checked_at": "2026-12-15T23:59:26.194298+00:00"
     },
     {
       "name": "008-sannaru_game",
@@ -5101,9 +5576,10 @@
       "created": "2025-06-19",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:18.299490+00:00"
+      "checked_at": "2026-12-15T23:59:31.459622+00:00"
     },
     {
       "name": "004-battle-game",
@@ -5112,9 +5588,10 @@
       "created": "2025-06-19",
       "updated": "2026-07-21T12:35:11Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:18.335348+00:00"
+      "checked_at": "2026-12-15T23:59:31.535881+00:00"
     },
     {
       "name": "310-rpg",
@@ -5123,9 +5600,10 @@
       "created": "2025-06-15T06:01:32Z",
       "updated": "2026-08-29T08:20:53Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:18.281415+00:00"
+      "checked_at": "2026-12-15T23:59:31.454678+00:00"
     },
     {
       "name": "208-rpg",
@@ -5134,9 +5612,10 @@
       "created": "2025-06-15",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:18.287737+00:00"
+      "checked_at": "2026-12-15T23:59:31.454053+00:00"
     },
     {
       "name": "014-dokidoki",
@@ -5145,9 +5624,10 @@
       "created": "2025-06-14",
       "updated": "2026-07-31T11:44:30Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:18.959402+00:00"
+      "checked_at": "2026-12-15T23:59:31.511949+00:00"
     },
     {
       "name": "001-neko_catch_game",
@@ -5156,9 +5636,10 @@
       "created": "2025-06-14",
       "updated": "2025-10-25T07:57:44Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:18.371305+00:00"
+      "checked_at": "2026-12-15T23:59:31.515897+00:00"
     },
     {
       "name": "012-buysell_game",
@@ -5167,9 +5648,10 @@
       "created": "2025-06-03",
       "updated": "2025-11-09T11:24:22Z",
       "source": "既存目次,個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:18.363403+00:00"
+      "checked_at": "2026-12-15T23:59:31.556276+00:00"
     },
     {
       "name": "010-senntaku-game",
@@ -5178,9 +5660,10 @@
       "created": "2025-05-31T13:23:23Z",
       "updated": "2026-07-27T12:59:14Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:24.209890+00:00"
+      "checked_at": "2026-12-15T23:59:31.642709+00:00"
     },
     {
       "name": "010-senntaku_game",
@@ -5189,9 +5672,10 @@
       "created": "2025-05-31",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:24.246641+00:00"
+      "checked_at": "2026-12-15T23:59:36.958130+00:00"
     },
     {
       "name": "007-iro-game",
@@ -5200,9 +5684,10 @@
       "created": "2025-05-27T10:20:04Z",
       "updated": "2026-07-24T13:33:23Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:24.282511+00:00"
+      "checked_at": "2026-12-15T23:59:36.810236+00:00"
     },
     {
       "name": "007-iro_game",
@@ -5211,9 +5696,10 @@
       "created": "2025-05-27",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:24.165457+00:00"
+      "checked_at": "2026-12-15T23:59:36.817207+00:00"
     },
     {
       "name": "002-kagoubutu-game",
@@ -5222,9 +5708,10 @@
       "created": "2025-05-10T05:10:47Z",
       "updated": "2026-07-19T09:06:26Z",
       "source": "個別リポジトリ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:24.219153+00:00"
+      "checked_at": "2026-12-15T23:59:36.843552+00:00"
     },
     {
       "name": "002-kagoubutu_game",
@@ -5233,9 +5720,10 @@
       "created": "2025-05-10",
       "updated": "",
       "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:24.159314+00:00"
+      "checked_at": "2026-12-15T23:59:36.840458+00:00"
     },
     {
       "name": "337-miteore-nazo3d",
@@ -5244,9 +5732,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:24.240587+00:00"
+      "checked_at": "2026-12-15T23:59:36.817727+00:00"
     },
     {
       "name": "336-pacific-flight-180",
@@ -5255,9 +5744,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:24.255103+00:00"
+      "checked_at": "2026-12-15T23:59:37.012454+00:00"
     },
     {
       "name": "335-coin-garden",
@@ -5266,9 +5756,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:24.186873+00:00"
+      "checked_at": "2026-12-15T23:59:36.797898+00:00"
     },
     {
       "name": "334-ryusen",
@@ -5277,9 +5768,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:24.124379+00:00"
+      "checked_at": "2026-12-15T23:59:42.103819+00:00"
     },
     {
       "name": "333-tomoshibi-dungeon",
@@ -5288,9 +5780,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:24.162142+00:00"
+      "checked_at": "2026-12-15T23:59:42.096286+00:00"
     },
     {
       "name": "332-return-vector",
@@ -5299,9 +5792,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:24.167478+00:00"
+      "checked_at": "2026-12-15T23:59:42.108196+00:00"
     },
     {
       "name": "331-senmyaku-breaker",
@@ -5310,9 +5804,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:29.595766+00:00"
+      "checked_at": "2026-12-15T23:59:42.063481+00:00"
     },
     {
       "name": "330-oyakudachi-sniper",
@@ -5321,9 +5816,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:29.596318+00:00"
+      "checked_at": "2026-12-15T23:59:42.050856+00:00"
     },
     {
       "name": "329-spice-yuusha",
@@ -5332,9 +5828,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:29.528227+00:00"
+      "checked_at": "2026-12-15T23:59:42.107241+00:00"
     },
     {
       "name": "328-stealth-orbit",
@@ -5343,9 +5840,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:29.522965+00:00"
+      "checked_at": "2026-12-15T23:59:42.087018+00:00"
     },
     {
       "name": "327-seoi-rocket-gp",
@@ -5354,9 +5852,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:29.524361+00:00"
+      "checked_at": "2026-12-15T23:59:42.100748+00:00"
     },
     {
       "name": "326-yuusha-no-hinan-sakusen",
@@ -5365,9 +5864,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:29.577830+00:00"
+      "checked_at": "2026-12-15T23:59:47.434836+00:00"
     },
     {
       "name": "325-day097",
@@ -5376,9 +5876,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:29.598911+00:00"
+      "checked_at": "2026-12-15T23:59:47.427054+00:00"
     },
     {
       "name": "323-hikari-no-shizuku",
@@ -5387,9 +5888,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:29.558885+00:00"
+      "checked_at": "2026-12-15T23:59:47.403533+00:00"
     },
     {
       "name": "322-raiko",
@@ -5398,9 +5900,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:29.538859+00:00"
+      "checked_at": "2026-12-15T23:59:47.428549+00:00"
     },
     {
       "name": "322-bokura-no-yuyake-machi",
@@ -5409,9 +5912,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:29.535138+00:00"
+      "checked_at": "2026-12-15T23:59:47.455504+00:00"
     },
     {
       "name": "321-goken-no-majo",
@@ -5420,9 +5924,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:29.597501+00:00"
+      "checked_at": "2026-12-15T23:59:47.414886+00:00"
     },
     {
       "name": "320-midnight-lapis",
@@ -5431,9 +5936,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:29.479889+00:00"
+      "checked_at": "2026-12-15T23:59:47.404224+00:00"
     },
     {
       "name": "319-karasu-kakidoro",
@@ -5442,9 +5948,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:35.591412+00:00"
+      "checked_at": "2026-12-15T23:59:47.456344+00:00"
     },
     {
       "name": "318-catch-the-phone",
@@ -5453,9 +5960,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:35.647936+00:00"
+      "checked_at": "2026-12-15T23:59:52.731666+00:00"
     },
     {
       "name": "316-korogari-kyubin",
@@ -5464,9 +5972,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:35.541050+00:00"
+      "checked_at": "2026-12-15T23:59:52.726674+00:00"
     },
     {
       "name": "315-neko-furu",
@@ -5475,9 +5984,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:35.755386+00:00"
+      "checked_at": "2026-12-15T23:59:52.685430+00:00"
     },
     {
       "name": "314-nezou-no-kamisama",
@@ -5486,9 +5996,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:35.611609+00:00"
+      "checked_at": "2026-12-15T23:59:52.688291+00:00"
     },
     {
       "name": "313-kyonin-kagemaru",
@@ -5497,9 +6008,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:35.757402+00:00"
+      "checked_at": "2026-12-15T23:59:52.727033+00:00"
     },
     {
       "name": "312-animal-race-gp",
@@ -5508,9 +6020,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:35.596818+00:00"
+      "checked_at": "2026-12-15T23:59:52.751387+00:00"
     },
     {
       "name": "310-titan-battle-gp",
@@ -5519,9 +6032,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:35.589087+00:00"
+      "checked_at": "2026-12-15T23:59:52.727690+00:00"
     },
     {
       "name": "309-kyojin-no-ashiato",
@@ -5530,9 +6044,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:35.551262+00:00"
+      "checked_at": "2026-12-15T23:59:52.735822+00:00"
     },
     {
       "name": "308-day080",
@@ -5541,9 +6056,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:35.589682+00:00"
+      "checked_at": "2026-12-15T23:59:57.946924+00:00"
     },
     {
       "name": "305-eto-keshi2",
@@ -5552,9 +6068,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:35.714348+00:00"
+      "checked_at": "2026-12-15T23:59:57.964996+00:00"
     },
     {
       "name": "304-yakushima-longarms",
@@ -5563,9 +6080,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:35.711638+00:00"
+      "checked_at": "2026-12-15T23:59:57.954824+00:00"
     },
     {
       "name": "303-orbital-sweeper",
@@ -5574,9 +6092,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:41.966674+00:00"
+      "checked_at": "2026-12-15T23:59:57.950260+00:00"
     },
     {
       "name": "302-butterfly-garden",
@@ -5585,9 +6104,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:41.898507+00:00"
+      "checked_at": "2026-12-15T23:59:57.958019+00:00"
     },
     {
       "name": "301-deaigashira-crash",
@@ -5596,9 +6116,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:41.927156+00:00"
+      "checked_at": "2026-12-15T23:59:57.942794+00:00"
     },
     {
       "name": "289-neon-dash",
@@ -5607,9 +6128,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:41.952300+00:00"
+      "checked_at": "2026-12-15T23:59:57.956946+00:00"
     },
     {
       "name": "275-takegiri",
@@ -5618,9 +6140,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:41.954024+00:00"
+      "checked_at": "2026-12-15T23:59:57.960736+00:00"
     },
     {
       "name": "274-takigyo-mousou",
@@ -5629,9 +6152,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:41.932864+00:00"
+      "checked_at": "2026-12-16T00:00:03.196501+00:00"
     },
     {
       "name": "273-tsumeshogi-100ren",
@@ -5640,9 +6164,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:41.919333+00:00"
+      "checked_at": "2026-12-16T00:00:03.174442+00:00"
     },
     {
       "name": "272-getsuyo-tsukin-rpg",
@@ -5651,9 +6176,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:41.887747+00:00"
+      "checked_at": "2026-12-16T00:00:03.185530+00:00"
     },
     {
       "name": "271-nihyaku-toka",
@@ -5662,9 +6188,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:42.000978+00:00"
+      "checked_at": "2026-12-16T00:00:03.157759+00:00"
     },
     {
       "name": "269-neon-dragon",
@@ -5673,9 +6200,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:41.950440+00:00"
+      "checked_at": "2026-12-16T00:00:03.157338+00:00"
     },
     {
       "name": "268-final-brawl",
@@ -5684,9 +6212,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:41.878034+00:00"
+      "checked_at": "2026-12-16T00:00:03.163098+00:00"
     },
     {
       "name": "267-ichiyajo",
@@ -5695,9 +6224,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:41.959291+00:00"
+      "checked_at": "2026-12-16T00:00:03.146938+00:00"
     },
     {
       "name": "266-nekotsumi",
@@ -5706,9 +6236,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:47.542999+00:00"
+      "checked_at": "2026-12-16T00:00:03.223604+00:00"
     },
     {
       "name": "265-halloween-mansion",
@@ -5717,9 +6248,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:47.587627+00:00"
+      "checked_at": "2026-12-16T00:00:08.672087+00:00"
     },
     {
       "name": "264-jutai-drive",
@@ -5728,9 +6260,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:47.599114+00:00"
+      "checked_at": "2026-12-16T00:00:09.337860+00:00"
     },
     {
       "name": "263-tenken-no-mine",
@@ -5739,9 +6272,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:47.499482+00:00"
+      "checked_at": "2026-12-16T00:00:08.681513+00:00"
     },
     {
       "name": "262-eto-keshi",
@@ -5750,9 +6284,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:47.545612+00:00"
+      "checked_at": "2026-12-16T00:00:08.947364+00:00"
     },
     {
       "name": "261-hakureidake-tozan",
@@ -5761,9 +6296,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:47.498496+00:00"
+      "checked_at": "2026-12-16T00:00:09.342541+00:00"
     },
     {
       "name": "257-ippando-drive-3d",
@@ -5772,9 +6308,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:47.611335+00:00"
+      "checked_at": "2026-12-16T00:00:08.650724+00:00"
     },
     {
       "name": "256-hoshikake-ds",
@@ -5783,9 +6320,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:47.501994+00:00"
+      "checked_at": "2026-12-16T00:00:08.671820+00:00"
     },
     {
       "name": "255-chiso-kanteidan",
@@ -5794,9 +6332,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:47.547519+00:00"
+      "checked_at": "2026-12-16T00:00:08.647504+00:00"
     },
     {
       "name": "254-torishirabeshitsu-2352",
@@ -5805,9 +6344,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:47.572582+00:00"
+      "checked_at": "2026-12-16T00:00:13.924574+00:00"
     },
     {
       "name": "251-sushi-kanji-shobu",
@@ -5816,9 +6356,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:47.574395+00:00"
+      "checked_at": "2026-12-16T00:00:13.966644+00:00"
     },
     {
       "name": "250-hoshimeguri-kokai-nisshi",
@@ -5827,9 +6368,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:47.557742+00:00"
+      "checked_at": "2026-12-16T00:00:13.875148+00:00"
     },
     {
       "name": "248-day072",
@@ -5838,9 +6380,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:53.669113+00:00"
+      "checked_at": "2026-12-16T00:00:13.926822+00:00"
     },
     {
       "name": "247-shiomiso",
@@ -5849,9 +6392,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:53.698516+00:00"
+      "checked_at": "2026-12-16T00:00:13.924903+00:00"
     },
     {
       "name": "246-gesshoku-no-keiyakusha",
@@ -5860,9 +6404,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:53.871439+00:00"
+      "checked_at": "2026-12-16T00:00:13.945740+00:00"
     },
     {
       "name": "245-raiken-hikari",
@@ -5871,9 +6416,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:53.705643+00:00"
+      "checked_at": "2026-12-16T00:00:13.946031+00:00"
     },
     {
       "name": "244-hajimari-no-shima",
@@ -5882,9 +6428,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:53.709900+00:00"
+      "checked_at": "2026-12-16T00:00:13.883389+00:00"
     },
     {
       "name": "243-shiosai-no-yoru",
@@ -5893,9 +6440,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:53.668726+00:00"
+      "checked_at": "2026-12-16T00:00:19.241961+00:00"
     },
     {
       "name": "242-konta-factory",
@@ -5904,9 +6452,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:53.687798+00:00"
+      "checked_at": "2026-12-16T00:00:19.243832+00:00"
     },
     {
       "name": "092-slime-vania",
@@ -5915,9 +6464,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:53.755361+00:00"
+      "checked_at": "2026-12-16T00:00:19.408432+00:00"
     },
     {
       "name": "040-sound-novel-creator",
@@ -5926,9 +6476,10 @@
       "created": "",
       "updated": "",
       "source": "まとめ内フォルダ候補",
+      "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-15T12:46:53.677877+00:00"
+      "checked_at": "2026-12-16T00:00:19.194681+00:00"
     }
   ]
 }
