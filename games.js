@@ -1,5 +1,12 @@
 window.HUB_GAMES = [
   {
+    "repo": "150-kussunna",
+    "title": "屈すんな！ハネノケ9",
+    "one": "天から降る妬み・重圧などの圧力を連打ではねのけ、9人を守る3分間",
+    "created": "2026-12-19",
+    "url": "https://titan11111.github.io/150-kussunna/"
+  },
+  {
     "repo": "372-soyokaze-jima",
     "title": "そよかぜ島 ひかりのかけら",
     "one": "島を歩き・泳ぎ・グライダーで飛んで、8つの光のかけらを集める3Dオープンワールド",
