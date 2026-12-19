@@ -912,7 +912,7 @@ function nextAfterResult(){if(sparkle<=0){toEnding();return;}ti++;if(ti>=ORDER.l
 function pos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(_){}if(AC)initBus();}voiceUnlock();if(AC&&AC.state==='suspended')AC.resume();
 const p=pos(e);
-if(state==='title'){if(p.x>304&&p.y<62){BGM.mute=!BGM.mute;try{localStorage.setItem('miteore_mute',BGM.mute?'1':'0')}catch(_){}BGM.cur='?';SFX.tap();return;}SFX.tap();if(p.y>592&&p.y<634&&p.x>100&&p.x<260){state='diary';dp=0;stT=0;}else startGame();}
+if(state==='title'){if(p.x>304&&p.y<62){BGM.mute=!BGM.mute;try{localStorage.setItem('miteore_mute',BGM.mute?'1':'0')}catch(_){}BGM.cur='?';SFX.tap();return;}SFX.tap();if(p.y>572&&p.y<614&&p.x>100&&p.x<260){state='diary';dp=0;stT=0;}else startGame();}
 else if(state==='diary'){if(p.y>584&&p.y<624){if(p.x<120&&dp>0){dp--;SFX.tap();}else if(p.x>240&&dp<1){dp++;SFX.tap();}else if(p.x>=120&&p.x<=240){SFX.tap();state='title';stT=0;}}}
 else if(state==='intro'){if(stT<2.3)stT=2.3;else if(p.y>372&&p.y<466&&p.x>30&&p.x<330){const b=p.x>=180;if(b){SFX.kira();boastPop=.5;}else SFX.tap();startTrial(b);}}
 else if(state==='game'){if(cur&&!cur.status&&cur.down)cur.down(p.x,p.y);}
@@ -947,7 +947,7 @@ ctx.strokeStyle='rgba(255,240,190,.8)';ctx.lineWidth=2.5;for(let i=0;i<3;i++){co
 drawDisciple(dx,dy-hop,1.35,100);for(let i=0;i<10;i++){const a=GT*.9+i*TAU/10,r=62+Math.sin(GT*3+i)*10;star(dx+Math.cos(a)*r,dy-72-hop+Math.sin(a)*r*.8,3+3*Math.abs(Math.sin(GT*4+i)),i%3?'#ffe96a':'#fff',GT*3+i);}
 for(let i=0;i<6;i++){const k=(GT*.7+i/6)%1;ctx.globalAlpha=1-k;star(dx-30+hash(i,5)*60,dy-110-k*90,4,'#ffd0f0',GT*4);}ctx.globalAlpha=1;}drawFG({branch:1,col:'rgba(30,12,24,.92)',motes:'petal',mn:10});
 bubble(165,290,185,['師匠なら','できますよね！✨'],250,380,14);
-txt(TRIALS.length+'の試練から8つ・毎回ランダム',180,528,15,'#fff6d0');if(best>0)txt('ハイスコア '+best,180,550,12,'rgba(255,246,208,.8)');if(Math.sin(GT*4)>-.3)txtO('TAP TO START',180,574,22,'#fff','#5a2a1a',5);rr(105,596,150,34,12);ctx.fillStyle='rgba(251,243,220,.92)';ctx.fill();ctx.strokeStyle='#8a3b2a';ctx.lineWidth=2;ctx.stroke();txt('📖 弟子の日記 '+diaryCount()+'/'+TRIALS.length,180,613,13,'#5a2a1a');rr(312,12,38,38,10);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fill();txt(BGM.mute?'🔇':'🔊',331,32,18,'#fff');txt('音声：VOICEVOX:ずんだもん／VOICEVOX:ちび式じい',180,634,9,'rgba(255,246,208,.75)','center',GF,'normal');}
+txt(TRIALS.length+'の試練から8つ・毎回ランダム',180,508,15,'#fff6d0');if(best>0)txt('ハイスコア '+best,180,530,12,'rgba(255,246,208,.8)');if(Math.sin(GT*4)>-.3)txtO('TAP TO START',180,554,22,'#fff','#5a2a1a',5);rr(105,576,150,34,12);ctx.fillStyle='rgba(251,243,220,.92)';ctx.fill();ctx.strokeStyle='#8a3b2a';ctx.lineWidth=2;ctx.stroke();txt('📖 弟子の日記 '+diaryCount()+'/'+TRIALS.length,180,593,13,'#5a2a1a');rr(312,12,38,38,10);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fill();txt(BGM.mute?'🔇':'🔊',331,32,18,'#fff');txt('VOICEVOX:ずんだもん',180,620,11,'rgba(255,246,208,.92)','center',GF,'normal');txt('VOICEVOX:ちび式じい',180,633,11,'rgba(255,246,208,.92)','center',GF,'normal');}
 
 function drawIntro(){const tr=TRIALS[ORDER[ti]];drawWorld(tr.pal||'day');ctx.fillStyle='#5a4a3a';ctx.fillRect(0,500,W,140);
 drawSage(110,505,1.4,{staff:stT<1.3,pose:stT>=1.3?'fist':'stand',eyes:stT>=1.3?'open':''});drawDisciple(262,505,1.3,sparkle);drawFG({grass:1});
