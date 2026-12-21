@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "blender": "4.3.2",
+  "collection": "TITAN_Human_Base",
+  "objects": 35,
+  "meshes": 34,
+  "bones": 41,
+  "studio_excluded": true,
+  "animation_changes_after_append": true,
+  "pose_matrix_delta": 0.2333744466304779,
+  "scope": "Collection extraction and motion smoke test; not a medical or engine validation."
+}

@@ -1,0 +1,94 @@
+{
+  "asset_id": "titan-human-v1",
+  "version": "1.0.0",
+  "created_jst": "2026-12-21",
+  "repository": "titan11111/titan11111.github.io",
+  "path": "shared-assets/humans/titan-human-v1",
+  "entrypoint": "README.md",
+  "model": "titan-human.blend",
+  "append_collection": "TITAN_Human_Base",
+  "rig": "Human_Rig",
+  "blender": "4.3.2",
+  "units": "meters",
+  "up_axis": "+Z",
+  "forward_axis": "-Y",
+  "height_m_approx": 1.72,
+  "bones": 41,
+  "body_meshes": 34,
+  "rest_frame": 70,
+  "actions": {
+    "WALK_32f": 32,
+    "JOG_20f": 20
+  },
+  "validation": "append-validation.json",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 1310,
+      "sha256": "bf81daf65ff70287d7293f9f8f2b8488b915d185eae5706ac762baf015f03013"
+    },
+    {
+      "path": "HUMAN-MOTION-NOTES.md",
+      "bytes": 3548,
+      "sha256": "239e77c2ff6e7aad5a96f6fa9c609fc48e699a753b6926f830fd555f6debfe43"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4526,
+      "sha256": "e5238783a4cb07163c3468cffc0af3a0fb1fc17986deada6a6c64b2139b3926c"
+    },
+    {
+      "path": "append-validation.json",
+      "bytes": 337,
+      "sha256": "dd16c268edcab8f04bda4fa75973cc17126372e1a5443f6baca1e04ea4b96086"
+    },
+    {
+      "path": "motion.mp4",
+      "bytes": 297428,
+      "sha256": "0947676ec8b2354eb02c76687fdc78fd9f1e88d225db19db9adaa84d9454a85f"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 389934,
+      "sha256": "efa5e1c2e3089d2f2a82163ea76fe6d586c3d41ead93c1e7d07b334a51b50b9b"
+    },
+    {
+      "path": "scripts/build_human.py",
+      "bytes": 21218,
+      "sha256": "3daefe24ccd9a2e3f529cfca6c6e0cc257173b217a3c14c82b3b23ceeac1c1aa"
+    },
+    {
+      "path": "scripts/prepare_reusable_human.py",
+      "bytes": 1254,
+      "sha256": "4e4419386720ff7a8b8d4bd3d20116a0f19e0f34ca6a4522cb162aba8ee6005e"
+    },
+    {
+      "path": "scripts/render_motion.py",
+      "bytes": 1151,
+      "sha256": "4c9ff2b94973dc041e7d0424c0d45d96377df144dcbdd532d06c3cf0fbf02d84"
+    },
+    {
+      "path": "scripts/validate_render.py",
+      "bytes": 3948,
+      "sha256": "c43f159c308e9e2c7205d7c146421b13473c04278160e900cb25d215a266bdf6"
+    },
+    {
+      "path": "titan-human.blend",
+      "bytes": 522596,
+      "sha256": "8a83bf577ecf3ff1b7bbb172d3d8cf328e48a5e84b92619ba05749ae1c25101d"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 10769,
+      "sha256": "91f87899fa0ef8b429d48139a66dc93bacae6dc7c2392da77f1fd369fed1fe74"
+    }
+  ],
+  "limitations": [
+    "Segmented mannequin surfaces, not a seamless retopologized body.",
+    "No detailed muscle/force simulation.",
+    "No exact foot locking or smooth walk/jog transition.",
+    "No target-engine validation."
+  ],
+  "local_copy_recommendation": "~/Desktop/ゲームアーカイブ/共通素材/人体/titan-human-v1/",
+  "local_copy_installed": false
+}
