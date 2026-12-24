@@ -55,6 +55,7 @@ button:focus-visible{outline:3px solid var(--kin);outline-offset:2px}
 <div id="pop" class="m" hidden></div>
 <section id="g" hidden><button id="gx">もどる</button><h2>二十の表情</h2><div class="row" id="gf"></div><h2>二十の動き</h2><div class="row" id="gm"></div></section>
 <section id="end" hidden><div><h2 class="m"></h2><p></p><button class="big" id="again">もう一度、旅に出る</button></div></section>
+<script>{let ok=0;try{ok=!!document.createElement('canvas').getContext('webgl2')}catch{} if(!ok){document.getElementById('cred').textContent='この端末では3Dを表示できません。スマホのSafariやChromeで開いてください。';document.getElementById('load').hidden=true}}</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module" src="game.js"></script>
 </body></html>
