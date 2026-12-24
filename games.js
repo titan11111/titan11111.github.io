@@ -1,5 +1,12 @@
 window.HUB_GAMES = [
   {
+    "repo": "373-toku-bouzu",
+    "title": "徳をつむ坊主",
+    "one": "村人と怪異が暮らす4つの村をめぐり、悩みに三択で答えて徳をつむ3Dの旅",
+    "created": "2026-12-24",
+    "url": "https://titan11111.github.io/373-toku-bouzu/"
+  },
+  {
     "repo": "150-kussunna",
     "title": "屈すんな！ハネノケ9",
     "one": "天から降る妬み・重圧などの圧力を連打ではねのけ、9人を守る3分間",

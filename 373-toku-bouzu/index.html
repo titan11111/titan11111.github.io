@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>徳をつむ坊主</title>
+<meta name="description" content="旅の坊主が四つの村をめぐり、村人と怪異の悩みに三択で答えて徳をつむ3Dゲーム">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sumi:#17161a;--washi:#f1e7d2;--kesa:#d9822b;--shu:#b5331f;--kin:#e8bd5a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sumi);color:var(--washi);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--kin);outline-offset:2px}
+[hidden]{display:none!important}.m{font-family:"Yuji Syuku","Hiragino Mincho ProN",serif}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 55%,rgba(8,6,12,.5))}
+#fade{position:fixed;inset:0;background:#0b0a0d;pointer-events:none;transition:opacity .5s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c"></canvas><div id="vig"></div><div id="fade"></div>
+<style>
+#title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:max(5vh,20px) 20px max(5vh,24px);text-align:center;background:linear-gradient(#0b0a0d99,transparent 38%,transparent 60%,#0b0a0dcc)}
+#title h1{margin:0;font-weight:400;font-size:clamp(46px,13vw,92px);line-height:1.05;text-shadow:0 3px 24px #000a}
+#title p{margin:10px 0 0;font-size:17px;text-shadow:0 1px 8px #000}
+.menu{display:grid;gap:12px;width:min(340px,100%)}
+.big{min-height:56px;padding:10px 20px;background:var(--kesa);color:#1d1208;font-weight:700;font-size:19px;border-radius:4px;box-shadow:0 5px 0 #8a4a12}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #8a4a12}.sub{background:#1d1b20d9;color:var(--washi);box-shadow:0 5px 0 #0006;font-size:17px;min-height:50px}
+#load{height:6px;background:#0007;border-radius:3px;overflow:hidden}#load i{display:block;height:100%;width:0;background:var(--kin)}
+#cred{font-size:13px;opacity:.75;margin:0}
+</style>
+<section id="title"><div><h1 class="m">徳をつむ坊主</h1><p>村をめぐり、悩みに答え、<br>怪異とも向きあう。</p></div>
+<div class="menu"><div id="load" role="progressbar" aria-label="読み込み"><i></i></div><button class="big" id="go" hidden>旅に出る</button><button class="big sub" id="cont" hidden>つづきから</button><button class="big sub" id="gal" hidden>坊主の二十面相</button><p id="cred">したくをしています…</p></div></section>
+<style>
+#hud{position:fixed;inset:0;pointer-events:none}#hud>*{pointer-events:auto}
+#toku{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;width:92px;height:92px;pointer-events:none}#toku text{fill:var(--washi);text-anchor:middle}
+#place{position:absolute;top:max(16px,env(safe-area-inset-top));left:16px;font-size:26px;line-height:1.2;text-shadow:0 2px 10px #000c;pointer-events:none}#place small{display:block;font:500 14px/1.5 "Zen Kaku Gothic New",sans-serif}
+#stick{position:absolute;left:22px;bottom:30px;width:128px;height:128px;border-radius:50%;background:#17161a66;border:2px solid #f1e7d255}#stick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--washi);opacity:.85}
+#wait{position:absolute;left:50%;top:34%;transform:translateX(-50%);width:max-content;max-width:86%;padding:10px 18px;border-radius:4px;background:#17161ad9;text-align:center}
+#mut{position:fixed;left:0;top:0;padding:5px 13px;border-radius:14px;background:#f1e7d2f0;color:#17161a;font-size:15px;font-weight:700;white-space:nowrap;pointer-events:none}
+#acts{position:absolute;right:18px;bottom:34px;display:grid;gap:12px;justify-items:end}
+#acts button{min-height:52px;padding:8px 20px;border-radius:4px;background:#17161ad0;font-weight:700}#acts #talkB{background:var(--kesa);color:#1d1208;font-size:19px;min-height:60px;animation:pu 1.2s infinite}#acts [aria-pressed=true]{background:var(--washi);color:var(--sumi)}
+@keyframes pu{50%{transform:scale(1.05)}}
+#dlg{position:fixed;left:0;right:0;bottom:0;padding:0 14px max(16px,env(safe-area-inset-bottom));display:grid;gap:10px;justify-items:center}
+#say{width:min(720px,100%);background:#17161aeb;padding:14px 20px 16px;border-radius:4px;min-height:104px;position:relative;text-align:left}#say b{display:block;color:var(--kin);font-weight:400;font-size:18px}#say p{margin:2px 0 0;font-size:19px;line-height:1.65;font-weight:500}
+#say.next::after{content:"";position:absolute;right:16px;bottom:14px;border:8px solid transparent;border-top-color:var(--washi);border-bottom:0;animation:bo .8s infinite}@keyframes bo{50%{transform:translateY(5px)}}
+#ch{width:min(720px,100%);display:grid;gap:9px}#ch button{min-height:56px;padding:9px 18px;text-align:left;background:var(--washi);color:var(--sumi);font-size:18px;line-height:1.4;font-weight:700;border-radius:3px;box-shadow:0 4px 0 #a08d66;animation:in .35s backwards}#ch button:active,#ch button:hover{background:#ffd9a0}@keyframes in{from{opacity:0;transform:translateY(16px)}}
+#pop{position:fixed;left:0;right:0;top:15vh;text-align:center;pointer-events:none;text-shadow:0 3px 18px #000e}#pop b{display:block;font-weight:400;font-size:54px;line-height:1.1;color:var(--kin)}#pop span{font-size:22px}
+#g{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding-bottom:max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent 62%,#0b0a0de0)}#g>*{pointer-events:auto}#g h2{margin:0 16px;font-size:17px;font-weight:700}
+.row{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 6px;touch-action:pan-x;scrollbar-width:none}.row button{flex:none;min-height:46px;padding:6px 16px;background:#17161ae0;border-radius:3px;font-size:16px}.row button[aria-pressed=true]{background:var(--kesa);color:#1d1208;font-weight:700}
+#gx{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;min-height:46px;padding:6px 18px;background:#17161ae0;border-radius:3px}
+#end{position:fixed;inset:0;display:grid;align-content:end;justify-items:center;padding:20px;text-align:center;background:linear-gradient(transparent 35%,#0b0a0de6)}#end h2{margin:0;font-weight:400;font-size:clamp(38px,10vw,64px);line-height:1.15;color:var(--kin)}#end p{margin:8px 0 18px;font-size:18px;max-width:30em}
+</style>
+<section id="hud" hidden><div id="place" class="m"></div><svg id="toku" viewBox="-50 -50 100 100" role="img" aria-label="徳の数珠"></svg><div id="wait" role="status" hidden></div><div id="stick" aria-hidden="true"><i></i></div><div id="acts"><button id="talkB" hidden>話をきく</button><button id="autoB" aria-pressed="false">おまかせ歩き</button></div></section>
+<section id="dlg" hidden><div id="ch"></div><div id="say"><b class="m"></b><p aria-live="polite"></p></div></section>
+<div id="pop" class="m" hidden></div>
+<section id="g" hidden><button id="gx">もどる</button><h2>二十の表情</h2><div class="row" id="gf"></div><h2>二十の動き</h2><div class="row" id="gm"></div></section>
+<section id="end" hidden><div><h2 class="m"></h2><p></p><button class="big" id="again">もう一度、旅に出る</button></div></section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="game.js"></script>
+</body></html>

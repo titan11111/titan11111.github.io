@@ -1,0 +1,113 @@
+// 相談の中身。答え = [ことば, 徳(3/1/0), 坊主の表情, 坊主の動き, 相手の返事, 相手の表情, 相手の動き]
+export const FOLK=[
+{id:'Tsuru',name:'お鶴ばあさん',v:0,side:-1,tall:1.46,ask:'tired',q:[
+ ['嫁の味噌汁が、しょっぱくてのう。毎朝つらいんじゃ。',[
+  ['明日は一緒に作ってみなされ',3,'hohoemi','nagusame','そうか。わしが教えりゃ、よかったんじゃな。','smile','ojigi'],
+  ['湯を足して飲みなされ',1,'nigawarai','atamakaki','…まあ、飲めるがのう。','tired','talk'],
+  ['嫁を替えなされ',0,'gyouten','surprise','おまえさんを替えたいわ！','angry','surprise']],'文句のとなりに、ひと手間。'],
+ ['物忘れがひどうてな。はて、いま何を言うたかのう。',[
+  ['忘れたら、また聞きなされ。何度でも',3,'odayaka','unazuki','ほっほ。なら、安心して忘れられるわ。','smile','gassho'],
+  ['紙に書いて、貼りなされ',1,'shinken','talk','その紙を、どこに貼ったかのう。','tired','talk'],
+  ['拙僧も、名前を忘れ申した',0,'tere','atamakaki','…だれか、この人の寺を知らんかー！','surprise','surprise']],'何度聞かれても、はじめての顔で。']]},
+{id:'Gonza',name:'百姓の権左',v:0,side:1,tall:1.66,ask:'angry',q:[
+ ['となりの六助が、夜中におらの田の水を抜くだ！',[
+  ['水の番を決めて、日で分けなされ',3,'shinken','unazuki','んだな…六助の田も、カラカラだった。','smile','ojigi'],
+  ['夜どおし見張りなされ',1,'nayami','kangae','三日も寝てねえだよ…。','tired','talk'],
+  ['倍、抜き返しなされ',0,'ikari','ikkatsu','坊さまが戦を始めただーっ！','surprise','surprise']],'水は、分けるほど丸くなる。'],
+ ['朝から晩まで働いても、ちっとも楽にならねえだ。',[
+  ['今日は寝なされ。明日、段取りを見直そう',3,'odayaka','nagusame','寝ていいって、初めて言われただ…。','smile','gassho'],
+  ['励めば、いつか報われます',1,'shinken','talk','いつかって、いつだべ。','tired','talk'],
+  ['田を売って、坊主になりなされ',0,'tere','atamakaki','坊さまのほうが、忙しそうだべ。','angry','talk']],'休むのも、仕事のうち。']]},
+{id:'Jizo',name:'道ばたのお地蔵さま',v:0,side:-1,tall:1.4,yokai:1,q:[
+ ['坊主よ。みな笠をくれるのだが、重い。もう七枚だ。',[
+  ['一枚残して、旅人に貸しましょう',3,'hohoemi','gassho','それはよい。雨の日が、楽しみになった。'],
+  ['拙僧が、ぜんぶ預かります',1,'nigawarai','atamakaki','おぬしも、七枚は重いぞ。'],
+  ['石なのに、重いのですか',0,'utagai','kangae','…首は、こるのだ。']],'もらった親切は、回してよい。'],
+ ['願いごとが多すぎて、近ごろ眠れぬ。',[
+  ['聞くだけで、半分は叶っております',3,'satori','gassho','そうか。では、よく聞くとしよう。'],
+  ['一日三つまで、と札を立てましょう',1,'shinken','talk','四人目の子に、泣かれそうだ。'],
+  ['耳に、栓をいたしましょう',0,'nemui','nobi','石の耳に、穴はないぞ。']],'聞くことは、もう助けること。']]},
+{id:'Tahei',name:'庄屋の太兵衛',v:1,side:1,tall:1.62,ask:'tired',q:[
+ ['村の者が、わしの前だと黙りこむのだ。',[
+  ['先に、ご自分のしくじりを話しなされ',3,'odayaka','talk','肥溜めに落ちた話で、よいのか？','smile','talk'],
+  ['茶と団子を出しなされ',1,'hohoemi','unazuki','団子だけ食うて、帰りおった。','tired','talk'],
+  ['黙る者から、罰しなされ',0,'ikari','ikkatsu','…いま、わしも黙りたくなった。','surprise','surprise']],'上の者から、隙を見せる。'],
+ ['跡継ぎのせがれが、頼りなくてのう。',[
+  ['小さな役を一つ、任せきりなされ',3,'shinken','unazuki','口を出さぬのは、わしの修行だな。','smile','ojigi'],
+  ['手取り足取り、教えなされ',1,'nayami','kangae','それを十年やって、こうなのだ。','tired','talk'],
+  ['拙僧が、継ぎましょう',0,'tere','oowarai','団子が目当てであろう。','angry','talk']],'任せて、待つ。']]},
+{id:'Okoma',name:'町娘のお駒',v:1,side:-1,tall:1.56,ask:'tired',q:[
+ ['縁談が二つ。お金持ちの人と、優しい人。どっち？',[
+  ['困った日に、隣にいてほしいのは？',3,'odayaka','nagusame','…あ。もう、顔が浮かんじゃった。','smile','banzai'],
+  ['それは、優しいほうです',1,'shinken','talk','そんなにすぐ、決めないでよ。','angry','talk'],
+  ['両方、いただきなされ',0,'nigawarai','atamakaki','お坊さま、それは犯罪です。','surprise','surprise']],'答えは、たいてい本人の中にある。'],
+ ['染物の職人になりたいの。でも、親は反対で。',[
+  ['染めた布を一枚、見てもらいなされ',3,'shinken','unazuki','うん。口より、布で話してみる！','smile','banzai'],
+  ['親の言うことを、聞きなされ',1,'nayami','kangae','…お坊さまも、そう言うんだ。','tired','naku'],
+  ['夜逃げなら、手伝います',0,'oowarai','oowarai','その頭、夜でも目立つよ。','surprise','talk']],'想いは、形にすると届く。']]},
+{id:'Kappa',name:'河童の三平',v:1,side:1,tall:1.28,yokai:1,ask:'tired',meet:['odoroki','surprise'],q:[
+ ['相撲で、村の子に負けた…。もう河童やめたい。',[
+  ['その子に、技を教わりなされ',3,'hohoemi','nagusame','友だちになれるかな？ 行ってくる！','smile','banzai'],
+  ['毎日、しこを百回',1,'shinken','talk','五回で、皿の水がこぼれた…。','tired','talk'],
+  ['皿の水を、倍盛りにしなされ',0,'nigawarai','atamakaki','重くて、前に倒れたカッパ。','angry','naku']],'負けた相手は、いちばんの師匠。'],
+ ['皿が乾くのがこわくて、川から出られねえ。',[
+  ['竹筒に水を持って、十歩からじゃ',3,'odayaka','unazuki','十歩！ それなら、できるかも。','smile','banzai'],
+  ['ずっと、川におればよい',1,'nemui','nobi','…祭り、行ってみたかったな。','tired','naku'],
+  ['皿に、ふたをしなされ',0,'tere','atamakaki','鍋じゃねえ！','angry','surprise']],'こわい時は、小さく始める。']]},
+{id:'Oyone',name:'おかみのお米',v:2,side:-1,tall:1.55,ask:'angry',q:[
+ ['うちの熊五郎ったら、また飲んで帰ってきたの！',[
+  ['「心配だ」と、伝えてみなされ',3,'odayaka','nagusame','…怒ってばかりで、言ってなかったわ。','smile','ojigi'],
+  ['酒を、隠しなされ',1,'shinken','talk','あの人、鼻だけは利くのよ。','tired','talk'],
+  ['一緒に飲んで、忘れなされ',0,'oowarai','oowarai','あんた、熊五郎の回し者ね！','angry','surprise']],'怒りの下には、心配がいる。'],
+ ['子が三人。だーれも言うことを聞かないの。',[
+  ['一人ずつ、話を聞いてみなされ',3,'hohoemi','unazuki','順番ね。今夜は、末っ子からにする。','smile','gassho'],
+  ['もっと大きな声で叱りなされ',1,'ikkatsu','ikkatsu','村じゅうに、聞こえてるわよ。','tired','talk'],
+  ['母上が、家出しなされ',0,'utagai','kangae','…ちょっと、いいわね。','smile','talk']],'束ねるより、一人ずつ。']]},
+{id:'Kuma',name:'大工の熊五郎',v:2,side:1,tall:1.72,ask:'tired',q:[
+ ['酒をやめてえ。明日から、きっぱりやめる！',[
+  ['まず今日の一杯を、半分にしなされ',3,'shinken','unazuki','半分か。…それなら、嘘にならねえ。','smile','ojigi'],
+  ['その意気や、よし！',1,'oowarai','oowarai','昨日も、そう言われたんだよなあ。','tired','talk'],
+  ['では今夜は、飲み納めですな',0,'tere','atamakaki','坊さん、話がわかる！ …あれ？','smile','banzai']],'大きな誓いより、今日の半分。'],
+ ['女房が、三日も口をきいてくれねえ。',[
+  ['言い訳せず「すまん」と言いなされ',3,'shinken','talk','…それが、いちばん重い木材だな。','smile','ojigi'],
+  ['花を、贈りなされ',1,'hohoemi','unazuki','「何を隠してるの」って言われた。','surprise','surprise'],
+  ['静かで、よいではないか',0,'nemui','nobi','坊さん、後ろに女房いるぞ。','surprise','surprise']],'短い「すまん」は、長い言い訳に勝る。']]},
+{id:'Noppera',name:'のっぺらぼう',v:2,side:-1,tall:1.68,yokai:1,back:1,meet:['gyouten','koshinuke'],q:[
+ ['私には、顔がありません。だれも覚えてくれなくて。',[
+  ['声と、丁寧な物腰で覚えました',3,'hohoemi','gassho','…いま、笑っております。わかりますか。','','ojigi'],
+  ['名札を、つけなされ',1,'nayami','kangae','字を読む前に、みな逃げます。','','naku'],
+  ['拙僧が、筆で描きましょう',0,'oowarai','oowarai','へのへのもへじは、嫌です。','','surprise']],'人は、顔だけで覚えるものではない。'],
+ ['人を驚かせるのに、疲れてしまいました。',[
+  ['驚かせない日を、作りなされ',3,'odayaka','nagusame','ただの散歩…。いい響きですね。','','ojigi'],
+  ['新しい驚かせ方を、考えましょう',1,'shinken','talk','それ、休みではなく残業です。','','naku'],
+  ['拙僧の頭も、つるつるですぞ',0,'tere','atamakaki','負けました。…弟子にしてください。','','ojigi']],'役目を、おろす日があっていい。']]},
+{id:'Rokuro',name:'ろくろ首のお菊',v:3,side:1,tall:1.6,yokai:1,neck:1,ask:'tired',meet:['osore','surprise'],q:[
+ ['夜になると首が伸びて、よその家をのぞいちゃうの。',[
+  ['枕元に鈴を。鳴れば気づけます',3,'shinken','unazuki','鈴の音、好き。やってみる。','smile','ojigi'],
+  ['枕を、高くしなされ',1,'nemui','kangae','もう、天井より高いのよ。','tired','talk'],
+  ['で、何が見えましたかな',0,'utagai','kangae','お坊さま。煩悩、見えてますよ。','angry','surprise']],'癖は責めず、気づく工夫を。'],
+ ['首の長い女は、嫌われるかしら。',[
+  ['その首で、迷子を見つけてやりなされ',3,'hohoemi','nagusame','村でいちばん、遠くが見えるものね！','smile','banzai'],
+  ['隠しておけば、わかりません',1,'nayami','kangae','恋をすると、勝手に伸びるの。','tired','naku'],
+  ['洗濯物が、よく乾きますな',0,'nigawarai','atamakaki','干しませんっ！','angry','surprise']],'短所の置き場所を、変えてみる。']]},
+{id:'Oni',name:'赤鬼の権太夫',v:3,side:-1,tall:2.18,yokai:1,ask:'tired',meet:['osore','koshinuke'],q:[
+ ['みんな、おれを見ると逃げる。友だちがほしい。',[
+  ['重い荷を、そっと運んでやりなされ',3,'odayaka','nagusame','力なら、ある。そっと、だな。','smile','ojigi'],
+  ['笑顔の稽古を、しなされ',1,'nigawarai','atamakaki','笑ったら、もっと逃げた。','tired','naku'],
+  ['追いかけて、つかまえなされ',0,'osore','surprise','それ、鬼ごっこだぞ。','surprise','surprise']],'言葉が届かぬ日は、行いで。'],
+ ['節分の豆が…じつは、すごく痛い。',[
+  ['「痛い」と、言うてよいのですよ',3,'namida','gassho','…いたい。…うう、言えた。','smile','naku'],
+  ['その日は、留守にしなされ',1,'shinken','talk','毎年、行くところがない。','tired','naku'],
+  ['豆を、投げ返しなされ',0,'ikari','harae','村が、豆だらけになる。','surprise','surprise']],'強そうな人ほど、痛いと言えない。']]},
+{id:'Oyuki',name:'雪女のお雪',v:3,side:1,tall:1.63,yokai:1,snow:1,ask:'tired',meet:['iya','harae'],q:[
+ ['好きな人に触れると、凍らせてしまうのです。',[
+  ['文を書きなされ。言葉は凍りませぬ',3,'satori','unazuki','…あたたかい字を、練習します。','smile','gassho'],
+  ['厚い手袋を、しなされ',1,'shinken','talk','手袋ごと、凍りました。','tired','naku'],
+  ['夏に会えば、涼しいですな',0,'oowarai','oowarai','…お坊さまも、涼しくします？','angry','talk']],'触れずに届く、ぬくもりもある。'],
+ ['春が来ると、みんなに会えなくなるのが寂しい。',[
+  ['次の冬の約束を、しておきましょう',3,'namida','nagusame','約束…。待つのが、楽しみになりました。','smile','gassho'],
+  ['山のてっぺんで、暮らしなされ',1,'nayami','kangae','だれも、来てくれませんでした。','tired','naku'],
+  ['かき氷屋を、開きなされ',0,'tere','atamakaki','…儲かりそうですね。','surprise','talk']],'別れは、次の約束でやわらぐ。']]}
+];
+export const FACES={odayaka:'おだやか',hohoemi:'ほほえみ',oowarai:'大笑い',nigawarai:'苦笑い',odoroki:'おどろき',gyouten:'仰天',kanashimi:'悲しみ',namida:'もらい泣き',ikari:'怒り',ikkatsu:'一喝',nayami:'悩み',utagai:'疑い',osore:'おそれ',meisou:'瞑想',shinken:'真剣',tere:'照れ',nemui:'ねむい',akubi:'あくび',iya:'さむけ',satori:'悟り'};
+export const MOVES={idle:'たたずむ',walk:'歩く',hashiru:'走る',talk:'語る',gassho:'合掌',ojigi:'おじぎ',unazuki:'うなずく',kangae:'考える',nagusame:'なぐさめる',ikkatsu:'喝を入れる',oowarai:'腹で笑う',surprise:'のけぞる',koshinuke:'腰を抜かす',atamakaki:'頭をなでる',nobi:'のびをする',toomi:'遠くを見る',harae:'九字を切る',odori:'盆踊り',zazen:'坐禅',dokyo:'読経'};
