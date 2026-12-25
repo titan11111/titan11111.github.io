@@ -1,5 +1,5 @@
 // 村の暮らし：村人と怪異がうろうろし、仕事をし、立ち話をする
-import * as THREE from 'three';
+import {BIMYO_TSU} from './data.js'; import * as THREE from 'three';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {Human} from './human.js';
 const V3=THREE.Vector3, R=Math.random, pick=a=>a[Math.floor(R()*a.length)], wrap=d=>((d+Math.PI)%6.2832+6.2832)%6.2832-Math.PI;
@@ -41,7 +41,7 @@ export function makeLife(X){ const {scene,kit,npc,px,H,solids,VC,P,S,save,phone,
     h.stuck=Math.hypot(o.x-ox,o.z-oz)<h.v*dt*.3?h.stuck+dt:0; if(h.stuck>1.2){h.stuck=0;const q=spot(h);h.to=q;h.next='rest';if(h.pal){if(h.pal.st==='wait')h.pal.st='rest';h.pal=null}}
     h.home=w.glide?'idle':'walk'; h.play(h.home); if(!w.glide)h.act.walk.timeScale=Math.max(.3,h.v/w.V) ; h.gy=h.dir }
   function person(h,dt,mode){ const o=h.o.position,d=near(h),w=h.way; h.chatT-=dt; const see=mode==='walk'&&d<(h.ex?2.6:h.done?3.4:6.2)&&!(h.ex&&h.met>0);
-    if(h.mt>0&&(h.mt-=dt)<=0&&d<12)mutter(h,h.ex?pick(EXW):pick(w.w?.[h.done?(save().log[h.i]>=1?1:2):0]||[]));
+    if(h.mt>0&&(h.mt-=dt)<=0&&d<12)mutter(h,save().odd?.[h.ex?h.v0:h.f?.v]?pick(BIMYO_TSU):h.ex?pick(EXW):pick(w.w?.[h.done?((q=>Array.isArray(q)?q[0]>q[1]:q>=1)(save().log[h.i])?1:2):0]||[]));
     // 坊主に気づく：手を止めて、こちらを向く
     if(see){ if(!h.near){ h.near=1; if(h.pal){h.pal.st='rest';h.pal.tm=2;h.pal=null} h.st='meet'; h.v=0; h.home='idle'; h.play('idle'); if(h.done||h.ex){h.play('ojigi',true);h.met=30;h.mt=.6} else if(w.shy)h.play('surprise',true) } if(!h.f?.back||h.done)h.dir=ang(h,P.x,P.z); else h.dir=ang(h,P.x,P.z)+Math.PI*.9; h.gy=h.dir; if(h.ex&&h.since>2.2){h.near=0;h.st='rest';h.tm=.2} return }
     h.met-=dt; if(h.near){h.near=0;h.st='rest';h.tm=1+R()*2}
