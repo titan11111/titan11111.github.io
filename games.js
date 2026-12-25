@@ -1,5 +1,12 @@
 window.HUB_GAMES = [
   {
+    "repo": "377-kacho-boken",
+    "title": "課長、冒険中。",
+    "one": "出張中の課長がカバンで戦う、ローカル線の旅RPG（制作中の版）",
+    "created": "2026-12-25",
+    "url": "https://titan11111.github.io/377-kacho-boken/"
+  },
+  {
     "repo": "373-toku-bouzu",
     "title": "徳をつむ坊主",
     "one": "村人と怪異が暮らす4つの村をめぐり、悩みに三択で答えて徳をつむ3Dの旅",

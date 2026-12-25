@@ -1,0 +1,36 @@
+// 音。BGMはMMLから作ったループ、声はVOICEVOX、効果音はその場で合成
+let ac,master,buses={},noise,bgmSrc,bgmName='',want='',buf={}; export const vol={bgm:.6,se:.8,voice:1};
+const LOOP={battle:24.615374,title:41.739116,win:9.090907,town:36.923061,field:40,train:48,zako:25.945941,shoten:33.103448,shogun:25.945946,onsen:41.73913,taisho:24.615385};
+const load=n=>buf[n]??=fetch(`assets/audio/${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).catch(()=>null);
+export function startAudio(){ if(ac){ac.resume();return} const A=window.AudioContext||window.webkitAudioContext; if(!A)return;
+  try{ ac=new A(); master=ac.createDynamicsCompressor(); master.connect(ac.destination); for(const b of ['bgm','se','voice']){buses[b]=ac.createGain();buses[b].connect(master)} setVol();
+    noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate); const d=noise.getChannelData(0); for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    ['k_atk1','k_atk2','k_special','k_hit1','k_hit2','k_guard','t_atk','t_crush','t_cover','t_sumi','t_mochi','t_muneage','t_sujikai','t_kusabi','t_hit','t_combo','k_combo','e_can','e_claw','e_charge','e_blast','e_stun','k_spin','k_think','c_atk','c_heal','c_cure','c_bitter','c_special','c_hit','c_guard','s_slap','s_rice','s_charge','s_blast','s_stun','a_atk','a_denki','a_breaker','a_battery','a_special','a_hit','a_guard','sw_arai','sw_susugi','sw_hose','sw_mawaru','sw_dassui','sw_stun'].forEach(load) }catch{ac=null}
+  if(ac&&want){const w=want;want='';bgm(w)}
+  document.addEventListener('visibilitychange',()=>ac&&(document.hidden?ac.suspend():ac.resume())) }
+export function setVol(){ if(!ac)return; buses.bgm.gain.value=vol.bgm*.55; buses.se.gain.value=vol.se*.8; buses.voice.gain.value=vol.voice*1.1 }
+export async function bgm(n,once){ want=n; if(!ac||bgmName===n)return; bgmName=n; if(bgmSrc){const o=bgmSrc;bgmSrc=null;try{o.g.gain.setTargetAtTime(0,ac.currentTime,.12);o.s.stop(ac.currentTime+.6)}catch{}} if(!n)return;
+  const b=await load('bgm_'+n); if(!b||bgmName!==n)return; const s=ac.createBufferSource(),g=ac.createGain(); s.buffer=b; if(!once){s.loop=true;s.loopStart=.4;s.loopEnd=.4+LOOP[n]} s.connect(g).connect(buses.bgm); s.start(); bgmSrc={s,g} }
+let lineSrc,lineNo=0; // 物語の声：次のせりふへ進んだら、前の声は止める
+export async function line(n){ const id=++lineNo; if(lineSrc){try{lineSrc.stop()}catch{} lineSrc=null} if(!n||!ac||!vol.voice)return; await load(n); if(id===lineNo)lineSrc=await voice(n) }
+export async function voice(n){ if(!ac||!vol.voice)return; const b=await load(n); if(!b)return; const s=ac.createBufferSource(); s.buffer=b; if(n[0]==='e'||n[0]==='s'){ // 自販機らしいスピーカー声
+    const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1500;f.Q.value=.6; const g=ac.createGain();g.gain.value=1.5; s.connect(f).connect(g).connect(buses.voice) } else s.connect(buses.voice);
+  s.start(); if(bgmSrc){const g=bgmSrc.g.gain;g.setTargetAtTime(.45,ac.currentTime,.04);g.setTargetAtTime(1,ac.currentTime+b.duration,.2)} return s }
+const tone=(f,d,v,type='square',sl=1,at=0)=>{ const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain(); o.type=type; o.frequency.setValueAtTime(f,t); if(sl!==1)o.frequency.exponentialRampToValueAtTime(Math.max(20,f*sl),t+d); g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0008,t+d); o.connect(g).connect(buses.se); o.start(t); o.stop(t+d+.02) };
+const hit=(d,v,fr,type='lowpass',at=0,to)=>{ const t=ac.currentTime+at,s=ac.createBufferSource(); s.buffer=noise; const f=ac.createBiquadFilter(); f.type=type; f.frequency.setValueAtTime(fr,t); if(to)f.frequency.exponentialRampToValueAtTime(to,t+d); const g=ac.createGain(); g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0008,t+d); s.connect(f).connect(g).connect(buses.se); s.start(t,Math.random()); s.stop(t+d+.02) };
+const S={
+  move(){tone(620,.05,.12)}, ok(){tone(780,.06,.16);tone(1170,.09,.14,'square',1,.05)}, back(){tone(420,.08,.14,'square',.7)}, ng(){tone(170,.14,.2,'square',.8)},
+  step(){hit(.05,.18,700)}, swing(){hit(.18,.5,500,'bandpass',0,2600)}, whoosh(){hit(.4,.6,300,'bandpass',0,2200)},
+  smack(){hit(.12,1,1900);tone(150,.16,.7,'triangle',.35);hit(.06,.5,4200,'highpass')}, metal(){[523,811,1290].forEach(f=>tone(f,.22,.13,'triangle',.96));hit(.05,.5,3000,'highpass')},
+  heavy(){hit(.9,1.2,900,'lowpass',0,60);tone(92,.9,1,'sine',.3);hit(.25,.7,3000,'highpass');[330,415,620].forEach(f=>tone(f,.8,.12,'triangle',.9))},
+  stamp(){hit(.1,1,500);tone(110,.2,.8,'sine',.5)}, can(){hit(.08,.5,900,'bandpass');tone(300,.09,.25,'square',1.8)}, splash(){hit(.22,.5,2200,'bandpass',0,700);tone(700,.09,.12,'sine',2)},
+  wood(){tone(760,.07,.5,'triangle',.7);tone(380,.1,.5,'triangle',.6);hit(.05,.7,2400,'bandpass')}, ink(){hit(.04,.9,5200,'highpass');tone(1500,.12,.2,'triangle',.25)}, coin(){tone(1568,.1,.07,'triangle');tone(2093,.16,.06,'triangle',1,.05)},
+  chime(){[659,784,1047,784].forEach((f,i)=>tone(f,.55,.13,'sine',1,i*.24))}, brake(){hit(1.5,.5,3600,'bandpass',0,900);tone(1900,1.4,.05,'sawtooth',.4)},
+  grind(){hit(.26,.6,700,'bandpass',0,1500);tone(180,.24,.12,'triangle',1.3)}, boil(){for(let i=0;i<5;i++)tone(180+Math.random()*160,.08,.16,'sine',1.9,i*.05+Math.random()*.03)}, paper(){hit(.08,.35,3800,'highpass')},
+  zap(){for(let i=0;i<6;i++)hit(.05,.7,3200+Math.random()*3000,'highpass',i*.035);tone(95,.28,.4,'sawtooth',.6);tone(1900,.12,.14,'square',.3)}, breaker(){hit(.07,1.2,1500);tone(210,.16,.6,'triangle',.4);tone(90,.3,.7,'sine',.4,.02)}, hum(){tone(100,.6,.18,'sawtooth',1.05);tone(200,.6,.08,'square',1.05)}, water(){hit(.8,.7,900,'bandpass',0,2600);for(let i=0;i<5;i++)tone(500+Math.random()*500,.1,.07,'sine',2,i*.09)}, foam(){for(let i=0;i<6;i++)tone(500+Math.random()*900,.05,.12,'sine',1.8,i*.03);hit(.2,.2,5000,'highpass')}, spin(){hit(.5,.5,260,'bandpass',0,900);tone(70,.45,.3,'triangle',1.5)},
+  clank(){tone(1400+Math.random()*700,.08,.07,'triangle',.9)}, steam(){hit(.7,.28,3800,'highpass')}, alarm(){[0,.16,.32].forEach(a=>tone(880,.1,.13,'square',1,a))},
+  blast(){hit(1.3,1,400,'lowpass',0,2600);tone(70,1.2,.6,'sawtooth',1.6)}, block(){tone(240,.2,.35,'triangle',.7);hit(.1,.7,1500,'bandpass')},
+  charge(){for(let i=0;i<9;i++)tone(220*2**(i/7),.12,.09,'triangle',1.1,i*.05)}, shine(){[1047,1319,1568,2093].forEach((f,i)=>tone(f,.3,.09,'triangle',1,i*.045))},
+  heal(){[523,659,784,1047].forEach((f,i)=>tone(f,.2,.12,'triangle',1,i*.06))}, lv(){[523,523,523,698,880,1047].forEach((f,i)=>tone(f,i===5?.5:.12,.15,'square',1,i*.09))},
+  rail(){hit(.05,.22,300);hit(.05,.18,260,'lowpass',.13)}, talk(){tone(420+Math.random()*60,.025,.05)}, pop(){tone(260,.09,.3,'square',2.4);hit(.12,.3,2600,'highpass')}, roll(){for(let i=0;i<5;i++)hit(.05,.3,500+i*120,'bandpass',i*.06)}, ice(){[1800,2300,2900].forEach((f,i)=>tone(f,.25,.07,'triangle',.8,i*.05))}, warp(){tone(180,.5,.25,'sawtooth',4);hit(.5,.4,400,'bandpass',0,3000)}, get(){[784,1047].forEach((f,i)=>tone(f,.14,.14,'square',1,i*.08))}, down(){tone(300,.7,.2,'triangle',.3)}, power(){tone(600,.9,.16,'sawtooth',.08)}, full(){[784,988,1175,1568].forEach((f,i)=>tone(f,.16,.13,'square',1,i*.05))}, crash(){hit(1,1,500);for(let i=0;i<8;i++)tone(700+Math.random()*1500,.2,.08,'triangle',.8,Math.random()*.6)} };
+export const sfx=n=>{ if(ac&&ac.state==='running'&&vol.se)try{S[n]()}catch{} };

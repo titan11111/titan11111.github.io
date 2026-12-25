@@ -1,0 +1,11 @@
+// 入力：キーボード、画面の十字キー（指をすべらせてもよい）、A/B。pad は歩くときの向き
+export const pad={x:0,y:0};
+export function initInput(on){ const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',KeyW:'up',KeyS:'down',KeyA:'left',KeyD:'right',KeyZ:'a',Enter:'a',Space:'a',KeyX:'b',Escape:'b',Backspace:'b',Tab:'memo',KeyM:'memo'}, dn=new Set(); let tx=0,ty=0;
+  const calc=()=>{ pad.x=tx+(dn.has('right')?1:0)-(dn.has('left')?1:0); pad.y=ty+(dn.has('down')?1:0)-(dn.has('up')?1:0) };
+  addEventListener('keydown',e=>{ const k=map[e.code]; if(!k||e.target.matches?.('input'))return; if(document.querySelector('#sheet.on')||document.querySelector('#title.on')){ if(k==='b')on('b'); return } e.preventDefault(); dn.add(k); calc(); on(k,e.repeat) });
+  addEventListener('keyup',e=>{ const k=map[e.code]; dn.delete(k); calc(); if(k==='a')on('aup') }); addEventListener('blur',()=>{dn.clear();tx=ty=0;calc()});
+  const d=document.querySelector('#dpad'); let cur='',tm; const dir=e=>{ const r=d.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width/2),y=(e.clientY-r.top-r.height/2)/(r.height/2),L=Math.hypot(x,y); if(L<.22){tx=ty=0;calc();return ''} const a=Math.round(Math.atan2(y,x)/(Math.PI/4))*Math.PI/4; tx=Math.round(Math.cos(a)*100)/100; ty=Math.round(Math.sin(a)*100)/100; calc(); return Math.abs(x)>Math.abs(y)?(x>0?'right':'left'):(y>0?'down':'up') };
+  const set=k=>{ if(k===cur)return; cur=k; d.dataset.k=k; clearInterval(tm); if(k){ on(k); navigator.vibrate?.(8); const f=k; tm=setTimeout(()=>{tm=setInterval(()=>cur===f&&on(f,true),130)},330) } };
+  d.addEventListener('pointerdown',e=>{e.preventDefault();d.setPointerCapture(e.pointerId);set(dir(e))}); d.addEventListener('pointermove',e=>{if(d.hasPointerCapture(e.pointerId))set(dir(e))}); for(const n of ['pointerup','pointercancel','lostpointercapture'])d.addEventListener(n,()=>{tx=ty=0;calc();set('')});
+  for(const k of ['a','b']){ const b=document.querySelector('#btn'+k.toUpperCase()); b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('on');navigator.vibrate?.(10);on(k)}); for(const n of ['pointerup','pointercancel'])b.addEventListener(n,()=>{b.classList.remove('on');if(k==='a')on('aup')}) }
+  document.addEventListener('contextmenu',e=>e.preventDefault()); document.addEventListener('dblclick',e=>e.preventDefault()); }
