@@ -1,7 +1,7 @@
 // 音。BGMはMMLから作ったループ、声はVOICEVOX、効果音はその場で合成
 let ac,master,buses={},noise,bgmSrc,bgmName='',want='',buf={}; export const vol={bgm:.6,se:.8,voice:1};
 const LOOP={battle:24.615374,title:41.739116,win:9.090907,town:36.923061,field:40,train:48,zako:25.945941,shoten:33.103448,shogun:25.945946,onsen:41.73913,taisho:24.615385,minato:40,gyokaku:24,koba:36.923061,kouji:25.263152,yama:48,sanpai:23.414626,shuten:40,kikan:22.857143,ending:43.636349};
-const load=n=>buf[n]??=fetch(`assets/audio/${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).catch(()=>null);
+const load=n=>buf[n]??=fetch(`assets/audio/${n}.m4a`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).catch(()=>null);
 // 戦う相手と仲間の声だけ、はじまる前に読んでおく
 const SET={hama:'h_atk h_ami h_tsuri h_kiru h_special h_hit h_guard h_down',fuku:'f_atk f_bento f_yaku f_spice f_special f_hit f_guard f_down',gyokaku:'sg_start sg_ami sg_tsuri sg_koori sg_open sg_blast sg_stun sg_die',kouji:'sk_start sk_drill sk_dig sk_conc sk_charge sk_blast sk_stun sk_die',miya:'m_atk m_harae m_kekkai m_suzu m_special m_hit m_guard m_down',sanpai:'ss_start ss_saisen ss_kuji ss_torii ss_hari ss_ogamu ss_taigan ss_stun ss_die',kikan:'sr_start sr_can sr_joki sr_ami sr_fumi sr_hassha sr_tokkyu sr_stun sr_bou sr_die ss_kuji ss_hari s_start'};
 export const need=l=>{ if(ac)for(const k of l)SET[k]?.split(' ').forEach(load) };
