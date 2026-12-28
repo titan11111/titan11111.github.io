@@ -3,6 +3,10 @@ import argparse, concurrent.futures, datetime, json, pathlib, re, urllib.parse, 
 from collect import collect, get, OWNER
 ROOT=pathlib.Path(__file__).parent
 BASE=f'https://{OWNER}.github.io/'
+# New public releases in the separate GitHub-game repository. Earlier directories
+# include prototypes or duplicate releases: keep their existing catalog entries.
+ARCHIVE_REPO='GitHub-game'
+ARCHIVE_MIN_RELEASE=373
 # Confirmed public utilities and portfolio pages, outside the game catalog.
 EXCLUDED={'187-shooting-prompt-maker','185-oil-painting-portfolio','161-pptbilder','157-sharepoint','143-spriteplayer','138-Bookshot','124-wakuwakutrips','113-business','223-nikkisakusei','101-nikkisakusei'}
 def seed_rows():
@@ -11,7 +15,16 @@ def seed_rows():
 def safe_url(url):
     p=urllib.parse.urlparse(url)
     return p.scheme=='https' and p.netloc==f'{OWNER}.github.io'
-def candidates(repos, folders, seeds):
+def archive_candidates(folders):
+    if not isinstance(folders,list) or len(folders)>=1000:
+        raise RuntimeError("Invalid public archive folder listing; preserving published catalog")
+    for f in folders:
+        if not isinstance(f,dict) or f.get("type")!="dir": continue
+        name=f.get("name","")
+        match=re.fullmatch(r"(\d{3,})[-_][A-Za-z0-9][A-Za-z0-9._-]*",name)
+        if match and int(match.group(1))>=ARCHIVE_MIN_RELEASE and name not in EXCLUDED:
+            yield name,BASE+ARCHIVE_REPO+"/"+urllib.parse.quote(name,safe="")+"/"
+def candidates(repos, folders, seeds, archive_folders=None):
     rows={}
     def add(name,url,title='',created='',updated='',source=''):
         if name in EXCLUDED or not safe_url(url): return
@@ -32,6 +45,13 @@ def candidates(repos, folders, seeds):
     for f in folders:
         if f['type']=='dir' and re.match(r'^\d{3}[-_]',f['name']):
             add(f['name'],BASE+urllib.parse.quote(f['name'])+'/',source='まとめ内フォルダ候補')
+    if archive_folders is not None:
+        known_names={row['name'].casefold() for row in rows.values()}
+        for name,url in archive_candidates(archive_folders):
+            # Existing canonical links take precedence for identical slugs.
+            if name.casefold() in known_names: continue
+            add(name,url,source='GitHub-game公開フォルダ候補')
+            known_names.add(name.casefold())
     return sorted(rows.values(),key=lambda x:(x['created'],x['name']),reverse=True)
 def _probe_once(row):
     item=dict(row)
@@ -78,13 +98,19 @@ if __name__=='__main__':
     a=p.parse_args()
     repos=json.loads((ROOT/'repos.json').read_text()) if a.offline else collect()
     folders=json.loads((ROOT/'root-contents.json').read_text()) if a.offline else get(f'https://api.github.com/repos/{OWNER}/{OWNER}.github.io/contents/')
-    rows=candidates(repos,folders,seed_rows())
+    archive_folders=json.loads((ROOT/'archive-contents.json').read_text()) if a.offline else get(f'https://api.github.com/repos/{OWNER}/{ARCHIVE_REPO}/contents/')
+    rows=candidates(repos,folders,seed_rows(),archive_folders)
     previous=None
     if a.previous_url:
         try: previous=get(a.previous_url)
         except urllib.error.HTTPError as e:
             if e.code!=404: raise
     elif (ROOT/'dist/catalog.json').exists(): previous=json.loads((ROOT/'dist/catalog.json').read_text())
+    if previous:
+        old_archive={x['name'].casefold() for x in previous.get('items',[]) if 'GitHub-game公開フォルダ候補' in x.get('source','') and x.get('status')=='reachable'}
+        missing_archive=old_archive-{x['name'].casefold() for x in rows}
+        if missing_archive:
+            raise RuntimeError('Previously reachable archive entries missing; preserving published catalog: '+', '.join(sorted(missing_archive)))
     rows=retain_dates(rows,previous)
     n=len(rows) if a.verify<0 else a.verify
     checked=rows[:n]

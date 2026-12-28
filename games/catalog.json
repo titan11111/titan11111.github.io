@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T23:44:04.574140+00:00",
+  "generated_at": "2026-12-28T04:33:47.042886+00:00",
   "items": [
     {
       "name": "377-kacho-boken",
@@ -6516,6 +6516,71 @@
       "status": "reachable",
       "http": 200,
       "checked_at": "2026-12-27T23:44:04.277452+00:00"
+    },
+    {
+      "name": "378-chiken-toppa",
+      "url": "https://titan11111.github.io/GitHub-game/378-chiken-toppa/",
+      "title": "知拳突破 −GORAIKO RIOT−",
+      "created": "2026-12-28T04:33:45.632291+00:00",
+      "updated": "",
+      "source": "GitHub-game公開フォルダ候補",
+      "first_seen": "2026-12-28T04:33:45.632291+00:00",
+      "date_type": "一覧への初回検出日",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T04:33:46.959353+00:00"
+    },
+    {
+      "name": "376-kaii-taisakuka-2",
+      "url": "https://titan11111.github.io/GitHub-game/376-kaii-taisakuka-2/",
+      "title": "怪異対策課 第二話（仮）",
+      "created": "2026-12-28T04:33:45.632291+00:00",
+      "updated": "",
+      "source": "GitHub-game公開フォルダ候補",
+      "first_seen": "2026-12-28T04:33:45.632291+00:00",
+      "date_type": "一覧への初回検出日",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T04:33:47.024409+00:00"
+    },
+    {
+      "name": "375-kaii-taisakuka",
+      "url": "https://titan11111.github.io/GitHub-game/375-kaii-taisakuka/",
+      "title": "怪異対策課 終わらない会議",
+      "created": "2026-12-28T04:33:45.632291+00:00",
+      "updated": "",
+      "source": "GitHub-game公開フォルダ候補",
+      "first_seen": "2026-12-28T04:33:45.632291+00:00",
+      "date_type": "一覧への初回検出日",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T04:33:47.028892+00:00"
+    },
+    {
+      "name": "374-kuge-fue-to-tsue",
+      "url": "https://titan11111.github.io/GitHub-game/374-kuge-fue-to-tsue/",
+      "title": "くぐの笛と杖",
+      "created": "2026-12-28T04:33:45.632291+00:00",
+      "updated": "",
+      "source": "GitHub-game公開フォルダ候補",
+      "first_seen": "2026-12-28T04:33:45.632291+00:00",
+      "date_type": "一覧への初回検出日",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T04:33:46.933034+00:00"
+    },
+    {
+      "name": "373-eto-dash",
+      "url": "https://titan11111.github.io/GitHub-game/373-eto-dash/",
+      "title": "130 干支ダッシュ",
+      "created": "2026-12-28T04:33:45.632291+00:00",
+      "updated": "",
+      "source": "GitHub-game公開フォルダ候補",
+      "first_seen": "2026-12-28T04:33:45.632291+00:00",
+      "date_type": "一覧への初回検出日",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T04:33:47.028456+00:00"
     }
   ]
 }
