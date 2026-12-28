@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T04:33:47.042886+00:00",
+  "generated_at": "2026-12-28T23:28:17.728898+00:00",
   "items": [
     {
       "name": "377-kacho-boken",
@@ -11,7 +11,7 @@
       "first_seen": "2026-12-25T03:00:00+00:00",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:15.538744+00:00"
+      "checked_at": "2026-12-28T23:25:59.303055+00:00"
     },
     {
       "name": "373-toku-bouzu",
@@ -23,7 +23,7 @@
       "first_seen": "2026-12-24T23:15:46.954069+00:00",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:15.514485+00:00"
+      "checked_at": "2026-12-28T23:25:59.314949+00:00"
     },
     {
       "name": "150-kussunna",
@@ -35,7 +35,7 @@
       "first_seen": "2026-12-19T23:22:35.765404+00:00",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:15.464689+00:00"
+      "checked_at": "2026-12-28T23:25:59.266545+00:00"
     },
     {
       "name": "372-soyokaze-jima",
@@ -47,7 +47,7 @@
       "first_seen": "2026-12-15T23:54:14.534402+00:00",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:15.465109+00:00"
+      "checked_at": "2026-12-28T23:25:59.272477+00:00"
     },
     {
       "name": "355-neon-riichi",
@@ -59,7 +59,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:15.617192+00:00"
+      "checked_at": "2026-12-28T23:25:59.246070+00:00"
     },
     {
       "name": "337-miteore-deshiyo",
@@ -71,7 +71,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:15.467093+00:00"
+      "checked_at": "2026-12-28T23:25:59.271250+00:00"
     },
     {
       "name": "123-slimevania-ii-unity",
@@ -83,7 +83,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:15.527364+00:00"
+      "checked_at": "2026-12-28T23:25:59.161960+00:00"
     },
     {
       "name": "123-hikari-no-shizuku-ii",
@@ -95,7 +95,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:15.605506+00:00"
+      "checked_at": "2026-12-28T23:25:59.261403+00:00"
     },
     {
       "name": "unity-day122-eto-keshi3",
@@ -107,7 +107,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:18.714435+00:00"
+      "checked_at": "2026-12-28T23:26:00.934651+00:00"
     },
     {
       "name": "unity-day117-haison-hihou",
@@ -119,7 +119,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:18.666920+00:00"
+      "checked_at": "2026-12-28T23:26:01.071582+00:00"
     },
     {
       "name": "117-HP",
@@ -131,7 +131,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:18.650915+00:00"
+      "checked_at": "2026-12-28T23:26:01.053747+00:00"
     },
     {
       "name": "unity-day115-jetstream-attack",
@@ -143,7 +143,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:18.701555+00:00"
+      "checked_at": "2026-12-28T23:26:01.053425+00:00"
     },
     {
       "name": "unity-day113-iromaze-gahaku",
@@ -155,7 +155,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:18.664953+00:00"
+      "checked_at": "2026-12-28T23:26:01.044737+00:00"
     },
     {
       "name": "unity-day111-drone-express",
@@ -167,7 +167,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:18.669132+00:00"
+      "checked_at": "2026-12-28T23:26:00.983601+00:00"
     },
     {
       "name": "unity-day108-kakashi-zukuri",
@@ -179,7 +179,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:18.666507+00:00"
+      "checked_at": "2026-12-28T23:26:01.043515+00:00"
     },
     {
       "name": "unity-day107-tonbi-kyukouka",
@@ -191,7 +191,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:18.636751+00:00"
+      "checked_at": "2026-12-28T23:26:00.970825+00:00"
     },
     {
       "name": "unity-day106-dare-no-monogatari",
@@ -203,7 +203,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:21.197964+00:00"
+      "checked_at": "2026-12-28T23:26:03.194998+00:00"
     },
     {
       "name": "371-mesh-blade",
@@ -215,7 +215,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:21.094503+00:00"
+      "checked_at": "2026-12-28T23:26:03.211538+00:00"
     },
     {
       "name": "370-shuden-dewanai",
@@ -227,7 +227,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:21.514249+00:00"
+      "checked_at": "2026-12-28T23:26:03.544699+00:00"
     },
     {
       "name": "369-sinrei",
@@ -239,7 +239,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:21.154848+00:00"
+      "checked_at": "2026-12-28T23:26:03.214621+00:00"
     },
     {
       "name": "363-odaiko-datsuryoku",
@@ -251,7 +251,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:21.095546+00:00"
+      "checked_at": "2026-12-28T23:26:03.187281+00:00"
     },
     {
       "name": "361-sky-charter",
@@ -263,7 +263,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:21.117860+00:00"
+      "checked_at": "2026-12-28T23:26:03.183162+00:00"
     },
     {
       "name": "358-ro-guraiku",
@@ -275,7 +275,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:21.096321+00:00"
+      "checked_at": "2026-12-28T23:26:03.167240+00:00"
     },
     {
       "name": "357-narawashi-quest",
@@ -287,7 +287,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:21.155226+00:00"
+      "checked_at": "2026-12-28T23:26:03.211302+00:00"
     },
     {
       "name": "356-star-shooter",
@@ -299,7 +299,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:23.067021+00:00"
+      "checked_at": "2026-12-28T23:26:05.334795+00:00"
     },
     {
       "name": "355-sushi-catch",
@@ -311,7 +311,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:23.050666+00:00"
+      "checked_at": "2026-12-28T23:26:05.329634+00:00"
     },
     {
       "name": "354-taiko-beat",
@@ -323,7 +323,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:23.054853+00:00"
+      "checked_at": "2026-12-28T23:26:05.328853+00:00"
     },
     {
       "name": "353-tower-stack",
@@ -335,7 +335,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:23.094469+00:00"
+      "checked_at": "2026-12-28T23:26:05.342576+00:00"
     },
     {
       "name": "352-bubble-pop",
@@ -347,7 +347,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:23.055192+00:00"
+      "checked_at": "2026-12-28T23:26:05.327244+00:00"
     },
     {
       "name": "351-iai-flash",
@@ -359,7 +359,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:23.046491+00:00"
+      "checked_at": "2026-12-28T23:26:05.443160+00:00"
     },
     {
       "name": "350-gravity-flip",
@@ -371,7 +371,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:23.078432+00:00"
+      "checked_at": "2026-12-28T23:26:05.327978+00:00"
     },
     {
       "name": "349-ninja-rope",
@@ -383,7 +383,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:23.066612+00:00"
+      "checked_at": "2026-12-28T23:26:05.330089+00:00"
     },
     {
       "name": "348-block-fever",
@@ -395,7 +395,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:25.170584+00:00"
+      "checked_at": "2026-12-28T23:26:07.759055+00:00"
     },
     {
       "name": "347-mossroot",
@@ -407,7 +407,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:25.132002+00:00"
+      "checked_at": "2026-12-28T23:26:07.774839+00:00"
     },
     {
       "name": "346-yusha-no-shiren",
@@ -419,7 +419,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:25.118669+00:00"
+      "checked_at": "2026-12-28T23:26:07.778941+00:00"
     },
     {
       "name": "345-dragon-habit-quest",
@@ -431,7 +431,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:25.130729+00:00"
+      "checked_at": "2026-12-28T23:26:07.727418+00:00"
     },
     {
       "name": "344-takibi-master",
@@ -443,7 +443,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:25.131587+00:00"
+      "checked_at": "2026-12-28T23:26:07.971204+00:00"
     },
     {
       "name": "343-takibi-night",
@@ -455,7 +455,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:25.026193+00:00"
+      "checked_at": "2026-12-28T23:26:07.725143+00:00"
     },
     {
       "name": "333-kanjima-shokanroku",
@@ -467,7 +467,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:25.062174+00:00"
+      "checked_at": "2026-12-28T23:26:07.733940+00:00"
     },
     {
       "name": "332-hashima-hyochaku",
@@ -479,7 +479,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:25.088996+00:00"
+      "checked_at": "2026-12-28T23:26:07.691823+00:00"
     },
     {
       "name": "328-usotsuki-torishirabe",
@@ -491,7 +491,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:29.514369+00:00"
+      "checked_at": "2026-12-28T23:26:09.278954+00:00"
     },
     {
       "name": "320-cactus-oasis",
@@ -503,7 +503,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:29.473586+00:00"
+      "checked_at": "2026-12-28T23:26:09.293579+00:00"
     },
     {
       "name": "319-night-chase",
@@ -515,7 +515,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:29.400671+00:00"
+      "checked_at": "2026-12-28T23:26:09.258108+00:00"
     },
     {
       "name": "318-day049",
@@ -527,7 +527,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:29.495569+00:00"
+      "checked_at": "2026-12-28T23:26:09.265010+00:00"
     },
     {
       "name": "317-sky-falcon-dive",
@@ -539,7 +539,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:29.442490+00:00"
+      "checked_at": "2026-12-28T23:26:09.254959+00:00"
     },
     {
       "name": "316-dangomushi-bridge",
@@ -551,7 +551,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:29.478464+00:00"
+      "checked_at": "2026-12-28T23:26:09.298789+00:00"
     },
     {
       "name": "315-bakusoku-chinese-restaurant",
@@ -563,7 +563,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:29.518561+00:00"
+      "checked_at": "2026-12-28T23:26:09.310843+00:00"
     },
     {
       "name": "307-mars-bio",
@@ -575,7 +575,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:29.469271+00:00"
+      "checked_at": "2026-12-28T23:26:09.306914+00:00"
     },
     {
       "name": "305-bird-feeding",
@@ -587,7 +587,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:33.154881+00:00"
+      "checked_at": "2026-12-28T23:26:11.286953+00:00"
     },
     {
       "name": "304-mario-fc",
@@ -599,7 +599,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:33.150590+00:00"
+      "checked_at": "2026-12-28T23:26:11.251025+00:00"
     },
     {
       "name": "303-crystal-quest",
@@ -611,7 +611,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:33.170273+00:00"
+      "checked_at": "2026-12-28T23:26:11.263006+00:00"
     },
     {
       "name": "301-druaga",
@@ -623,7 +623,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:33.162502+00:00"
+      "checked_at": "2026-12-28T23:26:11.290643+00:00"
     },
     {
       "name": "300-hand-drawn-animal",
@@ -635,7 +635,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:33.166245+00:00"
+      "checked_at": "2026-12-28T23:26:11.288906+00:00"
     },
     {
       "name": "298-pipe-runner-fc",
@@ -647,7 +647,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:33.154529+00:00"
+      "checked_at": "2026-12-28T23:26:11.228356+00:00"
     },
     {
       "name": "296-space-invaders",
@@ -659,7 +659,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:33.109303+00:00"
+      "checked_at": "2026-12-28T23:26:11.235550+00:00"
     },
     {
       "name": "295-frostline-penguin",
@@ -671,7 +671,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:33.113502+00:00"
+      "checked_at": "2026-12-28T23:26:11.173982+00:00"
     },
     {
       "name": "291-eirianshooting",
@@ -683,7 +683,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:38.067037+00:00"
+      "checked_at": "2026-12-28T23:26:13.182980+00:00"
     },
     {
       "name": "290-crow-run",
@@ -695,7 +695,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:38.074547+00:00"
+      "checked_at": "2026-12-28T23:26:13.186957+00:00"
     },
     {
       "name": "281-twin",
@@ -707,7 +707,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:38.058544+00:00"
+      "checked_at": "2026-12-28T23:26:13.190904+00:00"
     },
     {
       "name": "278-spartanx",
@@ -719,7 +719,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:38.074827+00:00"
+      "checked_at": "2026-12-28T23:26:13.198994+00:00"
     },
     {
       "name": "275-3d-town-create",
@@ -731,7 +731,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:38.080314+00:00"
+      "checked_at": "2026-12-28T23:26:13.160384+00:00"
     },
     {
       "name": "273-quest",
@@ -743,7 +743,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:38.070474+00:00"
+      "checked_at": "2026-12-28T23:26:13.211635+00:00"
     },
     {
       "name": "272-shooting4",
@@ -755,7 +755,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:38.029387+00:00"
+      "checked_at": "2026-12-28T23:26:13.164209+00:00"
     },
     {
       "name": "270-english-game",
@@ -767,7 +767,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:38.114557+00:00"
+      "checked_at": "2026-12-28T23:26:13.187464+00:00"
     },
     {
       "name": "268-3d-delivery-rush-comparison",
@@ -779,7 +779,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:40.082966+00:00"
+      "checked_at": "2026-12-28T23:26:15.282640+00:00"
     },
     {
       "name": "266-action-megamix",
@@ -791,7 +791,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:40.064132+00:00"
+      "checked_at": "2026-12-28T23:26:15.175659+00:00"
     },
     {
       "name": "265-horrafumi",
@@ -803,7 +803,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:40.004269+00:00"
+      "checked_at": "2026-12-28T23:26:15.266852+00:00"
     },
     {
       "name": "253-sekai-isshu",
@@ -815,7 +815,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:40.110268+00:00"
+      "checked_at": "2026-12-28T23:26:15.270619+00:00"
     },
     {
       "name": "244-chemical-sandbox",
@@ -827,7 +827,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:40.106791+00:00"
+      "checked_at": "2026-12-28T23:26:15.278873+00:00"
     },
     {
       "name": "231-crows-revenge",
@@ -839,7 +839,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:40.082611+00:00"
+      "checked_at": "2026-12-28T23:26:15.166759+00:00"
     },
     {
       "name": "206-mushi2",
@@ -851,7 +851,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:39.993083+00:00"
+      "checked_at": "2026-12-28T23:26:15.219903+00:00"
     },
     {
       "name": "368-potfall-catch",
@@ -863,7 +863,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:39.992545+00:00"
+      "checked_at": "2026-12-28T23:26:15.346810+00:00"
     },
     {
       "name": "367-sky-sweeper",
@@ -875,7 +875,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:42.221026+00:00"
+      "checked_at": "2026-12-28T23:26:17.701917+00:00"
     },
     {
       "name": "068-otasuke-kyoshin-mamoru-g",
@@ -887,7 +887,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:42.290769+00:00"
+      "checked_at": "2026-12-28T23:26:17.767474+00:00"
     },
     {
       "name": "055-wild-panic-drive",
@@ -899,7 +899,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:42.354737+00:00"
+      "checked_at": "2026-12-28T23:26:17.786799+00:00"
     },
     {
       "name": "unity-day103-midnight-calico",
@@ -911,7 +911,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:42.322796+00:00"
+      "checked_at": "2026-12-28T23:26:17.753438+00:00"
     },
     {
       "name": "338-angel-bounce",
@@ -923,7 +923,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:42.297534+00:00"
+      "checked_at": "2026-12-28T23:26:17.730812+00:00"
     },
     {
       "name": "336-twin-bell-shooter",
@@ -935,7 +935,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:42.248555+00:00"
+      "checked_at": "2026-12-28T23:26:17.684249+00:00"
     },
     {
       "name": "101-coin-garden",
@@ -947,7 +947,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:42.208859+00:00"
+      "checked_at": "2026-12-28T23:26:17.710485+00:00"
     },
     {
       "name": "100-ryusen",
@@ -959,7 +959,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:42.273548+00:00"
+      "checked_at": "2026-12-28T23:26:17.758826+00:00"
     },
     {
       "name": "099-return-vector",
@@ -971,7 +971,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:44.918766+00:00"
+      "checked_at": "2026-12-28T23:26:19.793929+00:00"
     },
     {
       "name": "366-tomoshibi-dungeon",
@@ -983,7 +983,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:44.913790+00:00"
+      "checked_at": "2026-12-28T23:26:19.727605+00:00"
     },
     {
       "name": "365-senmyaku-breaker",
@@ -995,7 +995,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:45.142545+00:00"
+      "checked_at": "2026-12-28T23:26:19.840554+00:00"
     },
     {
       "name": "098-oyakudachi-sniper",
@@ -1007,7 +1007,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:44.977064+00:00"
+      "checked_at": "2026-12-28T23:26:19.778245+00:00"
     },
     {
       "name": "364-spice-yuusha",
@@ -1019,7 +1019,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:44.918527+00:00"
+      "checked_at": "2026-12-28T23:26:19.756395+00:00"
     },
     {
       "name": "097-stealth-orbit",
@@ -1031,7 +1031,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:44.879215+00:00"
+      "checked_at": "2026-12-28T23:26:19.894965+00:00"
     },
     {
       "name": "362-raiko",
@@ -1043,7 +1043,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:44.954595+00:00"
+      "checked_at": "2026-12-28T23:26:19.823207+00:00"
     },
     {
       "name": "325-rakugaki-fighters",
@@ -1055,7 +1055,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:44.871654+00:00"
+      "checked_at": "2026-12-28T23:26:19.771400+00:00"
     },
     {
       "name": "096-seoi-rocket-gp",
@@ -1067,7 +1067,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:48.550771+00:00"
+      "checked_at": "2026-12-28T23:26:21.527442+00:00"
     },
     {
       "name": "078-yuusha-no-hinan-sakusen",
@@ -1079,7 +1079,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:48.500542+00:00"
+      "checked_at": "2026-12-28T23:26:21.515456+00:00"
     },
     {
       "name": "095-rakugaki-fighters",
@@ -1091,7 +1091,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:48.426350+00:00"
+      "checked_at": "2026-12-28T23:26:21.458667+00:00"
     },
     {
       "name": "091-hikari-no-shizuku",
@@ -1103,7 +1103,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:48.467119+00:00"
+      "checked_at": "2026-12-28T23:26:21.663462+00:00"
     },
     {
       "name": "090-midnight-lapis",
@@ -1115,7 +1115,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:48.507275+00:00"
+      "checked_at": "2026-12-28T23:26:21.572696+00:00"
     },
     {
       "name": "092-bokura-no-yuyake-machi",
@@ -1127,7 +1127,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:48.399152+00:00"
+      "checked_at": "2026-12-28T23:26:21.521512+00:00"
     },
     {
       "name": "089-karasu-kakidoro",
@@ -1139,7 +1139,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:48.470154+00:00"
+      "checked_at": "2026-12-28T23:26:21.448674+00:00"
     },
     {
       "name": "093-catch-the-phone",
@@ -1151,7 +1151,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:48.413013+00:00"
+      "checked_at": "2026-12-28T23:26:21.480111+00:00"
     },
     {
       "name": "088-goken-no-majo",
@@ -1163,7 +1163,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:52.582667+00:00"
+      "checked_at": "2026-12-28T23:26:23.229642+00:00"
     },
     {
       "name": "087-korogari-kyubin",
@@ -1175,7 +1175,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:52.630419+00:00"
+      "checked_at": "2026-12-28T23:26:23.237625+00:00"
     },
     {
       "name": "085-neko-furu",
@@ -1187,7 +1187,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:52.662293+00:00"
+      "checked_at": "2026-12-28T23:26:23.186863+00:00"
     },
     {
       "name": "086-nezou-no-kamisama",
@@ -1199,7 +1199,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:52.659033+00:00"
+      "checked_at": "2026-12-28T23:26:23.051013+00:00"
     },
     {
       "name": "084-kyonin-kagemaru",
@@ -1211,7 +1211,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:52.613510+00:00"
+      "checked_at": "2026-12-28T23:26:23.025376+00:00"
     },
     {
       "name": "082-animal-race-gp",
@@ -1223,7 +1223,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:52.570959+00:00"
+      "checked_at": "2026-12-28T23:26:23.026488+00:00"
     },
     {
       "name": "083-titan-battle-gp",
@@ -1235,7 +1235,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:52.748774+00:00"
+      "checked_at": "2026-12-28T23:26:23.057860+00:00"
     },
     {
       "name": "081-kyojin-no-ashiato",
@@ -1247,7 +1247,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:52.645526+00:00"
+      "checked_at": "2026-12-28T23:26:23.053112+00:00"
     },
     {
       "name": "080-teikoku",
@@ -1259,7 +1259,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:55.712594+00:00"
+      "checked_at": "2026-12-28T23:26:24.823931+00:00"
     },
     {
       "name": "079-neon-dash",
@@ -1271,7 +1271,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:55.922220+00:00"
+      "checked_at": "2026-12-28T23:26:24.759768+00:00"
     },
     {
       "name": "077-eto-keshi2",
@@ -1283,7 +1283,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:55.925158+00:00"
+      "checked_at": "2026-12-28T23:26:24.708948+00:00"
     },
     {
       "name": "360-yakushima-longarms",
@@ -1295,7 +1295,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:55.792340+00:00"
+      "checked_at": "2026-12-28T23:26:24.741812+00:00"
     },
     {
       "name": "359-orbital-sweeper",
@@ -1307,7 +1307,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:55.762364+00:00"
+      "checked_at": "2026-12-28T23:26:24.725073+00:00"
     },
     {
       "name": "094-butterfly-garden",
@@ -1319,7 +1319,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:55.770450+00:00"
+      "checked_at": "2026-12-28T23:26:24.734890+00:00"
     },
     {
       "name": "076-deaigashira-crash",
@@ -1331,7 +1331,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:55.851092+00:00"
+      "checked_at": "2026-12-28T23:26:24.796969+00:00"
     },
     {
       "name": "276-yoru-no-niwa",
@@ -1343,7 +1343,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:55.791531+00:00"
+      "checked_at": "2026-12-28T23:26:24.729160+00:00"
     },
     {
       "name": "073-takegiri",
@@ -1355,7 +1355,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:59.547113+00:00"
+      "checked_at": "2026-12-28T23:26:26.454055+00:00"
     },
     {
       "name": "075-takigyo-mousou",
@@ -1367,7 +1367,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:59.530496+00:00"
+      "checked_at": "2026-12-28T23:26:26.400739+00:00"
     },
     {
       "name": "341-tsumeshogi-100ren",
@@ -1379,7 +1379,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:59.566462+00:00"
+      "checked_at": "2026-12-28T23:26:26.399476+00:00"
     },
     {
       "name": "273-day097",
@@ -1391,7 +1391,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:59.574997+00:00"
+      "checked_at": "2026-12-28T23:26:26.406817+00:00"
     },
     {
       "name": "340-getsuyo-tsukin-rpg",
@@ -1403,7 +1403,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:59.586928+00:00"
+      "checked_at": "2026-12-28T23:26:26.380400+00:00"
     },
     {
       "name": "339-nihyaku-toka",
@@ -1415,7 +1415,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:59.547679+00:00"
+      "checked_at": "2026-12-28T23:26:26.376937+00:00"
     },
     {
       "name": "270-sd-meka-senki",
@@ -1427,7 +1427,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:59.586413+00:00"
+      "checked_at": "2026-12-28T23:26:26.368633+00:00"
     },
     {
       "name": "338-neon-dragon",
@@ -1439,7 +1439,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:40:59.549261+00:00"
+      "checked_at": "2026-12-28T23:26:26.375185+00:00"
     },
     {
       "name": "337-final-brawl",
@@ -1451,7 +1451,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:03.328384+00:00"
+      "checked_at": "2026-12-28T23:26:28.360836+00:00"
     },
     {
       "name": "336-ichiyajo",
@@ -1463,7 +1463,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:03.378430+00:00"
+      "checked_at": "2026-12-28T23:26:28.434853+00:00"
     },
     {
       "name": "271-day095",
@@ -1475,7 +1475,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:03.339395+00:00"
+      "checked_at": "2026-12-28T23:26:28.375321+00:00"
     },
     {
       "name": "335-halloween-mansion",
@@ -1487,7 +1487,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:03.336142+00:00"
+      "checked_at": "2026-12-28T23:26:28.457456+00:00"
     },
     {
       "name": "074-nekotsumi",
@@ -1499,7 +1499,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:03.332948+00:00"
+      "checked_at": "2026-12-28T23:26:28.378936+00:00"
     },
     {
       "name": "072-jutai-drive",
@@ -1511,7 +1511,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:03.309911+00:00"
+      "checked_at": "2026-12-28T23:26:28.400220+00:00"
     },
     {
       "name": "334-tenken-no-mine",
@@ -1523,7 +1523,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:03.334200+00:00"
+      "checked_at": "2026-12-28T23:26:28.371456+00:00"
     },
     {
       "name": "071-eto-keshi",
@@ -1535,7 +1535,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:03.358849+00:00"
+      "checked_at": "2026-12-28T23:26:28.379464+00:00"
     },
     {
       "name": "070-hakureidake-tozan",
@@ -1547,7 +1547,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:07.643685+00:00"
+      "checked_at": "2026-12-28T23:26:30.333560+00:00"
     },
     {
       "name": "331-hoshikake-ds",
@@ -1559,7 +1559,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:07.686315+00:00"
+      "checked_at": "2026-12-28T23:26:30.263016+00:00"
     },
     {
       "name": "069-ippando-drive-3d",
@@ -1571,7 +1571,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:07.646612+00:00"
+      "checked_at": "2026-12-28T23:26:30.333310+00:00"
     },
     {
       "name": "330-chiso-kanteidan",
@@ -1583,7 +1583,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:07.783605+00:00"
+      "checked_at": "2026-12-28T23:26:30.267101+00:00"
     },
     {
       "name": "329-torishirabeshitsu-2352",
@@ -1595,7 +1595,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:07.674692+00:00"
+      "checked_at": "2026-12-28T23:26:30.337023+00:00"
     },
     {
       "name": "253-madobe-punk-parade",
@@ -1607,7 +1607,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:07.682811+00:00"
+      "checked_at": "2026-12-28T23:26:30.231448+00:00"
     },
     {
       "name": "066-sushi-kanji-shobu",
@@ -1619,7 +1619,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:07.775018+00:00"
+      "checked_at": "2026-12-28T23:26:30.291001+00:00"
     },
     {
       "name": "067-hoshimeguri-kokai-nisshi",
@@ -1631,7 +1631,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:07.781512+00:00"
+      "checked_at": "2026-12-28T23:26:30.332976+00:00"
     },
     {
       "name": "323-shiosai-no-yoru",
@@ -1643,7 +1643,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:11.768282+00:00"
+      "checked_at": "2026-12-28T23:26:31.987703+00:00"
     },
     {
       "name": "327-shiomi-no-yakata",
@@ -1655,7 +1655,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:11.734949+00:00"
+      "checked_at": "2026-12-28T23:26:32.045967+00:00"
     },
     {
       "name": "063-shiomiso",
@@ -1667,7 +1667,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:11.802435+00:00"
+      "checked_at": "2026-12-28T23:26:32.075212+00:00"
     },
     {
       "name": "326-gesshoku-no-keiyakusha",
@@ -1679,7 +1679,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:11.759429+00:00"
+      "checked_at": "2026-12-28T23:26:31.988240+00:00"
     },
     {
       "name": "325-raiken-hikari",
@@ -1691,7 +1691,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:11.743949+00:00"
+      "checked_at": "2026-12-28T23:26:32.042134+00:00"
     },
     {
       "name": "324-hajimari-no-shima",
@@ -1703,7 +1703,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:11.795046+00:00"
+      "checked_at": "2026-12-28T23:26:32.095208+00:00"
     },
     {
       "name": "065-konta-factory",
@@ -1715,7 +1715,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:11.810591+00:00"
+      "checked_at": "2026-12-28T23:26:32.271777+00:00"
     },
     {
       "name": "322-bear-studio",
@@ -1727,7 +1727,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:11.958490+00:00"
+      "checked_at": "2026-12-28T23:26:32.054865+00:00"
     },
     {
       "name": "064-shichirin-sanma",
@@ -1739,7 +1739,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:14.512594+00:00"
+      "checked_at": "2026-12-28T23:26:33.790686+00:00"
     },
     {
       "name": "321-meeting-shift",
@@ -1751,7 +1751,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:14.578674+00:00"
+      "checked_at": "2026-12-28T23:26:33.782970+00:00"
     },
     {
       "name": "241-shichirin-sanma",
@@ -1763,7 +1763,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:14.467776+00:00"
+      "checked_at": "2026-12-28T23:26:33.782261+00:00"
     },
     {
       "name": "240-bear-studio",
@@ -1775,7 +1775,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:14.558689+00:00"
+      "checked_at": "2026-12-28T23:26:33.735536+00:00"
     },
     {
       "name": "239-meeting-shift",
@@ -1787,7 +1787,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:14.505611+00:00"
+      "checked_at": "2026-12-28T23:26:33.785703+00:00"
     },
     {
       "name": "061-iai-samurai",
@@ -1799,7 +1799,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:14.531568+00:00"
+      "checked_at": "2026-12-28T23:26:33.799534+00:00"
     },
     {
       "name": "237-iai-samurai",
@@ -1811,7 +1811,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:14.455505+00:00"
+      "checked_at": "2026-12-28T23:26:33.776473+00:00"
     },
     {
       "name": "060-life-sugoroku",
@@ -1823,7 +1823,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:14.515956+00:00"
+      "checked_at": "2026-12-28T23:26:33.766695+00:00"
     },
     {
       "name": "062-kitaku-onigokko",
@@ -1835,7 +1835,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:20.459226+00:00"
+      "checked_at": "2026-12-28T23:26:35.852440+00:00"
     },
     {
       "name": "057-carorydas",
@@ -1847,7 +1847,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:20.443853+00:00"
+      "checked_at": "2026-12-28T23:26:35.911228+00:00"
     },
     {
       "name": "059-sky-reign",
@@ -1859,7 +1859,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:20.446342+00:00"
+      "checked_at": "2026-12-28T23:26:35.863207+00:00"
     },
     {
       "name": "236-life-sugoroku",
@@ -1871,7 +1871,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:20.450224+00:00"
+      "checked_at": "2026-12-28T23:26:35.889088+00:00"
     },
     {
       "name": "234-kitaku-onigokko",
@@ -1883,7 +1883,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:20.368485+00:00"
+      "checked_at": "2026-12-28T23:26:35.908398+00:00"
     },
     {
       "name": "232-carorydas",
@@ -1895,7 +1895,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:20.456285+00:00"
+      "checked_at": "2026-12-28T23:26:35.897362+00:00"
     },
     {
       "name": "231-sky-reign",
@@ -1907,7 +1907,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:20.374731+00:00"
+      "checked_at": "2026-12-28T23:26:35.794922+00:00"
     },
     {
       "name": "058-sand-king-saga",
@@ -1919,7 +1919,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:20.438217+00:00"
+      "checked_at": "2026-12-28T23:26:35.858400+00:00"
     },
     {
       "name": "056-gyoretsu-sabaki-shotengai",
@@ -1931,7 +1931,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:25.200418+00:00"
+      "checked_at": "2026-12-28T23:26:37.525422+00:00"
     },
     {
       "name": "235-sand-king-saga",
@@ -1943,7 +1943,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:25.234317+00:00"
+      "checked_at": "2026-12-28T23:26:37.545782+00:00"
     },
     {
       "name": "233-gyoretsu-sabaki-shotengai",
@@ -1955,7 +1955,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:25.197186+00:00"
+      "checked_at": "2026-12-28T23:26:37.597113+00:00"
     },
     {
       "name": "231-day055",
@@ -1967,7 +1967,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:25.199851+00:00"
+      "checked_at": "2026-12-28T23:26:37.475000+00:00"
     },
     {
       "name": "054-dead-range",
@@ -1979,7 +1979,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:25.196112+00:00"
+      "checked_at": "2026-12-28T23:26:37.530185+00:00"
     },
     {
       "name": "229-dead-range",
@@ -1991,7 +1991,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:25.185832+00:00"
+      "checked_at": "2026-12-28T23:26:37.510944+00:00"
     },
     {
       "name": "053-mokkin-neko",
@@ -2003,7 +2003,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:25.242794+00:00"
+      "checked_at": "2026-12-28T23:26:37.514907+00:00"
     },
     {
       "name": "052-shinobi-nyanko",
@@ -2015,7 +2015,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:25.243124+00:00"
+      "checked_at": "2026-12-28T23:26:37.558914+00:00"
     },
     {
       "name": "228-mokkin-neko",
@@ -2027,7 +2027,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:27.265576+00:00"
+      "checked_at": "2026-12-28T23:26:40.206283+00:00"
     },
     {
       "name": "227-shinobi-nyanko",
@@ -2039,7 +2039,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:27.225285+00:00"
+      "checked_at": "2026-12-28T23:26:40.219299+00:00"
     },
     {
       "name": "051-platform-wizard",
@@ -2051,7 +2051,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:27.270286+00:00"
+      "checked_at": "2026-12-28T23:26:40.319202+00:00"
     },
     {
       "name": "222-platform-wizard",
@@ -2063,7 +2063,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:27.266029+00:00"
+      "checked_at": "2026-12-28T23:26:40.213670+00:00"
     },
     {
       "name": "050-kitten-pole-rescue",
@@ -2075,7 +2075,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:27.274191+00:00"
+      "checked_at": "2026-12-28T23:26:40.127881+00:00"
     },
     {
       "name": "049-sennin-bandits",
@@ -2087,7 +2087,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:27.229957+00:00"
+      "checked_at": "2026-12-28T23:26:40.191181+00:00"
     },
     {
       "name": "285-kitten-pole-rescue",
@@ -2099,7 +2099,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:27.216309+00:00"
+      "checked_at": "2026-12-28T23:26:40.224963+00:00"
     },
     {
       "name": "284-sennin-bandits",
@@ -2111,7 +2111,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:27.278101+00:00"
+      "checked_at": "2026-12-28T23:26:40.205207+00:00"
     },
     {
       "name": "048-haisen-dash",
@@ -2123,7 +2123,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:31.206532+00:00"
+      "checked_at": "2026-12-28T23:26:41.883553+00:00"
     },
     {
       "name": "342-mushitori-adventure",
@@ -2135,7 +2135,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:31.162688+00:00"
+      "checked_at": "2026-12-28T23:26:41.850888+00:00"
     },
     {
       "name": "047-elevator-chanbara",
@@ -2147,7 +2147,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:31.166365+00:00"
+      "checked_at": "2026-12-28T23:26:41.891421+00:00"
     },
     {
       "name": "279-haisen-dash",
@@ -2159,7 +2159,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:31.187278+00:00"
+      "checked_at": "2026-12-28T23:26:41.849189+00:00"
     },
     {
       "name": "278-elevator-chanbara",
@@ -2171,7 +2171,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:31.188100+00:00"
+      "checked_at": "2026-12-28T23:26:41.859088+00:00"
     },
     {
       "name": "277-mushitori-adventure",
@@ -2183,7 +2183,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:31.121524+00:00"
+      "checked_at": "2026-12-28T23:26:41.854802+00:00"
     },
     {
       "name": "046-babeltower",
@@ -2195,7 +2195,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:31.194625+00:00"
+      "checked_at": "2026-12-28T23:26:41.990983+00:00"
     },
     {
       "name": "045-relax-sanctuary",
@@ -2207,7 +2207,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:31.182362+00:00"
+      "checked_at": "2026-12-28T23:26:41.857180+00:00"
     },
     {
       "name": "043-konigokkogame",
@@ -2219,7 +2219,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:33.802564+00:00"
+      "checked_at": "2026-12-28T23:26:43.488075+00:00"
     },
     {
       "name": "120-konigokkogame",
@@ -2231,7 +2231,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:33.810953+00:00"
+      "checked_at": "2026-12-28T23:26:43.467144+00:00"
     },
     {
       "name": "288-shooting",
@@ -2243,7 +2243,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:33.886374+00:00"
+      "checked_at": "2026-12-28T23:26:43.431213+00:00"
     },
     {
       "name": "276-sekigahara",
@@ -2255,7 +2255,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:33.794493+00:00"
+      "checked_at": "2026-12-28T23:26:43.435829+00:00"
     },
     {
       "name": "280-ffclone",
@@ -2267,7 +2267,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:33.742554+00:00"
+      "checked_at": "2026-12-28T23:26:43.441899+00:00"
     },
     {
       "name": "205-mushi",
@@ -2279,7 +2279,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:33.786690+00:00"
+      "checked_at": "2026-12-28T23:26:43.405202+00:00"
     },
     {
       "name": "313-house",
@@ -2291,7 +2291,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:33.854446+00:00"
+      "checked_at": "2026-12-28T23:26:43.487157+00:00"
     },
     {
       "name": "217-house",
@@ -2303,7 +2303,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:33.763291+00:00"
+      "checked_at": "2026-12-28T23:26:43.463890+00:00"
     },
     {
       "name": "179-shooting",
@@ -2315,7 +2315,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:35.987377+00:00"
+      "checked_at": "2026-12-28T23:26:45.283889+00:00"
     },
     {
       "name": "170-FFClone",
@@ -2327,7 +2327,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:36.049745+00:00"
+      "checked_at": "2026-12-28T23:26:45.233872+00:00"
     },
     {
       "name": "166-sekigahara",
@@ -2339,7 +2339,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:36.067036+00:00"
+      "checked_at": "2026-12-28T23:26:45.238146+00:00"
     },
     {
       "name": "042-deai",
@@ -2351,7 +2351,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:36.050193+00:00"
+      "checked_at": "2026-12-28T23:26:45.246781+00:00"
     },
     {
       "name": "041-mushi",
@@ -2363,7 +2363,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:36.050936+00:00"
+      "checked_at": "2026-12-28T23:26:45.264523+00:00"
     },
     {
       "name": "041-sound-novel-creator",
@@ -2375,7 +2375,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:35.987951+00:00"
+      "checked_at": "2026-12-28T23:26:45.282740+00:00"
     },
     {
       "name": "040-bowling",
@@ -2387,7 +2387,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:35.982221+00:00"
+      "checked_at": "2026-12-28T23:26:45.253407+00:00"
     },
     {
       "name": "216-bowling",
@@ -2399,7 +2399,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:35.980559+00:00"
+      "checked_at": "2026-12-28T23:26:45.224374+00:00"
     },
     {
       "name": "039-koiking",
@@ -2411,7 +2411,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:41.880351+00:00"
+      "checked_at": "2026-12-28T23:26:47.425931+00:00"
     },
     {
       "name": "038-today-exe",
@@ -2423,7 +2423,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:41.878285+00:00"
+      "checked_at": "2026-12-28T23:26:47.414831+00:00"
     },
     {
       "name": "037-stickman-jump",
@@ -2435,7 +2435,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:41.890304+00:00"
+      "checked_at": "2026-12-28T23:26:47.462760+00:00"
     },
     {
       "name": "032-pinball",
@@ -2447,7 +2447,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:41.878993+00:00"
+      "checked_at": "2026-12-28T23:26:47.490945+00:00"
     },
     {
       "name": "199-pinball",
@@ -2459,7 +2459,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:41.883279+00:00"
+      "checked_at": "2026-12-28T23:26:47.420792+00:00"
     },
     {
       "name": "029-school-fight",
@@ -2471,7 +2471,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:41.921859+00:00"
+      "checked_at": "2026-12-28T23:26:47.458789+00:00"
     },
     {
       "name": "203-school-fight",
@@ -2483,7 +2483,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:41.874660+00:00"
+      "checked_at": "2026-12-28T23:26:47.468874+00:00"
     },
     {
       "name": "025-barcode-scanner",
@@ -2495,7 +2495,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:41.835218+00:00"
+      "checked_at": "2026-12-28T23:26:47.375862+00:00"
     },
     {
       "name": "025-kamigonn",
@@ -2507,7 +2507,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:44.482635+00:00"
+      "checked_at": "2026-12-28T23:26:49.639166+00:00"
     },
     {
       "name": "024-kotori",
@@ -2519,7 +2519,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:44.482886+00:00"
+      "checked_at": "2026-12-28T23:26:49.658866+00:00"
     },
     {
       "name": "022-spacefantasy",
@@ -2531,7 +2531,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:44.477008+00:00"
+      "checked_at": "2026-12-28T23:26:49.598938+00:00"
     },
     {
       "name": "215-spacefantasy",
@@ -2543,7 +2543,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:44.469846+00:00"
+      "checked_at": "2026-12-28T23:26:49.645464+00:00"
     },
     {
       "name": "023-demae",
@@ -2555,7 +2555,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:44.430511+00:00"
+      "checked_at": "2026-12-28T23:26:49.555844+00:00"
     },
     {
       "name": "019-skyresku",
@@ -2567,7 +2567,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:44.502535+00:00"
+      "checked_at": "2026-12-28T23:26:49.606979+00:00"
     },
     {
       "name": "018-shooting-gallery",
@@ -2579,7 +2579,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:44.477925+00:00"
+      "checked_at": "2026-12-28T23:26:49.607532+00:00"
     },
     {
       "name": "015-kobun-novel",
@@ -2591,7 +2591,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:44.476492+00:00"
+      "checked_at": "2026-12-28T23:26:49.646665+00:00"
     },
     {
       "name": "012-rocket",
@@ -2603,7 +2603,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:47.593976+00:00"
+      "checked_at": "2026-12-28T23:26:51.487724+00:00"
     },
     {
       "name": "299-titan-land",
@@ -2615,7 +2615,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:47.606569+00:00"
+      "checked_at": "2026-12-28T23:26:51.511072+00:00"
     },
     {
       "name": "193-titan-land",
@@ -2627,7 +2627,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:47.612506+00:00"
+      "checked_at": "2026-12-28T23:26:51.387952+00:00"
     },
     {
       "name": "297-dawn-quest-iii",
@@ -2639,7 +2639,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:47.607525+00:00"
+      "checked_at": "2026-12-28T23:26:51.455093+00:00"
     },
     {
       "name": "294-seikimatsu-fist",
@@ -2651,7 +2651,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:47.598296+00:00"
+      "checked_at": "2026-12-28T23:26:51.488050+00:00"
     },
     {
       "name": "190-dawn-quest-iii",
@@ -2663,7 +2663,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:47.595341+00:00"
+      "checked_at": "2026-12-28T23:26:51.486078+00:00"
     },
     {
       "name": "186-seikimatsu-fist",
@@ -2675,7 +2675,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:47.559531+00:00"
+      "checked_at": "2026-12-28T23:26:51.485336+00:00"
     },
     {
       "name": "293-pinball",
@@ -2687,7 +2687,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:47.654757+00:00"
+      "checked_at": "2026-12-28T23:26:51.486874+00:00"
     },
     {
       "name": "184-pinball",
@@ -2699,7 +2699,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:52.038906+00:00"
+      "checked_at": "2026-12-28T23:26:53.455024+00:00"
     },
     {
       "name": "292-morning-quest",
@@ -2711,7 +2711,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:52.018617+00:00"
+      "checked_at": "2026-12-28T23:26:53.482626+00:00"
     },
     {
       "name": "183-morning-quest",
@@ -2723,7 +2723,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:52.005831+00:00"
+      "checked_at": "2026-12-28T23:26:53.470480+00:00"
     },
     {
       "name": "171-TWIN",
@@ -2735,7 +2735,7 @@
       "first_seen": "",
       "status": "unconfirmed",
       "http": 404,
-      "checked_at": "2026-12-27T23:41:51.982529+00:00"
+      "checked_at": "2026-12-28T23:26:53.490775+00:00"
     },
     {
       "name": "289-action-z",
@@ -2747,7 +2747,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:51.998396+00:00"
+      "checked_at": "2026-12-28T23:26:53.474284+00:00"
     },
     {
       "name": "180-action-z",
@@ -2759,7 +2759,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:51.962511+00:00"
+      "checked_at": "2026-12-28T23:26:53.450122+00:00"
     },
     {
       "name": "302-dragon-quest1",
@@ -2771,7 +2771,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:52.030514+00:00"
+      "checked_at": "2026-12-28T23:26:53.551124+00:00"
     },
     {
       "name": "198-dragon-quest1",
@@ -2783,7 +2783,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:52.034302+00:00"
+      "checked_at": "2026-12-28T23:26:53.455502+00:00"
     },
     {
       "name": "178-excitebike",
@@ -2795,7 +2795,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:57.462419+00:00"
+      "checked_at": "2026-12-28T23:26:55.427725+00:00"
     },
     {
       "name": "287-excite-bike",
@@ -2807,7 +2807,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:57.462692+00:00"
+      "checked_at": "2026-12-28T23:26:55.455234+00:00"
     },
     {
       "name": "286-copilot-quest",
@@ -2819,7 +2819,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:57.454472+00:00"
+      "checked_at": "2026-12-28T23:26:55.427128+00:00"
     },
     {
       "name": "285-kaerimichi2",
@@ -2831,7 +2831,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:57.422904+00:00"
+      "checked_at": "2026-12-28T23:26:55.835055+00:00"
     },
     {
       "name": "178-excite-bike",
@@ -2843,7 +2843,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:57.496136+00:00"
+      "checked_at": "2026-12-28T23:26:55.379782+00:00"
     },
     {
       "name": "177-copilot-quest",
@@ -2855,7 +2855,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:57.494409+00:00"
+      "checked_at": "2026-12-28T23:26:55.470769+00:00"
     },
     {
       "name": "176-kaerimichi2",
@@ -2867,7 +2867,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:57.458239+00:00"
+      "checked_at": "2026-12-28T23:26:55.433034+00:00"
     },
     {
       "name": "284-dragonball-fc",
@@ -2879,7 +2879,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:41:57.478657+00:00"
+      "checked_at": "2026-12-28T23:26:55.438641+00:00"
     },
     {
       "name": "283-ninja-action",
@@ -2891,7 +2891,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:02.454387+00:00"
+      "checked_at": "2026-12-28T23:26:57.083026+00:00"
     },
     {
       "name": "175-dragonball-fc",
@@ -2903,7 +2903,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:02.407307+00:00"
+      "checked_at": "2026-12-28T23:26:57.065296+00:00"
     },
     {
       "name": "174-ninja-action",
@@ -2915,7 +2915,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:02.346188+00:00"
+      "checked_at": "2026-12-28T23:26:57.058579+00:00"
     },
     {
       "name": "174-mario",
@@ -2927,7 +2927,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:02.442646+00:00"
+      "checked_at": "2026-12-28T23:26:57.059353+00:00"
     },
     {
       "name": "282-hokuto-action",
@@ -2939,7 +2939,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:02.478587+00:00"
+      "checked_at": "2026-12-28T23:26:57.062704+00:00"
     },
     {
       "name": "172-hokuto-action",
@@ -2951,7 +2951,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:02.395313+00:00"
+      "checked_at": "2026-12-28T23:26:57.019744+00:00"
     },
     {
       "name": "279-simulation",
@@ -2963,7 +2963,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:02.470526+00:00"
+      "checked_at": "2026-12-28T23:26:57.242872+00:00"
     },
     {
       "name": "169-simulation",
@@ -2975,7 +2975,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:02.354173+00:00"
+      "checked_at": "2026-12-28T23:26:57.007513+00:00"
     },
     {
       "name": "277-bomb",
@@ -2987,7 +2987,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:04.542747+00:00"
+      "checked_at": "2026-12-28T23:26:59.047000+00:00"
     },
     {
       "name": "167-bomb",
@@ -2999,7 +2999,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:04.541562+00:00"
+      "checked_at": "2026-12-28T23:26:59.048210+00:00"
     },
     {
       "name": "001-neko-catch-game",
@@ -3011,7 +3011,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:04.552270+00:00"
+      "checked_at": "2026-12-28T23:26:58.998416+00:00"
     },
     {
       "name": "001-neko_catch_game-main",
@@ -3023,7 +3023,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:04.606191+00:00"
+      "checked_at": "2026-12-28T23:26:58.993926+00:00"
     },
     {
       "name": "274-haihai",
@@ -3035,7 +3035,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:04.554395+00:00"
+      "checked_at": "2026-12-28T23:26:59.062667+00:00"
     },
     {
       "name": "164-haihai",
@@ -3047,7 +3047,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:04.544169+00:00"
+      "checked_at": "2026-12-28T23:26:59.046417+00:00"
     },
     {
       "name": "271-island-defense",
@@ -3059,7 +3059,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:04.610451+00:00"
+      "checked_at": "2026-12-28T23:26:59.042845+00:00"
     },
     {
       "name": "160-island-defense",
@@ -3071,7 +3071,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:04.603076+00:00"
+      "checked_at": "2026-12-28T23:26:58.999651+00:00"
     },
     {
       "name": "monster-shopping",
@@ -3083,7 +3083,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:08.906501+00:00"
+      "checked_at": "2026-12-28T23:27:01.300850+00:00"
     },
     {
       "name": "249-oldman-run",
@@ -3095,7 +3095,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:08.855500+00:00"
+      "checked_at": "2026-12-28T23:27:01.288559+00:00"
     },
     {
       "name": "131-oldman-run",
@@ -3107,7 +3107,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:08.894794+00:00"
+      "checked_at": "2026-12-28T23:27:01.290033+00:00"
     },
     {
       "name": "125-koiking",
@@ -3119,7 +3119,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:08.991600+00:00"
+      "checked_at": "2026-12-28T23:27:01.267009+00:00"
     },
     {
       "name": "248-sinkansen",
@@ -3131,7 +3131,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:08.876655+00:00"
+      "checked_at": "2026-12-28T23:27:01.319455+00:00"
     },
     {
       "name": "130-sinkansen",
@@ -3143,7 +3143,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:08.843690+00:00"
+      "checked_at": "2026-12-28T23:27:01.205387+00:00"
     },
     {
       "name": "132-rocket",
@@ -3155,7 +3155,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:08.882238+00:00"
+      "checked_at": "2026-12-28T23:27:01.311705+00:00"
     },
     {
       "name": "269-cosmo-farm",
@@ -3167,7 +3167,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:08.890486+00:00"
+      "checked_at": "2026-12-28T23:27:01.331250+00:00"
     },
     {
       "name": "153-cosmo-farm",
@@ -3179,7 +3179,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:12.454795+00:00"
+      "checked_at": "2026-12-28T23:27:03.162899+00:00"
     },
     {
       "name": "267-racing3",
@@ -3191,7 +3191,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:12.429356+00:00"
+      "checked_at": "2026-12-28T23:27:03.211689+00:00"
     },
     {
       "name": "151-racing3",
@@ -3203,7 +3203,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:12.464365+00:00"
+      "checked_at": "2026-12-28T23:27:03.119039+00:00"
     },
     {
       "name": "261-coffee-master",
@@ -3215,7 +3215,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:12.474949+00:00"
+      "checked_at": "2026-12-28T23:27:03.243812+00:00"
     },
     {
       "name": "259-cyber-blade",
@@ -3227,7 +3227,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:12.438594+00:00"
+      "checked_at": "2026-12-28T23:27:03.175005+00:00"
     },
     {
       "name": "257-asteroid-heroes",
@@ -3239,7 +3239,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:12.462441+00:00"
+      "checked_at": "2026-12-28T23:27:03.102197+00:00"
     },
     {
       "name": "256-bubble-ocean",
@@ -3251,7 +3251,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:12.475254+00:00"
+      "checked_at": "2026-12-28T23:27:03.187558+00:00"
     },
     {
       "name": "255-punch",
@@ -3263,7 +3263,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:12.478462+00:00"
+      "checked_at": "2026-12-28T23:27:03.179062+00:00"
     },
     {
       "name": "254-retro-action",
@@ -3275,7 +3275,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:17.615276+00:00"
+      "checked_at": "2026-12-28T23:27:05.206870+00:00"
     },
     {
       "name": "252-god-simulator",
@@ -3287,7 +3287,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:17.621563+00:00"
+      "checked_at": "2026-12-28T23:27:05.145963+00:00"
     },
     {
       "name": "246-horra2",
@@ -3299,7 +3299,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:17.614810+00:00"
+      "checked_at": "2026-12-28T23:27:05.203084+00:00"
     },
     {
       "name": "245-dashutu",
@@ -3311,7 +3311,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:17.621230+00:00"
+      "checked_at": "2026-12-28T23:27:05.210680+00:00"
     },
     {
       "name": "264-depamigo",
@@ -3323,7 +3323,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:17.551913+00:00"
+      "checked_at": "2026-12-28T23:27:05.164514+00:00"
     },
     {
       "name": "148-depamigo",
@@ -3335,7 +3335,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:17.631394+00:00"
+      "checked_at": "2026-12-28T23:27:05.160425+00:00"
     },
     {
       "name": "146-racing2",
@@ -3347,7 +3347,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:17.634317+00:00"
+      "checked_at": "2026-12-28T23:27:05.163829+00:00"
     },
     {
       "name": "145-coffee-master",
@@ -3359,7 +3359,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:17.583909+00:00"
+      "checked_at": "2026-12-28T23:27:05.192447+00:00"
     },
     {
       "name": "142-cyber-blade",
@@ -3371,7 +3371,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:19.611585+00:00"
+      "checked_at": "2026-12-28T23:27:06.998276+00:00"
     },
     {
       "name": "140-asteroid-heroes",
@@ -3383,7 +3383,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:19.629971+00:00"
+      "checked_at": "2026-12-28T23:27:07.056999+00:00"
     },
     {
       "name": "139-bubble-ocean",
@@ -3395,7 +3395,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:19.601413+00:00"
+      "checked_at": "2026-12-28T23:27:07.063222+00:00"
     },
     {
       "name": "137-punch",
@@ -3407,7 +3407,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:19.554792+00:00"
+      "checked_at": "2026-12-28T23:27:07.021839+00:00"
     },
     {
       "name": "136-retro-action",
@@ -3419,7 +3419,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:19.562293+00:00"
+      "checked_at": "2026-12-28T23:27:07.044156+00:00"
     },
     {
       "name": "135--",
@@ -3431,7 +3431,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:19.614573+00:00"
+      "checked_at": "2026-12-28T23:27:06.999849+00:00"
     },
     {
       "name": "134-god-simulator",
@@ -3443,7 +3443,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:19.650500+00:00"
+      "checked_at": "2026-12-28T23:27:07.037517+00:00"
     },
     {
       "name": "128-horra2",
@@ -3455,7 +3455,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:19.516852+00:00"
+      "checked_at": "2026-12-28T23:27:06.982525+00:00"
     },
     {
       "name": "127-dashutu",
@@ -3467,7 +3467,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:21.802562+00:00"
+      "checked_at": "2026-12-28T23:27:08.839763+00:00"
     },
     {
       "name": "126-Chemical-Sandbox",
@@ -3479,7 +3479,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:21.862577+00:00"
+      "checked_at": "2026-12-28T23:27:08.915139+00:00"
     },
     {
       "name": "263-rpg",
@@ -3491,7 +3491,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:21.817091+00:00"
+      "checked_at": "2026-12-28T23:27:08.893445+00:00"
     },
     {
       "name": "147-RPG",
@@ -3503,7 +3503,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:21.871406+00:00"
+      "checked_at": "2026-12-28T23:27:08.847558+00:00"
     },
     {
       "name": "260-candolhero",
@@ -3515,7 +3515,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:21.821591+00:00"
+      "checked_at": "2026-12-28T23:27:08.892786+00:00"
     },
     {
       "name": "144-candolhero",
@@ -3527,7 +3527,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:21.865534+00:00"
+      "checked_at": "2026-12-28T23:27:08.853328+00:00"
     },
     {
       "name": "258-morning-challenge",
@@ -3539,7 +3539,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:21.890318+00:00"
+      "checked_at": "2026-12-28T23:27:08.967199+00:00"
     },
     {
       "name": "141-morning-challenge",
@@ -3551,7 +3551,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:21.854074+00:00"
+      "checked_at": "2026-12-28T23:27:08.884633+00:00"
     },
     {
       "name": "247-racing",
@@ -3563,7 +3563,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:27.016740+00:00"
+      "checked_at": "2026-12-28T23:27:11.312918+00:00"
     },
     {
       "name": "129-racing",
@@ -3575,7 +3575,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:27.004079+00:00"
+      "checked_at": "2026-12-28T23:27:11.285799+00:00"
     },
     {
       "name": "251-tetris-bridge",
@@ -3587,7 +3587,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:27.070410+00:00"
+      "checked_at": "2026-12-28T23:27:11.262227+00:00"
     },
     {
       "name": "133-tetris-bridge",
@@ -3599,7 +3599,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:27.040015+00:00"
+      "checked_at": "2026-12-28T23:27:11.292076+00:00"
     },
     {
       "name": "234-schoolquest",
@@ -3611,7 +3611,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:27.016380+00:00"
+      "checked_at": "2026-12-28T23:27:11.261108+00:00"
     },
     {
       "name": "125-bokifantagy",
@@ -3623,7 +3623,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:27.050604+00:00"
+      "checked_at": "2026-12-28T23:27:11.351094+00:00"
     },
     {
       "name": "114-schoolquest",
@@ -3635,7 +3635,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:27.003787+00:00"
+      "checked_at": "2026-12-28T23:27:11.287517+00:00"
     },
     {
       "name": "238-sleep-well-my-lord",
@@ -3647,7 +3647,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:27.027496+00:00"
+      "checked_at": "2026-12-28T23:27:11.305559+00:00"
     },
     {
       "name": "233-sinnarpg",
@@ -3659,7 +3659,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:30.762853+00:00"
+      "checked_at": "2026-12-28T23:27:13.331461+00:00"
     },
     {
       "name": "235-battle",
@@ -3671,7 +3671,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:30.760057+00:00"
+      "checked_at": "2026-12-28T23:27:13.337578+00:00"
     },
     {
       "name": "122-RPGfumito",
@@ -3683,7 +3683,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:30.725519+00:00"
+      "checked_at": "2026-12-28T23:27:13.319663+00:00"
     },
     {
       "name": "118-sleep-well-my-lord",
@@ -3695,7 +3695,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:30.795226+00:00"
+      "checked_at": "2026-12-28T23:27:13.350168+00:00"
     },
     {
       "name": "115-battle",
@@ -3707,7 +3707,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:30.815955+00:00"
+      "checked_at": "2026-12-28T23:27:13.320857+00:00"
     },
     {
       "name": "112-sinnarpg",
@@ -3719,7 +3719,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:30.808500+00:00"
+      "checked_at": "2026-12-28T23:27:13.308435+00:00"
     },
     {
       "name": "232-actioncat",
@@ -3731,7 +3731,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:30.773404+00:00"
+      "checked_at": "2026-12-28T23:27:13.358774+00:00"
     },
     {
       "name": "111-actioncat",
@@ -3743,7 +3743,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:30.816353+00:00"
+      "checked_at": "2026-12-28T23:27:13.358464+00:00"
     },
     {
       "name": "130-factionleder",
@@ -3755,7 +3755,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:35.014835+00:00"
+      "checked_at": "2026-12-28T23:27:15.239251+00:00"
     },
     {
       "name": "110-newcrow-s-destiny",
@@ -3767,7 +3767,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:34.985344+00:00"
+      "checked_at": "2026-12-28T23:27:15.182915+00:00"
     },
     {
       "name": "109-110--",
@@ -3779,7 +3779,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:34.960431+00:00"
+      "checked_at": "2026-12-28T23:27:15.235155+00:00"
     },
     {
       "name": "230-bearfait",
@@ -3791,7 +3791,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:34.917443+00:00"
+      "checked_at": "2026-12-28T23:27:15.193959+00:00"
     },
     {
       "name": "229-cosmowalking",
@@ -3803,7 +3803,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:34.954286+00:00"
+      "checked_at": "2026-12-28T23:27:15.210162+00:00"
     },
     {
       "name": "108-bearfait",
@@ -3815,7 +3815,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:34.988258+00:00"
+      "checked_at": "2026-12-28T23:27:15.185268+00:00"
     },
     {
       "name": "107-cosmowalking",
@@ -3827,7 +3827,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:34.894221+00:00"
+      "checked_at": "2026-12-28T23:27:15.224949+00:00"
     },
     {
       "name": "228-copingcafe",
@@ -3839,7 +3839,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:34.952980+00:00"
+      "checked_at": "2026-12-28T23:27:15.200487+00:00"
     },
     {
       "name": "106-copingcafe",
@@ -3851,7 +3851,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:38.076068+00:00"
+      "checked_at": "2026-12-28T23:27:17.472493+00:00"
     },
     {
       "name": "227-typpinggame",
@@ -3863,7 +3863,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:38.110628+00:00"
+      "checked_at": "2026-12-28T23:27:17.535019+00:00"
     },
     {
       "name": "105-typpinggame",
@@ -3875,7 +3875,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:38.080083+00:00"
+      "checked_at": "2026-12-28T23:27:17.465858+00:00"
     },
     {
       "name": "242-rpg-ver2",
@@ -3887,7 +3887,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:38.046794+00:00"
+      "checked_at": "2026-12-28T23:27:17.524428+00:00"
     },
     {
       "name": "123-RPG-VER2",
@@ -3899,7 +3899,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:38.082814+00:00"
+      "checked_at": "2026-12-28T23:27:17.478040+00:00"
     },
     {
       "name": "091-inveder-neko",
@@ -3911,7 +3911,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:38.046529+00:00"
+      "checked_at": "2026-12-28T23:27:17.485968+00:00"
     },
     {
       "name": "224-rpg-type1",
@@ -3923,7 +3923,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:38.000114+00:00"
+      "checked_at": "2026-12-28T23:27:17.523086+00:00"
     },
     {
       "name": "102-RPG-type1",
@@ -3935,7 +3935,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:38.043695+00:00"
+      "checked_at": "2026-12-28T23:27:17.467138+00:00"
     },
     {
       "name": "241-coping100",
@@ -3947,7 +3947,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:43.741758+00:00"
+      "checked_at": "2026-12-28T23:27:19.683959+00:00"
     },
     {
       "name": "121-coping100",
@@ -3959,7 +3959,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:43.759399+00:00"
+      "checked_at": "2026-12-28T23:27:19.628680+00:00"
     },
     {
       "name": "239-osero",
@@ -3971,7 +3971,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:43.794380+00:00"
+      "checked_at": "2026-12-28T23:27:19.711838+00:00"
     },
     {
       "name": "119-osero",
@@ -3983,7 +3983,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:43.787026+00:00"
+      "checked_at": "2026-12-28T23:27:19.712622+00:00"
     },
     {
       "name": "236-cooking",
@@ -3995,7 +3995,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:43.814471+00:00"
+      "checked_at": "2026-12-28T23:27:19.675042+00:00"
     },
     {
       "name": "237-bound",
@@ -4007,7 +4007,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:43.826576+00:00"
+      "checked_at": "2026-12-28T23:27:19.714846+00:00"
     },
     {
       "name": "117-bound",
@@ -4019,7 +4019,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:43.745413+00:00"
+      "checked_at": "2026-12-28T23:27:19.679934+00:00"
     },
     {
       "name": "116-cooking",
@@ -4031,7 +4031,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:43.751507+00:00"
+      "checked_at": "2026-12-28T23:27:19.633584+00:00"
     },
     {
       "name": "226-parashoot",
@@ -4043,7 +4043,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:49.706336+00:00"
+      "checked_at": "2026-12-28T23:27:21.979123+00:00"
     },
     {
       "name": "104-parashoot",
@@ -4055,7 +4055,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:49.700999+00:00"
+      "checked_at": "2026-12-28T23:27:22.008797+00:00"
     },
     {
       "name": "240-fumifumi",
@@ -4067,7 +4067,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:49.652062+00:00"
+      "checked_at": "2026-12-28T23:27:21.965621+00:00"
     },
     {
       "name": "120-fumifumi",
@@ -4079,7 +4079,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:49.640458+00:00"
+      "checked_at": "2026-12-28T23:27:22.006504+00:00"
     },
     {
       "name": "225-actionjinnsei",
@@ -4091,7 +4091,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:49.691676+00:00"
+      "checked_at": "2026-12-28T23:27:22.035632+00:00"
     },
     {
       "name": "103-actionjinnsei",
@@ -4103,7 +4103,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:49.682621+00:00"
+      "checked_at": "2026-12-28T23:27:21.964526+00:00"
     },
     {
       "name": "016-nigeru",
@@ -4115,7 +4115,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:49.724144+00:00"
+      "checked_at": "2026-12-28T23:27:22.043460+00:00"
     },
     {
       "name": "306-wakeup",
@@ -4127,7 +4127,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:49.650987+00:00"
+      "checked_at": "2026-12-28T23:27:22.055519+00:00"
     },
     {
       "name": "204-wakeup",
@@ -4139,7 +4139,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:52.215899+00:00"
+      "checked_at": "2026-12-28T23:27:24.068684+00:00"
     },
     {
       "name": "009-battle2-game",
@@ -4151,7 +4151,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:52.223508+00:00"
+      "checked_at": "2026-12-28T23:27:24.291064+00:00"
     },
     {
       "name": "098-aaa",
@@ -4163,7 +4163,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:52.224182+00:00"
+      "checked_at": "2026-12-28T23:27:24.107186+00:00"
     },
     {
       "name": "097-furikaeri",
@@ -4175,7 +4175,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:52.162649+00:00"
+      "checked_at": "2026-12-28T23:27:24.076022+00:00"
     },
     {
       "name": "096-kitaku",
@@ -4187,7 +4187,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:52.215529+00:00"
+      "checked_at": "2026-12-28T23:27:24.083312+00:00"
     },
     {
       "name": "095-cooking",
@@ -4199,7 +4199,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:52.222812+00:00"
+      "checked_at": "2026-12-28T23:27:24.119411+00:00"
     },
     {
       "name": "094-salesman",
@@ -4211,7 +4211,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:52.166517+00:00"
+      "checked_at": "2026-12-28T23:27:24.074994+00:00"
     },
     {
       "name": "100-DNA",
@@ -4223,7 +4223,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:52.170456+00:00"
+      "checked_at": "2026-12-28T23:27:24.115065+00:00"
     },
     {
       "name": "099-tyouzou",
@@ -4235,7 +4235,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:57.240074+00:00"
+      "checked_at": "2026-12-28T23:27:26.467035+00:00"
     },
     {
       "name": "093-creather",
@@ -4247,7 +4247,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:57.202805+00:00"
+      "checked_at": "2026-12-28T23:27:26.503942+00:00"
     },
     {
       "name": "092-newyork",
@@ -4259,7 +4259,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:57.202340+00:00"
+      "checked_at": "2026-12-28T23:27:26.505198+00:00"
     },
     {
       "name": "090-sugoroku",
@@ -4271,7 +4271,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:57.195752+00:00"
+      "checked_at": "2026-12-28T23:27:26.475133+00:00"
     },
     {
       "name": "089-amida2",
@@ -4283,7 +4283,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:57.116046+00:00"
+      "checked_at": "2026-12-28T23:27:26.399614+00:00"
     },
     {
       "name": "088-tea",
@@ -4295,7 +4295,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:57.195259+00:00"
+      "checked_at": "2026-12-28T23:27:26.455615+00:00"
     },
     {
       "name": "087-matigai",
@@ -4307,7 +4307,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:57.157973+00:00"
+      "checked_at": "2026-12-28T23:27:26.451744+00:00"
     },
     {
       "name": "086-kessannsyo",
@@ -4319,7 +4319,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:42:57.210265+00:00"
+      "checked_at": "2026-12-28T23:27:26.506653+00:00"
     },
     {
       "name": "085-syoten",
@@ -4331,7 +4331,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:01.677057+00:00"
+      "checked_at": "2026-12-28T23:27:28.599734+00:00"
     },
     {
       "name": "084-manegement",
@@ -4343,7 +4343,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:01.678814+00:00"
+      "checked_at": "2026-12-28T23:27:28.586984+00:00"
     },
     {
       "name": "083-bungaku",
@@ -4355,7 +4355,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:01.633808+00:00"
+      "checked_at": "2026-12-28T23:27:28.584277+00:00"
     },
     {
       "name": "082-tenchuuu",
@@ -4367,7 +4367,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:01.672503+00:00"
+      "checked_at": "2026-12-28T23:27:28.589929+00:00"
     },
     {
       "name": "079-kitakudash",
@@ -4379,7 +4379,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:01.722850+00:00"
+      "checked_at": "2026-12-28T23:27:28.663028+00:00"
     },
     {
       "name": "081-counter",
@@ -4391,7 +4391,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:01.678335+00:00"
+      "checked_at": "2026-12-28T23:27:28.556936+00:00"
     },
     {
       "name": "080-coffeetalk",
@@ -4403,7 +4403,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:01.706448+00:00"
+      "checked_at": "2026-12-28T23:27:28.595608+00:00"
     },
     {
       "name": "078-hakoniwa",
@@ -4415,7 +4415,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:01.690384+00:00"
+      "checked_at": "2026-12-28T23:27:28.631189+00:00"
     },
     {
       "name": "077-eyecear",
@@ -4427,7 +4427,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:04.294399+00:00"
+      "checked_at": "2026-12-28T23:27:30.894845+00:00"
     },
     {
       "name": "076-metalslot",
@@ -4439,7 +4439,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:04.402604+00:00"
+      "checked_at": "2026-12-28T23:27:30.875263+00:00"
     },
     {
       "name": "201-city",
@@ -4451,7 +4451,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:04.286373+00:00"
+      "checked_at": "2026-12-28T23:27:30.926872+00:00"
     },
     {
       "name": "022-city",
@@ -4463,7 +4463,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:04.251914+00:00"
+      "checked_at": "2026-12-28T23:27:30.821682+00:00"
     },
     {
       "name": "075-englishquest",
@@ -4475,7 +4475,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:04.239882+00:00"
+      "checked_at": "2026-12-28T23:27:30.890917+00:00"
     },
     {
       "name": "074-fishing",
@@ -4487,7 +4487,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:04.274609+00:00"
+      "checked_at": "2026-12-28T23:27:31.359901+00:00"
     },
     {
       "name": "073-ehon",
@@ -4499,7 +4499,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:04.274997+00:00"
+      "checked_at": "2026-12-28T23:27:30.835176+00:00"
     },
     {
       "name": "072-salaryman",
@@ -4511,7 +4511,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:04.270556+00:00"
+      "checked_at": "2026-12-28T23:27:30.827033+00:00"
     },
     {
       "name": "071-meiro2",
@@ -4523,7 +4523,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:07.490375+00:00"
+      "checked_at": "2026-12-28T23:27:33.167105+00:00"
     },
     {
       "name": "067-race",
@@ -4535,7 +4535,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:07.458111+00:00"
+      "checked_at": "2026-12-28T23:27:33.064577+00:00"
     },
     {
       "name": "006-eigo-game",
@@ -4547,7 +4547,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:07.447035+00:00"
+      "checked_at": "2026-12-28T23:27:33.074432+00:00"
     },
     {
       "name": "202-actionrpg2",
@@ -4559,7 +4559,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:07.498323+00:00"
+      "checked_at": "2026-12-28T23:27:33.190874+00:00"
     },
     {
       "name": "029-actionrpg2",
@@ -4571,7 +4571,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:07.497610+00:00"
+      "checked_at": "2026-12-28T23:27:33.107985+00:00"
     },
     {
       "name": "066-catquiz",
@@ -4583,7 +4583,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:07.518845+00:00"
+      "checked_at": "2026-12-28T23:27:33.104316+00:00"
     },
     {
       "name": "064-pincman",
@@ -4595,7 +4595,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:07.474818+00:00"
+      "checked_at": "2026-12-28T23:27:33.131031+00:00"
     },
     {
       "name": "070-ninja",
@@ -4607,7 +4607,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:07.465677+00:00"
+      "checked_at": "2026-12-28T23:27:33.113333+00:00"
     },
     {
       "name": "065-RPG4",
@@ -4619,7 +4619,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:10.310897+00:00"
+      "checked_at": "2026-12-28T23:27:35.003262+00:00"
     },
     {
       "name": "063-rizme2",
@@ -4631,7 +4631,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:10.199578+00:00"
+      "checked_at": "2026-12-28T23:27:34.901462+00:00"
     },
     {
       "name": "208-actionrpg",
@@ -4643,7 +4643,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:10.208543+00:00"
+      "checked_at": "2026-12-28T23:27:35.040534+00:00"
     },
     {
       "name": "044-actionRPG",
@@ -4655,7 +4655,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:10.151674+00:00"
+      "checked_at": "2026-12-28T23:27:34.993319+00:00"
     },
     {
       "name": "215-bakusoku",
@@ -4667,7 +4667,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:10.214992+00:00"
+      "checked_at": "2026-12-28T23:27:35.004955+00:00"
     },
     {
       "name": "062-roguelite",
@@ -4679,7 +4679,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:10.203960+00:00"
+      "checked_at": "2026-12-28T23:27:35.013815+00:00"
     },
     {
       "name": "052-bakusoku",
@@ -4691,7 +4691,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:10.231278+00:00"
+      "checked_at": "2026-12-28T23:27:34.977126+00:00"
     },
     {
       "name": "213-action-jamp",
@@ -4703,7 +4703,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:10.254533+00:00"
+      "checked_at": "2026-12-28T23:27:34.956743+00:00"
     },
     {
       "name": "219-tetoris2",
@@ -4715,7 +4715,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:12.579628+00:00"
+      "checked_at": "2026-12-28T23:27:36.983183+00:00"
     },
     {
       "name": "061-rizme",
@@ -4727,7 +4727,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:12.539557+00:00"
+      "checked_at": "2026-12-28T23:27:37.013747+00:00"
     },
     {
       "name": "056-tetoris2",
@@ -4739,7 +4739,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:12.519917+00:00"
+      "checked_at": "2026-12-28T23:27:37.082741+00:00"
     },
     {
       "name": "050-action-jamp",
@@ -4751,7 +4751,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:12.562254+00:00"
+      "checked_at": "2026-12-28T23:27:36.942892+00:00"
     },
     {
       "name": "222-inveder-block",
@@ -4763,7 +4763,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:12.567026+00:00"
+      "checked_at": "2026-12-28T23:27:37.031203+00:00"
     },
     {
       "name": "059-inveder-block",
@@ -4775,7 +4775,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:12.586977+00:00"
+      "checked_at": "2026-12-28T23:27:36.989821+00:00"
     },
     {
       "name": "220-inveder",
@@ -4787,7 +4787,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:12.580090+00:00"
+      "checked_at": "2026-12-28T23:27:37.055185+00:00"
     },
     {
       "name": "057-inveder",
@@ -4799,7 +4799,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:12.566277+00:00"
+      "checked_at": "2026-12-28T23:27:37.038494+00:00"
     },
     {
       "name": "218-block",
@@ -4811,7 +4811,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:18.230483+00:00"
+      "checked_at": "2026-12-28T23:27:38.827323+00:00"
     },
     {
       "name": "055-block",
@@ -4823,7 +4823,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:18.193797+00:00"
+      "checked_at": "2026-12-28T23:27:38.781687+00:00"
     },
     {
       "name": "217-rpg3",
@@ -4835,7 +4835,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:18.198385+00:00"
+      "checked_at": "2026-12-28T23:27:38.823197+00:00"
     },
     {
       "name": "054-RPG3",
@@ -4847,7 +4847,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:18.149039+00:00"
+      "checked_at": "2026-12-28T23:27:38.831733+00:00"
     },
     {
       "name": "216-scan-fighters",
@@ -4859,7 +4859,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:18.210409+00:00"
+      "checked_at": "2026-12-28T23:27:38.783438+00:00"
     },
     {
       "name": "053-SCAN-FIGHTERS",
@@ -4871,7 +4871,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:18.137047+00:00"
+      "checked_at": "2026-12-28T23:27:38.862514+00:00"
     },
     {
       "name": "212-tetoris",
@@ -4883,7 +4883,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:18.179367+00:00"
+      "checked_at": "2026-12-28T23:27:38.789992+00:00"
     },
     {
       "name": "214-rulet",
@@ -4895,7 +4895,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:18.114735+00:00"
+      "checked_at": "2026-12-28T23:27:38.785156+00:00"
     },
     {
       "name": "051-rulet",
@@ -4907,7 +4907,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:20.431280+00:00"
+      "checked_at": "2026-12-28T23:27:40.545776+00:00"
     },
     {
       "name": "049-tetoris",
@@ -4919,7 +4919,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:20.376732+00:00"
+      "checked_at": "2026-12-28T23:27:40.546231+00:00"
     },
     {
       "name": "210-gotouti",
@@ -4931,7 +4931,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:20.401740+00:00"
+      "checked_at": "2026-12-28T23:27:40.523295+00:00"
     },
     {
       "name": "211-rpg2",
@@ -4943,7 +4943,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:20.431734+00:00"
+      "checked_at": "2026-12-28T23:27:40.510874+00:00"
     },
     {
       "name": "044-dennsya",
@@ -4955,7 +4955,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:20.340346+00:00"
+      "checked_at": "2026-12-28T23:27:40.509376+00:00"
     },
     {
       "name": "060-dennsya2",
@@ -4967,7 +4967,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:20.458561+00:00"
+      "checked_at": "2026-12-28T23:27:40.575019+00:00"
     },
     {
       "name": "048-RPG2",
@@ -4979,7 +4979,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:20.424343+00:00"
+      "checked_at": "2026-12-28T23:27:40.501329+00:00"
     },
     {
       "name": "047-maikura",
@@ -4991,7 +4991,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:20.445373+00:00"
+      "checked_at": "2026-12-28T23:27:40.505109+00:00"
     },
     {
       "name": "046-dennsya",
@@ -5003,7 +5003,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:22.702989+00:00"
+      "checked_at": "2026-12-28T23:27:42.433092+00:00"
     },
     {
       "name": "209-mita",
@@ -5015,7 +5015,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:22.605394+00:00"
+      "checked_at": "2026-12-28T23:27:42.451228+00:00"
     },
     {
       "name": "045-mita",
@@ -5027,7 +5027,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:22.632886+00:00"
+      "checked_at": "2026-12-28T23:27:42.437668+00:00"
     },
     {
       "name": "221-dainas",
@@ -5039,7 +5039,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:22.662483+00:00"
+      "checked_at": "2026-12-28T23:27:42.479100+00:00"
     },
     {
       "name": "207-kakuge2",
@@ -5051,7 +5051,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:22.718756+00:00"
+      "checked_at": "2026-12-28T23:27:42.479740+00:00"
     },
     {
       "name": "314-3dshooting",
@@ -5063,7 +5063,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:22.647626+00:00"
+      "checked_at": "2026-12-28T23:27:42.432024+00:00"
     },
     {
       "name": "312-mitorizu",
@@ -5075,7 +5075,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:22.694582+00:00"
+      "checked_at": "2026-12-28T23:27:42.482743+00:00"
     },
     {
       "name": "219-3Dshooting",
@@ -5087,7 +5087,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:22.674739+00:00"
+      "checked_at": "2026-12-28T23:27:42.481443+00:00"
     },
     {
       "name": "214-mitorizu",
@@ -5099,7 +5099,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:25.229497+00:00"
+      "checked_at": "2026-12-28T23:27:44.735478+00:00"
     },
     {
       "name": "069-bomb",
@@ -5111,7 +5111,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:25.247568+00:00"
+      "checked_at": "2026-12-28T23:27:44.776857+00:00"
     },
     {
       "name": "058-dainas",
@@ -5123,7 +5123,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:25.231593+00:00"
+      "checked_at": "2026-12-28T23:27:44.730040+00:00"
     },
     {
       "name": "043-kakuge2",
@@ -5135,7 +5135,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:25.196871+00:00"
+      "checked_at": "2026-12-28T23:27:44.623077+00:00"
     },
     {
       "name": "311-kakuge",
@@ -5147,7 +5147,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:25.233397+00:00"
+      "checked_at": "2026-12-28T23:27:44.675146+00:00"
     },
     {
       "name": "035-horaa",
@@ -5159,7 +5159,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:25.238495+00:00"
+      "checked_at": "2026-12-28T23:27:44.777627+00:00"
     },
     {
       "name": "213-kakuge",
@@ -5171,7 +5171,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:25.177902+00:00"
+      "checked_at": "2026-12-28T23:27:44.733377+00:00"
     },
     {
       "name": "212-horaa",
@@ -5183,7 +5183,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:25.170253+00:00"
+      "checked_at": "2026-12-28T23:27:44.775216+00:00"
     },
     {
       "name": "309-codebraker",
@@ -5195,7 +5195,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:27.563660+00:00"
+      "checked_at": "2026-12-28T23:27:46.454849+00:00"
     },
     {
       "name": "207-codebraker",
@@ -5207,7 +5207,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:27.606944+00:00"
+      "checked_at": "2026-12-28T23:27:46.474014+00:00"
     },
     {
       "name": "308-rpg",
@@ -5219,7 +5219,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:27.616556+00:00"
+      "checked_at": "2026-12-28T23:27:46.534827+00:00"
     },
     {
       "name": "206-RPG",
@@ -5231,7 +5231,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:27.577226+00:00"
+      "checked_at": "2026-12-28T23:27:46.434287+00:00"
     },
     {
       "name": "034-demon-castle",
@@ -5243,7 +5243,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:27.546342+00:00"
+      "checked_at": "2026-12-28T23:27:46.503349+00:00"
     },
     {
       "name": "204-gakuen",
@@ -5255,7 +5255,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:27.576656+00:00"
+      "checked_at": "2026-12-28T23:27:46.489175+00:00"
     },
     {
       "name": "036-quiz4",
@@ -5267,7 +5267,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:27.571993+00:00"
+      "checked_at": "2026-12-28T23:27:46.515973+00:00"
     },
     {
       "name": "035-gakuen",
@@ -5279,7 +5279,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:27.564117+00:00"
+      "checked_at": "2026-12-28T23:27:46.488753+00:00"
     },
     {
       "name": "034-demon_castle",
@@ -5291,7 +5291,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:30.848060+00:00"
+      "checked_at": "2026-12-28T23:27:48.563390+00:00"
     },
     {
       "name": "033-nekubi",
@@ -5303,7 +5303,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:30.858051+00:00"
+      "checked_at": "2026-12-28T23:27:48.542651+00:00"
     },
     {
       "name": "203-shoot2",
@@ -5315,7 +5315,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:30.890340+00:00"
+      "checked_at": "2026-12-28T23:27:48.635029+00:00"
     },
     {
       "name": "032-shoot2",
@@ -5327,7 +5327,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:30.842793+00:00"
+      "checked_at": "2026-12-28T23:27:48.606080+00:00"
     },
     {
       "name": "031-shoot",
@@ -5339,7 +5339,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:30.887117+00:00"
+      "checked_at": "2026-12-28T23:27:48.587024+00:00"
     },
     {
       "name": "030-yugudora",
@@ -5351,7 +5351,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:30.898388+00:00"
+      "checked_at": "2026-12-28T23:27:48.619846+00:00"
     },
     {
       "name": "262-heiwa",
@@ -5363,7 +5363,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:30.886404+00:00"
+      "checked_at": "2026-12-28T23:27:48.579071+00:00"
     },
     {
       "name": "250-nekonekoneko",
@@ -5375,7 +5375,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:30.887697+00:00"
+      "checked_at": "2026-12-28T23:27:48.591726+00:00"
     },
     {
       "name": "146-heiwa",
@@ -5387,7 +5387,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:34.106348+00:00"
+      "checked_at": "2026-12-28T23:27:50.368493+00:00"
     },
     {
       "name": "132-nekonekoneko",
@@ -5399,7 +5399,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:34.161862+00:00"
+      "checked_at": "2026-12-28T23:27:50.312448+00:00"
     },
     {
       "name": "028-quiz-hunter",
@@ -5411,7 +5411,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:34.178398+00:00"
+      "checked_at": "2026-12-28T23:27:50.367068+00:00"
     },
     {
       "name": "027-mayoimori",
@@ -5423,7 +5423,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:34.201290+00:00"
+      "checked_at": "2026-12-28T23:27:50.319886+00:00"
     },
     {
       "name": "026-bouzu",
@@ -5435,7 +5435,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:34.096059+00:00"
+      "checked_at": "2026-12-28T23:27:50.335624+00:00"
     },
     {
       "name": "020-taisyou",
@@ -5447,7 +5447,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:34.238857+00:00"
+      "checked_at": "2026-12-28T23:27:50.339426+00:00"
     },
     {
       "name": "019-rakka",
@@ -5459,7 +5459,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:34.150427+00:00"
+      "checked_at": "2026-12-28T23:27:50.378727+00:00"
     },
     {
       "name": "005-meiro-game",
@@ -5471,7 +5471,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:34.102407+00:00"
+      "checked_at": "2026-12-28T23:27:50.330840+00:00"
     },
     {
       "name": "005-meiro_game",
@@ -5483,7 +5483,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:36.422567+00:00"
+      "checked_at": "2026-12-28T23:27:52.565848+00:00"
     },
     {
       "name": "003-amida-game",
@@ -5495,7 +5495,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:36.337613+00:00"
+      "checked_at": "2026-12-28T23:27:52.527784+00:00"
     },
     {
       "name": "243-kyuusyoku",
@@ -5507,7 +5507,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:36.430468+00:00"
+      "checked_at": "2026-12-28T23:27:52.579224+00:00"
     },
     {
       "name": "125-kyuusyoku",
@@ -5519,7 +5519,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:36.364253+00:00"
+      "checked_at": "2026-12-28T23:27:52.509126+00:00"
     },
     {
       "name": "021-sanpo",
@@ -5531,7 +5531,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:36.375517+00:00"
+      "checked_at": "2026-12-28T23:27:52.485010+00:00"
     },
     {
       "name": "068-rivers",
@@ -5543,7 +5543,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:36.379578+00:00"
+      "checked_at": "2026-12-28T23:27:52.530820+00:00"
     },
     {
       "name": "017-action",
@@ -5555,7 +5555,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:36.341699+00:00"
+      "checked_at": "2026-12-28T23:27:52.606901+00:00"
     },
     {
       "name": "011-kaimono-game",
@@ -5567,7 +5567,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:36.423605+00:00"
+      "checked_at": "2026-12-28T23:27:52.610850+00:00"
     },
     {
       "name": "013-histry",
@@ -5579,7 +5579,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:39.326246+00:00"
+      "checked_at": "2026-12-28T23:27:55.812744+00:00"
     },
     {
       "name": "011-kaimono_game",
@@ -5591,7 +5591,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:39.286672+00:00"
+      "checked_at": "2026-12-28T23:27:55.718486+00:00"
     },
     {
       "name": "008-sannaru-game",
@@ -5603,7 +5603,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:39.359828+00:00"
+      "checked_at": "2026-12-28T23:27:55.802699+00:00"
     },
     {
       "name": "008-sannaru_game",
@@ -5615,7 +5615,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:39.342396+00:00"
+      "checked_at": "2026-12-28T23:27:55.748580+00:00"
     },
     {
       "name": "004-battle-game",
@@ -5627,7 +5627,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:39.302425+00:00"
+      "checked_at": "2026-12-28T23:27:55.775808+00:00"
     },
     {
       "name": "310-rpg",
@@ -5639,7 +5639,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:39.314828+00:00"
+      "checked_at": "2026-12-28T23:27:55.775093+00:00"
     },
     {
       "name": "208-rpg",
@@ -5651,7 +5651,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:39.287194+00:00"
+      "checked_at": "2026-12-28T23:27:55.719306+00:00"
     },
     {
       "name": "014-dokidoki",
@@ -5663,7 +5663,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:39.350446+00:00"
+      "checked_at": "2026-12-28T23:27:55.711103+00:00"
     },
     {
       "name": "001-neko_catch_game",
@@ -5675,7 +5675,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:43.534382+00:00"
+      "checked_at": "2026-12-28T23:27:58.342093+00:00"
     },
     {
       "name": "012-buysell_game",
@@ -5687,7 +5687,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:43.462880+00:00"
+      "checked_at": "2026-12-28T23:27:58.419147+00:00"
     },
     {
       "name": "010-senntaku-game",
@@ -5699,7 +5699,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:43.489978+00:00"
+      "checked_at": "2026-12-28T23:27:58.273163+00:00"
     },
     {
       "name": "010-senntaku_game",
@@ -5711,7 +5711,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:43.457939+00:00"
+      "checked_at": "2026-12-28T23:27:58.338595+00:00"
     },
     {
       "name": "007-iro-game",
@@ -5723,7 +5723,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:43.463163+00:00"
+      "checked_at": "2026-12-28T23:27:58.356994+00:00"
     },
     {
       "name": "007-iro_game",
@@ -5735,7 +5735,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:43.450195+00:00"
+      "checked_at": "2026-12-28T23:27:58.276137+00:00"
     },
     {
       "name": "002-kagoubutu-game",
@@ -5747,7 +5747,7 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:43.562538+00:00"
+      "checked_at": "2026-12-28T23:27:58.339696+00:00"
     },
     {
       "name": "002-kagoubutu_game",
@@ -5759,763 +5759,20 @@
       "first_seen": "",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:43.509032+00:00"
+      "checked_at": "2026-12-28T23:27:58.287133+00:00"
     },
     {
-      "name": "337-miteore-nazo3d",
-      "url": "https://titan11111.github.io/337-miteore-nazo3d/",
-      "title": "みておれ！弟子よ 〜小鐘の謎〜 3D謎解き",
-      "created": "",
+      "name": "379-kaii-taisakuka-3",
+      "url": "https://titan11111.github.io/GitHub-game/379-kaii-taisakuka-3/",
+      "title": "怪異対策課 第三話 消えたハンコ（仮）",
+      "created": "2026-12-28T23:25:57.036653+00:00",
       "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
+      "source": "GitHub-game公開フォルダ候補",
+      "first_seen": "2026-12-28T23:25:57.036653+00:00",
+      "date_type": "一覧への初回検出日",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-27T23:43:46.081069+00:00"
-    },
-    {
-      "name": "336-pacific-flight-180",
-      "url": "https://titan11111.github.io/336-pacific-flight-180/",
-      "title": "PACIFIC FLIGHT 180 — ホノルル → 羽田",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:46.146498+00:00"
-    },
-    {
-      "name": "335-coin-garden",
-      "url": "https://titan11111.github.io/335-coin-garden/",
-      "title": "Coin Garden（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:46.010192+00:00"
-    },
-    {
-      "name": "334-ryusen",
-      "url": "https://titan11111.github.io/334-ryusen/",
-      "title": "流川 RYUSEN — 世界激流レガッタ（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:45.955217+00:00"
-    },
-    {
-      "name": "333-tomoshibi-dungeon",
-      "url": "https://titan11111.github.io/333-tomoshibi-dungeon/",
-      "title": "灯火ダンジョン（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:45.989788+00:00"
-    },
-    {
-      "name": "332-return-vector",
-      "url": "https://titan11111.github.io/332-return-vector/",
-      "title": "RETURN VECTOR（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:45.989138+00:00"
-    },
-    {
-      "name": "331-senmyaku-breaker",
-      "url": "https://titan11111.github.io/331-senmyaku-breaker/",
-      "title": "泉脈ブレイカー（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:45.951214+00:00"
-    },
-    {
-      "name": "330-oyakudachi-sniper",
-      "url": "https://titan11111.github.io/330-oyakudachi-sniper/",
-      "title": "HELPFUL SNIPER — おやくだちスナイパー（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:45.991734+00:00"
-    },
-    {
-      "name": "329-spice-yuusha",
-      "url": "https://titan11111.github.io/329-spice-yuusha/",
-      "title": "スパイスの勇者と日蝕の魔王（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:47.975512+00:00"
-    },
-    {
-      "name": "328-stealth-orbit",
-      "url": "https://titan11111.github.io/328-stealth-orbit/",
-      "title": "STEALTH ORBIT（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:47.972840+00:00"
-    },
-    {
-      "name": "327-seoi-rocket-gp",
-      "url": "https://titan11111.github.io/327-seoi-rocket-gp/",
-      "title": "背負いロケット グランプリ（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:47.991873+00:00"
-    },
-    {
-      "name": "326-yuusha-no-hinan-sakusen",
-      "url": "https://titan11111.github.io/326-yuusha-no-hinan-sakusen/",
-      "title": "勇者の避難作戦・救出アップデート（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:47.984466+00:00"
-    },
-    {
-      "name": "325-day097",
-      "url": "https://titan11111.github.io/325-day097/",
-      "title": "ラクガキ・ファイターズ（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:47.986599+00:00"
-    },
-    {
-      "name": "323-hikari-no-shizuku",
-      "url": "https://titan11111.github.io/323-hikari-no-shizuku/",
-      "title": "ひかりのしずく ― ぷるぷるスライム大冒険（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:48.002622+00:00"
-    },
-    {
-      "name": "322-raiko",
-      "url": "https://titan11111.github.io/322-raiko/",
-      "title": "雷鼓 — 一打に、魂を。（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:48.007436+00:00"
-    },
-    {
-      "name": "322-bokura-no-yuyake-machi",
-      "url": "https://titan11111.github.io/322-bokura-no-yuyake-machi/",
-      "title": "ぼくらの夕やけ町（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:47.936240+00:00"
-    },
-    {
-      "name": "321-goken-no-majo",
-      "url": "https://titan11111.github.io/321-goken-no-majo/",
-      "title": "闘え！石工ガルド — 魔力ゼロの拳で魔城を砕け（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:50.796666+00:00"
-    },
-    {
-      "name": "320-midnight-lapis",
-      "url": "https://titan11111.github.io/320-midnight-lapis/",
-      "title": "MIDNIGHT LAPIS — 夜の博物館（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:50.822568+00:00"
-    },
-    {
-      "name": "319-karasu-kakidoro",
-      "url": "https://titan11111.github.io/319-karasu-kakidoro/",
-      "title": "夕暮れカラスの柿どろぼう（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:50.798767+00:00"
-    },
-    {
-      "name": "318-catch-the-phone",
-      "url": "https://titan11111.github.io/318-catch-the-phone/",
-      "title": "キャッチ・ザ・スマホ！（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:50.778516+00:00"
-    },
-    {
-      "name": "316-korogari-kyubin",
-      "url": "https://titan11111.github.io/316-korogari-kyubin/",
-      "title": "ころがり急便（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:50.785232+00:00"
-    },
-    {
-      "name": "315-neko-furu",
-      "url": "https://titan11111.github.io/315-neko-furu/",
-      "title": "ねこ、ふる。（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:50.764849+00:00"
-    },
-    {
-      "name": "314-nezou-no-kamisama",
-      "url": "https://titan11111.github.io/314-nezou-no-kamisama/",
-      "title": "寝相の神様（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:50.732673+00:00"
-    },
-    {
-      "name": "313-kyonin-kagemaru",
-      "url": "https://titan11111.github.io/313-kyonin-kagemaru/",
-      "title": "巨忍 影丸 ─ KYODAI NINJA KAGEMARU（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:50.758572+00:00"
-    },
-    {
-      "name": "312-animal-race-gp",
-      "url": "https://titan11111.github.io/312-animal-race-gp/",
-      "title": "TITAN ANIMAL RACE GP（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:54.343691+00:00"
-    },
-    {
-      "name": "310-titan-battle-gp",
-      "url": "https://titan11111.github.io/310-titan-battle-gp/",
-      "title": "TITAN BATTLE GP（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:54.338736+00:00"
-    },
-    {
-      "name": "309-kyojin-no-ashiato",
-      "url": "https://titan11111.github.io/309-kyojin-no-ashiato/",
-      "title": "巨人の足跡 火の国編（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:54.356654+00:00"
-    },
-    {
-      "name": "308-day080",
-      "url": "https://titan11111.github.io/308-day080/",
-      "title": "定刻（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:54.316862+00:00"
-    },
-    {
-      "name": "305-eto-keshi2",
-      "url": "https://titan11111.github.io/305-eto-keshi2/",
-      "title": "干支けし2 まわして、そろえる（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:54.266456+00:00"
-    },
-    {
-      "name": "304-yakushima-longarms",
-      "url": "https://titan11111.github.io/304-yakushima-longarms/",
-      "title": "LONG ARMS（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:54.340906+00:00"
-    },
-    {
-      "name": "303-orbital-sweeper",
-      "url": "https://titan11111.github.io/303-orbital-sweeper/",
-      "title": "ORBITAL SWEEPER - 宇宙ゴミ破壊作戦（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:54.366551+00:00"
-    },
-    {
-      "name": "302-butterfly-garden",
-      "url": "https://titan11111.github.io/302-butterfly-garden/",
-      "title": "夜の庭 — 蝶のアトリエ（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:54.342362+00:00"
-    },
-    {
-      "name": "301-deaigashira-crash",
-      "url": "https://titan11111.github.io/301-deaigashira-crash/",
-      "title": "出会い頭クラッシュ！〜遅刻遅刻〜（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:56.472377+00:00"
-    },
-    {
-      "name": "289-neon-dash",
-      "url": "https://titan11111.github.io/289-neon-dash/",
-      "title": "289｜LUNAR STRIKER 月面機動ロボ（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:56.478116+00:00"
-    },
-    {
-      "name": "275-takegiri",
-      "url": "https://titan11111.github.io/275-takegiri/",
-      "title": "竹斬 リアルサムライ（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:56.526421+00:00"
-    },
-    {
-      "name": "274-takigyo-mousou",
-      "url": "https://titan11111.github.io/274-takigyo-mousou/",
-      "title": "滝行と煩悩（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:56.475542+00:00"
-    },
-    {
-      "name": "273-tsumeshogi-100ren",
-      "url": "https://titan11111.github.io/273-tsumeshogi-100ren/",
-      "title": "詰将棋１００連戦（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:56.490633+00:00"
-    },
-    {
-      "name": "272-getsuyo-tsukin-rpg",
-      "url": "https://titan11111.github.io/272-getsuyo-tsukin-rpg/",
-      "title": "月曜朝の通勤RPG（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:56.503225+00:00"
-    },
-    {
-      "name": "271-nihyaku-toka",
-      "url": "https://titan11111.github.io/271-nihyaku-toka/",
-      "title": "二百十日（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:56.436466+00:00"
-    },
-    {
-      "name": "269-neon-dragon",
-      "url": "https://titan11111.github.io/269-neon-dragon/",
-      "title": "NEON DRAGON II ～双竜伝説～ / ベルトアクション（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:56.458557+00:00"
-    },
-    {
-      "name": "268-final-brawl",
-      "url": "https://titan11111.github.io/268-final-brawl/",
-      "title": "FINAL BRAWL 3D（仮）（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:58.716101+00:00"
-    },
-    {
-      "name": "267-ichiyajo",
-      "url": "https://titan11111.github.io/267-ichiyajo/",
-      "title": "一夜城（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:58.729335+00:00"
-    },
-    {
-      "name": "266-nekotsumi",
-      "url": "https://titan11111.github.io/266-nekotsumi/",
-      "title": "ねこつみ（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:58.789454+00:00"
-    },
-    {
-      "name": "265-halloween-mansion",
-      "url": "https://titan11111.github.io/265-halloween-mansion/",
-      "title": "ハロウィン・マンション（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:58.717490+00:00"
-    },
-    {
-      "name": "264-jutai-drive",
-      "url": "https://titan11111.github.io/264-jutai-drive/",
-      "title": "18:42発に間に合え｜渋滞ドライブ（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:58.684604+00:00"
-    },
-    {
-      "name": "263-tenken-no-mine",
-      "url": "https://titan11111.github.io/263-tenken-no-mine/",
-      "title": "天剣の峰（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:58.717187+00:00"
-    },
-    {
-      "name": "262-eto-keshi",
-      "url": "https://titan11111.github.io/262-eto-keshi/",
-      "title": "干支けし（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:58.736637+00:00"
-    },
-    {
-      "name": "261-hakureidake-tozan",
-      "url": "https://titan11111.github.io/261-hakureidake-tozan/",
-      "title": "白嶺岳 登山口から山頂へ（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:43:58.737336+00:00"
-    },
-    {
-      "name": "257-ippando-drive-3d",
-      "url": "https://titan11111.github.io/257-ippando-drive-3d/",
-      "title": "一般道ドライブ 3D（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:44:01.174817+00:00"
-    },
-    {
-      "name": "256-hoshikake-ds",
-      "url": "https://titan11111.github.io/256-hoshikake-ds/",
-      "title": "ホシカケ DS（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:44:01.113132+00:00"
-    },
-    {
-      "name": "255-chiso-kanteidan",
-      "url": "https://titan11111.github.io/255-chiso-kanteidan/",
-      "title": "地層鑑定団 ― 15種の化石発掘（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:44:01.208179+00:00"
-    },
-    {
-      "name": "254-torishirabeshitsu-2352",
-      "url": "https://titan11111.github.io/254-torishirabeshitsu-2352/",
-      "title": "取調室 ―23時52分の男―（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:44:01.211334+00:00"
-    },
-    {
-      "name": "251-sushi-kanji-shobu",
-      "url": "https://titan11111.github.io/251-sushi-kanji-shobu/",
-      "title": "寿司漢字勝負（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:44:01.207511+00:00"
-    },
-    {
-      "name": "250-hoshimeguri-kokai-nisshi",
-      "url": "https://titan11111.github.io/250-hoshimeguri-kokai-nisshi/",
-      "title": "星めぐり航海日誌（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:44:01.189401+00:00"
-    },
-    {
-      "name": "248-day072",
-      "url": "https://titan11111.github.io/248-day072/",
-      "title": "248｜塩見の館（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:44:01.171961+00:00"
-    },
-    {
-      "name": "247-shiomiso",
-      "url": "https://titan11111.github.io/247-shiomiso/",
-      "title": "247｜潮見荘（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:44:01.203089+00:00"
-    },
-    {
-      "name": "246-gesshoku-no-keiyakusha",
-      "url": "https://titan11111.github.io/246-gesshoku-no-keiyakusha/",
-      "title": "246｜月蝕ノ契約者（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:44:04.319140+00:00"
-    },
-    {
-      "name": "245-raiken-hikari",
-      "url": "https://titan11111.github.io/245-raiken-hikari/",
-      "title": "245｜雷拳ヒカリ（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:44:04.319905+00:00"
-    },
-    {
-      "name": "244-hajimari-no-shima",
-      "url": "https://titan11111.github.io/244-hajimari-no-shima/",
-      "title": "244｜はじまりの島（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:44:04.299903+00:00"
-    },
-    {
-      "name": "243-shiosai-no-yoru",
-      "url": "https://titan11111.github.io/243-shiosai-no-yoru/",
-      "title": "潮騒の夜 — 十秒の闇、五つの結末（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:44:04.277828+00:00"
-    },
-    {
-      "name": "242-konta-factory",
-      "url": "https://titan11111.github.io/242-konta-factory/",
-      "title": "コン太と夕焼け廃工場（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:44:04.300005+00:00"
-    },
-    {
-      "name": "092-slime-vania",
-      "url": "https://titan11111.github.io/092-slime-vania/",
-      "title": "SLIME VANIA ひかりのしずくⅡ",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:44:04.571031+00:00"
-    },
-    {
-      "name": "040-sound-novel-creator",
-      "url": "https://titan11111.github.io/040-sound-novel-creator/",
-      "title": "STORY//3 - サウンドノベル自動生成（移転しました）",
-      "created": "",
-      "updated": "",
-      "source": "まとめ内フォルダ候補",
-      "first_seen": "",
-      "status": "reachable",
-      "http": 200,
-      "checked_at": "2026-12-27T23:44:04.277452+00:00"
+      "checked_at": "2026-12-28T23:28:00.794134+00:00"
     },
     {
       "name": "378-chiken-toppa",
@@ -6528,7 +5785,7 @@
       "date_type": "一覧への初回検出日",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-28T04:33:46.959353+00:00"
+      "checked_at": "2026-12-28T23:28:00.774319+00:00"
     },
     {
       "name": "376-kaii-taisakuka-2",
@@ -6541,7 +5798,7 @@
       "date_type": "一覧への初回検出日",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-28T04:33:47.024409+00:00"
+      "checked_at": "2026-12-28T23:28:00.727005+00:00"
     },
     {
       "name": "375-kaii-taisakuka",
@@ -6554,7 +5811,7 @@
       "date_type": "一覧への初回検出日",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-28T04:33:47.028892+00:00"
+      "checked_at": "2026-12-28T23:28:00.771190+00:00"
     },
     {
       "name": "374-kuge-fue-to-tsue",
@@ -6567,7 +5824,7 @@
       "date_type": "一覧への初回検出日",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-28T04:33:46.933034+00:00"
+      "checked_at": "2026-12-28T23:28:00.804416+00:00"
     },
     {
       "name": "373-eto-dash",
@@ -6580,7 +5837,763 @@
       "date_type": "一覧への初回検出日",
       "status": "reachable",
       "http": 200,
-      "checked_at": "2026-12-28T04:33:47.028456+00:00"
+      "checked_at": "2026-12-28T23:28:00.705419+00:00"
+    },
+    {
+      "name": "337-miteore-nazo3d",
+      "url": "https://titan11111.github.io/337-miteore-nazo3d/",
+      "title": "みておれ！弟子よ 〜小鐘の謎〜 3D謎解き",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:00.774790+00:00"
+    },
+    {
+      "name": "336-pacific-flight-180",
+      "url": "https://titan11111.github.io/336-pacific-flight-180/",
+      "title": "PACIFIC FLIGHT 180 — ホノルル → 羽田",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:00.808172+00:00"
+    },
+    {
+      "name": "335-coin-garden",
+      "url": "https://titan11111.github.io/335-coin-garden/",
+      "title": "Coin Garden（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:03.204674+00:00"
+    },
+    {
+      "name": "334-ryusen",
+      "url": "https://titan11111.github.io/334-ryusen/",
+      "title": "流川 RYUSEN — 世界激流レガッタ（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:03.198458+00:00"
+    },
+    {
+      "name": "333-tomoshibi-dungeon",
+      "url": "https://titan11111.github.io/333-tomoshibi-dungeon/",
+      "title": "灯火ダンジョン（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:03.273857+00:00"
+    },
+    {
+      "name": "332-return-vector",
+      "url": "https://titan11111.github.io/332-return-vector/",
+      "title": "RETURN VECTOR（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:03.214488+00:00"
+    },
+    {
+      "name": "331-senmyaku-breaker",
+      "url": "https://titan11111.github.io/331-senmyaku-breaker/",
+      "title": "泉脈ブレイカー（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:03.163065+00:00"
+    },
+    {
+      "name": "330-oyakudachi-sniper",
+      "url": "https://titan11111.github.io/330-oyakudachi-sniper/",
+      "title": "HELPFUL SNIPER — おやくだちスナイパー（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:03.248076+00:00"
+    },
+    {
+      "name": "329-spice-yuusha",
+      "url": "https://titan11111.github.io/329-spice-yuusha/",
+      "title": "スパイスの勇者と日蝕の魔王（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:03.266625+00:00"
+    },
+    {
+      "name": "328-stealth-orbit",
+      "url": "https://titan11111.github.io/328-stealth-orbit/",
+      "title": "STEALTH ORBIT（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:03.283875+00:00"
+    },
+    {
+      "name": "327-seoi-rocket-gp",
+      "url": "https://titan11111.github.io/327-seoi-rocket-gp/",
+      "title": "背負いロケット グランプリ（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:05.631947+00:00"
+    },
+    {
+      "name": "326-yuusha-no-hinan-sakusen",
+      "url": "https://titan11111.github.io/326-yuusha-no-hinan-sakusen/",
+      "title": "勇者の避難作戦・救出アップデート（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:05.678330+00:00"
+    },
+    {
+      "name": "325-day097",
+      "url": "https://titan11111.github.io/325-day097/",
+      "title": "ラクガキ・ファイターズ（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:05.643507+00:00"
+    },
+    {
+      "name": "323-hikari-no-shizuku",
+      "url": "https://titan11111.github.io/323-hikari-no-shizuku/",
+      "title": "ひかりのしずく ― ぷるぷるスライム大冒険（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:05.670283+00:00"
+    },
+    {
+      "name": "322-raiko",
+      "url": "https://titan11111.github.io/322-raiko/",
+      "title": "雷鼓 — 一打に、魂を。（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:05.670009+00:00"
+    },
+    {
+      "name": "322-bokura-no-yuyake-machi",
+      "url": "https://titan11111.github.io/322-bokura-no-yuyake-machi/",
+      "title": "ぼくらの夕やけ町（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:05.666844+00:00"
+    },
+    {
+      "name": "321-goken-no-majo",
+      "url": "https://titan11111.github.io/321-goken-no-majo/",
+      "title": "闘え！石工ガルド — 魔力ゼロの拳で魔城を砕け（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:05.633347+00:00"
+    },
+    {
+      "name": "320-midnight-lapis",
+      "url": "https://titan11111.github.io/320-midnight-lapis/",
+      "title": "MIDNIGHT LAPIS — 夜の博物館（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:05.681470+00:00"
+    },
+    {
+      "name": "319-karasu-kakidoro",
+      "url": "https://titan11111.github.io/319-karasu-kakidoro/",
+      "title": "夕暮れカラスの柿どろぼう（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:07.293464+00:00"
+    },
+    {
+      "name": "318-catch-the-phone",
+      "url": "https://titan11111.github.io/318-catch-the-phone/",
+      "title": "キャッチ・ザ・スマホ！（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:07.274075+00:00"
+    },
+    {
+      "name": "316-korogari-kyubin",
+      "url": "https://titan11111.github.io/316-korogari-kyubin/",
+      "title": "ころがり急便（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:07.319526+00:00"
+    },
+    {
+      "name": "315-neko-furu",
+      "url": "https://titan11111.github.io/315-neko-furu/",
+      "title": "ねこ、ふる。（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:07.255017+00:00"
+    },
+    {
+      "name": "314-nezou-no-kamisama",
+      "url": "https://titan11111.github.io/314-nezou-no-kamisama/",
+      "title": "寝相の神様（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:07.283361+00:00"
+    },
+    {
+      "name": "313-kyonin-kagemaru",
+      "url": "https://titan11111.github.io/313-kyonin-kagemaru/",
+      "title": "巨忍 影丸 ─ KYODAI NINJA KAGEMARU（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:07.279428+00:00"
+    },
+    {
+      "name": "312-animal-race-gp",
+      "url": "https://titan11111.github.io/312-animal-race-gp/",
+      "title": "TITAN ANIMAL RACE GP（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:07.323131+00:00"
+    },
+    {
+      "name": "310-titan-battle-gp",
+      "url": "https://titan11111.github.io/310-titan-battle-gp/",
+      "title": "TITAN BATTLE GP（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:07.379447+00:00"
+    },
+    {
+      "name": "309-kyojin-no-ashiato",
+      "url": "https://titan11111.github.io/309-kyojin-no-ashiato/",
+      "title": "巨人の足跡 火の国編（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:09.323663+00:00"
+    },
+    {
+      "name": "308-day080",
+      "url": "https://titan11111.github.io/308-day080/",
+      "title": "定刻（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:09.104641+00:00"
+    },
+    {
+      "name": "305-eto-keshi2",
+      "url": "https://titan11111.github.io/305-eto-keshi2/",
+      "title": "干支けし2 まわして、そろえる（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:09.101152+00:00"
+    },
+    {
+      "name": "304-yakushima-longarms",
+      "url": "https://titan11111.github.io/304-yakushima-longarms/",
+      "title": "LONG ARMS（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:09.098310+00:00"
+    },
+    {
+      "name": "303-orbital-sweeper",
+      "url": "https://titan11111.github.io/303-orbital-sweeper/",
+      "title": "ORBITAL SWEEPER - 宇宙ゴミ破壊作戦（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:09.133327+00:00"
+    },
+    {
+      "name": "302-butterfly-garden",
+      "url": "https://titan11111.github.io/302-butterfly-garden/",
+      "title": "夜の庭 — 蝶のアトリエ（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:09.104994+00:00"
+    },
+    {
+      "name": "301-deaigashira-crash",
+      "url": "https://titan11111.github.io/301-deaigashira-crash/",
+      "title": "出会い頭クラッシュ！〜遅刻遅刻〜（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:09.090647+00:00"
+    },
+    {
+      "name": "289-neon-dash",
+      "url": "https://titan11111.github.io/289-neon-dash/",
+      "title": "289｜LUNAR STRIKER 月面機動ロボ（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:09.116047+00:00"
+    },
+    {
+      "name": "275-takegiri",
+      "url": "https://titan11111.github.io/275-takegiri/",
+      "title": "竹斬 リアルサムライ（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:11.194561+00:00"
+    },
+    {
+      "name": "274-takigyo-mousou",
+      "url": "https://titan11111.github.io/274-takigyo-mousou/",
+      "title": "滝行と煩悩（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:11.201192+00:00"
+    },
+    {
+      "name": "273-tsumeshogi-100ren",
+      "url": "https://titan11111.github.io/273-tsumeshogi-100ren/",
+      "title": "詰将棋１００連戦（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:11.197339+00:00"
+    },
+    {
+      "name": "272-getsuyo-tsukin-rpg",
+      "url": "https://titan11111.github.io/272-getsuyo-tsukin-rpg/",
+      "title": "月曜朝の通勤RPG（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:11.225337+00:00"
+    },
+    {
+      "name": "271-nihyaku-toka",
+      "url": "https://titan11111.github.io/271-nihyaku-toka/",
+      "title": "二百十日（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:11.270152+00:00"
+    },
+    {
+      "name": "269-neon-dragon",
+      "url": "https://titan11111.github.io/269-neon-dragon/",
+      "title": "NEON DRAGON II ～双竜伝説～ / ベルトアクション（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:11.220196+00:00"
+    },
+    {
+      "name": "268-final-brawl",
+      "url": "https://titan11111.github.io/268-final-brawl/",
+      "title": "FINAL BRAWL 3D（仮）（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:11.224608+00:00"
+    },
+    {
+      "name": "267-ichiyajo",
+      "url": "https://titan11111.github.io/267-ichiyajo/",
+      "title": "一夜城（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:11.185955+00:00"
+    },
+    {
+      "name": "266-nekotsumi",
+      "url": "https://titan11111.github.io/266-nekotsumi/",
+      "title": "ねこつみ（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:12.981670+00:00"
+    },
+    {
+      "name": "265-halloween-mansion",
+      "url": "https://titan11111.github.io/265-halloween-mansion/",
+      "title": "ハロウィン・マンション（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:13.713791+00:00"
+    },
+    {
+      "name": "264-jutai-drive",
+      "url": "https://titan11111.github.io/264-jutai-drive/",
+      "title": "18:42発に間に合え｜渋滞ドライブ（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:12.929340+00:00"
+    },
+    {
+      "name": "263-tenken-no-mine",
+      "url": "https://titan11111.github.io/263-tenken-no-mine/",
+      "title": "天剣の峰（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:12.969268+00:00"
+    },
+    {
+      "name": "262-eto-keshi",
+      "url": "https://titan11111.github.io/262-eto-keshi/",
+      "title": "干支けし（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:12.949248+00:00"
+    },
+    {
+      "name": "261-hakureidake-tozan",
+      "url": "https://titan11111.github.io/261-hakureidake-tozan/",
+      "title": "白嶺岳 登山口から山頂へ（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:12.937301+00:00"
+    },
+    {
+      "name": "257-ippando-drive-3d",
+      "url": "https://titan11111.github.io/257-ippando-drive-3d/",
+      "title": "一般道ドライブ 3D（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:12.888935+00:00"
+    },
+    {
+      "name": "256-hoshikake-ds",
+      "url": "https://titan11111.github.io/256-hoshikake-ds/",
+      "title": "ホシカケ DS（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:12.964032+00:00"
+    },
+    {
+      "name": "255-chiso-kanteidan",
+      "url": "https://titan11111.github.io/255-chiso-kanteidan/",
+      "title": "地層鑑定団 ― 15種の化石発掘（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:14.905589+00:00"
+    },
+    {
+      "name": "254-torishirabeshitsu-2352",
+      "url": "https://titan11111.github.io/254-torishirabeshitsu-2352/",
+      "title": "取調室 ―23時52分の男―（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:14.953054+00:00"
+    },
+    {
+      "name": "251-sushi-kanji-shobu",
+      "url": "https://titan11111.github.io/251-sushi-kanji-shobu/",
+      "title": "寿司漢字勝負（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:14.965891+00:00"
+    },
+    {
+      "name": "250-hoshimeguri-kokai-nisshi",
+      "url": "https://titan11111.github.io/250-hoshimeguri-kokai-nisshi/",
+      "title": "星めぐり航海日誌（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:14.922582+00:00"
+    },
+    {
+      "name": "248-day072",
+      "url": "https://titan11111.github.io/248-day072/",
+      "title": "248｜塩見の館（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:14.984356+00:00"
+    },
+    {
+      "name": "247-shiomiso",
+      "url": "https://titan11111.github.io/247-shiomiso/",
+      "title": "247｜潮見荘（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:14.952152+00:00"
+    },
+    {
+      "name": "246-gesshoku-no-keiyakusha",
+      "url": "https://titan11111.github.io/246-gesshoku-no-keiyakusha/",
+      "title": "246｜月蝕ノ契約者（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:14.959928+00:00"
+    },
+    {
+      "name": "245-raiken-hikari",
+      "url": "https://titan11111.github.io/245-raiken-hikari/",
+      "title": "245｜雷拳ヒカリ（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:14.906281+00:00"
+    },
+    {
+      "name": "244-hajimari-no-shima",
+      "url": "https://titan11111.github.io/244-hajimari-no-shima/",
+      "title": "244｜はじまりの島（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:17.530220+00:00"
+    },
+    {
+      "name": "243-shiosai-no-yoru",
+      "url": "https://titan11111.github.io/243-shiosai-no-yoru/",
+      "title": "潮騒の夜 — 十秒の闇、五つの結末（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:17.525195+00:00"
+    },
+    {
+      "name": "242-konta-factory",
+      "url": "https://titan11111.github.io/242-konta-factory/",
+      "title": "コン太と夕焼け廃工場（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:17.535022+00:00"
+    },
+    {
+      "name": "092-slime-vania",
+      "url": "https://titan11111.github.io/092-slime-vania/",
+      "title": "SLIME VANIA ひかりのしずくⅡ",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:17.725923+00:00"
+    },
+    {
+      "name": "040-sound-novel-creator",
+      "url": "https://titan11111.github.io/040-sound-novel-creator/",
+      "title": "STORY//3 - サウンドノベル自動生成（移転しました）",
+      "created": "",
+      "updated": "",
+      "source": "まとめ内フォルダ候補",
+      "first_seen": "",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-28T23:28:17.527498+00:00"
     }
   ]
 }
