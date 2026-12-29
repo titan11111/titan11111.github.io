@@ -2,6 +2,18 @@
   "generated_at": "2026-12-28T23:28:17.728898+00:00",
   "items": [
     {
+      "name": "380-gekiken",
+      "url": "https://titan11111.github.io/380-gekiken/",
+      "title": "劇拳 商店街バトル",
+      "created": "2026-12-29",
+      "updated": "",
+      "source": "既存目次,まとめ内フォルダ候補",
+      "first_seen": "2026-12-29T05:30:00+00:00",
+      "status": "reachable",
+      "http": 200,
+      "checked_at": "2026-12-29T05:30:00+00:00"
+    },
+    {
       "name": "377-kacho-boken",
       "url": "https://titan11111.github.io/377-kacho-boken/",
       "title": "課長、冒険中。",

@@ -1,5 +1,12 @@
 window.HUB_GAMES = [
   {
+    "repo": "380-gekiken",
+    "title": "劇拳 商店街バトル",
+    "one": "ゲージが溜まるほど必殺技が増える、16人の対戦格闘。倒した相手は仲間になる",
+    "created": "2026-12-29",
+    "url": "https://titan11111.github.io/380-gekiken/"
+  },
+  {
     "repo": "377-kacho-boken",
     "title": "課長、冒険中。",
     "one": "出張中の課長がカバンで戦う、ローカル線の旅RPG（制作中の版）",
