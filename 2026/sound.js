@@ -12,7 +12,7 @@ window.SND = (function () {
       ctx = new AC();
       var comp = ctx.createDynamicsCompressor();
       out = ctx.createGain(); out.gain.value = 0.5;
-      bgmGain = ctx.createGain(); bgmGain.gain.value = 0.5;
+      bgmGain = ctx.createGain(); bgmGain.gain.value = 0.32;
       bgmGain.connect(out); out.connect(comp); comp.connect(ctx.destination);
     }
     if (ctx.state !== "running") ctx.resume().catch(function () {});
@@ -87,6 +87,6 @@ window.SND = (function () {
     start: fx(function (t) { [72, 79, 84, 91].forEach(function (n, i) { tone("square", hz(n), t + i * 0.05, 0.1, 0.14); }); }),
     setSe: function (v) { se = v; }, setBgm: function (v) { bgm = v; bgmRun(); },
     /* 挿しているあいだは曲を少し下げて、ガチャッを聞かせる */
-    duck: function (v) { if (ctx) bgmGain.gain.setTargetAtTime(v ? 0.2 : 0.5, ctx.currentTime, 0.08); }
+    duck: function (v) { if (ctx) bgmGain.gain.setTargetAtTime(v ? 0.14 : 0.32, ctx.currentTime, 0.08); }
   };
 })();
