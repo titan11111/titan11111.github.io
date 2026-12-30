@@ -311,7 +311,7 @@ h1,h2{font-family:var(--big);font-weight:400;margin:0;line-height:1.05}
     }
     cx = m + D / 2;
     this._L = {
-      W: W, H: H, D: D, cw: cw, ch: ch,
+      W: W, H: H, D: D, land: land, cw: cw, ch: ch,
       dpad: { x: r.left + cx, y: r.top + cy },
       face: { x: r.left + W - cx, y: r.top + cy },
       sel: { x: r.left + cx, y: r.top + sy },
@@ -329,7 +329,7 @@ h1,h2{font-family:var(--big);font-weight:400;margin:0;line-height:1.05}
   /* ---------- hit testing (geometry based, so fingers can slide) ---------- */
   P._inDpad = function (x, y) {
     var L = this._L, half = L.D * 0.5;
-    return Math.abs(x - L.dpad.x) <= half * 1.25 && Math.abs(y - L.dpad.y) <= half * 1.15 && x < (L.dpad.x + L.face.x) / 2;
+    return Math.abs(x - L.dpad.x) <= half * (L.land && x > L.dpad.x ? 1.02 : 1.25) && Math.abs(y - L.dpad.y) <= half * 1.15 && x < (L.dpad.x + L.face.x) / 2;
   };
   P._dpadDir = function (x, y) {
     var L = this._L, half = L.D * 0.5, nx = (x - L.dpad.x) / half, ny = (y - L.dpad.y) / half;
@@ -342,7 +342,7 @@ h1,h2{font-family:var(--big);font-weight:400;margin:0;line-height:1.05}
   };
   P._nearFace = function (x, y) {
     var L = this._L, dx = x - L.face.x, dy = y - L.face.y;
-    return Math.sqrt(dx * dx + dy * dy) <= L.D * 0.62;
+    return Math.sqrt(dx * dx + dy * dy) <= L.D * 0.62 && (!L.land || dx >= -L.D * 0.51);
   };
   P._faceHit = function (x, y) {
     var L = this._L, out = [], r = L.D * 0.235, off = L.D * 0.3;
@@ -534,7 +534,7 @@ function tryMove(f,o,inp,from){const b=f.buf,ks=SK;if(f.seal>0){let z=b.au>0;for
  for(let q=9;q>=0;q--)if(b[ks[q]]>0){const k=ks[q],n=q+1;
   if(f.lv<n){f.deny[n-1]=22;b[k]=0;if(!demo&&(f.side===0||two))sfx.deny();continue}
   if(k!=='sp'&&f.cd[k]>0)continue;if(from==='s'&&k!=='sp')continue;
-  if(air(f)){if(f.y<-75||f.vy>0)continue;if(k!=='s2'){f.y=0;f.vy=0}}start(f,k);return 1}
+  if(air(f)){if(f.y<-112||f.vy>0){/* 上を長めに押しても技が消えないよう、着地まで覚えておく */if(!demo&&(f.side===0||two))b[k]=3;continue}if(k!=='s2'){f.y=0;f.vy=0}}start(f,k);return 1}
  if(from==='s')return 0;
  if(b.b>0&&from!=='b'){start(f,air(f)?'ja':'b');return 1}
  if(b.a>0&&from!=='b'&&!(from==='a'&&f.chain>=3)){
