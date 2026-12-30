@@ -121,6 +121,11 @@ html,body{margin:0;height:100%;background:#222E3E;overflow:hidden}
 @keyframes blink{50%{opacity:.45}}
 #end{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(#ffffff22,#0b1a2ad9);text-align:center}
 #end.on{display:flex}#end h1{margin:0;font-size:clamp(24px,8vh,48px);text-shadow:0 0 20px #9ff7ff}#end p{margin:.4em 0;font-size:clamp(13px,3vh,18px)}
+#quest{position:absolute;left:12px;bottom:12px;max-width:76%;padding:7px 11px;border-left:3px solid #ffd166;background:#102a38d9;border-radius:4px 10px 10px 4px;font-size:clamp(11px,2.3vh,14px);line-height:1.5;color:#fff3ca}
+#toast{white-space:normal;width:max-content;max-width:88%;box-sizing:border-box;text-align:center}
+#talk{bottom:68px;max-width:90%;white-space:normal;text-align:center}
+.mc-face::after{content:attr(data-action);position:absolute;top:100%;font:700 max(10px,2vh) system-ui;color:#d6e4ee;white-space:nowrap;margin-top:3px}
+@media(max-width:600px) and (orientation:portrait){#quest{font-size:10px;max-width:88%}#dlgText{font-size:13px}#talk{font-size:11px}}
 </style>
 </head>
 <body>
@@ -130,17 +135,17 @@ html,body{margin:0;height:100%;background:#222E3E;overflow:hidden}
   <div class="tag" id="cmp"><span id="arrow"></span><span id="cmpTxt">--</span></div>
   <canvas id="mini" width="240" height="240"></canvas>
   <div id="stam"><div id="stamBar"></div></div>
-  <div id="talk"></div>
+  <div id="quest"></div><div id="talk"></div>
   <div id="toast"></div>
-  <div id="dlg"><div id="dlgName"></div><div id="dlgText"></div><small>Ｘ／Ａ つぎへ</small></div>
-  <div id="mapwrap"><canvas id="bigmap" width="640" height="640"></canvas><p>Ｙ で とじる</p></div>
+  <div id="dlg"><div id="dlgName"></div><div id="dlgText"></div><small>Ｙ／Ａ つぎへ</small></div>
+  <div id="mapwrap"><canvas id="bigmap" width="640" height="640"></canvas><p>Ｍ／Ｙ で とじる（スマホは START → 地図）</p></div>
   <div id="end"><h1>島に風がもどった！</h1><p>8つの光のかけらを ぜんぶ集めたよ</p><p id="endTime"></p><p style="opacity:.75">Ａ で そのまま島を散歩できるよ</p></div>
 </div>
 <div id="title" style="display:none">
   <h1>そよかぜ島</h1>
   <h2>― ひかりのかけら ―</h2>
   <div class="go">Ａ か START で はじめる</div>
-  <ul><li>十字キー：↑↓ 前後　←→ 向きを変える</li><li>Ａ ジャンプ／空中でＡ グライダー　Ｂ ダッシュ</li><li>Ｘ 話す　Ｙ 地図　SELECT カメラ</li></ul>
+  <ul><li>十字キー：↑↓ 前後　←→ 向きを変える</li><li>Ａ ジャンプ／空中でＡ グライダー　Ｂ ダッシュ</li><li>Ｘ 剣　Ｙ 話す・家に入る　SELECT カメラ</li><li>キーボード：A／Space ジャンプ　B／Z ダッシュ　M 地図</li></ul>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -158,15 +163,15 @@ html,body{margin:0;height:100%;background:#222E3E;overflow:hidden}
  *  Names: up down left right a b x y select start
  *  Edge flags (justPressed/justReleased) auto-clear after the next animation frame.
  *  If you drive the loop yourself, pass autoEndFrame:false and call pad.endFrame() each frame.
- *  Keyboard (desktop test): arrows, X=A, Z=B, S=X, A=Y, Shift=SELECT, Enter=START.
+ *  Keyboard (desktop test): arrows, A/Space=jump, B/Z=run, X/S=sword, Y/E=interact, M=map, Shift=camera, Enter=menu.
  */
 (function (global) {
   'use strict';
 
-  var NAMES = ['up', 'down', 'left', 'right', 'a', 'b', 'x', 'y', 'select', 'start'];
+  var NAMES = ['up', 'down', 'left', 'right', 'a', 'b', 'x', 'y', 'select', 'start', 'map'];
   var KEYMAP = {
     ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
-    KeyX: 'a', KeyZ: 'b', KeyS: 'x', KeyA: 'y',
+    KeyX: 'x', KeyS: 'x', KeyZ: 'b', KeyB: 'b', KeyA: 'a', Space: 'a', KeyY: 'y', KeyE: 'y', KeyM: 'map',
     ShiftLeft: 'select', ShiftRight: 'select', Enter: 'start'
   };
   var FACE = [['x', 0, -1], ['a', 1, 0], ['b', 0, 1], ['y', -1, 0]]; // name, dx, dy (screen: down +)
@@ -426,15 +431,17 @@ html,body{margin:0;height:100%;background:#222E3E;overflow:hidden}
 (function(){var t=document.getElementById('title');t.style.display='';})();
 {
 /* ============ そよかぜ島 ― ひかりのかけら ============ */
-const pad = new MobileController({ fixed: true, menuItems: [
+const pad = new MobileController({ fixed: true, autoEndFrame: false, menuItems: [
   { label: 'カメラ: ちかい', onClick: b => { camFar = !camFar; b.textContent = 'カメラ: ' + (camFar ? 'とおい' : 'ちかい'); } },
   { label: 'おと: ON', onClick: b => { soundOn = !soundOn; if (master) master.gain.value = soundOn ? 0.5 : 0; b.textContent = 'おと: ' + (soundOn ? 'ON' : 'OFF'); } },
-  { label: 'さいしょから', onClick: () => { try { localStorage.removeItem('soyokaze-save'); } catch (e) {} location.reload(); } }
+  { label: '地図を開く／閉じる（M）', onClick: () => { if (state !== 'play' || dialog || interior) return; mapOpen = !mapOpen; $('mapwrap').classList.toggle('on', mapOpen); if (mapOpen) drawMap(bctx, bigMap.width, true); pad.closeMenu(); } },
+  { label: 'さいしょから', onClick: () => { try { localStorage.removeItem('soyokaze-save'); localStorage.removeItem('soyokaze-story-v1'); } catch (e) {} location.reload(); } }
 ]});
 const G = pad.gameElement;
 const $ = id => document.getElementById(id);
 const hud = $('hud'); G.appendChild(hud); G.appendChild($('title'));
 let camFar = false, soundOn = true;
+for (const [key, label] of Object.entries({x:'剣',y:'話す・入る',a:'跳ぶ',b:'走る'})) document.querySelector('.mc-face-'+key).dataset.action=label;
 
 /* ---------- renderer ---------- */
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -577,6 +584,7 @@ flowers.forEach((f, i) => { dm.position.set(f.x, f.h + .2, f.z); dm.scale.setSca
 scene.add(flM);
 
 /* ---------- village ---------- */
+const houses = [];
 const windows = [];
 const winMat = new THREE.MeshBasicMaterial({ color: 0x334455 });
 function house(x, z, rot, wall, roof) {
@@ -585,7 +593,17 @@ function house(x, z, rot, wall, roof) {
   const r = new THREE.Mesh(new THREE.ConeGeometry(5.1, 3, 4), lam(roof)); r.position.y = 5.5; r.rotation.y = Math.PI / 4; r.scale.z = .86; g.add(r);
   const d = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2, .1), lam(0x6b4630)); d.position.set(0, 1, 2.52); g.add(d);
   [-1.9, 1.9].forEach(wx => { const w = new THREE.Mesh(new THREE.BoxGeometry(1, 1, .1), winMat); w.position.set(wx, 2.4, 2.52); g.add(w); });
+  // Stone footing, timber frame, raised doorstep and chimney give the village scale.
+  const detail=(w,h,d,c,px,py,pz)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),lam(c));m.position.set(px,py,pz);g.add(m);return m;};
+  detail(6.3,.35,5.3,0x918c80,0,.1,0);
+  [-2.9,2.9].forEach(px=>detail(.18,4,.18,0x75543a,px,2,2.56));
+  detail(6.2,.18,.2,0x75543a,0,3.85,2.58);
+  detail(1.8,.2,1.4,0xad9b7f,0,.1,3.1);
+  detail(.7,2,.7,0x8c7364,1.7,6,-.7);
+  detail(.16,.16,.15,0xe7c875,.4,1,2.64);
+  [-1.9,1.9].forEach(px=>{detail(1.3,.13,.25,0xe9deca,px,1.87,2.6);detail(.07,1,.13,0xe9deca,px,2.4,2.61);});
   g.rotation.y = rot; put(g, x, z, groundH(x, z) - .2); addCol(x, z, 3.6);
+  houses.push({g,x,z,rot,doorX:x+Math.sin(rot)*4.7,doorZ:z+Math.cos(rot)*4.7});
 }
 const hc = [[0xf3e6cf, 0xc9573f], [0xe9f1f5, 0x3f6fc9], [0xf6e2b8, 0x5f9b4b], [0xf0d9d9, 0x9b4b7a], [0xe5ecd8, 0xd08a2c], [0xf3efe6, 0x5a5a8a]];
 for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + .3, x = VIL.x + Math.cos(a) * 20, z = VIL.z + Math.sin(a) * 20; house(x, z, Math.atan2(VIL.x - x, VIL.z - z), hc[i][0], hc[i][1]); }
@@ -803,16 +821,105 @@ updCount();
 function toast(t) { $('toast').textContent = t; $('toast').classList.add('on'); toastT = 2.8; }
 function openDialog(n) { dialog = { n, i: 0 }; $('dlg').classList.add('on'); showLine(); tone(660, 0, .12, .1, 'square'); }
 function showLine() { $('dlgName').textContent = dialog.n.name; $('dlgText').textContent = dialog.n.lines[dialog.i]; }
-function nextLine() { dialog.i++; tone(520, 0, .08, .07, 'square'); if (dialog.i >= dialog.n.lines.length) { dialog = null; $('dlg').classList.remove('on'); } else showLine(); }
-function startGame() { state = 'play'; pad.closeMenu(); initAudio(); $('title').classList.add('off'); hud.classList.add('on'); toast(collected() ? 'つづきから はじめます' : '村長に話しかけてみよう（Ｘ）'); }
+function nextLine() { dialog.i++; tone(520, 0, .08, .07, 'square'); if (dialog.i >= dialog.n.lines.length) { const done = dialog.n.onDone; dialog = null; $('dlg').classList.remove('on'); if(done) done(); } else showLine(); }
+function startGame() { state = 'play'; pad.closeMenu(); initAudio(); $('title').classList.add('off'); hud.classList.add('on'); toast('Ｘ：剣　Ｙ：話す・家に入る　Ｍ：地図'); }
 function ending() {
   ended = true; const m = Math.floor(playT / 60), s = Math.floor(playT % 60);
   $('endTime').textContent = `プレイ時間 ${m}分${String(s).padStart(2, '0')}秒`;
   $('end').classList.add('on'); [0, 2, 4, 6, 4, 5].forEach((n, i) => tone(PENTA[n % 7] * (n > 5 ? 2 : 1), i * .18, 1.4, .16, 'triangle'));
 }
 
+/* ---------- village adventure: independent, versioned story save ---------- */
+let story={stage:0};
+try { const q=JSON.parse(localStorage.getItem('soyokaze-story-v1')); if(q && Number.isInteger(q.stage) && q.stage>=0 && q.stage<=3) story.stage=q.stage; } catch(e){}
+let interior=null, outdoorVisibility=[];
+const attack={time:0,hit:false}, sparks=[];
+const homeNames=['村長の家','漁師の家','薬草屋の家','旅人の宿','織り手の家','職人の家'];
+houses.forEach((h,i)=>h.name=homeNames[i]);
+function floorH(x,z){return interior?0:groundH(x,z);}
+function advanceStory(stage){if(stage<=story.stage)return;story.stage=stage;try{localStorage.setItem('soyokaze-story-v1',JSON.stringify({stage}));}catch(e){} chime();toast(['','① 島の相談を受けた！','② 倒木を片づけ、歯車を見つけた！','③ 風車が動いた！ 島のみんなに風が届く'][stage]);}
+function storyText(){return ['① 村長の家で相談を聞く ｜ 金色の目印へ','② 風車への道をふさぐ倒木を Ｘ で切る','③ 歯車を届け、風車を Ｙ で修理する','お手伝い 3 / 3 完了！ ｜ 次は光のかけらを探そう'][story.stage];}
+const homeTarget={x:houses[0].doorX,z:houses[0].doorZ};
+const pathAngle=Math.atan2(WM.x-VIL.x,WM.z-VIL.z);
+const LOG={x:VIL.x+Math.sin(pathAngle)*46,z:VIL.z+Math.cos(pathAngle)*46,hp:story.stage>=2?0:3};
+const fallen=new THREE.Group();
+const bark=new THREE.Mesh(new THREE.CylinderGeometry(.65,.82,7,10),lam(0x705038));bark.rotation.z=Math.PI/2;bark.position.y=.8;fallen.add(bark);
+[-3.51,3.51].forEach(x=>{const end=new THREE.Mesh(new THREE.CylinderGeometry(.58,.58,.04,12),lam(0xd8af77));end.rotation.z=Math.PI/2;end.position.set(x,.8,0);fallen.add(end);});
+const branch=new THREE.Mesh(new THREE.CylinderGeometry(.12,.22,2,7),lam(0x705038));branch.position.set(-1,1.5,0);branch.rotation.z=-.5;fallen.add(branch);
+fallen.rotation.y=pathAngle;put(fallen,LOG.x,LOG.z);fallen.visible=LOG.hp>0;
+const dummy=new THREE.Group();
+const stake=new THREE.Mesh(new THREE.CylinderGeometry(.12,.15,2.3,8),lam(0x75543a));stake.position.y=1.15;dummy.add(stake);
+const hay=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,1.05,10),lam(0xd7b56d));hay.position.y=1.65;dummy.add(hay);
+const bar=new THREE.Mesh(new THREE.BoxGeometry(2,.15,.15),lam(0x75543a));bar.position.y=1.6;dummy.add(bar);
+const DUMMY={x:VIL.x-11,z:VIL.z+11};put(dummy,DUMMY.x,DUMMY.z);addCol(DUMMY.x,DUMMY.z,.6);
+// Curved paths lead from the well to the six doorsteps.
+const pathMat=lam(0xb6a47b);
+houses.forEach(h=>{for(let i=0;i<9;i++){const f=i/8,x=VIL.x+(h.doorX-VIL.x)*f,z=VIL.z+(h.doorZ-VIL.z)*f;const m=new THREE.Mesh(new THREE.CylinderGeometry(.95,1,.06,7),pathMat);put(m,x,z,groundH(x,z)+.025);}});
+const marker=new THREE.Mesh(new THREE.OctahedronGeometry(.65,0),new THREE.MeshBasicMaterial({color:0xffd166}));scene.add(marker);
+function storyTarget(){return story.stage===0?homeTarget:story.stage===1?LOG:story.stage===2?{x:WM.x,z:WM.z+4}:null;}
+function makeBox(g,w,h,d,c,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),lam(c));m.position.set(x,y,z);g.add(m);return m;}
+// Sword is held by the right hand. Rules use an explicit forward arc, not mesh overlap.
+const sword=new THREE.Group();sword.position.set(0,-.55,0);armR.add(sword);
+makeBox(sword,.13,.1,1.65,0xddebf1,0,0,1.05);
+makeBox(sword,.6,.13,.13,0xd7ae51,0,0,.28);
+makeBox(sword,.13,.13,.35,0x583f31,0,0,.05);
+const slash=new THREE.Mesh(new THREE.TorusGeometry(1.8,.045,4,28,Math.PI*1.25),new THREE.MeshBasicMaterial({color:0xc7f6ff,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));slash.rotation.x=Math.PI/2;slash.position.set(0,1.15,1);player.add(slash);
+const debrisGeo=new THREE.BoxGeometry(.12,.12,.25),debrisMat=lam(0xe4bd7b);
+for(let i=0;i<12;i++){const m=new THREE.Mesh(debrisGeo,debrisMat);m.visible=false;scene.add(m);sparks.push({m,life:0,vx:0,vy:0,vz:0});}
+function burst(x,y,z){sparks.forEach(p=>{p.life=.3+Math.random()*.3;p.m.visible=true;p.m.position.set(x,y,z);p.vx=(Math.random()-.5)*6;p.vy=2+Math.random()*3;p.vz=(Math.random()-.5)*6;});}
+function beginAttack(){if(attack.time>0)return;if(S.swim||S.glide||!S.ground){toast('剣は地面に立って使おう');return;}attack.time=.48;attack.hit=false;tone(180,0,.08,.045,'triangle');}
+function inSwordArc(x,z){const dx=x-S.x,dz=z-S.z,d=Math.hypot(dx,dz);return d<3.8 && (d<.8 || (dx*Math.sin(S.yaw)+dz*Math.cos(S.yaw))/d>.3) && Math.abs(groundH(x,z)-S.y)<2.2;}
+function collideStory(){if(!LOG.hp)return;const dx=S.x-LOG.x,dz=S.z-LOG.z,d=Math.hypot(dx,dz);if(d<2.1&&d>.001){S.x=LOG.x+dx/d*2.1;S.z=LOG.z+dz/d*2.1;}}
+const room=new THREE.Group();scene.add(room);room.visible=false;
+makeBox(room,10,.2,10,0x805d40,0,-.15,0);
+for(let i=0;i<13;i++)makeBox(room,.025,.02,9.8,0x503d31,-4.8+i*.8,-.035,0);
+makeBox(room,10,3.6,.2,0xe4d5b9,0,1.7,-4.8);
+makeBox(room,.2,3.6,10,0xd2bea0,-4.8,1.7,0);
+makeBox(room,.2,1.5,10,0xc7b291,4.8,.65,0);
+// Front wall is cut away so the doorway and player remain visible.
+makeBox(room,3.8,.35,.2,0xceb798,-3,.1,4.8);makeBox(room,3.8,.35,.2,0xceb798,3,.1,4.8);
+makeBox(room,1.5,.07,1,0xe8d4a8,0,.01,4.2);
+makeBox(room,2.7,1.2,.12,0x84b5c4,0,2.3,-4.65);
+makeBox(room,.1,1.3,.16,0x74523a,0,2.3,-4.5);makeBox(room,2.8,.1,.16,0x74523a,0,2.3,-4.5);
+makeBox(room,2.2,.15,1.4,0xa37849,0,1.05,-.7);
+[-.9,.9].forEach(x=>[-1.2,-.2].forEach(z=>makeBox(room,.12,1,.12,0x704a31,x,.5,z)));
+const book=makeBox(room,.65,.1,.5,0x547f89,0,1.19,-.7);makeBox(room,.5,.03,.4,0xffedbd,0,1.25,-.7);
+makeBox(room,1.5,.5,2.9,0x795639,-3.2,.25,-2.7);const quilt=makeBox(room,1.45,.22,2.2,0x859c7a,-3.2,.62,-2.4);makeBox(room,1.3,.2,.55,0xf5e9d3,-3.2,.66,-3.6);
+makeBox(room,1.3,2.7,.5,0x765334,3.6,1.35,-4.25);
+for(let i=0;i<5;i++)makeBox(room,.13,.45,.3,[0x9e6259,0x698f84,0xc6ae71][i%3],3.2+i*.18,1.8,-3.9);
+makeBox(room,.8,.7,.8,0x94704e,3.4,.35,1.5);
+const indoorGlow=new THREE.PointLight(0xffcb83,.9,20);indoorGlow.position.set(1,3,0);room.add(indoorGlow);
+const lampMesh=new THREE.Mesh(new THREE.SphereGeometry(.2,8,6),new THREE.MeshBasicMaterial({color:0xffd27b}));lampMesh.position.set(1,3,0);room.add(lampMesh);
+const outsideObjects=scene.children.filter(o=>![room,player,blob,hemi,sun].includes(o));
+const furniture=[{x:0,z:-.7,w:1.55,d:1.1},{x:-3.2,z:-2.7,w:1.15,d:1.85},{x:3.6,z:-4.25,w:1.05,d:.7},{x:3.4,z:1.5,w:.8,d:.8}];
+function resolveFurniture(){furniture.forEach(o=>{const dx=S.x-o.x,dz=S.z-o.z;if(Math.abs(dx)<o.w&&Math.abs(dz)<o.d){if(o.w-Math.abs(dx)<o.d-Math.abs(dz))S.x=o.x+(dx>=0?o.w:-o.w);else S.z=o.z+(dz>=0?o.d:-o.d);}});}
+function enterHouse(h){interior={...h,returnX:h.doorX+Math.sin(h.rot),returnZ:h.doorZ+Math.cos(h.rot),returnYaw:S.yaw};outdoorVisibility=outsideObjects.map(o=>[o,o.visible]);outsideObjects.forEach(o=>o.visible=false);room.visible=true;quilt.material.color.set(hc[houses.indexOf(h)][1]);S.x=0;S.z=2.6;S.y=0;S.vy=0;S.yaw=Math.PI;S.ground=true;S.glide=S.swim=false;attack.time=0;camPos.set(0,10,12);toast(h.name+' ｜ テーブルをＹで調べる');}
+function exitHouse(){const h=interior;interior=null;room.visible=false;outdoorVisibility.forEach(([o,v])=>o.visible=v);S.x=h.returnX;S.z=h.returnZ;S.y=groundH(S.x,S.z);S.vy=0;S.yaw=h.rot;S.ground=true;camPos.set(S.x-Math.sin(S.yaw)*9,S.y+4,S.z-Math.cos(S.yaw)*9);toast('村へ戻った');}
+function nearHouse(){return houses.find(h=>Math.hypot(S.x-h.doorX,S.z-h.doorZ)<2.7 && Math.abs(S.y-groundH(h.x,h.z))<2.5);}
+function interactionPrompt(){if(interior){if(S.z>3.1&&Math.abs(S.x)<1.8)return 'Ｙ：外へ出る';if(Math.hypot(S.x,S.z+.7)<2.6)return 'Ｙ：テーブルの手紙を読む';return '';}
+const h=nearHouse();if(h)return 'Ｙ：'+h.name+'に入る';
+if(Math.hypot(S.x-WM.x,S.z-(WM.z+4))<5)return story.stage===2?'Ｙ：歯車をはめて風車を修理する':'Ｙ：風車を調べる';
+if(LOG.hp && Math.hypot(S.x-LOG.x,S.z-LOG.z)<6)return 'Ｘ：倒木を切る（あと '+LOG.hp+' 回）';
+if(Math.hypot(S.x-DUMMY.x,S.z-DUMMY.z)<4)return 'Ｘ：わら人形で剣の練習';
+const n=npcs.find(n=>Math.hypot(n.x-S.x,n.z-S.z)<3.6);return n?'Ｙ：'+n.name+'と話す':'';}
+function interact(){if(interior){if(S.z>3.1&&Math.abs(S.x)<1.8){exitHouse();return;}
+if(Math.hypot(S.x,S.z+.7)<2.6){if(interior.name===homeNames[0]&&story.stage===0){openDialog({name:'村長の手紙',lines:['昨日の強風で、風車へ続く道に大きな木が倒れてしまいました。','剣のＸで倒木を３回切って、道を通れるようにしてくれませんか？','倒木のそばに修理用の歯車もあるはずです。金色の目印をたどってください。'],onDone:()=>advanceStory(1)});}else{openDialog({name:interior.name,lines:[['風車は北の丘にあります。道が直ったら、歯車を届けてください。','今日の潮は穏やか。浜辺には小さな魚が集まっていました。','丘の薬草を干しています。疲れたらここで少し休んでね。','遠い島から来た旅人が、山頂で光を見たそうです。','窓辺で織った布は、村のグライダーにも使われています。','道具は毎日少しずつ手入れするのが長持ちの秘訣です。'][homeNames.indexOf(interior.name)],'あたたかな灯りの下でひと休み。スタミナが回復した！']});S.stam=100;S.tired=false;} }return;}
+const h=nearHouse();if(h){enterHouse(h);return;}
+if(Math.hypot(S.x-WM.x,S.z-(WM.z+4))<5){if(story.stage===2)openDialog({name:'風車の修理',lines:['拾った歯車が、壊れた軸にぴったりはまった。','羽根が風を受けて回り始めた！ 村に粉ひきの音が戻ってくる。','３つのお手伝い、ありがとう！ 次は島の８つの光を探してみよう。'],onDone:()=>{advanceStory(3);S.stam=100;}});else openDialog({name:'風車',lines:[story.stage>=3?'歯車が規則正しく回り、木の床に振動が伝わってくる。':'軸の歯車が外れている。まずは村長の家で事情を聞こう。']});return;}
+const n=npcs.find(n=>Math.hypot(n.x-S.x,n.z-S.z)<3.6);if(n){n.g.rotation.y=Math.atan2(S.x-n.x,S.z-n.z);openDialog(n);}}
+function updateAdventure(dt,t){
+if(interior){scene.background=C(0x30281f);scene.fog.color.copy(scene.background);hemi.intensity=.7;sun.intensity=.3;}
+const target=storyTarget();marker.visible=!!target&&!interior;if(target){marker.position.set(target.x,groundH(target.x,target.z)+4.7+Math.sin(t/350)*.3,target.z);marker.rotation.y+=dt;}
+if(attack.time>0){attack.time=Math.max(0,attack.time-dt);const progress=1-attack.time/.48, swing=Math.sin(progress*Math.PI);armR.rotation.x=-.7-swing*1.3;armR.rotation.z=-swing*.6;armR.rotation.y=-1.2+progress*2.8;armL.rotation.x=-swing*.7;body.rotation.y=swing*.2;slash.material.opacity=progress>.22&&progress<.7?.45:0;slash.rotation.z=progress*2.7;
+if(progress>.3&&!attack.hit){attack.hit=true;if(!interior&&LOG.hp&&inSwordArc(LOG.x,LOG.z)){if(story.stage<1){toast('まず村長の家で手紙を読もう');}else{LOG.hp--;burst(LOG.x,groundH(LOG.x,LOG.z)+1,LOG.z);tone(100,0,.09,.09,'square');if(!LOG.hp){fallen.visible=false;advanceStory(2);}else toast('木に切れ目が入った！ あと '+LOG.hp+' 回');}}else if(!interior&&inSwordArc(DUMMY.x,DUMMY.z)){burst(DUMMY.x,groundH(DUMMY.x,DUMMY.z)+1.6,DUMMY.z);dummy.rotation.z=.18;tone(140,0,.07,.06,'triangle');toast('命中！ 正面の届く距離で振ろう');}}}
+else{armR.rotation.y=0;armR.rotation.z=0;body.rotation.y=0;slash.material.opacity=0;}
+sword.visible=!S.swim&&!S.glide;dummy.rotation.z*=Math.exp(-dt*12);
+for(const p of sparks){if(p.life<=0)continue;p.life-=dt;p.m.visible=p.life>0&&!interior;p.vy-=10*dt;p.m.position.x+=p.vx*dt;p.m.position.y+=p.vy*dt;p.m.position.z+=p.vz*dt;p.m.rotation.x+=dt*5;}
+}
+
 /* ---------- loop ---------- */
 const tmpV = new THREE.Vector3(), camPos = new THREE.Vector3(S.x, 30, S.z + 20), look = new THREE.Vector3();
+const cameraRay = new THREE.Raycaster(), cameraDir = new THREE.Vector3();
 const skyDay = C(0x8fd0ff), skyNight = C(0x0b1430), skyDusk = C(0xff9e73), skyC = new THREE.Color();
 let last = performance.now(), titleA = 0, miniT = 0;
 function collide() {
@@ -841,7 +948,7 @@ function frame(t) {
   winMat.color.set(light < .4 ? 0xffd27a : 0x334455);
   beam.material.opacity = (1 - light) * .24; beam.visible = light < .85; beam.rotation.y += dt * .8; lamp.material.color.set(light < .4 ? 0xfff1a8 : 0xd8d2b0);
   pillarMat.opacity = .14 + (1 - light) * .25;
-  blades.rotation.z += dt * .9;
+  blades.rotation.z += dt * (story.stage >= 3 ? .9 : .06);
   sea.position.y = Math.sin(t / 1400) * .08;
 
   PLACES.forEach((p, i) => { if (!p.got) { p.mesh.rotation.y += dt * 1.6; p.mesh.position.y = p.gy + Math.sin(t / 400 + i) * .25; } });
@@ -858,26 +965,29 @@ function frame(t) {
     cam.position.set(Math.cos(titleA) * 260, 120, Math.sin(titleA) * 260); cam.lookAt(0, 10, 0);
     if (pad.justPressed('a') || pad.justPressed('start')) startGame();
     player.position.set(S.x, groundH(S.x, S.z), S.z);
-    renderer.render(scene, cam); return;
+    renderer.render(scene, cam); pad.endFrame(); return;
   }
 
   if (!pad.paused && !ended) {
-    if (pad.justPressed('y')) { mapOpen = !mapOpen; $('mapwrap').classList.toggle('on', mapOpen); if (mapOpen) drawMap(bctx, bigMap.width, true); }
+    if (!dialog && !interior && (pad.justPressed('map') || (mapOpen && pad.justPressed('y')))) { mapOpen = !mapOpen; $('mapwrap').classList.toggle('on', mapOpen); if (mapOpen) drawMap(bctx, bigMap.width, true); }
     if (pad.justPressed('select')) { camFar = !camFar; toast('カメラ: ' + (camFar ? 'とおい' : 'ちかい')); }
   }
   if (ended && (pad.justPressed('a') || pad.justPressed('x'))) { $('end').classList.remove('on'); ended = 'done'; }
   const busy = pad.paused || dialog || mapOpen || ended === true;
-  if (dialog && !pad.paused && (pad.justPressed('x') || pad.justPressed('a'))) nextLine();
+  if (dialog && !pad.paused && (pad.justPressed('y') || pad.justPressed('a'))) nextLine();
   else if (!busy) {
     const d = pad.getDirection();
-    const gh = groundH(S.x, S.z);
+    const gh = floorH(S.x, S.z);
     S.swim = gh < -.9 && S.y <= .2;
     let speed = 0;
     S.yaw -= d.x * (S.glide ? 1.6 : 2.6) * dt;
+    if (interior) speed = 0;
     const wantRun = pad.isPressed('b') && !S.tired && S.ground && !S.swim && d.y > 0;
     if (S.glide) speed = 12;
     else if (d.y > 0) speed = S.swim ? 4 : wantRun ? 13 : 6.5;
     else if (d.y < 0) speed = S.swim ? -2 : -3.2;
+    if (interior) speed = Math.max(-3.2,Math.min(4,speed));
+    if (attack.time > 0) speed *= .4;
     if (wantRun) S.stam -= 20 * dt;
     if (S.glide) S.stam -= 9 * dt;
     if (S.swim) S.stam -= 2 * dt;
@@ -887,22 +997,22 @@ function frame(t) {
     if (S.tired && S.stam > 30) S.tired = false;
     if (S.swim && S.stam <= 0) speed *= .5;
     /* jump / glide */
-    if (pad.justPressed('a')) {
+    if (pad.justPressed('a') && !interior && attack.time <= 0) {
       if (S.ground && !S.swim) { S.vy = 11; S.ground = false; tone(380, 0, .12, .06, 'triangle'); }
       else if (S.swim) { S.vy = 4; }
       else if (!S.ground && !S.tired) { S.glide = !S.glide; if (S.glide) { S.vy = Math.max(S.vy, -1); tone(300, 0, .3, .06, 'sawtooth'); } }
     }
     S.x += Math.sin(S.yaw) * speed * dt; S.z += Math.cos(S.yaw) * speed * dt;
     const rr = Math.hypot(S.x, S.z); if (rr > 470) { S.x *= 470 / rr; S.z *= 470 / rr; }
-    collide();
+    if (interior) { S.x=Math.max(-4.1,Math.min(4.1,S.x));S.z=Math.max(-3.2,Math.min(4.2,S.z)); resolveFurniture(); } else { collide(); collideStory(); }
     S.vy -= (S.glide ? 7 : 28) * dt; if (S.glide) S.vy = Math.max(S.vy, -2.4);
     S.y += S.vy * dt;
-    const g2 = groundH(S.x, S.z), floor = Math.max(g2, -.75);
+    const g2 = floorH(S.x, S.z), floor = Math.max(g2, -.75);
     if (S.y <= floor) { S.y = floor; S.vy = 0; if (!S.ground && S.glide) S.glide = false; S.ground = g2 >= -.75; }
     else S.ground = false;
     if (g2 < -.75 && S.y <= -.7) { S.glide = false; }
-    /* talk */
-    if (pad.justPressed('x')) { const n = npcs.find(n => Math.hypot(n.x - S.x, n.z - S.z) < 3.6); if (n) { n.g.rotation.y = Math.atan2(S.x - n.x, S.z - n.z); openDialog(n); } }
+    if (pad.justPressed('x')) beginAttack();
+    if (pad.justPressed('y')) interact();
     S.walk += Math.abs(speed) * dt * 1.6;
     const sw = S.ground && Math.abs(speed) > .1 ? Math.sin(S.walk) * (speed > 10 ? .9 : .6) : 0;
     legL.rotation.x = sw; legR.rotation.x = -sw; armL.rotation.x = -sw * .8; armR.rotation.x = sw * .8;
@@ -912,7 +1022,7 @@ function frame(t) {
     tail.rotation.y = Math.sin(t / 160) * .3 + (speed > 8 || S.glide ? .5 : 0);
     if (windGain) windGain.gain.value = .04 + (S.glide ? .12 : 0) + Math.min(.08, Math.max(0, S.y - 20) * .002);
     /* shards */
-    PLACES.forEach((p, i) => {
+    if (!interior) PLACES.forEach((p, i) => {
       if (p.got) return;
       if (Math.hypot(p.x - S.x, p.z - S.z) < 2.2 && Math.abs(p.gy - (S.y + 1)) < 2.6) {
         p.got = true; p.mesh.visible = p.pillar.visible = false; chime(); updCount();
@@ -922,38 +1032,55 @@ function frame(t) {
       }
     });
   }
-  player.position.set(S.x, S.y, S.z); player.rotation.y = S.yaw;
+  updateAdventure(busy ? 0 : dt,t);
+  player.position.set(S.x, S.y, S.z); player.rotation.y = S.yaw + (attack.time>0?Math.sin(attack.time/.48*Math.PI)*.24:0);
   player.rotation.z = S.glide ? -pad.getDirection().x * .25 : 0;
   glider.visible = S.glide;
   body.position.y = S.swim ? .7 : 1.05;
-  const bg = groundH(S.x, S.z); blob.visible = bg > -.5 && S.y - bg < 12; blob.position.set(S.x, Math.max(bg, 0) + .05, S.z); blob.scale.setScalar(1 / (1 + (S.y - bg) * .12));
+  const bg = floorH(S.x, S.z); blob.visible = bg > -.5 && S.y - bg < 12; blob.position.set(S.x, Math.max(bg, 0) + .05, S.z); blob.scale.setScalar(1 / (1 + (S.y - bg) * .12));
 
   /* camera */
   const dist = camFar ? 16 : 9, hgt = camFar ? 7 : 3.8;
   tmpV.set(S.x - Math.sin(S.yaw) * dist, S.y + hgt, S.z - Math.cos(S.yaw) * dist);
-  const cg = groundH(tmpV.x, tmpV.z); tmpV.y = Math.max(tmpV.y, cg + 1.5, .8);
+  if(interior) tmpV.set(0,10,12);
+  const cg = interior ? 0 : groundH(tmpV.x, tmpV.z); tmpV.y = Math.max(tmpV.y, cg + 1.5, .8);
   camPos.lerp(tmpV, 1 - Math.exp(-5 * dt)); cam.position.copy(camPos);
-  look.set(S.x, S.y + 1.6, S.z); cam.lookAt(look);
+  look.set(interior?0:S.x, interior?.8:S.y + 1.6, interior?0:S.z);
+  if(!interior){
+    // Ray from the player to the smoothed camera keeps walls out of the view.
+    scene.updateMatrixWorld(true);
+    cameraDir.copy(camPos).sub(look); const cameraDistance=cameraDir.length();
+    cameraDir.normalize(); cameraRay.set(look,cameraDir); cameraRay.far=cameraDistance;
+    const walls=cameraRay.intersectObjects(houses.map(h=>h.g),true);
+    if(walls.length){const safeDistance=Math.max(.8,walls[0].distance-.35);camPos.copy(look).addScaledVector(cameraDir,safeDistance);cam.position.copy(camPos);}
+  }
+  cam.lookAt(look);
 
   /* HUD */
   $('stamBar').style.width = S.stam + '%';
   $('stam').classList.toggle('show', S.stam < 99.5); $('stam').classList.toggle('tired', S.tired);
-  const left = PLACES.filter(p => !p.got);
+  const target = !interior && storyTarget();
+  const left = target ? [target] : PLACES.filter(p => !p.got);
   if (left.length) {
     let best = left[0], bd = 1e9; left.forEach(p => { const dd = Math.hypot(p.x - S.x, p.z - S.z); if (dd < bd) { bd = dd; best = p; } });
     const rx = best.x - S.x, rz = best.z - S.z, fwd = rx * Math.sin(S.yaw) + rz * Math.cos(S.yaw), rgt = -rx * Math.cos(S.yaw) + rz * Math.sin(S.yaw);
     $('arrow').style.transform = `rotate(${Math.atan2(rgt, fwd)}rad)`;
     $('cmpTxt').textContent = Math.round(bd) + 'm';
   } else { $('cmpTxt').textContent = 'クリア！'; }
+  if(interior) $('cmpTxt').textContent='室内';
+  $('arrow').style.visibility=interior?'hidden':'visible';
   const hr = Math.floor(((dayT * 24) + 0) % 24);
   $('clock').textContent = (hr >= 5 && hr < 17 ? '☀ ' : hr >= 17 && hr < 19 ? '◐ ' : '☾ ') + String(hr).padStart(2, '0') + ':00';
-  const near = !dialog && npcs.find(n => Math.hypot(n.x - S.x, n.z - S.z) < 3.6);
-  $('talk').classList.toggle('on', !!near); if (near) $('talk').textContent = 'Ｘ：' + near.name + 'と話す';
+  const prompt = !dialog && !mapOpen && !pad.paused && interactionPrompt();
+  $('talk').classList.toggle('on', !!prompt); if(prompt) $('talk').textContent=prompt;
+  $('quest').textContent = interior ? interior.name+' ｜ Ｙ：調べる・出口で外へ' : storyText();
+  $('quest').style.display = dialog || mapOpen ? 'none' : '';
+  mini.style.opacity=interior?'.2':'1';
   if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('toast').classList.remove('on'); }
   miniT -= dt; if (miniT <= 0) { drawMap(mctx, mini.width, false); miniT = .1; }
   if (state === 'play' && !pad.paused) bgmTick(dt, light < .3);
 
-  renderer.render(scene, cam);
+  renderer.render(scene, cam); pad.endFrame();
 }
 requestAnimationFrame(frame);
 }
