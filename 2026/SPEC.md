@@ -31,3 +31,7 @@
 - 集計: `.github/workflows/play-counts.yml` が1時間ごとに `collect-counts.mjs` を実行し、`play-counts` ブランチの `counts.json` に置く。棚はそれを読む。カウンターが止まっても前の数より減らさない
 - 自分の再生を数えない: その端末で一度 `https://titan11111.github.io/2026/?me=1` を開く（`?me=0` で戻す）
 - 注意: `data.js` の `id` を変えると回数が0からになる
+
+## 更新するときの注意
+
+- `style.css` `data.js` `sound.js` `app.js` を変えたら、`index.html` と `play.html` の `?v=` の日付も変える。変えないと、前に開いた端末で新旧のファイルが混ざって棚が出ないことがある

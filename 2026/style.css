@@ -143,3 +143,5 @@ dialog::backdrop{background:#120c12}
 .rank .num{font:17px/1 Dot,var(--body);white-space:nowrap}
 .cap .pc{color:var(--maroon)}
 .plays{margin-top:6px;font:15px/1.4 Dot,var(--body);color:#f3d9cf}
+
+.toast{margin:0;padding:max(14px,env(safe-area-inset-top)) var(--pad) 14px;background:var(--gold);color:#2e0710;font-weight:700;text-align:center}

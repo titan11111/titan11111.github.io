@@ -228,7 +228,7 @@
 
   /* ?me=1 で開いた端末は、自分の再生を数えない（?me=0 で元に戻す） */
   var me = new URLSearchParams(location.search).get("me");
-  if (me === "1" || me === "0") { store.set("me", me === "1"); history.replaceState(null, "", "./"); }
+  if (me === "1" || me === "0") { store.set("me", me === "1"); $("toast").textContent = me === "1" ? "設定できました。この端末の再生は、もう数えません。" : "この端末の再生も、また数えます。"; $("toast").hidden = false; history.replaceState(null, "", "./"); }
   $("meNote").hidden = !store.get("me", false);
   back();
   loadCounts();
