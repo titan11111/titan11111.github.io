@@ -122,14 +122,14 @@
     now = c;
     $("pTitle").textContent = c.t; $("pText").textContent = c.x;
     $("pMeta").textContent = "No." + String(c.no).padStart(3, "0") + "  " + c.d.replace(/-/g, ".") + "  " + G[c.g][0] + (c.n ? "  100日チャレンジ " + c.n + "日目" : "") + (c.r ? "  作り直し" : "");
-    $("goBtn").href = c.u2; $("tvImg").src = "thumbs/" + c.id + ".webp"; $("tvImg").alt = c.t + "の画面";
+    $("goBtn").href = "play.html?g=" + encodeURIComponent(c.id); $("tvImg").src = "thumbs/" + c.id + ".webp"; $("tvImg").alt = c.t + "の画面";
     drop.textContent = ""; drop.style.setProperty("--c", G[c.g][1]); drop.appendChild(cartBody(c));
     tv.className = "tv"; deck.classList.remove("live"); snow(false);
     document.querySelector(".room").style.setProperty("--glow", "#2a1c2a");
     if (!dlg.open) { dlg.showModal(); document.documentElement.style.overflow = "hidden"; }
     dlg.scrollTop = 0; $("goBtn").focus({ preventScroll: true });
     drop.style.transform = UP;
-    SND.pick();
+    SND.pick(c.no); SND.duck(true);
     var to = drop.getBoundingClientRect();
     var start = rect && rect.width ? "translate(" + (rect.left + rect.width / 2 - to.left - to.width / 2) + "px," + (rect.top - to.top - 80) + "px) scale(" + rect.width / to.width + ")" : "translateY(-260px) rotate(-8deg)";
     drop.style.transformOrigin = "50% 0"; drop.style.zIndex = 3;
@@ -162,20 +162,33 @@
     if (id === run) dlg.close();
   }
   dlg.addEventListener("cancel", function (e) { e.preventDefault(); eject(); });
-  dlg.addEventListener("close", function () { run++; snow(false); document.documentElement.style.overflow = ""; });
+  dlg.addEventListener("close", function () { run++; snow(false); SND.duck(false); document.documentElement.style.overflow = ""; });
   $("ejectBtn").addEventListener("click", eject);
   function lucky() { var p = current().filter(function (c) { return c !== now; }); if (!p.length) p = CARTS; insert(p[Math.floor(Math.random() * p.length)]); }
   $("luckyBtn").addEventListener("click", lucky);
   $("againBtn").addEventListener("click", lucky);
-  $("goBtn").addEventListener("click", function () { if (!now) return; SND.start(); played[now.id] = 1; store.set("played", played); });
-  window.addEventListener("pageshow", function (e) { if (e.persisted) { played = store.get("played", {}); var y = scrollY; render(); scrollTo({ top: y, behavior: "instant" }); } });
+  $("goBtn").addEventListener("click", function () { if (!now) return; SND.start(); played[now.id] = 1; store.set("played", played); keep(); });
+
+  /* ゲームから戻ったら、同じしぼりこみ・同じ位置の棚を開く */
+  function keep() { try { sessionStorage.setItem("tg.2026.back", JSON.stringify({ s: state, y: scrollY })); } catch (e) {} }
+  function back() {
+    var b = null; try { b = JSON.parse(sessionStorage.getItem("tg.2026.back")); sessionStorage.removeItem("tg.2026.back"); } catch (e) {}
+    if (dlg.open) dlg.close();
+    played = store.get("played", {});
+    if (b && b.s && scopeB[b.s.scope] && genreB[b.s.genre]) { state = b.s; $("q").value = state.q; }
+    render();
+    if (b) requestAnimationFrame(function () { scrollTo({ top: b.y, behavior: "instant" }); });
+  }
+  window.addEventListener("pageshow", function (e) { if (e.persisted) back(); });
 
   /* ---------- 音の切りかえ ---------- */
-  var se = store.get("se", true), bgm = false;
+  var se = store.get("se", true), bgm = store.get("bgm", true);
   function paint() { $("seBtn").setAttribute("aria-pressed", se); $("bgmBtn").setAttribute("aria-pressed", bgm); }
   SND.setSe(se); paint();
+  /* 自動再生は禁止されているので、最初に画面をさわった時に曲を始める */
+  ["click", "keydown"].forEach(function (t) { document.addEventListener(t, function go(e) { document.removeEventListener(t, go, true); if (!$("bgmBtn").contains(e.target)) SND.setBgm(bgm); }, true); });
   $("seBtn").addEventListener("click", function () { se = !se; SND.setSe(se); store.set("se", se); SND.tap(); paint(); });
-  $("bgmBtn").addEventListener("click", function () { bgm = !bgm; SND.setBgm(bgm); paint(); });
+  $("bgmBtn").addEventListener("click", function () { bgm = !bgm; SND.setBgm(bgm); store.set("bgm", bgm); paint(); });
 
-  render();
+  back();
 })();

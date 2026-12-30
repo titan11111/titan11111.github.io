@@ -421,14 +421,14 @@ window.HUB_GAMES = [
   },
   {
     "repo": "174-mario",
-    "title": "174-mario",
+    "title": "ぴょこたん大ジャンプ",
     "one": "",
     "created": "2026-06-24",
     "url": "https://titan11111.github.io/174-mario/"
   },
   {
     "repo": "172-hokuto-action",
-    "title": "北斗の拳 ～世紀末覇者伝説～",
+    "title": "荒野の拳 ～砂塵の覇者～",
     "one": "",
     "created": "2026-06-21",
     "url": "https://titan11111.github.io/172-hokuto-action/"

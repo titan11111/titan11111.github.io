@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5b0f22">
+<title>カセット棚 2026</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Dot;src:url(fonts/dot-latin.woff2) format("woff2");unicode-range:U+0-24F}
+@font-face{font-family:Dot;src:url(fonts/dot.woff2) format("woff2");unicode-range:U+2000-FFFF}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#120c12;overflow:hidden}
+body{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr);height:100vh;height:100dvh;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif}
+nav{display:flex;align-items:center;gap:8px;padding:4px 8px;background:#5b0f22;color:#fbeee0;border-bottom:3px solid #e9b949}
+nav a,nav button{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 13px;border-radius:7px;border:2px solid #b8707f;background:none;color:inherit;font:700 14px/1.2 inherit;font-family:inherit;text-decoration:none;word-break:keep-all;cursor:pointer;touch-action:manipulation}
+nav .back{background:#e9b949;border-color:#e9b949;color:#2e0710}
+nav p{flex:1;min-width:0;margin:0;font:14px/1.3 Dot,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+iframe{display:block;width:100%;height:100%;border:0;background:#000}
+@media(max-width:560px){nav .wide{display:none}}
+/* 横向きのスマホは、ゲームの高さを削らないよう左に寄せる */
+@media(orientation:landscape) and (max-height:500px){
+  body{grid-template:minmax(0,1fr)/auto minmax(0,1fr)}
+  nav{flex-direction:column;width:66px;padding:8px 5px;border-bottom:0;border-right:3px solid #e9b949}
+  nav p{display:none}nav a,nav button{width:100%;padding:0 2px;font-size:12px;min-height:52px;text-align:center}
+}
+</style>
+</head>
+<body>
+<nav aria-label="カセット棚">
+  <a class="back" id="back" href="./">棚に<wbr>戻る</a>
+  <p id="name"></p>
+  <button type="button" id="other">別の1本</button>
+  <a class="wide" id="solo" href="./">ゲーム<wbr>だけ<wbr>開く</a>
+</nav>
+<iframe id="game" title="ゲーム" allow="autoplay; fullscreen; gamepad; camera; microphone; accelerometer; gyroscope; clipboard-write"></iframe>
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var id = new URLSearchParams(location.search).get("g");
+  var c = window.CARTS.find(function (x) { return x.id === id; });
+  if (!c) { location.replace("./"); return; }
+  document.title = c.t + "｜カセット棚 2026";
+  $("name").textContent = c.t; $("solo").href = c.u2;
+  var f = $("game"); f.title = c.t;
+  f.addEventListener("load", function () {
+    try {
+      /* ゲーム側のリンクで棚が枠の中に開いたら、外側ごと棚へ */
+      if (f.contentWindow.location.pathname.indexOf("/2026/") === 0) { location.replace("./"); return; }
+      f.contentWindow.focus();
+    } catch (e) {}
+  });
+  f.src = new URL(c.u2).pathname;
+  $("other").addEventListener("click", function () {
+    var p = window.CARTS.filter(function (x) { return x !== c; });
+    location.replace("play.html?g=" + encodeURIComponent(p[Math.floor(Math.random() * p.length)].id));
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 /* 音はすべてその場で合成（音声ファイルなし） */
 window.SND = (function () {
   "use strict";
-  var ctx = null, out = null, bgmGain = null, timer = 0, step = 0, next = 0;
+  var ctx = null, out = null, bgmGain = null;
   var se = true, bgm = false;
 
   function boot() {
@@ -12,7 +12,7 @@ window.SND = (function () {
       ctx = new AC();
       var comp = ctx.createDynamicsCompressor();
       out = ctx.createGain(); out.gain.value = 0.5;
-      bgmGain = ctx.createGain(); bgmGain.gain.value = 0.32;
+      bgmGain = ctx.createGain(); bgmGain.gain.value = 0.5;
       bgmGain.connect(out); out.connect(comp); comp.connect(ctx.destination);
     }
     if (ctx.state !== "running") ctx.resume().catch(function () {});
@@ -40,34 +40,37 @@ window.SND = (function () {
   function fx(fn) { return function (a) { if (se && boot()) fn(ctx.currentTime + 0.005, a); }; }
   var hz = function (n) { return 440 * Math.pow(2, (n - 69) / 12); };
 
-  /* BGM: 8小節のオリジナル。16分刻み */
-  var LEAD = [76,0,79,0,81,0,79,76, 0,74,76,0,72,0,0,0, 69,0,72,0,74,0,76,0, 79,0,76,74,72,0,74,0,
-              76,0,79,0,84,0,83,79, 0,81,79,0,76,0,0,0, 77,0,76,0,74,0,72,0, 74,76,74,71,67,0,71,0];
-  var BASS = [48, 45, 41, 43, 48, 45, 41, 43];
-  function schedule() {
-    while (next < ctx.currentTime + 0.18) {
-      var s = step % 128, bar = Math.floor(s / 16), k = s % 16, r = BASS[bar];
-      var n = LEAD[Math.floor(s / 2)];
-      if (s % 2 === 0 && n) tone("square", hz(n), next, 0.17, 0.10, 0, bgmGain);
-      if (k % 4 === 0) tone("triangle", hz(r + (k % 8 ? 12 : 0)), next, 0.2, 0.34, 0, bgmGain);
-      if (k % 4 === 2) tone("square", hz(r + 24 + [0, 7, 4, 7][k >> 2]), next, 0.06, 0.05, 0, bgmGain);
-      if (k % 8 === 4) noise(next, 0.09, 0.16, 1800, "bandpass", bgmGain);
-      else if (k % 2 === 0) noise(next, 0.03, 0.07, 7000, "highpass", bgmGain);
-      next += 60 / 132 / 4; step++;
-    }
+  /* BGM: audio/select.mml から書き出した曲。
+     MP3の頭とおしりの無音を避けるため、2周目にかかる部分をくり返す（曲が周期的なので継ぎ目が出ない） */
+  var LEN = 16 * 4 * 60 / 152, song = null, src = null, loading = null;
+  function load() {
+    if (!loading) loading = fetch("audio/select.mp3").then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(function (b) { return new Promise(function (ok, ng) { ctx.decodeAudioData(b, ok, ng); }); })
+      .then(function (b) { song = b; }).catch(function () { loading = null; });
+    return loading;
   }
+  function stop() { if (src) { try { src.stop(); } catch (e) {} src = null; } }
   function bgmRun() {
-    clearInterval(timer); timer = 0;
-    if (bgm && !document.hidden && boot()) { next = ctx.currentTime + 0.08; timer = setInterval(schedule, 60); }
+    if (!bgm || document.hidden) { stop(); return; }
+    if (src || !boot()) return;
+    load().then(function () {
+      if (!song || src || !bgm || document.hidden) return;
+      src = ctx.createBufferSource(); src.buffer = song; src.loop = true;
+      src.loopStart = 1; src.loopEnd = 1 + LEN; src.connect(bgmGain); src.start(0, 0.06);
+    });
   }
   document.addEventListener("visibilitychange", bgmRun);
-  window.addEventListener("pagehide", function () { clearInterval(timer); timer = 0; });
+  window.addEventListener("pagehide", stop);
   window.addEventListener("pageshow", function (e) { if (e.persisted) bgmRun(); });
 
   return {
     tick: function (n) { if (se && ctx && ctx.state === "running") tone("square", hz(72 + [0, 2, 4, 7, 9][n % 5]), ctx.currentTime, 0.04, 0.05); },
     tap: fx(function (t) { tone("square", 660, t, 0.05, 0.12); tone("square", 990, t + 0.05, 0.07, 0.1); }),
-    pick: fx(function (t) { noise(t, 0.1, 0.25, 2600); tone("triangle", 320, t, 0.16, 0.3, 900); }),
+    pick: fx(function (t, n) {
+      var r = 72 + [0, 2, 4, 5, 7, 9][(n || 0) % 6];
+      noise(t, 0.08, 0.2, 2600);
+      [0, 4, 7, 12, 16].forEach(function (k, i) { tone("square", hz(r + k), t + i * 0.045, 0.07, 0.16); });
+    }),
     insert: fx(function (t) {
       noise(t, 0.09, 0.5, 900); tone("sine", 170, t, 0.12, 0.6, 60);
       noise(t + 0.1, 0.05, 0.9, 2400); noise(t + 0.1, 0.12, 0.7, 380, "lowpass"); tone("sine", 120, t + 0.1, 0.18, 0.9, 42);
@@ -82,6 +85,8 @@ window.SND = (function () {
     blow: fx(function (t) { noise(t, 0.28, 0.5, 700, "lowpass"); noise(t + 0.34, 0.34, 0.6, 800, "lowpass"); }),
     eject: fx(function (t) { noise(t, 0.05, 0.7, 1500); tone("triangle", 200, t, 0.2, 0.5, 620); noise(t + 0.09, 0.08, 0.3, 3000); }),
     start: fx(function (t) { [72, 79, 84, 91].forEach(function (n, i) { tone("square", hz(n), t + i * 0.05, 0.1, 0.14); }); }),
-    setSe: function (v) { se = v; }, setBgm: function (v) { bgm = v; bgmRun(); }
+    setSe: function (v) { se = v; }, setBgm: function (v) { bgm = v; bgmRun(); },
+    /* 挿しているあいだは曲を少し下げて、ガチャッを聞かせる */
+    duck: function (v) { if (ctx) bgmGain.gain.setTargetAtTime(v ? 0.2 : 0.5, ctx.currentTime, 0.08); }
   };
 })();
