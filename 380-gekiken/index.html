@@ -13,7 +13,7 @@
 #game{position:absolute;inset:0}#game,#pad,#pad *,canvas{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{touch-action:manipulation}#game>canvas,.mc-game>canvas{display:block;width:100%;height:100%}
 #pad{position:absolute;inset:0;display:none}
 .touch.play #pad{display:block}.touch.play.padhide #pad{display:none}
-@media(orientation:portrait){.touch.play #pad{top:auto;height:min(270px,62vw)}.touch.play:not(.padhide) #game{bottom:min(270px,62vw)}}.mc-game{display:none}
+@media(orientation:portrait){.touch.play #pad{top:auto;height:min(400px,70vw,46vh)}.touch.play:not(.padhide) #game{bottom:min(400px,70vw,46vh)}}.mc-game{display:none}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:4px solid var(--aqua);outline-offset:3px}
 .scr{position:absolute;inset:0;z-index:20;display:none;overflow:auto;padding:max(16px,3vh) max(16px,4vw)}
@@ -48,10 +48,10 @@ h1,h2{font-family:var(--big);font-weight:400;margin:0;line-height:1.05}
 .mc-game { position: absolute; left: 25%; top: 8%; width: 50%; height: 84%; overflow: hidden; }
 .mc-game > canvas { display: block; width: 100%; height: 100%; }
 
-/* D-pad: center (0.13W, 0.72H), size 0.40H square, one-piece cross */
+/* D-pad: 位置と大きさはMobileController.jsの_measureが決める */
 .mc-dpad {
-  position: absolute; left: 13%; top: 72%;
-  width: calc(var(--mc-h) * 0.40); height: calc(var(--mc-h) * 0.40);
+  position: absolute; left: var(--mc-cx); top: var(--mc-cy);
+  width: var(--mc-d); height: var(--mc-d);
   transform: translate(-50%, -50%); pointer-events: none;
 }
 .mc-dpad svg { width: 100%; height: 100%; display: block; overflow: visible; }
@@ -60,35 +60,35 @@ h1,h2{font-family:var(--big);font-weight:400;margin:0;line-height:1.05}
 .mc-arrow { fill: var(--mc-arrow); }
 .mc-arrow.mc-on { fill: #fff; }
 
-/* ABXY: group center (0.87W, 0.64H), diameter 0.14H, radius 0.134H */
-.mc-abxy { position: absolute; left: 87%; top: 64%; width: 0; height: 0; pointer-events: none; }
+/* ABXY: 位置と大きさはMobileController.jsの_measureが決める */
+.mc-abxy { position: absolute; left: calc(100% - var(--mc-cx)); top: var(--mc-cy); width: 0; height: 0; pointer-events: none; }
 .mc-face {
   position: absolute; box-sizing: border-box;
-  width: calc(var(--mc-h) * 0.14); height: calc(var(--mc-h) * 0.14);
+  width: calc(var(--mc-d) * 0.4); height: calc(var(--mc-d) * 0.4);
   border-radius: 50%; background: var(--mc-btn);
-  border: max(2px, calc(var(--mc-h) * 0.009)) solid var(--c); color: var(--c);
+  border: max(3px, calc(var(--mc-d) * 0.02)) solid var(--c); color: var(--c);
   display: flex; align-items: center; justify-content: center;
-  font-weight: 700; font-size: calc(var(--mc-h) * 0.06); line-height: 1;
+  font-weight: 700; font-size: calc(var(--mc-d) * 0.18); line-height: 1;
   transform: translate(-50%, -50%);
 }
-.mc-face-x { --c: var(--mc-x); left: 0; top: calc(var(--mc-h) * -0.134); }
-.mc-face-a { --c: var(--mc-a); left: calc(var(--mc-h) * 0.134); top: 0; }
-.mc-face-b { --c: var(--mc-b); left: 0; top: calc(var(--mc-h) * 0.134); }
-.mc-face-y { --c: var(--mc-y); left: calc(var(--mc-h) * -0.134); top: 0; }
+.mc-face-x { --c: var(--mc-x); left: 0; top: calc(var(--mc-d) * -0.3); }
+.mc-face-a { --c: var(--mc-a); left: calc(var(--mc-d) * 0.3); top: 0; }
+.mc-face-b { --c: var(--mc-b); left: 0; top: calc(var(--mc-d) * 0.3); }
+.mc-face-y { --c: var(--mc-y); left: calc(var(--mc-d) * -0.3); top: 0; }
 .mc-face.mc-on { background: var(--c); color: var(--mc-btn); }
 
-/* SELECT / START: capsule 0.22H x 0.075H at (0.10W,0.09H) / (0.90W,0.09H) */
+/* SELECT / START: 位置と大きさはMobileController.jsの_measureが決める */
 .mc-cap {
-  position: absolute; top: 9%; box-sizing: border-box;
-  width: calc(var(--mc-h) * 0.22); height: calc(var(--mc-h) * 0.075);
+  position: absolute; top: var(--mc-sy); box-sizing: border-box;
+  width: var(--mc-cw); height: var(--mc-ch);
   border-radius: 999px; background: var(--mc-btn);
-  border: max(2px, calc(var(--mc-h) * 0.006)) solid var(--mc-line); color: var(--mc-arrow);
+  border: 2px solid var(--mc-line); color: var(--mc-arrow);
   display: flex; align-items: center; justify-content: center;
-  font-weight: 700; letter-spacing: .08em; font-size: calc(var(--mc-h) * 0.032);
+  font-weight: 700; letter-spacing: .08em; font-size: calc(var(--mc-ch) * 0.42);
   transform: translate(-50%, -50%); pointer-events: none;
 }
-.mc-select { left: 10%; }
-.mc-start { left: 90%; }
+.mc-select { left: var(--mc-cx); }
+.mc-start { left: calc(100% - var(--mc-cx)); }
 .mc-cap.mc-on { background: var(--mc-line); color: var(--mc-btn); }
 
 /* START menu (settings live here, never on the play screen) */
@@ -299,30 +299,40 @@ h1,h2{font-family:var(--big);font-weight:400;margin:0;line-height:1.05}
     for (var i = 0; i < nodes.length; i++) this._els[nodes[i].getAttribute('data-btn')] = nodes[i];
   };
 
+  /* 大型レイアウト：D＝十字キーとABXYのかたまりの一辺(px)。縦持ちは幅の約46%、横持ちは左右の柱いっぱい */
   P._measure = function () {
-    var r = this.safe.getBoundingClientRect(), W = r.width, H = r.height;
+    var r = this.safe.getBoundingClientRect(), W = r.width, H = r.height, land = W > H * 2 || W > innerHeight, D, m, cw, ch, cx, cy, sy;
+    if (land) {
+      D = Math.min(H * 0.52, W * 0.235); m = Math.max(4, (W * 0.245 - D) / 2);
+      ch = Math.min(H * 0.105, 44); cw = ch * 2.7; sy = 6 + ch / 2; cy = H - D / 2 - H * 0.03;
+    } else {
+      ch = Math.min(H * 0.14, 48); cw = ch * 2.9; sy = 8 + ch / 2;
+      D = Math.min(W * 0.465, H - ch - 26); m = Math.max(6, Math.min(W * 0.02, 24)); cy = (ch + 14 + H) / 2;
+    }
+    cx = m + D / 2;
     this._L = {
-      W: W, H: H,
-      dpad: { x: r.left + W * 0.13, y: r.top + H * 0.72 },
-      face: { x: r.left + W * 0.87, y: r.top + H * 0.64 },
-      sel: { x: r.left + W * 0.10, y: r.top + H * 0.09 },
-      st: { x: r.left + W * 0.90, y: r.top + H * 0.09 }
+      W: W, H: H, D: D, cw: cw, ch: ch,
+      dpad: { x: r.left + cx, y: r.top + cy },
+      face: { x: r.left + W - cx, y: r.top + cy },
+      sel: { x: r.left + cx, y: r.top + sy },
+      st: { x: r.left + W - cx, y: r.top + sy },
+      css: { cx: cx, cy: cy, sy: sy }
     };
     return W !== this._cssW || H !== this._cssH ? (this._cssW = W, this._cssH = H, true) : false;
   };
   P._syncCss = function () {
-    this.root.style.setProperty('--mc-w', this._L.W + 'px');
-    this.root.style.setProperty('--mc-h', this._L.H + 'px');
-    this._emit('layout', { w: this._L.W, h: this._L.H });
+    var L = this._L, s = this.root.style, v = { w: L.W, h: L.H, d: L.D, cw: L.cw, ch: L.ch, cx: L.css.cx, cy: L.css.cy, sy: L.css.sy };
+    for (var k in v) s.setProperty('--mc-' + k, v[k] + 'px');
+    this._emit('layout', { w: L.W, h: L.H });
   };
 
   /* ---------- hit testing (geometry based, so fingers can slide) ---------- */
   P._inDpad = function (x, y) {
-    var L = this._L, half = L.H * 0.20;
-    return Math.abs(x - L.dpad.x) <= half * 1.3 && Math.abs(y - L.dpad.y) <= half * 1.3;
+    var L = this._L, half = L.D * 0.5;
+    return Math.abs(x - L.dpad.x) <= half * 1.25 && Math.abs(y - L.dpad.y) <= half * 1.15 && x < (L.dpad.x + L.face.x) / 2;
   };
   P._dpadDir = function (x, y) {
-    var L = this._L, half = L.H * 0.20, nx = (x - L.dpad.x) / half, ny = (y - L.dpad.y) / half;
+    var L = this._L, half = L.D * 0.5, nx = (x - L.dpad.x) / half, ny = (y - L.dpad.y) / half;
     var dz = 0.22, ax = Math.abs(nx), ay = Math.abs(ny), out = [];
     if (Math.max(ax, ay) < dz) return out;
     var diag = ax >= dz && ay >= dz && Math.min(ax, ay) / Math.max(ax, ay) > 0.5;
@@ -332,10 +342,10 @@ h1,h2{font-family:var(--big);font-weight:400;margin:0;line-height:1.05}
   };
   P._nearFace = function (x, y) {
     var L = this._L, dx = x - L.face.x, dy = y - L.face.y;
-    return Math.sqrt(dx * dx + dy * dy) <= L.H * 0.22;
+    return Math.sqrt(dx * dx + dy * dy) <= L.D * 0.62;
   };
   P._faceHit = function (x, y) {
-    var L = this._L, out = [], r = L.H * 0.084, off = L.H * 0.134;
+    var L = this._L, out = [], r = L.D * 0.235, off = L.D * 0.3;
     FACE.forEach(function (f) {
       var dx = x - (L.face.x + f[1] * off), dy = y - (L.face.y + f[2] * off);
       if (dx * dx + dy * dy <= r * r) out.push(f[0]);
@@ -343,7 +353,7 @@ h1,h2{font-family:var(--big);font-weight:400;margin:0;line-height:1.05}
     return out;
   };
   P._capHit = function (x, y) {
-    var L = this._L, out = [], m = L.H * 0.02, hw = L.H * 0.11 + m, hh = L.H * 0.0375 + m;
+    var L = this._L, out = [], m = 6, hw = L.cw / 2 + m, hh = L.ch / 2 + m;
     if (Math.abs(x - L.sel.x) <= hw && Math.abs(y - L.sel.y) <= hh) out.push('select');
     if (Math.abs(x - L.st.x) <= hw && Math.abs(y - L.st.y) <= hh) out.push('start');
     return out;
@@ -391,9 +401,9 @@ h1,h2{font-family:var(--big);font-weight:400;margin:0;line-height:1.05}
         if (e.target.closest && e.target.closest('.mc-menu')) return;
         self._measure();
         var x = e.clientX, y = e.clientY, origin = null;
-        if (self._inDpad(x, y)) origin = 'dpad';
+        if (self._capHit(x, y).length) origin = 'cap';
+        else if (self._inDpad(x, y)) origin = 'dpad';
         else if (self._nearFace(x, y)) origin = 'face';
-        else if (self._capHit(x, y).length) origin = 'cap';
         if (!origin) return;
         e.preventDefault();
         try { self.root.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
