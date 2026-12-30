@@ -11,7 +11,7 @@
   CARTS.forEach(function (c, i) { c.no = i + 1; c.key = (c.t + " " + c.x + " " + c.id + " " + G[c.g][0]).normalize("NFKC").toLowerCase(); });
   var month = function (c) { return +c.d.slice(5, 7); };
   var played = store.get("played", {});
-  var state = { scope: "all", genre: "", q: "" };
+  var state = { scope: "all", genre: "", q: "", sort: "date" };
 
   /* 月ごとのひとこと */
   var NOTE = ["", "和風RPGとオセロで、棚の1段目がうまる。", "タイピングにカフェにさんぽ。", "新幹線と、殿の安眠と、夜のレース。",
@@ -31,7 +31,7 @@
     var cap = el("span", "m", m + "月"); cap.appendChild(el("b", "", list.length));
     b.append(pile, cap);
     b.addEventListener("click", function () {
-      SND.tap(); state = { scope: "all", genre: "", q: "" }; $("q").value = ""; render();
+      SND.tap(); state = { scope: "all", genre: "", q: "", sort: "date" }; $("q").value = ""; render();
       var t = $("m" + m); if (t) t.scrollIntoView();
     });
     year.appendChild(b);
@@ -49,6 +49,31 @@
     (function up(t) { var p = Math.min(1, Math.max(0, (t - t0) / dur)); $("count").textContent = Math.round(CARTS.length * p); if (p < 1) requestAnimationFrame(up); })(t0);
   }
 
+  /* ---------- 再生回数 ---------- */
+  var COUNTS = "https://raw.githubusercontent.com/titan11111/titan11111.github.io/play-counts/counts.json";
+  var API = "https://abacus.jasoncameron.dev/get/titan-cassette-2026/";
+  var plays = store.get("plays", {}), mine = store.get("counts", {});   /* mine = この端末で遊んだ直後に返ってきた最新の数 */
+  var n4 = function (n) { return n.toLocaleString("ja-JP") + "回"; };
+  function playsOf(c) { return Math.max(plays[c.id] || 0, mine[c.id] || 0); }
+  function ranked(list) { return list.slice().sort(function (a, b) { return playsOf(b) - playsOf(a) || (a.d < b.d ? 1 : -1); }); }
+  function paintRank() {
+    var top = ranked(CARTS).filter(playsOf), total = top.reduce(function (s, c) { return s + playsOf(c); }, 0), ol = $("rankList");
+    $("rank").hidden = !top.length; ol.textContent = ""; if (!top.length) return;
+    $("total").textContent = "ぜんぶで" + n4(total) + "遊ばれました";
+    top.slice(0, 10).forEach(function (c) {
+      var li = el("li"), b = el("button"), im = el("img"), tx = el("span", "rt"), pos = 1 + top.filter(function (x) { return playsOf(x) > playsOf(c); }).length;
+      b.type = "button"; b.style.setProperty("--c", G[c.g][1]); b.style.setProperty("--w", playsOf(c) / playsOf(top[0]) * 100 + "%");
+      im.src = "thumbs/" + c.id + ".webp"; im.alt = ""; im.width = 480; im.height = 360; im.loading = "lazy";
+      tx.append(el("span", "rn", c.t), el("span", "bar"));
+      b.append(el("span", "pos", pos), im, tx, el("span", "num", n4(playsOf(c)))); b.setAttribute("aria-label", pos + "位 " + c.t + " " + n4(playsOf(c)));
+      b.addEventListener("click", function () { insert(c, im); }); li.appendChild(b); ol.appendChild(li);
+    });
+  }
+  function loadCounts() {
+    return fetch(COUNTS + "?h=" + Math.floor(Date.now() / 300000)).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) { plays = j.plays || {}; store.set("plays", plays); paintRank(); var y = scrollY; render(); scrollTo({ top: y, behavior: "instant" }); }).catch(function () { paintRank(); });
+  }
+
   /* ---------- しぼりこみ ---------- */
   var SCOPES = [["all", "2026年ぜんぶ", function () { return true; }], ["fy", "今年度（4月から）", function (c) { return c.d >= "2026-04"; }],
     ["100", "100日チャレンジ", function (c) { return c.n; }], ["unity", "Unity製", function (c) { return c.u; }], ["yet", "まだ遊んでいない", function (c) { return !played[c.id]; }]];
@@ -63,11 +88,13 @@
   SCOPES.forEach(function (s) { scopeB[s[0]] = chip($("scope"), s[1], function () { state.scope = s[0]; }); });
   genreB[""] = chip($("genres"), "全ジャンル", function () { state.genre = ""; });
   Object.keys(G).forEach(function (g) { genreB[g] = chip($("genres"), G[g][0], function () { state.genre = state.genre === g ? "" : g; }, G[g][1]); });
+  var sortB = chip($("scope"), "人気順にならべる", function () { state.sort = state.sort === "pop" ? "date" : "pop"; });
   $("q").addEventListener("input", function () { state.q = this.value; render(true); });
 
   function current() {
     var q = state.q.normalize("NFKC").trim().toLowerCase(), f = SCOPES.find(function (s) { return s[0] === state.scope; })[2];
-    return CARTS.filter(function (c) { return f(c) && (!state.genre || c.g === state.genre) && (!q || c.key.indexOf(q) >= 0); });
+    var hit = CARTS.filter(function (c) { return f(c) && (!state.genre || c.g === state.genre) && (!q || c.key.indexOf(q) >= 0); });
+    return state.sort === "pop" ? ranked(hit) : hit;
   }
 
   function cartBody(c) {
@@ -79,8 +106,11 @@
     var hits = current(), box = $("list"), sec = null, last = 0, row;
     box.textContent = "";
     hits.forEach(function (c) {
-      var m = month(c);
-      if (m !== last) {
+      var m = state.sort === "pop" ? 99 : month(c);
+      if (m === 99 && !last) {
+        last = m; sec = el("section", "month"); var ph = el("header"); ph.append(el("h2", "", "人気順"), el("p", "", "よく遊ばれている順。同じ回数なら新しい順です。"));
+        row = el("ul", "row"); sec.append(ph, row); box.appendChild(sec);
+      } else if (m !== last) {
         last = m; sec = el("section", "month"); sec.id = "m" + m;
         var h = el("header"), h2 = el("h2", "", m + "月");
         h2.appendChild(el("small", "", hits.filter(function (x) { return month(x) === m; }).length + "本"));
@@ -88,7 +118,9 @@
       }
       var li = el("li"), b = el("button", "cart"), cap = el("span", "cap");
       b.type = "button"; b.style.setProperty("--c", G[c.g][1]); b.setAttribute("aria-label", c.t + " を挿す");
-      cap.append(el("span", "", "No." + String(c.no).padStart(3, "0")), el("span", played[c.id] ? "done" : "", played[c.id] ? "遊んだ" : c.d.slice(5).replace("-", ".")));
+      cap.append(el("span", "", "No." + String(c.no).padStart(3, "0")));
+      if (playsOf(c)) cap.append(el("span", "pc", n4(playsOf(c))));
+      cap.append(el("span", played[c.id] ? "done" : "", played[c.id] ? "遊んだ" : c.d.slice(5).replace("-", ".")));
       b.append(cartBody(c), cap);
       b.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") SND.tick(c.no); });
       b.addEventListener("click", function () { insert(c, b.firstChild); });
@@ -97,6 +129,7 @@
     if (!hits.length) box.appendChild(el("p", "empty", "このしぼりこみに合うカセットはありません。条件をひとつ外してみてください。"));
     $("hits").textContent = hits.length === CARTS.length ? "" : hits.length + "本みつかりました";
     Object.keys(scopeB).forEach(function (k) { scopeB[k].setAttribute("aria-pressed", k === state.scope); });
+    sortB.setAttribute("aria-pressed", state.sort === "pop");
     Object.keys(genreB).forEach(function (k) { genreB[k].setAttribute("aria-pressed", k === state.genre); });
     if (jump && $("shelf").getBoundingClientRect().top < 0) window.scrollTo({ top: $("shelf").offsetTop, behavior: "instant" });
   }
@@ -122,6 +155,9 @@
     now = c;
     $("pTitle").textContent = c.t; $("pText").textContent = c.x;
     $("pMeta").textContent = "No." + String(c.no).padStart(3, "0") + "  " + c.d.replace(/-/g, ".") + "  " + G[c.g][0] + (c.n ? "  100日チャレンジ " + c.n + "日目" : "") + (c.r ? "  作り直し" : "");
+    var showN = function () { $("pPlays").textContent = playsOf(c) ? "これまでに" + n4(playsOf(c)) + "遊ばれました" : "まだだれも遊んでいません。最初の1回をどうぞ"; };
+    showN();
+    fetch(API + encodeURIComponent(c.id)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && now === c && j.value > playsOf(c)) { plays[c.id] = j.value; showN(); } }).catch(function () {});
     $("goBtn").href = "play.html?g=" + encodeURIComponent(c.id); $("tvImg").src = "thumbs/" + c.id + ".webp"; $("tvImg").alt = c.t + "の画面";
     drop.textContent = ""; drop.style.setProperty("--c", G[c.g][1]); drop.appendChild(cartBody(c));
     tv.className = "tv"; deck.classList.remove("live"); snow(false);
@@ -174,7 +210,7 @@
   function back() {
     var b = null; try { b = JSON.parse(sessionStorage.getItem("tg.2026.back")); sessionStorage.removeItem("tg.2026.back"); } catch (e) {}
     if (dlg.open) dlg.close();
-    played = store.get("played", {});
+    played = store.get("played", {}); mine = store.get("counts", {}); paintRank();
     if (b && b.s && scopeB[b.s.scope] && genreB[b.s.genre]) { state = b.s; $("q").value = state.q; }
     render();
     if (b) requestAnimationFrame(function () { scrollTo({ top: b.y, behavior: "instant" }); });
@@ -190,5 +226,10 @@
   $("seBtn").addEventListener("click", function () { se = !se; SND.setSe(se); store.set("se", se); SND.tap(); paint(); });
   $("bgmBtn").addEventListener("click", function () { bgm = !bgm; SND.setBgm(bgm); store.set("bgm", bgm); paint(); });
 
+  /* ?me=1 で開いた端末は、自分の再生を数えない（?me=0 で元に戻す） */
+  var me = new URLSearchParams(location.search).get("me");
+  if (me === "1" || me === "0") { store.set("me", me === "1"); history.replaceState(null, "", "./"); }
+  $("meNote").hidden = !store.get("me", false);
   back();
+  loadCounts();
 })();

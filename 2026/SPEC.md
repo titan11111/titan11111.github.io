@@ -24,3 +24,10 @@
 - `play.html?g=<id>`: ゲームを枠の中で開き、上（横向きスマホは左）に「棚に戻る」「別の1本」を出す。各ゲームのリポジトリは変更しない。`g` は `data.js` にあるidだけ受けつける
 - 棚に戻ると、しぼりこみとスクロール位置を復元する（sessionStorage `tg.2026.back`）
 - 曲: `audio/select.mml`（楽譜）→ `audio/select.mp3`。テンポ152・16小節・約25.3秒のループ。直すときは楽譜を直して、2周ぶん（27.5秒）を書き出す
+
+## 再生回数（2026-12-30 追加）
+
+- 数える場所: `play.html` を開いた時に Abacus（無料・登録不要）の `hit/titan-cassette-2026/<id>` を1回呼ぶ。同じ端末で10分以内の開き直しは数えない。ゲームのURLを直接開いた分は数えない
+- 集計: `.github/workflows/play-counts.yml` が1時間ごとに `collect-counts.mjs` を実行し、`play-counts` ブランチの `counts.json` に置く。棚はそれを読む。カウンターが止まっても前の数より減らさない
+- 自分の再生を数えない: その端末で一度 `https://titan11111.github.io/2026/?me=1` を開く（`?me=0` で戻す）
+- 注意: `data.js` の `id` を変えると回数が0からになる

@@ -124,3 +124,22 @@ dialog::backdrop{background:#120c12}
   .tv{width:min(44vw,460px,62vh * 1.3333)}.info{grid-column:2;grid-row:1/3;align-self:center;text-align:left;margin:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 人気ランキング */
+.rank{background:#33101b;color:#fbeee0;padding:26px var(--pad) 30px}
+.rank header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 20px;margin-bottom:14px}
+.rank h2{font:400 clamp(22px,3vw,30px)/1.3 Dela,var(--body);color:var(--gold)}
+.rank header p{font:16px/1.4 Dot,var(--body)}
+.rank ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:8px 28px}
+@media(min-width:900px){.rank ol{grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column}}
+.rank button{width:100%;display:grid;grid-template-columns:34px 68px minmax(0,1fr) auto;align-items:center;gap:12px;padding:6px 8px 6px 0;border:0;background:none;text-align:left;border-radius:6px}
+.rank button:active{background:#ffffff1c}
+@media(hover:hover){.rank button:hover{background:#ffffff14}}
+.rank .pos{font:24px/1 Dot,var(--body);text-align:right}
+.rank li:nth-child(-n+3) .pos{color:var(--gold)}
+.rank img{width:68px;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;border:3px solid var(--c)}
+.rank .rn{display:block;font-size:14px;font-weight:700;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .bar{display:block;height:7px;margin-top:6px;width:var(--w);min-width:7px;background:var(--c);border-radius:1px}
+.rank .num{font:17px/1 Dot,var(--body);white-space:nowrap}
+.cap .pc{color:var(--maroon)}
+.plays{margin-top:6px;font:15px/1.4 Dot,var(--body);color:#f3d9cf}

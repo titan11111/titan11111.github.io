@@ -55,6 +55,18 @@ iframe{display:block;width:100%;height:100%;border:0;background:#000}
     } catch (e) {}
   });
   f.src = new URL(c.u2).pathname;
+  /* 再生を1回と数える。同じ端末で10分以内に開き直したぶんと、?me=1 の端末は数えない */
+  try {
+    var L = function (k) { return JSON.parse(localStorage.getItem("tg.2026." + k) || "{}"); }, at = L("at"), t = Date.now();
+    if (localStorage.getItem("tg.2026.me") !== "true" && !(t - (at[c.id] || 0) < 600000)) {
+      fetch("https://abacus.jasoncameron.dev/hit/titan-cassette-2026/" + encodeURIComponent(c.id), { keepalive: true })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (j) {
+          at[c.id] = t; localStorage.setItem("tg.2026.at", JSON.stringify(at));
+          var n = L("counts"); n[c.id] = j.value; localStorage.setItem("tg.2026.counts", JSON.stringify(n));
+        }).catch(function () {});
+    }
+  } catch (e) {}
   $("other").addEventListener("click", function () {
     var p = window.CARTS.filter(function (x) { return x !== c; });
     location.replace("play.html?g=" + encodeURIComponent(p[Math.floor(Math.random() * p.length)].id));

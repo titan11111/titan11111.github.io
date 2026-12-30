@@ -35,6 +35,11 @@
   <dl class="facts" id="facts"></dl>
 </header>
 
+<section class="rank" id="rank" hidden aria-labelledby="rankH">
+  <header><h2 id="rankH">人気ランキング</h2><p id="total"></p></header>
+  <ol id="rankList"></ol>
+</section>
+
 <main id="shelf">
   <div class="tools">
     <input type="search" id="q" placeholder="タイトルや内容でさがす" aria-label="ゲームをさがす" autocomplete="off">
@@ -48,6 +53,8 @@
 
 <footer>
   <p>同じゲームの引っ越し前と後のページは、まとめて1本に数えています。日付はGitHubに最初に上げた日、作り直した作品は公開し直した日です。</p>
+  <p>再生回数は、この棚から遊んだ回数です。外部の無料カウンター（Abacus）で数え、ランキングはおよそ1時間ごとに更新します。同じ端末で続けて開いたぶんは1回と数えます。</p>
+  <p id="meNote" hidden><b>この端末の再生は数えていません。</b></p>
   <p><a href="../games/">すべてのゲーム一覧</a><a href="../shinya-game-kobo/">100日チャレンジの記録</a></p>
 </footer>
 
@@ -72,6 +79,7 @@
       <p class="meta" id="pMeta"></p>
       <h2 id="pTitle"></h2>
       <p id="pText"></p>
+      <p class="plays" id="pPlays"></p>
       <a class="btn gold go" id="goBtn" href="../games/">このゲームで遊ぶ</a>
       <div class="sub">
         <button type="button" class="btn line" id="againBtn">おまかせでもう1本</button>
