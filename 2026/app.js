@@ -152,7 +152,7 @@
 
   async function insert(c, from) {
     var id = ++run, rect = from && from.getBoundingClientRect();
-    now = c;
+    now = c; $("pSong").textContent = "";
     $("pTitle").textContent = c.t; $("pText").textContent = c.x;
     $("pMeta").textContent = "No." + String(c.no).padStart(3, "0") + "  " + c.d.replace(/-/g, ".") + "  " + G[c.g][0] + (c.n ? "  100日チャレンジ " + c.n + "日目" : "") + (c.r ? "  作り直し" : "");
     var showN = function () { $("pPlays").textContent = playsOf(c) ? "これまでに" + n4(playsOf(c)) + "遊ばれました" : "まだだれも遊んでいません。最初の1回をどうぞ"; };
@@ -181,7 +181,7 @@
       SND.blow(); await move(drop, [{ transform: UP }, { transform: UP + " rotate(-5deg)" }, { transform: UP + " rotate(4deg)" }, { transform: UP + " rotate(-5deg)" }, { transform: UP }], 720); if (id !== run) return;
       await push(); if (id !== run) return;
     }
-    deck.classList.add("live"); snow(true); SND.power(); SND.snow(0.3); await wait(300); if (id !== run) return;
+    deck.classList.add("live"); snow(true); $("pSong").textContent = SND.power() || "効果音がオフなので、起動の曲は鳴りません"; SND.snow(0.3); await wait(300); if (id !== run) return;
     snow(false); tv.classList.add("on");
     document.querySelector(".room").style.setProperty("--glow", G[c.g][1] + "88");
   }

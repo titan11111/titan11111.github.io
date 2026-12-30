@@ -145,3 +145,4 @@ dialog::backdrop{background:#120c12}
 .plays{margin-top:6px;font:15px/1.4 Dot,var(--body);color:#f3d9cf}
 
 .toast{margin:0;padding:max(14px,env(safe-area-inset-top)) var(--pad) 14px;background:var(--gold);color:#2e0710;font-weight:700;text-align:center}
+.song{min-height:1.5em;margin:4px 0;font-size:14px;font-weight:700;color:#ffd84a}
