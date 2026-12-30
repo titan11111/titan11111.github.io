@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>カセット棚 2026｜タイタンのゲーム276本</title>
+<meta name="description" content="2026年にGitHubへ上げたブラウザゲーム276本を、ぜんぶカセットにしました。選んで、挿して、そのまま遊べます。">
+<meta name="theme-color" content="#5b0f22">
+<meta property="og:type" content="website">
+<meta property="og:title" content="カセット棚 2026｜タイタンのゲーム276本">
+<meta property="og:description" content="選んで、挿して、そのまま遊べる。2026年に作ったブラウザゲームの棚です。">
+<meta property="og:url" content="https://titan11111.github.io/2026/">
+<meta property="og:image" content="https://titan11111.github.io/2026/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-top">
+    <p class="brand">タイタンのカセット棚<b>2026</b></p>
+    <div class="sound">
+      <button type="button" id="bgmBtn" aria-pressed="false">BGM</button>
+      <button type="button" id="seBtn" aria-pressed="true">効果音</button>
+    </div>
+  </div>
+  <h1><span class="big"><span id="count">276</span>本</span><span>ぜんぶ、挿して遊べる。</span></h1>
+  <p class="lead">2026年にGitHubへ上げたゲームを、1本ずつカセットにしました。選ぶと本体に挿さって、電源が入ります。</p>
+  <div class="hero-cta">
+    <button type="button" class="btn gold" id="luckyBtn">おまかせで1本挿す</button>
+    <a class="btn line" href="#shelf">棚から選ぶ</a>
+  </div>
+  <nav class="year" id="year" aria-label="月ごとの本数。押すとその月の棚へ移動します"></nav>
+  <dl class="facts" id="facts"></dl>
+</header>
+
+<main id="shelf">
+  <div class="tools">
+    <input type="search" id="q" placeholder="タイトルや内容でさがす" aria-label="ゲームをさがす" autocomplete="off">
+    <div class="chips" id="scope" role="group" aria-label="範囲"></div>
+    <div class="chips" id="genres" role="group" aria-label="ジャンル"></div>
+  </div>
+  <p class="hits" id="hits" role="status"></p>
+  <div id="list"></div>
+  <noscript><p class="empty">この棚はJavaScriptで動いています。<a href="../games/">一覧ページ</a>からも遊べます。</p></noscript>
+</main>
+
+<footer>
+  <p>同じゲームの引っ越し前と後のページは、まとめて1本に数えています。日付はGitHubに最初に上げた日、作り直した作品は公開し直した日です。</p>
+  <p><a href="../games/">すべてのゲーム一覧</a><a href="../shinya-game-kobo/">100日チャレンジの記録</a></p>
+</footer>
+
+<dialog id="play" aria-labelledby="pTitle">
+  <div class="room">
+    <div class="tv" id="tv">
+      <div class="screen">
+        <img id="tvImg" alt="">
+        <canvas id="noise" width="96" height="72" aria-hidden="true"></canvas>
+        <div class="scan" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="deck" id="deck" aria-hidden="true">
+      <div class="drop" id="drop"></div>
+      <div class="console" id="console">
+        <span class="slot"></span>
+        <span class="led"></span><span class="maker">TITAN 26</span>
+        <span class="vents"></span>
+      </div>
+    </div>
+    <div class="info">
+      <p class="meta" id="pMeta"></p>
+      <h2 id="pTitle"></h2>
+      <p id="pText"></p>
+      <a class="btn gold go" id="goBtn" href="../games/">このゲームで遊ぶ</a>
+      <div class="sub">
+        <button type="button" class="btn line" id="againBtn">おまかせでもう1本</button>
+        <button type="button" class="btn line" id="ejectBtn">カセットを抜く</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script src="data.js"></script>
+<script src="sound.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
