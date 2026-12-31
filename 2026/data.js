@@ -264,7 +264,6 @@ window.CARTS = [
 {"id": "355-neon-riichi", "t": "NEON RIICHI", "x": "ネオンの卓で打つ、CPU3人との立直麻雀", "g": "pz", "d": "2026-12-14", "u2": "https://titan11111.github.io/355-neon-riichi/"},
 {"id": "372-soyokaze-jima", "t": "そよかぜ島 ひかりのかけら", "x": "歩いて泳いで飛んで、8つの光を集める島", "g": "rl", "d": "2026-12-16", "u2": "https://titan11111.github.io/372-soyokaze-jima/"},
 {"id": "150-kussunna", "t": "屈すんな！ハネノケ9", "x": "ふってくる圧力を連打ではねのけ、9人を守る", "g": "ar", "d": "2026-12-19", "u2": "https://titan11111.github.io/150-kussunna/"},
-{"id": "373-eto-dash", "t": "干支ダッシュ", "x": "干支の動物たちが順番をかけて走る", "g": "rc", "d": "2026-12-20", "u2": "https://titan11111.github.io/GitHub-game/373-eto-dash/", "u": 1},
 {"id": "375-kaii-taisakuka", "t": "怪異対策課 終わらない会議", "x": "深夜のオフィスで、3日つづく会議を終わらせる", "g": "nv", "d": "2026-12-22", "u2": "https://titan11111.github.io/GitHub-game/375-kaii-taisakuka/"},
 {"id": "374-kuge-fue-to-tsue", "t": "くぐの笛と杖", "x": "笛と杖で鬼と戦う、公家の3Dアクション", "g": "ac", "d": "2026-12-22", "u2": "https://titan11111.github.io/GitHub-game/374-kuge-fue-to-tsue/"},
 {"id": "376-kaii-taisakuka-2", "t": "怪異対策課 第二話", "x": "ぜんぶ1人で引き受ける怪異に、付箋を返す", "g": "nv", "d": "2026-12-23", "u2": "https://titan11111.github.io/GitHub-game/376-kaii-taisakuka-2/"},
@@ -274,5 +273,6 @@ window.CARTS = [
 {"id": "378-chiken-toppa", "t": "知拳突破 −GORAIKO RIOT−", "x": "問題を解いて必殺技をためる、夜明けの登山格闘", "g": "qz", "d": "2026-12-27", "u2": "https://titan11111.github.io/GitHub-game/378-chiken-toppa/"},
 {"id": "380-gekiken", "t": "劇拳 商店街バトル", "x": "ゲージがたまるほど技が増える、40人の対戦格闘", "g": "ar", "d": "2026-12-29", "u2": "https://titan11111.github.io/380-gekiken/"},
 {"id": "380-reverse-invader", "t": "REVERSE INVADER", "x": "弾をはね返し、弱った敵を乗っ取って進む", "g": "st", "d": "2026-12-29", "u2": "https://titan11111.github.io/GitHub-game/380-reverse-invader/"},
-{"id": "381-titan-duel", "t": "TITAN 早撃ち決闘", "x": "鐘が鳴ったら町は黙る。「今だ！！」で撃て", "g": "ar", "d": "2026-12-29", "u2": "https://titan11111.github.io/GitHub-game/381-titan-duel/"}
+{"id": "381-titan-duel", "t": "TITAN 早撃ち決闘", "x": "鐘が鳴ったら町は黙る。「今だ！！」で撃て", "g": "ar", "d": "2026-12-29", "u2": "https://titan11111.github.io/GitHub-game/381-titan-duel/"},
+{"id": "373-eto-dash", "t": "干支ダッシュ 平安の巻", "x": "35体から選んで神様の社へ。2匹合体もできる、2026年ラストの1本", "g": "rc", "d": "2026-12-31", "u2": "https://titan11111.github.io/GitHub-game/373-eto-dash/", "u": 1}
 ];
